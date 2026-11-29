@@ -1,4 +1,4 @@
-## 2026-11-29 — regular Header seed projection reduction (develop; verification pending)
+## 2026-11-29 — regular Header seed projection reduction (develop; CI and Preview verified)
 
 - In `functions/_middleware.ts`, the non-homepage Header seed now omits the unused `imageAlt`, `imageAltEn`, and `imageAltRu` service fields while retaining `imageUrl`, localized names/descriptions, slug, ordering and layout metadata.
 - The same three unused service ALT fields are omitted from the client-side `headerServiceQuery` fallback in `src/App.tsx`.
