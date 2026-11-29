@@ -1,3 +1,15 @@
+## 2026-11-29 — Header seed cache versioning and live payload measurement
+
+- **Cache correction:** the Preview was returning the previous broad Header seed despite the compact GROQ projection in source. The Header production-seed cache key was still shell-v2; changed it to shell-v3 so the candidate no longer reuses the old projection entry.
+- **Live Preview:** Cloudflare Pages deployment b8f3eb48-9a7a-46d5-aeae-e2368e9746e4, source commit 73ff350f17382506c3dfdfec009a1d5d706613ef, successful. Live SSR response now contains no service imageAlt/imageAltEn/imageAltRu fields and no blog cover/publishedAt/tags fields.
+- **Measured Header seed JSON (BG /contacts):** Production baseline 130,735 UTF-8 bytes; Preview 119,880 bytes; reduction 10,855 bytes (8.30%). The same Preview smoke reports RU 119,861 bytes and EN 119,707 bytes. This is payload-size reduction, not fewer GROQ requests.
+- **Regression strengthened:** scripts/smoke-header-ssr-seed.mjs now asserts the removed fields are absent in live HTML and prints seed/full-HTML byte counts for BG/RU/EN. The static regression test expects cache namespace shell-v3.
+- **Exact current PR-head CI:** Blog/Studio validation run 46269769639 — success, 620/620 tests, application/Pages and Studio type-checks, lint and both builds; full SSR/SEO regression run 46269769777 — success against https://b8f3eb48.florial.pages.dev for all route groups/locales.
+- **Still open:** post-reset Sanity Request Logs / API usage attribution after 2026-12-01; interactive browser hydration/navigation/cart QA. Browser Use could not start because the connected Browser Use project has insufficient credits; no top-up was requested or performed. Raw HTTP smoke is not interactive browser QA.
+- PR #566 remains Draft for owner review. main remains 87eb382445723de8951fcc58695a4d19a3a00c4c; no Production deployment, Sanity content/schema write or Cloudflare settings/secrets change was made.
+
+---
+
 ## 2026-11-29 — regular Header seed projection reduction (develop; CI and Preview verified)
 
 - In `functions/_middleware.ts`, the non-homepage Header seed now omits the unused `imageAlt`, `imageAltEn`, and `imageAltRu` service fields while retaining `imageUrl`, localized names/descriptions, slug, ordering and layout metadata.
