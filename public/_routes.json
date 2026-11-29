@@ -1,9 +1,13 @@
 {
   "version": 1,
-  "include": ["/*"],
+  "include": [
+    "/*"
+  ],
   "exclude": [
     "/assets/*",
     "/manager/icons/*",
+    "/manager/sw.js",
+    "/manager/manifest.webmanifest",
     "/*.js",
     "/*.mjs",
     "/*.cjs",

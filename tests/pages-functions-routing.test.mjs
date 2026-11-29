@@ -16,6 +16,8 @@ test('Pages Functions route manifest excludes static assets but preserves dynami
   for (const pattern of [
     '/assets/*',
     '/manager/icons/*',
+    '/manager/manifest.webmanifest',
+    '/manager/sw.js',
     '/*.js',
     '/*.mjs',
     '/*.css',
@@ -44,6 +46,9 @@ test('Pages Functions route manifest excludes static assets but preserves dynami
   for (const pattern of ['/*.html', '/*.xml', '/api/*', '/manager/*']) {
     assert.ok(!manifest.exclude.includes(pattern), 'dynamic route must remain eligible: ' + pattern)
   }
+
+  const headers = await read('../public/_headers')
+  assert.match(headers, /^\/\*[\s\S]*?X-Content-Type-Options: nosniff/m, 'static assets must retain the global security headers')
 
   const middleware = await read('../functions/_middleware.ts')
   const sitemap = await read('../functions/sitemap.xml.ts')

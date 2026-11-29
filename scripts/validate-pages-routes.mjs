@@ -8,6 +8,8 @@ assert.deepEqual(built, source, 'Vite build must copy the Pages Functions route 
 assert.equal(built.version, 1)
 assert.ok(built.include.includes('/*'))
 assert.ok(built.exclude.includes('/assets/*'))
+assert.ok(built.exclude.includes('/manager/manifest.webmanifest'))
+assert.ok(built.exclude.includes('/manager/sw.js'))
 assert.ok(built.exclude.includes('/*.js'))
 assert.ok(built.exclude.includes('/*.css'))
 assert.ok(!built.exclude.includes('/*.xml'), 'sitemap and RSS function routes must remain included')
