@@ -49,9 +49,10 @@ test('non-homepage header seed requests only fields consumed by the shell', asyn
   assert.doesNotMatch(clientServices, /imageAlt(?:En|Ru)?/)
 
   const blogStart = middleware.indexOf('"headerBlogPosts": *[_type == "blogPost"')
-  const blogEnd = middleware.indexOf('\n    }\n  }', blogStart)
-  assert.ok(blogStart >= 0 && blogEnd > blogStart, 'SSR header blog projection boundaries are present')
-  const headerBlog = middleware.slice(blogStart, blogEnd)
+  const blogProjectionStart = middleware.indexOf('{', blogStart)
+  const blogEnd = middleware.indexOf('\n    }\n  }', blogProjectionStart)
+  assert.ok(blogStart >= 0 && blogProjectionStart > blogStart && blogEnd > blogProjectionStart, 'SSR header blog projection boundaries are present')
+  const headerBlog = middleware.slice(blogProjectionStart, blogEnd)
   assert.match(headerBlog, /_id, slug,/)
   assert.match(headerBlog, /"title": coalesce\(translations\.\$\{language\}\.title, translations\.bg\.title\)/)
   assert.doesNotMatch(headerBlog, /publishedAt|tags|cover|shortDescription|coverAlt/)
