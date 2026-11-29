@@ -4,7 +4,7 @@
 - The same three unused service ALT fields are omitted from the client-side `headerServiceQuery` fallback in `src/App.tsx`.
 - The regular seed's three `headerBlogPosts` now project only `_id`, `slug`, and localized `title` with BG fallback. The homepage's `latestPosts` query and derived `headerBlogPosts` are deliberately unchanged.
 - Category projections and `productCount` are deliberately unchanged. No Header component/UI, Sanity documents/schema, Cloudflare configuration or Production deployment was changed.
-- Regression coverage was added in `tests/sanity-header-ssr-seed.test.mjs`. Exact-head automated checks and measured payload/request impact remain pending; do not claim quantified savings until measured.
+- Regression coverage was added in `tests/sanity-header-ssr-seed.test.mjs`. Exact-head Blog/Studio validation `46267236784` passed 620/620 tests plus app/Pages type-check, lint, website build and Studio type-check/build. Full SSR/SEO regression `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. Query count is unchanged. Actual response-byte and post-release Sanity usage impact have not yet been measured; do not claim quantified savings.
 
 ---
 
