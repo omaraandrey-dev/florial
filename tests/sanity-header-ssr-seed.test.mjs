@@ -29,3 +29,30 @@ test('Header SSR category payload also satisfies the full catalogue category sta
   assert.match(app, /useRef\(Boolean\(homepageSeed \|\| initialHeaderSeed\)\)/)
   assert.match(app, /initialHeaderSeed \? \[\.\.\.initialHeaderSeed\.equipmentCategories, \.\.\.initialHeaderSeed\.plantCategories\]/)
 })
+
+test('non-homepage header seed requests only fields consumed by the shell', async () => {
+  const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
+
+  const servicesStart = middleware.indexOf('"services": *[_type == "service" && isActive != false]')
+  const settingsStart = middleware.indexOf('"siteSettings":', servicesStart)
+  assert.ok(servicesStart >= 0 && settingsStart > servicesStart, 'SSR service projection boundaries are present')
+  const ssrServices = middleware.slice(servicesStart, settingsStart)
+  assert.match(ssrServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
+  assert.doesNotMatch(ssrServices, /imageAlt(?:En|Ru)?/)
+
+  const fallbackStart = app.indexOf('const headerServiceQuery = `')
+  const fallbackEnd = app.indexOf('\\n    `', fallbackStart)
+  assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart, 'client fallback service query boundaries are present')
+  const clientServices = app.slice(fallbackStart, fallbackEnd)
+  assert.match(clientServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
+  assert.doesNotMatch(clientServices, /imageAlt(?:En|Ru)?/)
+
+  const blogStart = middleware.indexOf('"headerBlogPosts": *[_type == "blogPost"')
+  const blogEnd = middleware.indexOf('\\n    }\\n  }', blogStart)
+  assert.ok(blogStart >= 0 && blogEnd > blogStart, 'SSR header blog projection boundaries are present')
+  const headerBlog = middleware.slice(blogStart, blogEnd)
+  assert.match(headerBlog, /_id, slug,/)
+  assert.match(headerBlog, /"title": coalesce\(translations\.\$\{language\}\.title, translations\.bg\.title\)/)
+  assert.doesNotMatch(headerBlog, /publishedAt|tags|cover|shortDescription|coverAlt/)
+})
