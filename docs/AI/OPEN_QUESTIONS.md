@@ -1,8 +1,11 @@
-## 2026-11-29 — regular Header payload optimization
+## 2026-11-29 — regular Header seed optimization
 
-- **RESOLVED — implementation and automated verification:** the regular non-homepage Header SSR payload has been narrowed: unused service image ALT fields removed from both SSR and client fallback projections; three blog menu entries reduced to ID, slug and localized title. A regression test covers the projection boundaries. Both checks on the current PR head `bbd87c305d1cb84275760a9d8f2db8007da8c07c` passed: validate run `46267506697` and full-regression run `46267506717`. The latter used the successful Preview for runtime-bearing ancestor `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. **OPEN — measurement:** compare actual Header seed response bytes and post-release Sanity request logs; query count is unchanged and no quantified savings are claimed. No Production release has been made by this work.
-- **UNCHANGED BY DESIGN:** homepage `latestPosts`, category payloads and `productCount`, Header UI, and all Sanity documents/schema.
-- **RESOLVED — automated verification:** Blog/Studio run `46267236784` passed on exact PR head `d6de2ec7124d3e05d7df8747b47ff26c28983c4a` (620/620 tests, app/Pages and Studio type-checks, lint, website and Studio builds). Full SSR/SEO regression run `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. **OPEN — measurement:** compare actual Header seed response bytes and post-release Sanity request logs; query count is unchanged and no quantified savings are claimed. No Production release has been made by this work.
+- **RESOLVED — implementation, live Preview and payload measurement:** service ALT fields removed from SSR/fallback; regular Header blog entries reduced to ID/slug/localized title. Cache namespace bumped from shell-v2 to shell-v3 after Preview was observed serving the old cached projection. Live Preview b8f3eb48 confirms the removed fields are absent.
+- **MEASURED:** BG Header seed JSON fell from Production baseline 130,735 bytes to Preview 119,880 bytes (−10,855 bytes / 8.30%). RU 119,861; EN 119,707. GROQ query count is unchanged.
+- **RESOLVED — exact-head CI:** PR head 2e15b7458cede8b25e79343d6bc510d541e2b804; Blog/Studio run 46269769639 success (620/620); full SSR/SEO run 46269769777 success against Preview https://b8f3eb48.florial.pages.dev.
+- **OPEN — Sanity usage attribution:** collect Request Logs after the 2026-12-01 reset; separate direct API, blocked direct API and CDN requests. Payload reduction alone does not prove fewer requests.
+- **OPEN — interactive browser QA:** hydration, navigation, search, product and cart interactions remain unverified. Browser Use could not start because the connected project has insufficient credits; no top-up was requested. Raw HTTP smoke is not a substitute.
+- **UNCHANGED:** homepage latestPosts, category projections and productCount, Header UI, Sanity documents/schema, Production and Cloudflare settings/secrets. PR #566 remains Draft; no merge.
 
 ---
 
