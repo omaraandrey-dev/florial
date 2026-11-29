@@ -1,3 +1,12 @@
+## 2026-11-29 — Owner authorized release preparation for PR #559
+
+- **OWNER DECISION:** The owner explicitly approved the first release option: lift the prior documentation-file hold for this PR and proceed toward integrating the verified Sanity/SSR and Cloudflare Pages Functions improvements into `main`. PR #409 itself remains untouched.
+- **Verified code-bearing revision:** `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`; successful Preview `caff3dff-0a84-4bab-b52c-da14f324dbaf` (`https://caff3dff.florial.pages.dev`).
+- **Exact PR-head checks after CI correction:** Blog/Studio validation run `46244369423` — success; full SSR/SEO regression run `46244369392` — success. The regression resolved the latest runtime-bearing ancestor `5a715ea` and tested the exact current PR checkout against the corresponding successful Preview.
+- **CI correction:** `.github/workflows/ssr-seo-regression.yml` now resolves the latest runtime-bearing ancestor for docs/workflow-only PR head commits, avoiding false timeouts when Cloudflare correctly skips a new Preview deployment. This behavior was exercised successfully by run `46244369392`.
+- **Release readiness boundary:** owner authorization is granted; final merge is pending completion of documentation closeout, current-head check review and Production release verification. Browser interaction/hydration QA remains explicitly unverified. Sanity usage attribution remains pending fresh Request Logs after the December 1 monthly reset.
+- No Sanity content/schema, D1 data/schema, Cloudflare settings/secrets, DNS, orders, emails or Production environment were changed during this preparation.
+
 ## 2026-11-29 — Cloudflare Pages Functions post-reset verification (develop / PR #559)
 
 - **Pages Functions requests, same UTC window (00:00–07:00):** Preview fell from 94,519 on 28 Nov (before the route-manifest deployment) to 76 on 29 Nov (after deployment), a 99.92% reduction in Preview invocations. Preview subrequests fell from 141,939 to 95. Production was 7,500 → 487, but no Production code was deployed, so that Production change is not attributed to the develop fix. Combined requests were 102,019 → 563; this aggregate comparison is affected by traffic variation and is not a per-path attribution.
