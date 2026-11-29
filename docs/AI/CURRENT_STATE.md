@@ -1,3 +1,16 @@
+# Current release checkpoint — PR #559 (2026-11-29)
+
+- **Owner approval:** granted. The owner approved lifting the prior hold on the shared documentation files for PR #559 and proceeding toward release. PR #409 itself remains untouched.
+- **PR:** https://github.com/omaraandrey-dev/florial/pull/559 — integration from `develop` to `main`; the PR was still Draft at this checkpoint.
+- **Production baseline before release:** `main` = `541223d7e8b01094223d53a140c139a99222952b`; Cloudflare Pages Production remains on that baseline.
+- **Verified code Preview:** `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`, deployment `caff3dff-0a84-4bab-b52c-da14f324dbaf`.
+- **Latest exact PR-head validation before this documentation closeout:** Blog/Studio `46244369423` success; full SSR/SEO `46244369392` success. The full regression used the latest runtime-bearing ancestor Preview and tested the current PR checkout.
+- **CI fix:** workflow `.github/workflows/ssr-seo-regression.yml` now detects the latest runtime-bearing ancestor so documentation-only commits do not wait for a Cloudflare deployment that Pages correctly skipped. The new logic was exercised successfully in run `46244369392`.
+- **Still open after release:** browser interaction/hydration QA is not claimed; actual Sanity request reduction must be measured from fresh Request Logs after the December 1 monthly reset. Distinguish direct API Requests from API CDN Requests and successful from blocked requests.
+- **Release boundary:** this checkpoint records approval and preparation only. It does not itself claim a merge or Production deployment. No Sanity, D1, Cloudflare settings/secrets, DNS or Production writes were made during preparation.
+
+---
+
 ## 2026-11-28 — Cloudflare Pages Functions request-limit stabilization
 
 - Current `develop` HEAD at code validation: `83cb44d0a1fdaf250d5c1525a27b225bc03f0d04`; PR #559 remains Draft/unmerged.
