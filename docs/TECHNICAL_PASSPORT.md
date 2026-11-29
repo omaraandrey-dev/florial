@@ -1,3 +1,15 @@
+## 2026-11-29 — PR #559 Production release and first post-release measurement
+
+- **Release:** PR #559 merged into `main` with merge commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. `develop` was fast-forward synchronized; `main` and `develop` are identical at this SHA.
+- **Cloudflare Pages Production:** deployment `1918801c-fb73-4be3-9c41-25f33329ee90`, status `success`, exact source SHA `90bcdec0126f7d64d8594c1df848c9f567cafb3d`, branch `main`. Build completed at 2026-11-29 08:57:17 UTC; deploy completed at 08:57:27 UTC. Production aliases include `https://florial-bg.com` and `https://www.florial-bg.com`.
+- **Pre-release Preview evidence:** Pages Functions requests 94,519 → 76 in the same 00:00–07:00 UTC window (28 Nov before / 29 Nov after route-manifest deployment), Preview subrequests 141,939 → 95. This is Preview-only and not a Production savings claim.
+- **Sanity pre-release sample (read-only, before Production deployment):** monthly API Requests 253,868; API CDN Requests 131,233. 29 Nov daily history then showed API Requests 0 and API CDN Requests 2,000.
+- **Sanity first post-release sample (read-only, 29 Nov):** monthly API Requests 253,868; API CDN Requests 133,703. 29 Nov daily history showed API Requests 0 and API CDN Requests 4,470. The CDN counter rose by 2,470 between the two samples, but the interval/traffic exposure is not normalized; do not interpret this as a per-user rate or proven savings. No new direct API usage was recorded in the daily counter. The monthly direct API allowance remains exceeded until the next reset.
+- **Production public-page inspection:** homepage BG/RU/EN, services directory and detail, blog index and article, plant catalogue/product detail, equipment catalogue and contacts returned the expected localized content through public page inspection. The full automated raw HTTP SSR/SEO regression passed on the matching Preview. A separate automated raw HTTP Production marker suite and interactive browser/hydration QA were not run; do not claim them as passed.
+- **Separate content discrepancy found during Production inspection:** `/contacts` currently displays the Nessebar address as Han Krum / near Janet. This differs from the previously owner-confirmed official address Cherno More 28. No Sanity content was changed; verify and correct only under a separate explicit content approval.
+- **Next measurement:** obtain Cloudflare Pages Functions Analytics for the first complete post-release UTC day and compare equivalent periods; after 2026-12-01 reset, export Sanity Request Logs and separate successful direct API, blocked direct API and API-CDN requests. Preserve the route/tag/time breakdown.
+- No Sanity content/schema, D1 data/schema, Cloudflare settings/secrets, DNS, order records or email behavior were changed by this release.
+
 ## 2026-11-29 — Owner-approved PR #559 release checkpoint
 
 - **Owner approval:** granted for PR #559; the previous hold on the four shared documentation files is lifted for this release closeout. PR #409 itself remains untouched.
