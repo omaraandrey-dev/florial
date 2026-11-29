@@ -431,7 +431,7 @@ async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<str
     }
   `
   const [production, plants] = await Promise.all([
-    querySanityData<HeaderProductionSeed>('production', productionQuery, {}, 'header/production/shell-v2/' + language, 300),
+    querySanityData<HeaderProductionSeed>('production', productionQuery, {}, 'header/production/shell-v3/' + language, 300),
     querySanityData<any[]>('plants', plantQuery, {}, 'header/plants/categories-v2', 300),
   ])
   if (!production || !Array.isArray(production.equipmentCategories) ||
