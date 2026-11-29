@@ -3,7 +3,7 @@
 - The non-homepage SSR Header seed now requests only the service fields used by the shared shell; unused service image ALT fields are also removed from the client fallback query.
 - The three regular Header blog-menu entries now request only ID, slug and localized title. Homepage `latestPosts` remain unchanged.
 - Category payloads and `productCount` remain unchanged.
-- A focused regression test has been added. Exact-head CI/Preview and measured payload/request impact remain open; this is not yet a Production release or a quantified Sanity saving.
+- A focused regression test has been added. Blog/Studio validation `46267236784` passed (620/620 tests and all build/type-check steps); full SSR/SEO regression `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. Actual payload-byte and Sanity usage measurement remain open; query count is unchanged. This is not a Production release or a quantified Sanity saving.
 
 # Florial — единый реестр дорожных карт и текущих приоритетов
 
