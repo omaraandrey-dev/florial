@@ -1,6 +1,6 @@
 ## 2026-11-29 — PR #559 Production release and first post-release measurement
 
-- **Release:** PR #559 merged into `main` with merge commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. `develop` was fast-forward synchronized; `main` and `develop` are identical at this SHA.
+- **Release:** PR #559 merged into `main` with merge commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. At runtime release, `develop` was fast-forward synchronized to `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. Documentation-only PR #561 then merged as `66c0d595752f9035282bbbac232d034ab6c7cd67`; current `main` and `develop` are identical at `66c0d595752f9035282bbbac232d034ab6c7cd67`.
 - **Cloudflare Pages Production:** deployment `1918801c-fb73-4be3-9c41-25f33329ee90`, status `success`, exact source SHA `90bcdec0126f7d64d8594c1df848c9f567cafb3d`, branch `main`. Build completed at 2026-11-29 08:57:17 UTC; deploy completed at 08:57:27 UTC. Production aliases include `https://florial-bg.com` and `https://www.florial-bg.com`.
 - **Pre-release Preview evidence:** Pages Functions requests 94,519 → 76 in the same 00:00–07:00 UTC window (28 Nov before / 29 Nov after route-manifest deployment), Preview subrequests 141,939 → 95. This is Preview-only and not a Production savings claim.
 - **Sanity pre-release sample (read-only, before Production deployment):** monthly API Requests 253,868; API CDN Requests 131,233. 29 Nov daily history then showed API Requests 0 and API CDN Requests 2,000.
