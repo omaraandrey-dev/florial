@@ -1,3 +1,5 @@
+> **Актуализация 29.11.2026:** этапы SSR Content v1 1–10 остаются RELEASED. Последующий PR #559 выпущен в Production и включает SSR data reuse / сокращение повторных Sanity reads; его release evidence находится в [Sanity API stabilization roadmap](SANITY_API_USAGE_STABILIZATION_ROADMAP_2026-11-27.md). Полный raw first-response regression не заменяет интерактивную browser hydration QA — она остаётся открытой. Не менять React bootstrap/hydration path до отдельного анализа и согласования.
+
 # SSR Content v1 — дорожная карта серверной выдачи основных страниц Florial
 
 **Создано:** 24.11.2026  
