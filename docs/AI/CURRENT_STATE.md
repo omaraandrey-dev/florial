@@ -1,7 +1,7 @@
 ## 2026-11-29 — active develop work: compact Header seed
 
 - Latest implementation work is being carried on `develop` from the synchronized baseline. The regular non-homepage Header seed now has narrower service and blog projections; homepage `latestPosts`, category projections and `productCount` remain unchanged.
-- A regression test was added for the SSR projections and client fallback. Exact-head automated verification and Preview/measurement are pending. This work has not changed `main`, Production, Sanity documents/schema or Cloudflare settings.
+- A regression test was added for the SSR projections and client fallback. Exact-head Blog/Studio validation `46267236784` passed (620/620 tests and all build/type-check steps); full SSR/SEO regression `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. Payload-byte and Sanity usage measurement remain pending; query count is unchanged. This work has not changed `main`, Production, Sanity documents/schema or Cloudflare settings.
 
 ---
 
