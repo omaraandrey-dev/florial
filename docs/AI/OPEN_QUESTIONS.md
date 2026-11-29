@@ -1,3 +1,11 @@
+## 2026-11-29 — PR #559 owner release approval
+
+- **RESOLVED:** owner approval to release PR #559 has been explicitly granted. The previous hold on updating `CHANGELOG.md`, `docs/AI/CURRENT_STATE.md`, `docs/AI/OPEN_QUESTIONS.md` and `docs/TECHNICAL_PASSPORT.md` is lifted for this release closeout only. PR #409 itself remains untouched.
+- **CI correction verified:** latest runtime-bearing Preview `5a715ea96abcebc39af1ffb6fc52a617c59a59b2` (`caff3dff`); Blog/Studio run `46244369423` success; full SSR/SEO run `46244369392` success on the current PR checkout.
+- **OPEN — browser QA:** interactive browser/hydration checks have not been performed and are not represented as passed.
+- **OPEN — Sanity measurement:** collect fresh Request Logs after the 2026-12-01 monthly reset; separate direct API Requests, API CDN Requests, blocked requests and successful requests. Do not infer actual usage reduction solely from code or the CDN/Functions metrics.
+- **OPEN — Production release verification:** after merge, confirm exact main SHA, Cloudflare Production deployment and public BG/RU/EN smoke before treating the release as live.
+
 ## 2026-11-29 — Cloudflare Pages Functions daily request limit — post-reset verification
 
 - **STATIC-ASSET INVOCATION FIX — VERIFIED ON PREVIEW:** `public/_routes.json` excludes static bundles/assets and now explicitly excludes nested Manager resources `/manager/manifest.webmanifest` and `/manager/sw.js`. `/manager/icons/*` remains excluded. SSR HTML, `/api/*`, sitemap and services RSS remain eligible. The global security-header rule in `public/_headers` is protected by tests.
@@ -29,7 +37,7 @@
 
 - **IMPLEMENTATION VERIFIED ON PREVIEW:** code-bearing head `676cc68e72c81e9df620554aeed608eadac27013`; Draft PR #559. Service directory and 25 service detail routes passed BG/RU/EN raw first-response smoke on Preview `https://e4169bb4.florial.pages.dev`. Blog index and 19 article routes per locale also passed raw SSR smoke.
 - **CI VERIFIED:** Blog/Studio validation `46113461352`, D1 validation `46113461408`, full SSR/SEO regression `46113461344`, service directory `46113461340`, service details `46113461333`, blog index `46113461336`, blog articles `46113461332` all succeeded. Website and Pages Functions type-check, lint, tests/build, Studio type-check/build and read-only D1 validation/dry-run passed.
-- **OWNER RELEASE APPROVAL — OPEN:** PR #559 is Draft and not merged. No Production deployment has been performed. Do not merge or deploy until the owner explicitly approves this specific release.
+- **OWNER RELEASE APPROVAL — GRANTED (2026-11-29):** the owner explicitly approved lifting the documentation-file hold for PR #559 and proceeding toward release. PR #409 itself remains untouched. Final merge still requires the current PR head to retain successful CI/Preview evidence and a post-merge Production verification.
 - **SANITY MEASUREMENT — OPEN:** Request Logs export and before/after route-family counts cannot yet be validated because the next usage reset is December 1. After reset, export fresh logs and compare `/services`, service detail, blog index and blog article tags/queries, distinguishing API Requests from API CDN Requests and successful from blocked requests. Do not claim a measured reduction from code changes alone.
 - **BROWSER QA — OPEN:** automated raw HTTP/SSR smoke does not replace interactive browser QA or owner visual acceptance. Browser Use was not used in this implementation.
 - No Sanity content/schema, D1 data/schema, Cloudflare settings/secrets, DNS, orders, emails or Production state changed.
