@@ -1,4 +1,4 @@
-## 1.3 Regular Header seed payload — IMPLEMENTED IN DEVELOP; VERIFICATION PENDING
+## 1.3 Regular Header seed payload — IMPLEMENTED IN DEVELOP; CI AND PREVIEW VERIFIED
 
 - The non-homepage SSR Header seed now requests only the service fields used by the shared shell; unused service image ALT fields are also removed from the client fallback query.
 - The three regular Header blog-menu entries now request only ID, slug and localized title. Homepage `latestPosts` remain unchanged.
