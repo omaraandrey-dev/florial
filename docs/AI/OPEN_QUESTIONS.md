@@ -1,3 +1,11 @@
+## 2026-11-29 — regular Header payload optimization
+
+- **IN PROGRESS — exact-head verification:** the regular non-homepage Header SSR payload has been narrowed: unused service image ALT fields removed from both SSR and client fallback projections; three blog menu entries reduced to ID, slug and localized title. A regression test covers the projection boundaries.
+- **UNCHANGED BY DESIGN:** homepage `latestPosts`, category payloads and `productCount`, Header UI, and all Sanity documents/schema.
+- **OPEN — verification and measurement:** run the exact-head test suite/type-check/lint/build and applicable Preview checks. After deployment, compare actual Header seed response bytes and Sanity request logs; do not infer savings from code size alone. No Production release has been made by this work.
+
+---
+
 ## 2026-11-29 — unified roadmap and owner-confirmed address roles
 
 - The current cross-workstream status is consolidated in [ROADMAP_STATUS_INDEX_2026-11-29.md](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md). It supersedes the 23 Nov dated index as the current handoff; older records remain historical.
