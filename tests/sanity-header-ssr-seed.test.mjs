@@ -42,14 +42,14 @@ test('non-homepage header seed requests only fields consumed by the shell', asyn
   assert.doesNotMatch(ssrServices, /imageAlt(?:En|Ru)?/)
 
   const fallbackStart = app.indexOf('const headerServiceQuery = `')
-  const fallbackEnd = app.indexOf('\\n    `', fallbackStart)
+  const fallbackEnd = app.indexOf('\n    `', fallbackStart)
   assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart, 'client fallback service query boundaries are present')
   const clientServices = app.slice(fallbackStart, fallbackEnd)
   assert.match(clientServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
   assert.doesNotMatch(clientServices, /imageAlt(?:En|Ru)?/)
 
   const blogStart = middleware.indexOf('"headerBlogPosts": *[_type == "blogPost"')
-  const blogEnd = middleware.indexOf('\\n    }\\n  }', blogStart)
+  const blogEnd = middleware.indexOf('\n    }\n  }', blogStart)
   assert.ok(blogStart >= 0 && blogEnd > blogStart, 'SSR header blog projection boundaries are present')
   const headerBlog = middleware.slice(blogStart, blogEnd)
   assert.match(headerBlog, /_id, slug,/)
