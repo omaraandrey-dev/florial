@@ -4,7 +4,7 @@
 
 **Static-route remediation is deployed to Preview and verified; Production remains unchanged.** Draft PR #559 remains open and unmerged.
 
-- Current `develop` HEAD: `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
+- Current `develop` HEAD: `fab12cfe232e5df8448daf3b72029bf4865ec39d` (documentation-only follow-up); latest code-bearing commit: `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
 - Current `main` / Production code SHA: `541223d7e8b01094223d53a140c139a99222952b`.
 - Latest successful Preview: `caff3dff-0a84-4bab-b52c-da14f324dbaf`, URL https://caff3dff.florial.pages.dev, exact source SHA `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
 - Blog/Studio validation run `46236851069` passed: application/Pages Functions type-check, lint, website tests/build, route-manifest validation, read-only migration dry-run, Studio type-check and build.
@@ -48,7 +48,7 @@ Read-only GraphQL Analytics, grouped by date/script, comparing the same first se
 - Preview invocations decreased by 99.92% (94,519 → 76); Preview subrequests decreased from 141,939 to 95.
 - Production decreased from 7,500 to 487, but no Production code was deployed; do not attribute that change to the develop-only route-manifest fix.
 - The combined 99.45% decrease is not a clean causal estimate: overall traffic can vary, and the Analytics grouping does not expose path, user-agent or referrer. The Preview-specific decrease is consistent with the route-manifest fix, but exact request-source attribution remains open.
-- The 29 Nov window is only the first seven hours, not a full-day total. Continue monitoring through the complete UTC day; the account limit is 100,000 Pages Functions requests/day.
+- The 29 Nov window above is only the first seven hours, not a full-day total. After the CI raw SSR suite, the latest available 29 Nov aggregation shows 1,545 Preview + 494 Production = 2,039 requests; 1,469 Preview invocations occurred during the CI smoke window. This is about 2.0% of the 100,000/day account limit and includes test traffic. Continue monitoring through the complete UTC day.
 
 ### Static asset follow-up
 
@@ -64,7 +64,7 @@ The original extension exclusions used root-only patterns such as `/*.js` and `/
 - Preview deployment `caff3dff` succeeded from `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
 - Blog/Studio validation `46236851069`: success.
 - Full SSR/SEO regression `46236851149`: success. It used native Node fetch against the exact Preview and verified the first HTTP response without JavaScript execution. It passed homepage, services (26 links per locale), service details (25 per locale), blog index/articles (19 per locale), plants (60 products + 17 categories per locale), equipment (54 categories + 275 products per locale), contacts, Header seed, About, robots, sitemap (1,384 unique canonical URLs), and non-indexable routes.
-- The earlier docs-only Preview skip no longer blocks this exact-head workflow: the new runtime-input commit created a Preview and the regression resolved that exact deployment successfully.
+- The earlier docs-only Preview skip no longer blocks this exact-head workflow: the runtime-input commit created a Preview and the regression resolved that exact deployment successfully. The later documentation-only commit `fab12cfe` was correctly skipped by Cloudflare with `skip_reason=path_config`; the latest code-bearing Preview remains `caff3dff`.
 
 ### Sanity usage snapshot
 
