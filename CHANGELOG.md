@@ -4,7 +4,7 @@
 - Reduced the three regular Header blog entries to `_id`, `slug` and the requested localized title with Bulgarian fallback. Cover, caption, tags, publication date and teaser description are no longer fetched solely for the Header menu.
 - Kept the homepage's separate `latestPosts` projection unchanged. Equipment/plant category projections, including `productCount`, are unchanged.
 - Added a focused regression test for both compact projections and the fallback parity.
-- Code/test commits are on `develop`; exact-head CI, Preview and payload-size/production measurement are pending. No Sanity content/schema, Header UI, Production or Cloudflare configuration was changed.
+- Code/test commits are on `develop`. Blog/Studio validation run `46267236784` passed on exact PR head `d6de2ec7124d3e05d7df8747b47ff26c28983c4a` (620/620 tests, app/Pages type-check, lint, website build, Studio type-check/build and read-only checks). Full SSR/SEO regression run `46267236786` passed against Preview `https://621258c3.florial.pages.dev`, built from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. Payload-byte and post-release Sanity usage measurement remain open; query count is unchanged. No Sanity content/schema, Header UI, Production or Cloudflare configuration was changed.
 
 ---
 
