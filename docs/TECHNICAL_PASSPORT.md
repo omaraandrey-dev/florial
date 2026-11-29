@@ -1,3 +1,13 @@
+## 2026-11-29 — Owner-approved PR #559 release checkpoint
+
+- **Owner approval:** granted for PR #559; the previous hold on the four shared documentation files is lifted for this release closeout. PR #409 itself remains untouched.
+- **PR #559:** integration target `main`, source `develop`; release has not yet been performed at this checkpoint.
+- **Production baseline:** `main` SHA `541223d7e8b01094223d53a140c139a99222952b`.
+- **Verified runtime Preview:** source `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`, deployment `caff3dff-0a84-4bab-b52c-da14f324dbaf`.
+- **Current PR-head checks:** Blog/Studio `46244369423` success; full SSR/SEO regression `46244369392` success. The latter correctly resolved the runtime-bearing ancestor and tested the latest PR checkout against the corresponding Preview.
+- **CI correction:** the full SSR/SEO workflow now handles documentation-only PR head commits by resolving the latest runtime-bearing ancestor, rather than waiting for a Pages deployment that is intentionally skipped. The correction itself was validated by the successful full regression run.
+- **Known verification limits:** interactive browser/hydration QA remains unverified; measured Sanity usage attribution remains open until fresh Request Logs are available after 2026-12-01. No Production, Sanity, D1 or Cloudflare configuration changes are recorded in this checkpoint.
+
 ## 2026-11-29 — Cloudflare Pages Functions quota and Sanity SSR verification (develop)
 
 - **Develop / Preview:** latest code-bearing `develop` head is `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`, deployed successfully to Preview `caff3dff-0a84-4bab-b52c-da14f324dbaf`. Subsequent documentation-only commits were correctly skipped by Cloudflare with `skip_reason=path_config`. PR #559 remains Draft; `main` / Production SHA `541223d7e8b01094223d53a140c139a99222952b` is unchanged.
