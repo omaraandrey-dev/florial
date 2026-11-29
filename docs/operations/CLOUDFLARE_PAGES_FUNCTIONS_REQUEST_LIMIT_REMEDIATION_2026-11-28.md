@@ -1,3 +1,14 @@
+# Production rollout checkpoint — 2026-11-29
+
+- PR #559 merged to `main` as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`.
+- Cloudflare Pages Production deployment `1918801c-fb73-4be3-9c41-25f33329ee90` succeeded from the exact merge SHA. Deployment completed at 2026-11-29 08:57:27 UTC; Production aliases include `https://florial-bg.com` and `https://www.florial-bg.com`.
+- **Pre-release reference:** in the 00:00–07:00 UTC comparison, Production recorded 487 Pages Functions requests; Preview recorded 76 after the route manifest (versus 94,519 before), with Preview subrequests 95 after versus 141,939 before. Do not treat Preview changes as Production savings.
+- **Post-release usage:** the immediate post-deployment Cloudflare GraphQL query returned no adaptive invocation rows for the queried interval. A full-day post-release Production count is therefore **not yet confirmed**. Obtain the first complete UTC-day Analytics totals and compare with Production's own pre-release baseline.
+- Static-asset bypass via `public/_routes.json` is now included in the Production build. SSR HTML, `/api/*`, sitemap and services RSS remain eligible for Functions; static assets bypass Functions. Existing security headers are preserved and tested.
+- No Cloudflare settings, secrets, bindings, DNS or plan were changed during this release.
+
+---
+
 # Cloudflare Pages Functions request-limit remediation — 2026-11-28
 
 ## Current status
