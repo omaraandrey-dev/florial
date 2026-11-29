@@ -46,10 +46,13 @@ test('blog index and homepage request only the active locale card fields', async
   assert.match(home, /fetchBlogPostsBySlugs\(pinnedSlugs, language\)/)
 })
 
-test('header recent blog cards follow the active locale', async () => {
+test('portfolio menu uses five curated localized article links and does not fetch blog posts', async () => {
   const header = await read('../src/components/Header.tsx')
-  assert.match(header, /fetchBlogPosts\(3, language\)/)
-  assert.match(header, /\}, \[language, initialBlogPosts\]\)/)
+  assert.match(header, /localizedHref\('\/blog', language\)/)
+  assert.match(header, /All blog articles/)
+  for (const slug of ['podroben-landshaften-proekt-gradina', 'cena-sistema-avtomatichno-napoyavane-burgas', 'nov-vnos-palmi-2025', 'maslina-sredizemnomorie']) assert.ok(header.includes(slug), 'portfolio menu is missing ' + slug)
+  assert.match(header, /title\[language\]/)
+  assert.doesNotMatch(header, /fetchBlogPosts|blogTranslation|blogSlug|useEffect/)
 })
 
 test('blog article renders after its localized document, without waiting for the whole blog index', async () => {

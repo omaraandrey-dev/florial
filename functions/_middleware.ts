@@ -378,7 +378,6 @@ type HeaderProductionSeed = {
   services: any[]
   siteSettings: Record<string, unknown> | null
   logo: Record<string, unknown> | null
-  headerBlogPosts: any[]
 }
 
 async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<string, unknown>> {
@@ -409,14 +408,6 @@ async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<str
       "logoWidth": image.asset->metadata.dimensions.width,
       "logoHeight": image.asset->metadata.dimensions.height
     },
-    "headerBlogPosts": *[_type == "blogPost" && isPublished == true && defined(publishedAt)] | order(publishedAt desc)[0...3] {
-      _id, slug,
-      "translations": {
-        "${language}": {
-          "title": coalesce(translations.${language}.title, translations.bg.title)
-        }
-      }
-    }
   }`
   const plantQuery = `
     *[_type == "category" && defined(coalesce(slug.current, slug))] | order(sortOrder asc, name asc) {
@@ -431,11 +422,11 @@ async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<str
     }
   `
   const [production, plants] = await Promise.all([
-    querySanityData<HeaderProductionSeed>('production', productionQuery, {}, 'header/production/shell-v3/' + language, 300),
+    querySanityData<HeaderProductionSeed>('production', productionQuery, {}, 'header/production/shell-v4/' + language, 300),
     querySanityData<any[]>('plants', plantQuery, {}, 'header/plants/categories-v2', 300),
   ])
   if (!production || !Array.isArray(production.equipmentCategories) ||
-      !Array.isArray(production.services) || !Array.isArray(production.headerBlogPosts) ||
+      !Array.isArray(production.services) ||
       !Array.isArray(plants)) {
     throw new Error('Sanity header seed is incomplete')
   }
@@ -459,7 +450,6 @@ async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<str
       logoWidth: logo.logoWidth || null,
       logoHeight: logo.logoHeight || null,
     },
-    headerBlogPosts: production.headerBlogPosts,
   }
 }
 

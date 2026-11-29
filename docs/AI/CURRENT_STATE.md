@@ -1,3 +1,12 @@
+## 2026-11-29 — active develop task: curated Portfolio menu
+
+- Implemented fixed Portfolio navigation links for /blog and four selected published articles; removed menu-only recent-post loading from Header and the shared Header SSR seed.
+- The homepage BlogSection remains unchanged. The combined Header seed still uses two Sanity CDN requests; only the nested blogPost projection was removed, so no API request-count savings are claimed.
+- Four public slugs were confirmed through the live public blog index/article links. Sanity MCP read was blocked by the exhausted API Requests quota.
+- Changes are committed to develop alongside existing Draft PR #566; CI/Preview verification pending. Production/main unchanged.
+
+---
+
 ## 2026-11-29 — active develop work: compact Header seed verified
 
 - Code/test/docs are in PR #566 on develop; current exact head before this documentation refresh: 2e15b7458cede8b25e79343d6bc510d541e2b804. Main remains unchanged.

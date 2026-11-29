@@ -5,17 +5,18 @@ import { readFile } from 'node:fs/promises'
 test('shared header SSR seed replaces repeated browser-side header requests', async () => {
   const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
-  for (const fragment of ['async function fetchHeaderSeed(', 'header/production/shell-v3/', 'header/plants/categories-v2', 'florial-header-ssr-data', 'const sanityQueryInFlight = new Map', 'sanityQueryInFlight.get(inFlightKey)', '!isHomepage', '!isManager']) {
+  for (const fragment of ['async function fetchHeaderSeed(', 'header/production/shell-v4/', 'header/plants/categories-v2', 'florial-header-ssr-data', 'const sanityQueryInFlight = new Map', 'sanityQueryInFlight.get(inFlightKey)', '!isHomepage', '!isManager']) {
     assert.ok(middleware.includes(fragment), 'middleware missing: ' + fragment)
   }
-  for (const fragment of ['function readHeaderSeed(language: string)', 'if (homepageSeed || initialHeaderSeed)', 'initialHeaderSeed?.language === language ? initialHeaderSeed.headerBlogPosts']) {
+  for (const fragment of ['function readHeaderSeed(language: string)', 'if (homepageSeed || initialHeaderSeed)']) {
     assert.ok(app.includes(fragment), 'app missing: ' + fragment)
   }
+  assert.doesNotMatch(app, /headerBlogPosts|initialBlogPosts=\{homepageSeed/)
 })
 
 test('combined header query preserves every existing header data family', async () => {
   const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
-  for (const fragment of ['"equipmentCategories": *[_type == "category"]', '"services": *[_type == "service" && isActive != false]', '"siteSettings": *[_type == "siteSettings"][0]', '"logo": *[_type == "photo"', '"headerBlogPosts": *[_type == "blogPost"']) {
+  for (const fragment of ['"equipmentCategories": *[_type == "category"]', '"services": *[_type == "service" && isActive != false]', '"siteSettings": *[_type == "siteSettings"][0]', '"logo": *[_type == "photo"']) {
     assert.ok(middleware.includes(fragment), 'combined query missing: ' + fragment)
   }
 })
@@ -48,12 +49,10 @@ test('non-homepage header seed requests only fields consumed by the shell', asyn
   assert.match(clientServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
   assert.doesNotMatch(clientServices, /imageAlt(?:En|Ru)?/)
 
-  const blogStart = middleware.indexOf('"headerBlogPosts": *[_type == "blogPost"')
-  const blogProjectionStart = middleware.indexOf('{', blogStart)
-  const blogEnd = middleware.indexOf('\n    }\n  }', blogProjectionStart)
-  assert.ok(blogStart >= 0 && blogProjectionStart > blogStart && blogEnd > blogProjectionStart, 'SSR header blog projection boundaries are present')
-  const headerBlog = middleware.slice(blogProjectionStart, blogEnd)
-  assert.match(headerBlog, /_id, slug,/)
-  assert.match(headerBlog, /"title": coalesce\(translations\.\$\{language\}\.title, translations\.bg\.title\)/)
-  assert.doesNotMatch(headerBlog, /publishedAt|tags|cover|shortDescription|coverAlt/)
+  const productionQueryStart = middleware.indexOf('const productionQuery = `')
+  const plantQueryStart = middleware.indexOf('const plantQuery = `', productionQueryStart)
+  assert.ok(productionQueryStart >= 0 && plantQueryStart > productionQueryStart, 'SSR Header production query boundaries are present')
+  const productionQuery = middleware.slice(productionQueryStart, plantQueryStart)
+  assert.doesNotMatch(productionQuery, /_type == "blogPost"/)
+  assert.doesNotMatch(app, /headerBlogPosts|initialBlogPosts=\{homepageSeed/)
 })

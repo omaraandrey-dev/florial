@@ -1,3 +1,12 @@
+## 2026-11-29 — Portfolio menu blog-seed removal
+
+- **IMPLEMENTED IN DEVELOP:** Header Portfolio now has five fixed localized links (all blog articles first, then landscape project, irrigation system cost, palms, olives); no Header client-side blog fetch or SSR blog-post seed remains.
+- **CODE SCOPE:** removed the nested blogPost projection from the combined non-homepage Header GROQ query and bumped Cache API namespace to shell-v4. Homepage BlogSection and blog index/article reads remain unchanged.
+- **IMPORTANT:** this removes a nested projection, not a standalone Sanity API request. The shared Header seed still makes two CDN calls (production + plants); request-count reduction is not claimed.
+- **OPEN:** Sanity read-only query was blocked by monthly API Requests quota. Public production blog index and article links confirm the four selected article slugs. CI/Preview validation is pending for the new commit; no Production release or Sanity write was performed.
+
+---
+
 ## 2026-11-29 — regular Header seed optimization
 
 - **RESOLVED — implementation, live Preview and payload measurement:** service ALT fields removed from SSR/fallback; regular Header blog entries reduced to ID/slug/localized title. Cache namespace bumped from shell-v2 to shell-v3 after Preview was observed serving the old cached projection. Live Preview b8f3eb48 confirms the removed fields are absent.

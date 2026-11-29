@@ -1,3 +1,13 @@
+## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
+
+- Replaced automatically loaded recent blog cards in the Header Portfolio submenu with five fixed links: the full blog index first, followed by the landscape project, irrigation cost, palm garden and olive garden articles. BG/RU/EN labels use the existing localized URL helper.
+- Removed the Header-only blog list from the non-homepage SSR seed and from the homepage-derived Header prop. The homepage BlogSection still receives its own latest/pinned article data; the /blog index and article pages are unchanged.
+- Removed the nested blogPost GROQ projection from fetchHeaderSeed(); bumped its production Cache API namespace from shell-v3 to shell-v4 to prevent stale payload reuse.
+- **Request-count boundary:** the blog projection was a field inside the existing combined production GROQ request, not a separate Sanity request. This change removes that subquery and its returned records, but does not reduce the two upstream CDN request calls used by the shared Header seed (production + plants). Actual usage impact remains unmeasured. Sanity live read verification was blocked by the current API Requests quota; the four article slugs were confirmed against the public published blog index/article links.
+- No Sanity documents/schema, homepage BlogSection data, routes, Header layout, Cloudflare settings/secrets, D1 or Production were changed.
+
+---
+
 ## 2026-11-29 — Header seed cache versioning and live payload measurement
 
 - **Cache correction:** the Preview was returning the previous broad Header seed despite the compact GROQ projection in source. The Header production-seed cache key was still shell-v2; changed it to shell-v3 so the candidate no longer reuses the old projection entry.

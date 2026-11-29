@@ -211,7 +211,6 @@ type HeaderSeed = {
   plantCategories: CategoryItem[]
   services: ServiceItem[]
   siteSettings: SiteSettings | null
-  headerBlogPosts: BlogPostCard[]
 }
 
 function readHeaderSeed(language: string): HeaderSeed | null {
@@ -226,7 +225,6 @@ function readHeaderSeed(language: string): HeaderSeed | null {
       !Array.isArray(payload.equipmentCategories) ||
       !Array.isArray(payload.plantCategories) ||
       !Array.isArray(payload.services) ||
-      !Array.isArray(payload.headerBlogPosts) ||
       !payload.siteSettings ||
       typeof payload.siteSettings !== 'object'
     ) return null
@@ -236,7 +234,6 @@ function readHeaderSeed(language: string): HeaderSeed | null {
       plantCategories: payload.plantCategories as CategoryItem[],
       services: payload.services as ServiceItem[],
       siteSettings: payload.siteSettings as SiteSettings,
-      headerBlogPosts: payload.headerBlogPosts as BlogPostCard[],
     }
   } catch {
     return null
@@ -255,7 +252,6 @@ type HomepageSeed = {
   latestPosts: BlogPostCard[]
   headerSiteSettings: SiteSettings | null
   blogSectionPosts: BlogPostCard[]
-  headerBlogPosts: BlogPostCard[]
 }
 
 function readHomepageSeed(language: string): HomepageSeed | null {
@@ -298,7 +294,6 @@ function readHomepageSeed(language: string): HomepageSeed | null {
         ...pinnedPosts,
         ...latestPosts.filter((post) => !pinnedSlugs.has(blogSlug(post))).slice(0, 1),
       ],
-      headerBlogPosts: latestPosts.slice(0, 3),
     }
   } catch {
     return null
@@ -2070,7 +2065,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col">
       <Header
-        initialBlogPosts={homepageSeed?.language === language ? homepageSeed.headerBlogPosts : initialHeaderSeed?.language === language ? initialHeaderSeed.headerBlogPosts : undefined}
         services={headerServices}
         categories={headerCategories.filter((category) => !category._id.startsWith('plants-') && category.slug?.current !== 'electromagnetic-valves')}
         plantCategories={headerPlantCategories}
