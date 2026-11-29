@@ -1,6 +1,6 @@
 ## 2026-11-29 — PR #559 Production release
 
-- PR #559 was merged into `main` as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; `develop` is synchronized to the same SHA.
+- PR #559 was merged into `main` as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; The runtime release commit is `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. Documentation-only PR #561 then merged as `66c0d595752f9035282bbbac232d034ab6c7cd67`; current `main` and `develop` are synchronized at `66c0d595752f9035282bbbac232d034ab6c7cd67`.
 - Cloudflare Pages Production deployment `1918801c-fb73-4be3-9c41-25f33329ee90` succeeded from the exact merge commit at 2026-11-29 08:57:27 UTC.
 - The public catalogue/search/product/irrigation-assistant reads and SSR data-reuse changes are now live. The `public/_routes.json` static-asset bypass is also live in Production.
 - First post-release Sanity sample: monthly API Requests 253,868/250,000; monthly API CDN Requests 133,703/1,000,000; 29 Nov daily history API 0, CDN 4,470. This daily bucket includes pre- and post-release traffic; do not treat it as a normalized post-release rate.
