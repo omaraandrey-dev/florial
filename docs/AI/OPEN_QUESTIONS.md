@@ -1,10 +1,18 @@
+## 2026-11-29 — unified roadmap and owner-confirmed address roles
+
+- The current cross-workstream status is consolidated in [ROADMAP_STATUS_INDEX_2026-11-29.md](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md). It supersedes the 23 Nov dated index as the current handoff; older records remain historical.
+- **RESOLVED — address distinction:** Nessebar garden centre = Han Krum St, 8230 Nessebar (near Janet); registered company address = Cherno More St №28, Nessebar. Both are correct. Ravda is a separate active garden-centre location. Do not create an address correction task or change Sanity/site data on this basis.
+- Remaining operational follow-ups after PR #559: Sanity Request Logs after 1 Dec reset; first complete Production Cloudflare Functions day; interactive browser hydration/route QA. Details and measurement boundaries are in the unified index and Sanity stabilization roadmap.
+
+---
+
 ## 2026-11-29 — PR #559 released; measurement and QA follow-ups
 
 - **RESOLVED — owner release approval and Production deployment:** PR #559 merged as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; Cloudflare Production deployment `1918801c-fb73-4be3-9c41-25f33329ee90` succeeded from the exact SHA. `main` and `develop` are synchronized.
 - **OPEN — Sanity usage attribution:** monthly direct API usage remains 253,868/250,000. First post-release sample: monthly API CDN 133,703/1,000,000; 29 Nov daily API 0 and CDN 4,470. This daily bucket spans before and after the 08:57 UTC deployment, so it cannot isolate post-release behavior. Export Request Logs after 2026-12-01 reset and separate successful/blocked direct API requests from API-CDN requests.
 - **OPEN — Cloudflare post-release measurement:** collect the first complete UTC-day Pages Functions request/subrequest totals after Production deployment. Compare Production with its own pre-release baseline; keep Preview/test traffic separate.
 - **OPEN — browser interaction/hydration QA:** automated raw HTTP SSR/SEO passed on Preview; interactive browser behavior and request count after hydration have not been verified.
-- **OPEN — contacts address discrepancy:** Production `/contacts` displays `ул. „Хан Крум“, 8230 Несебър (до магазин Janet)`; the previously owner-confirmed official address is `Черно море 28, Несебър`. Do not edit Sanity until the owner confirms the current intended public address and explicitly approves the content change.
+- **RESOLVED — contacts/legal address distinction (owner reconfirmed 29.11.2026):** `ул. „Хан Крум“` is the correct customer-facing Nessebar garden-centre address; `ул. „Черно море“ №28` is the correct registered company address. They serve different purposes and are not a discrepancy. Do not replace either address with the other. No Sanity or Production content change is required for this clarification.
 - No Sanity content/schema, D1 data/schema, Cloudflare settings/secrets, DNS or Production configuration changes were made by the release.
 
 ---

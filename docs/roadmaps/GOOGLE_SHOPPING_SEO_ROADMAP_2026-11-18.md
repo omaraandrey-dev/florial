@@ -1,12 +1,12 @@
-## Актуальный статус — 23.11.2026 (синхронизация)
+## Актуальный статус — 29.11.2026
 
-Сверять текущие статусы с [единым реестром дорожных карт](ROADMAP_STATUS_INDEX_2026-11-23.md). Исторические записи этапов ниже сохраняются как журнал, а не как актуальный статус.
+Сверять общий порядок и межпроектные зависимости с [единым реестром дорожных карт](ROADMAP_STATUS_INDEX_2026-11-29.md). Исторические записи этапов ниже сохраняются как журнал, а не как текущий статус.
 
-- Product Offer implementation и server/client builder parity выполнены; позднее исправлена brand parity (PR #410), изменения находятся в main/Production согласно CHANGELOG.
-- Production HTML/indexability выборка проверена; отдельный live audit: [2026-11-23-production-indexability-live-check.md](../audits/2026-11-23-production-indexability-live-check.md).
-- Google Rich Results / Merchant listings проверки по Shopping остаются частично открытыми: owner-reported PASS в URL Inspection для отдельных URL не равен отдельному подтверждённому Rich Results Test для всего репрезентативного набора.
-- Merchant Center Florial не зарегистрирован по подтверждению владельца от 18.11.2026. Аккаунт/доступ/коммерческие правила — следующий отдельный Shopping этап после базовой технической валидации.
-- Feed, Merchant Center integration и diagnostics ещё не начинались.
+- Product Offer builder и синхронизация server/client опубликованы; отдельные Google Rich Results / Schema Markup доказательства для репрезентативных Production страниц ещё требуется сохранить.
+- Google Search Console URL Inspection и актуальный Sitemap report остаются в проверочном списке; исторические noindex/canonical anomalies перепроверять read-only по графику, не менять URL/данные без нового доказательства.
+- Merchant Center Florial, по последнему подтверждению владельца 18.11.2026, ещё не зарегистрирован. Создание аккаунта и коммерческие правила — отдельное согласование.
+- Автоматический feed, подключение Merchant Center и диагностика товаров не начинались.
+- Не выдумывать GTIN/MPN/SKU вариантов, отзывы/ratings, shipping/returns или availability. Следующий шаг — закрыть точные Google validation checks, затем подготовить Merchant Center prerequisites.
 
 ---
 

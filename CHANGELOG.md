@@ -1,3 +1,13 @@
+## 2026-11-29 — unified roadmap and address-role documentation synchronization
+
+- Added [the unified roadmap status index](docs/roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md) as the current cross-workstream source of status and priorities. Updated START_HERE and the active roadmap summaries to point to it.
+- Reconciled current status for Sanity API stabilization / PR #559, Cloudflare Pages Functions static exclusions, SSR Content v1, SEO, Google Shopping, Manager Web Push, irrigation solver and paused performance work. Historical dated records remain intact.
+- Owner reconfirmed the address roles: registered company address — Cherno More St №28, Nessebar; customer-facing garden-centre address — Han Krum St, Nessebar (near Janet); Ravda is a separate active garden-centre location. The earlier apparent address discrepancy is resolved.
+- Updated OPEN_QUESTIONS, CURRENT_STATE, TECHNICAL_PASSPORT and Local SEO audit addendum. No runtime code, Sanity documents/schemas, D1, Cloudflare settings/secrets, Google profiles or Production data were changed.
+- Documentation changes are being prepared on the existing `develop` branch for the normal `develop → main` review/release flow. No merge or Production deployment is claimed by this entry.
+
+---
+
 ## 2026-11-29 — PR #559 Production release and first post-release measurement
 
 - **Release:** PR #559 merged into `main` with merge commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. At runtime release, `develop` was fast-forward synchronized to `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. Documentation-only PRs #561 and #562 then merged; `main` and `develop` remain synchronized. These documentation-only commits did not change runtime code or trigger a Production deployment.

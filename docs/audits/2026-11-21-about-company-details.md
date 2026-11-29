@@ -44,3 +44,8 @@ These details were supplied and confirmed by the owner in the conversation on 20
 ## Documentation integration
 
 Open PR #409 edits shared documentation files, so this task uses a unique audit record rather than editing shared `CHANGELOG.md`, `docs/TECHNICAL_PASSPORT.md`, `docs/AI/OPEN_QUESTIONS.md` or `docs/AI/CURRENT_STATE.md` in parallel. Integrate the release record into shared documents after PR #409 is resolved, following the repository work protocol.
+
+
+## Owner reconfirmation — 2026-11-29
+
+The owner reconfirmed that the registered company address `гр. Несебър, ул. „Черно море“ №28` and the customer-facing Nessebar garden-centre address `ул. „Хан Крум“, 8230 Несебър (до магазин Janet)` are both correct and intentionally separate. The About page's legal details and garden-centre address must remain distinct. No runtime or Sanity change is implied by this confirmation.

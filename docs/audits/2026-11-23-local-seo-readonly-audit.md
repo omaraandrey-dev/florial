@@ -147,3 +147,16 @@ No citation edits were performed. No authoritative backlink metrics were obtaine
 - **Remediation: NOT STARTED** — Ravda's physical customer-facing status and daily 09:00–17:00 hours, and the legacy DROP redirect status, have been clarified by the owner. Remaining owner confirmations concern Nessebar hours, phone assignment, current service areas and canonical related web/social properties.
 - No Google Business Profile, external directory, website, Sanity, Cloudflare, D1, Resend or Production data was changed.
 - Next owner decision: confirm actual hours for Nessebar and the remaining location/contact details; then prepare a precise, separate remediation proposal. No public profile or site edits are authorized by these factual clarifications alone.
+
+
+## Owner clarification addendum — 2026-11-29 (supersedes address-discrepancy interpretation)
+
+The owner reconfirmed that the two Nessebar addresses have different, intentional roles:
+
+- **Registered company address:** гр. Несебър, ул. „Черно море“ №28, България. This is the legal/registered address of FLORIAL OOD.
+- **Customer-facing garden-centre address:** „Флориал“, ул. „Хан Крум“, 8230 Несебър, България (до магазин Janet). This is the physical retail/garden-centre location for customer visits and the address shown on the Contacts page / Nessebar GardenStore entity.
+- **Ravda:** a separate active Florial garden centre, not a duplicate or service-area-only listing. The read-only audit recorded its public Maps address as Чешме тарла, 8238 Равда, България.
+
+Therefore, the earlier question whether Han Krum should be replaced by Cherno More №28 is **CLOSED — no discrepancy**. Do not substitute the registered address into the garden-centre listing or vice versa. This clarification does not authorize edits to Google Business Profiles, external directories, Sanity, site content or structured data.
+
+Other Local SEO questions remain independent: confirmed Nessebar opening hours, phone assignment per physical location, current service areas, and canonical official web/social profiles. Ravda daily hours 09:00–17:00 were owner-confirmed on 23.11.2026. This addendum changes the interpretation of address roles only; it does not re-audit live listings.
