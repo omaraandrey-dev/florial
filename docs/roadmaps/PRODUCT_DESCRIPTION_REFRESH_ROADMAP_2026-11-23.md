@@ -1,7 +1,10 @@
 # Florial — product description refresh roadmap
 
-**Status snapshot:** 23.11.2026  
+**Status snapshot:** 29.11.2026  
 **Purpose:** controlled editorial refresh of irrigation equipment product descriptions in Sanity Production for the Bulgarian market, with RU and EN localization.
+
+
+**Current cross-workstream status:** see [unified roadmap index](ROADMAP_STATUS_INDEX_2026-11-29.md). The current category status below is retained: solenoid valves 17/17, valve boxes/hydrants/keys 7/7, nozzles 26/26, kits 12/12, sprinklers 20/20; controllers are not started pending reconciliation of the 23-vs-24 inventory count. The plant-description pilot remains paused by owner decision; do not resume it.
 
 ## Working rules
 
@@ -71,5 +74,5 @@ After all remaining categories:
 - Confirm delivery and paid installation/service wording in every product description.
 - Verify all internal links against published Sanity routes.
 - Reconcile category counts and confirm zero unreviewed target drafts.
-- Update category audit files, this roadmap, `ROADMAP_STATUS_INDEX_2026-11-23.md`, `OPEN_QUESTIONS.md` and `CHANGELOG.md`.
+- Update category audit files, this roadmap, `ROADMAP_STATUS_INDEX_2026-11-29.md`, `OPEN_QUESTIONS.md` and `CHANGELOG.md`.
 - Commit and merge documentation through a reviewed PR. No runtime build or Production deployment is needed for content-only changes; if code or schema is later changed, follow the full project release protocol.
