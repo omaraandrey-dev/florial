@@ -1,7 +1,7 @@
 # Current Production state — 2026-11-29
 
 - **Released:** PR #559 merged to `main` as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`.
-- **Branch synchronization:** `develop` was fast-forwarded to the merge commit. Current `main` and `develop` are identical at `66c0d595752f9035282bbbac232d034ab6c7cd67` after documentation-only PR #561. Runtime release commit remains `90bcdec0126f7d64d8594c1df848c9f567cafb3d`.
+- **Branch synchronization:** `develop` was fast-forwarded to the merge commit. Current `main` and `develop` remain synchronized after documentation-only PRs #561 and #562. Runtime release commit remains `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; neither documentation-only PR changed runtime code or Production.
 - **Cloudflare Pages Production:** deployment `1918801c-fb73-4be3-9c41-25f33329ee90` succeeded from that exact SHA; aliases include `florial-bg.com` and `www.florial-bg.com`. Deploy completed 2026-11-29 08:57:27 UTC.
 - **Final PR checks:** Blog/Studio `46244767165` success; full SSR/SEO regression `46244767156` success. The SSR workflow correction was exercised and selected runtime-bearing source `5a715ea96abcebc39af1ffb6fc52a617c59a59b2` / Preview `caff3dff`.
 - **Sanity first post-release sample:** monthly API Requests 253,868/250,000; API CDN Requests 133,703/1,000,000. 29 Nov daily history: API Requests 0; API CDN Requests 4,470. The daily count includes a mixed pre/post-deployment window; it is not a normalized post-release rate. Monthly direct API quota remains exceeded.
