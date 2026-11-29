@@ -1,9 +1,10 @@
-## 1.3 Regular Header seed payload — IMPLEMENTED IN DEVELOP; CI AND PREVIEW VERIFIED
+## 1.3 Regular Header seed payload — IMPLEMENTED, LIVE PREVIEW VERIFIED, MEASURED
 
-- The non-homepage SSR Header seed now requests only the service fields used by the shared shell; unused service image ALT fields are also removed from the client fallback query.
-- The three regular Header blog-menu entries now request only ID, slug and localized title. Homepage `latestPosts` remain unchanged.
-- Category payloads and `productCount` remain unchanged.
-- A focused regression test has been added. Blog/Studio validation `46267236784` passed (620/620 tests and all build/type-check steps); full SSR/SEO regression `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. Actual payload-byte and Sanity usage measurement remain open; query count is unchanged. This is not a Production release or a quantified Sanity saving.
+- Non-homepage SSR and client fallback service projections omit unused image ALT fields; regular Header blog entries request only ID, slug and localized title. Homepage latestPosts, category projections and productCount are unchanged.
+- Header cache namespace bumped from shell-v2 to shell-v3 after Preview returned the previous broad cached projection. Live Preview deployment b8f3eb48 confirms the compact structure; live smoke now asserts removed fields are absent.
+- **Measured BG seed JSON:** Production baseline 130,735 UTF-8 bytes → Preview 119,880 bytes; saved 10,855 bytes (8.30%). RU 119,861 bytes; EN 119,707 bytes.
+- Exact-head validation run 46269769639 passed (620/620 tests, type-checks, lint, builds); full SSR/SEO run 46269769777 passed against https://b8f3eb48.florial.pages.dev.
+- Query count is unchanged. **Open:** Sanity Request Logs after 2026-12-01 reset and interactive browser/hydration QA. No Production release; PR #566 remains Draft.
 
 # Florial — единый реестр дорожных карт и текущих приоритетов
 
