@@ -1,3 +1,11 @@
+# Documentation synchronization — 2026-11-29
+
+- Current unified roadmap: [ROADMAP_STATUS_INDEX_2026-11-29.md](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md). It is the authoritative cross-workstream handoff as of this date.
+- Owner reconfirmed that the registered company address (Cherno More №28, Nessebar) and the customer-facing Nessebar garden-centre address (Han Krum St, near Janet) are both correct for their respective purposes. Ravda remains a separate active garden centre. This supersedes the earlier mistaken interpretation of the `/contacts` display as a discrepancy.
+- No website, Sanity, Google Business Profile or other live business data was changed as part of this documentation clarification.
+
+---
+
 # Current Production state — 2026-11-29
 
 - **Released:** PR #559 merged to `main` as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`.
@@ -6,7 +14,7 @@
 - **Final PR checks:** Blog/Studio `46244767165` success; full SSR/SEO regression `46244767156` success. The SSR workflow correction was exercised and selected runtime-bearing source `5a715ea96abcebc39af1ffb6fc52a617c59a59b2` / Preview `caff3dff`.
 - **Sanity first post-release sample:** monthly API Requests 253,868/250,000; API CDN Requests 133,703/1,000,000. 29 Nov daily history: API Requests 0; API CDN Requests 4,470. The daily count includes a mixed pre/post-deployment window; it is not a normalized post-release rate. Monthly direct API quota remains exceeded.
 - **Cloudflare measurement:** no reliable post-deployment full-day Production usage figure is available yet. Use the first complete UTC day after release; do not attribute Preview request reductions to Production.
-- **Open follow-ups:** fresh Sanity Request Logs after the 1 Dec reset; Cloudflare Pages Functions full-day comparison; interactive browser/hydration QA; verify the contacts-page Nessebar address discrepancy (current page says Han Krum / near Janet, while the owner-confirmed official address is Cherno More 28). No Sanity content was edited.
+- **Open follow-ups:** fresh Sanity Request Logs after the 1 Dec reset; Cloudflare Pages Functions full-day Production comparison; interactive browser/hydration QA. **Address clarification (owner reconfirmed 29.11):** Han Krum is the correct Nessebar garden-centre address; Cherno More №28 is the registered company address. They are intentionally different; no address correction is required.
 - This release did not change Sanity documents/schemas, D1 data/schema, Cloudflare settings/secrets or DNS.
 
 ---
