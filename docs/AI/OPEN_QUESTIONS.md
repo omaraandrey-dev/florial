@@ -3,7 +3,9 @@
 - **IMPLEMENTED IN DEVELOP:** Header Portfolio now has five fixed localized links (all blog articles first, then landscape project, irrigation system cost, palms, olives); no Header client-side blog fetch or SSR blog-post seed remains.
 - **CODE SCOPE:** removed the nested blogPost projection from the combined non-homepage Header GROQ query and bumped Cache API namespace to shell-v4. Homepage BlogSection and blog index/article reads remain unchanged.
 - **IMPORTANT:** this removes a nested projection, not a standalone Sanity API request. The shared Header seed still makes two CDN calls (production + plants); request-count reduction is not claimed.
-- **OPEN:** Sanity read-only query was blocked by monthly API Requests quota. Public production blog index and article links confirm the four selected article slugs. CI/Preview validation is pending for the new commit; no Production release or Sanity write was performed.
+- **RESOLVED — CI/Preview:** Blog/Studio validation run `46275219030` passed (620/620 tests, application/Pages type-check, lint, website build, Studio type-check/build); full SSR/SEO regression run `46275219071` passed against Preview `https://60d7bb2b.florial.pages.dev` for BG/RU/EN and public route groups.
+- **MEASURED — Header seed JSON only:** BG 119,015 bytes (−865 / −0.72% vs prior Preview), RU 119,015 (−846 / −0.71%), EN 119,015 (−692 / −0.58%). This does not reduce Sanity API request count because the removed projection was part of the existing combined query.
+- **OPEN:** Sanity live read-only query remains blocked by monthly API Requests quota; after the 2026-12-01 reset, verify usage attribution. Interactive browser/hydration QA remains unperformed. No Production release or Sanity write was made.
 
 ---
 

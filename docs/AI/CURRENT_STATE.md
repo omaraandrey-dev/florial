@@ -3,7 +3,9 @@
 - Implemented fixed Portfolio navigation links for /blog and four selected published articles; removed menu-only recent-post loading from Header and the shared Header SSR seed.
 - The homepage BlogSection remains unchanged. The combined Header seed still uses two Sanity CDN requests; only the nested blogPost projection was removed, so no API request-count savings are claimed.
 - Four public slugs were confirmed through the live public blog index/article links. Sanity MCP read was blocked by the exhausted API Requests quota.
-- Changes are committed to develop alongside existing Draft PR #566; CI/Preview verification pending. Production/main unchanged.
+- CI passed on PR head `3d80f2d0d5b8dac3d639d8853aa83a017592b607`: validation run `46275219030` (620/620 tests, type-checks, lint, website/Studio builds) and full SSR/SEO run `46275219071` against Preview `https://60d7bb2b.florial.pages.dev`.
+- Preview Header seed JSON is 119,015 bytes in BG/RU/EN; compared with the previous Preview this saves 865/846/692 bytes respectively. This is payload reduction, not fewer Sanity API calls.
+- Preview runtime-bearing commit: `67ad271cacf468d30deeb6c67684b1f0d9b65aa4`; final test/docs head: `3d80f2d0d5b8dac3d639d8853aa83a017592b607`. PR #566 remains Draft; Production/main unchanged.
 
 ---
 

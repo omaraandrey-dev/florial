@@ -5,6 +5,9 @@
 - Removed the nested blogPost GROQ projection from fetchHeaderSeed(); bumped its production Cache API namespace from shell-v3 to shell-v4 to prevent stale payload reuse.
 - **Request-count boundary:** the blog projection was a field inside the existing combined production GROQ request, not a separate Sanity request. This change removes that subquery and its returned records, but does not reduce the two upstream CDN request calls used by the shared Header seed (production + plants). Actual usage impact remains unmeasured. Sanity live read verification was blocked by the current API Requests quota; the four article slugs were confirmed against the public published blog index/article links.
 - No Sanity documents/schema, homepage BlogSection data, routes, Header layout, Cloudflare settings/secrets, D1 or Production were changed.
+- **Preview measurement:** BG Header seed JSON 119,015 bytes versus the previous Preview 119,880 (−865 / −0.72%); RU 119,015 versus 119,861 (−846 / −0.71%); EN 119,015 versus 119,707 (−692 / −0.58%). This is the seed JSON payload only, not a reduction in Sanity API request count.
+- **CI passed on PR head `3d80f2d0d5b8dac3d639d8853aa83a017592b607`:** Blog/Studio validation run `46275219030` (620/620 tests, application/Pages type-check, lint, website build, Pages route manifest, Studio type-check/build); full SSR/SEO regression run `46275219071` passed against Preview `https://60d7bb2b.florial.pages.dev` for BG/RU/EN and all tested public route groups. Preview runtime-bearing source was `67ad271cacf468d30deeb6c67684b1f0d9b65aa4`.
+- Interactive browser/hydration QA was not run. PR #566 remains Draft; main and Production are unchanged.
 
 ---
 
