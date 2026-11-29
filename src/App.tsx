@@ -990,10 +990,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         translations { bg { name, shortDescription }, ru { name, shortDescription }, en { name, shortDescription } },
         "slug": { "current": coalesce(slug.current, slug) },
         sortOrder, serviceCategory, serviceLayout,
-        "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url),
-        "imageAlt": coalesce(image.alt, mainImage.alt, hero.image.alt),
-        "imageAltEn": coalesce(image.altEn, mainImage.altEn, hero.image.altEn),
-        "imageAltRu": coalesce(image.altRu, mainImage.altRu, hero.image.altRu)
+        "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)
       }
     `
     const headerSettingsQuery = `*[_type == "siteSettings"][0] { siteName }`
