@@ -1,7 +1,10 @@
-## 2026-11-29 — active develop work: compact Header seed
+## 2026-11-29 — active develop work: compact Header seed verified
 
-- Latest implementation work is being carried on `develop` from the synchronized baseline. The regular non-homepage Header seed now has narrower service and blog projections; homepage `latestPosts`, category projections and `productCount` remain unchanged.
-- A regression test was added for the SSR projections and client fallback. Blog/Studio validation `46267236784` passed (620/620 tests and all build/type-check steps); full SSR/SEO regression `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. Both validation workflows also passed on the current PR head `bbd87c305d1cb84275760a9d8f2db8007da8c07c` (`46267506697`, `46267506717`). Payload-byte and Sanity usage measurement remain pending; query count is unchanged. This work has not changed `main`, Production, Sanity documents/schema or Cloudflare settings.
+- Code/test/docs are in PR #566 on develop; current exact head before this documentation refresh: 2e15b7458cede8b25e79343d6bc510d541e2b804. Main remains unchanged.
+- Cache namespace changed to shell-v3 after the Preview was found serving the previous broad shell-v2 payload. Successful live Preview deployment b8f3eb48 from runtime commit 73ff350f17382506c3dfdfec009a1d5d706613ef now returns compact fields.
+- BG Header seed JSON: Production baseline 130,735 bytes; Preview 119,880 bytes (−10,855 / −8.30%). RU 119,861; EN 119,707. Live smoke asserts removed fields are absent.
+- Exact-head Blog/Studio validation 46269769639 and full SSR/SEO regression 46269769777 both passed; 620/620 tests, builds/type-checks, and all raw HTTP route/locales regression.
+- Open: Sanity Request Logs after 2026-12-01 reset and interactive browser/hydration QA. Browser Use was unavailable due insufficient credits; no top-up or Production change was made. PR #566 remains Draft for owner review.
 
 ---
 
