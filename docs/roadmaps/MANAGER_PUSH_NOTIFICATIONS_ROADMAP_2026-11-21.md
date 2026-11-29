@@ -1,10 +1,10 @@
-# Актуальный статус — 23.11.2026
+# Актуальный статус — 29.11.2026
 
-Сверять эту самостоятельную задачу с [единым реестром дорожных карт](ROADMAP_STATUS_INDEX_2026-11-23.md).
+Сверять межпроектные приоритеты с [единым реестром дорожных карт](ROADMAP_STATUS_INDEX_2026-11-29.md).
 
-- Web Push implementation, Production D1 migration 0017, VAPID configuration и release PR #450 завершены по подтверждённым записям ниже.
-- Диагностика и исправление сетевого TypeError завершены в PR #455/#457 и опубликованы.
+- Web Push implementation, Production D1 migration 0017, VAPID configuration, diagnostics and network TypeError fix опубликованы.
 - **Открытая приёмка:** Owner self-test и реальная Android/Chrome проверка subscribe, D1 persistence, push receipt, notification click, unsubscribe/re-subscribe.
+- Provider acceptance не равен подтверждённому показу уведомления на устройстве. Для проверки нужен владелец/реальное устройство.
 - Не создавать Production orders/leads ради теста без согласованного безопасного сценария.
 
 ---
