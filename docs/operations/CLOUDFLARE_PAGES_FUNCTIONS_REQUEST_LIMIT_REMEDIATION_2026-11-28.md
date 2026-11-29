@@ -4,7 +4,7 @@
 
 **Static-route remediation is deployed to Preview and verified; Production remains unchanged.** Draft PR #559 remains open and unmerged.
 
-- Current `develop` HEAD: `fab12cfe232e5df8448daf3b72029bf4865ec39d` (documentation-only follow-up); latest code-bearing commit: `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
+- Latest code-bearing `develop` commit: `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`; subsequent `develop` commits are documentation-only and Cloudflare correctly skips their Preview builds with `skip_reason=path_config`.
 - Current `main` / Production code SHA: `541223d7e8b01094223d53a140c139a99222952b`.
 - Latest successful Preview: `caff3dff-0a84-4bab-b52c-da14f324dbaf`, URL https://caff3dff.florial.pages.dev, exact source SHA `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
 - Blog/Studio validation run `46236851069` passed: application/Pages Functions type-check, lint, website tests/build, route-manifest validation, read-only migration dry-run, Studio type-check and build.
