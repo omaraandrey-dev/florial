@@ -1,3 +1,13 @@
+## 2026-11-29 — authoritative business address roles
+
+- **Registered company address:** гр. Несебър, ул. „Черно море“ №28, България. This is the company's legal/registered address.
+- **Customer-facing Nessebar garden-centre address:** „Флориал“, ул. „Хан Крум“, 8230 Несебър, България (до магазин Janet). This is the address for the physical garden centre where customers visit.
+- **Ravda:** a separate active Florial garden-centre location; public Maps address in the 23.11 read-only audit is Чешме тарла, 8238 Равда, България.
+- These are different address roles, not inconsistent data. Do not normalize them to one address, change Sanity/site/Google listings, or infer that the registered address is a customer-facing store location.
+- Owner reconfirmed this distinction on 29.11.2026. See [About company details](audits/2026-11-21-about-company-details.md) and [Local SEO audit addendum](audits/2026-11-23-local-seo-readonly-audit.md).
+
+---
+
 ## 2026-11-29 — PR #559 Production release and first post-release measurement
 
 - **Release:** PR #559 merged into `main` with merge commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. At runtime release, `develop` was fast-forward synchronized to `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. Documentation-only PRs #561 and #562 then merged; `main` and `develop` remain synchronized. These documentation-only commits did not change runtime code or trigger a Production deployment.
@@ -6,7 +16,7 @@
 - **Sanity pre-release sample (read-only, before Production deployment):** monthly API Requests 253,868; API CDN Requests 131,233. 29 Nov daily history then showed API Requests 0 and API CDN Requests 2,000.
 - **Sanity first post-release sample (read-only, 29 Nov):** monthly API Requests 253,868; API CDN Requests 133,703. 29 Nov daily history showed API Requests 0 and API CDN Requests 4,470. The CDN counter rose by 2,470 between the two samples, but the interval/traffic exposure is not normalized; do not interpret this as a per-user rate or proven savings. No new direct API usage was recorded in the daily counter. The monthly direct API allowance remains exceeded until the next reset.
 - **Production public-page inspection:** homepage BG/RU/EN, services directory and detail, blog index and article, plant catalogue/product detail, equipment catalogue and contacts returned the expected localized content through public page inspection. The full automated raw HTTP SSR/SEO regression passed on the matching Preview. A separate automated raw HTTP Production marker suite and interactive browser/hydration QA were not run; do not claim them as passed.
-- **Separate content discrepancy found during Production inspection:** `/contacts` currently displays the Nessebar address as Han Krum / near Janet. This differs from the previously owner-confirmed official address Cherno More 28. No Sanity content was changed; verify and correct only under a separate explicit content approval.
+- **Owner clarification (29.11.2026; supersedes the earlier discrepancy interpretation):** `/contacts` correctly displays the customer-facing Nessebar garden-centre address at Han Krum St / near Janet. Cherno More St №28 is the registered company address shown separately on About/legal details. Both addresses are correct and intentionally distinct; do not replace one with the other. Ravda is a separate active garden-centre location.
 - **Next measurement:** obtain Cloudflare Pages Functions Analytics for the first complete post-release UTC day and compare equivalent periods; after 2026-12-01 reset, export Sanity Request Logs and separate successful direct API, blocked direct API and API-CDN requests. Preserve the route/tag/time breakdown.
 - No Sanity content/schema, D1 data/schema, Cloudflare settings/secrets, DNS, order records or email behavior were changed by this release.
 
