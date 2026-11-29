@@ -37,6 +37,10 @@ permissions:
   contents: read
   checks: read
 
+concurrency:
+  group: florial-ssr-regression-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   full-regression:
     runs-on: ubuntu-latest
@@ -48,15 +52,33 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Resolve latest runtime-bearing revision
+        id: runtime_revision
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          # PR path filters are evaluated against the whole PR diff. A docs/workflow-only
+          # head commit can therefore trigger this job even though Pages correctly skips
+          # a new deployment. Reuse the most recent ancestor that actually changed
+          # deployable application assets; the current checkout still tests the exact PR head.
+          source_sha="$(git log -1 --format=%H "${TARGET_SHA}" -- functions src public package.json package-lock.json vite.config.ts index.html)"
+          if [ -z "${source_sha}" ]; then source_sha="${TARGET_SHA}"; fi
+          echo "source_sha=${source_sha}" >> "${GITHUB_OUTPUT}"
+          echo "Current PR head: ${TARGET_SHA}"
+          echo "Latest runtime-bearing ancestor: ${source_sha}"
+
       - name: Wait for exact Cloudflare Pages deployment
         if: github.event_name != 'workflow_dispatch'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TARGET_SHA: ${{ steps.runtime_revision.outputs.source_sha }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
@@ -72,16 +94,16 @@ jobs:
                 if [ -z "${deployment_id}" ]; then echo "Could not extract Preview deployment ID from ${details_url}"; exit 1; fi
                 deployment_short_id="${deployment_id:0:8}"
                 echo "BASE_URL=https://${deployment_short_id}.florial.pages.dev" >> "${GITHUB_ENV}"
-                echo "Resolved exact Preview deployment https://${deployment_short_id}.florial.pages.dev"
+                echo "Resolved Preview deployment https://${deployment_short_id}.florial.pages.dev from runtime-bearing revision ${TARGET_SHA}"
               else
                 echo "Using Production after successful Pages deployment: ${BASE_URL}"
               fi
               exit 0
             fi
-            echo "Waiting for Cloudflare Pages check (attempt ${attempt}/60; status=${status:-pending})"
+            echo "Waiting for Cloudflare Pages check on ${TARGET_SHA} (attempt ${attempt}/60; status=${status:-pending})"
             sleep 10
           done
-          echo "Timed out waiting for Cloudflare Pages deployment for ${TARGET_SHA}"
+          echo "Timed out waiting for Cloudflare Pages deployment for runtime-bearing revision ${TARGET_SHA}"
           exit 1
       - name: Run complete raw first-response SSR/SEO regression
         run: node scripts/smoke-ssr-regression.mjs

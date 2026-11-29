@@ -1,3 +1,47 @@
+## 2026-11-29 — PR #559 owner release approval
+
+- **RESOLVED:** owner approval to release PR #559 has been explicitly granted. The previous hold on updating `CHANGELOG.md`, `docs/AI/CURRENT_STATE.md`, `docs/AI/OPEN_QUESTIONS.md` and `docs/TECHNICAL_PASSPORT.md` is lifted for this release closeout only. PR #409 itself remains untouched.
+- **CI correction verified:** latest runtime-bearing Preview `5a715ea96abcebc39af1ffb6fc52a617c59a59b2` (`caff3dff`); Blog/Studio run `46244369423` success; full SSR/SEO run `46244369392` success on the current PR checkout.
+- **OPEN — browser QA:** interactive browser/hydration checks have not been performed and are not represented as passed.
+- **OPEN — Sanity measurement:** collect fresh Request Logs after the 2026-12-01 monthly reset; separate direct API Requests, API CDN Requests, blocked requests and successful requests. Do not infer actual usage reduction solely from code or the CDN/Functions metrics.
+- **OPEN — Production release verification:** after merge, confirm exact main SHA, Cloudflare Production deployment and public BG/RU/EN smoke before treating the release as live.
+
+## 2026-11-29 — Cloudflare Pages Functions daily request limit — post-reset verification
+
+- **STATIC-ASSET INVOCATION FIX — VERIFIED ON PREVIEW:** `public/_routes.json` excludes static bundles/assets and now explicitly excludes nested Manager resources `/manager/manifest.webmanifest` and `/manager/sw.js`. `/manager/icons/*` remains excluded. SSR HTML, `/api/*`, sitemap and services RSS remain eligible. The global security-header rule in `public/_headers` is protected by tests.
+- **EXACT-HEAD CI — VERIFIED:** Blog/Studio run `46236851069` passed; full raw first-response SSR/SEO run `46236851149` passed against Preview `https://caff3dff.florial.pages.dev`, source `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`. Coverage includes all public route families in BG/RU/EN, 1,384 unique sitemap URLs, 404/noindex checks, contacts/Header seed and About. Later `develop` documentation-only commits were correctly skipped by Cloudflare with `skip_reason=path_config`, leaving `caff3dff` as the latest code Preview.
+- **USAGE EFFECT — MEASURED, ATTRIBUTION QUALIFIED:** same 00:00–07:00 UTC window: Preview Pages Functions requests 94,519 (28 Nov, before route manifest) → 76 (29 Nov, after), a 99.92% decrease; Preview subrequests 141,939 → 95. Production 7,500 → 487, but no Production code was deployed, so this change is not attributed to the develop fix. After CI smoke, latest 29 Nov total is 2,039 (1,545 Preview + 494 Production), including 1,469 Preview test invocations. The combined decrease is affected by traffic variation; analytics has no path/user-agent/referrer attribution. These are partial-day figures.
+- **SANITY MONTHLY QUOTA — STILL EXCEEDED:** 29 Nov usage history reports daily API Requests 0 and API CDN Requests 2,000; the monthly snapshot reports API Requests 253,868/250,000 and API CDN Requests 131,233/1,000,000. These are daily/monthly aggregates, not an hourly live meter. Recheck Request Logs after the 1 Dec monthly reset.
+- **FAIL-OPEN — CONFIGURATION UNCHANGED:** Preview and Production still report `fail_open=true`. Raw SSR/SEO regression now passes after the daily reset; do not change fail-open mode or upgrade the plan without a separate owner decision.
+- **PRODUCTION — UNCHANGED:** `main` remains `541223d7e8b01094223d53a140c139a99222952b`; PR #559 remains Draft/unmerged. No Production deployment, Sanity writes/schema changes, D1 writes/schema changes, Cloudflare settings/secrets or DNS changes.
+- Detailed record: [Cloudflare Pages Functions request-limit remediation](../operations/CLOUDFLARE_PAGES_FUNCTIONS_REQUEST_LIMIT_REMEDIATION_2026-11-28.md).
+
+
+## 2026-11-28 — GitHub Actions CI consolidation verification
+
+- **Run-count reduction — VERIFIED:** exact `develop` commit `900eab9fc38a199e00f764686bbdcc5905cd71b2` produced 3 automatic workflow runs versus 12 on baseline `9354efcc14f33a0c746324869cf109fa24e55fe8`.
+- **Blog/Studio CI — OPEN:** run `46126385821` failed on seven test assertions: About SSR seed/middleware (3), content-route performance/product CDN (2), product detail cache (1), and Sanity client/tagging (1). Reconcile each assertion with current source; do not suppress tests.
+- **Full SSR/SEO — OPEN:** run `46126385836` used the successful exact Preview deployment `https://ef0dd56a.florial.pages.dev` for commit `900eab9fc38a199e00f764686bbdcc5905cd71b2`, but homepage raw HTML returned HTTP 200 without `data-florial-ssr-homepage="v1"` through 24 attempts. The suite stopped before services/blog; the prior blog-article SPA-shell failure is not revalidated.
+- **D1 validation — VERIFIED for the initial CI consolidation commit:** run `46126385819` succeeded. A follow-up inspection found that including the D1 workflow YAML in its own PR path filter caused repeated runs on later PR synchronizations because GitHub matches the full PR diff. The self-path was removed at `a0aeda3170a04739b9c1337689ca6c83c959628f`; migration SQL/Python tests still trigger it, and workflow-only changes can use manual dispatch. Verify the final filter on a future migration-path change.
+- **Release guard — ACTIVE:** PR #559 remains Draft/unmerged; no Production deployment or main-branch change is authorized by this verification.
+- Detailed evidence and follow-up order: [GitHub Actions CI consolidation](../operations/GITHUB_ACTIONS_CI_CONSOLIDATION_2026-11-28.md).
+
+## 2026-11-28 — Browser-side product request single-flight — CI/Preview verified 2026-11-29
+
+- **IMPLEMENTATION — VERIFIED ON DEVELOP:** product slug/detail in-flight deduplication remains in Draft PR #559. Concurrent slug lookups share the paired dataset identity request; concurrent detail loads share the full dataset/document request and enrichment work. Per-caller cancellation and rejected-promise retry behavior are covered by `tests/sanity-client-read-cache.test.mjs`.
+- **CI — VERIFIED:** exact head `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`, Blog/Studio validation `46236851069` passed the website test suite, type-check, lint and build. Full SSR/SEO regression `46236851149` passed against exact Preview `caff3dff`, including plant and equipment detail pages across BG/RU/EN.
+- **STILL OPEN:** browser-level interactive/hydration QA and real Sanity request-count attribution. Retrieve fresh Request Logs after the 1 Dec monthly reset; distinguish direct API Requests from API CDN Requests and blocked from successful traffic.
+- No Production release or live-service configuration/data changes. PR #559 remains Draft pending explicit owner approval.
+
+## 2026-11-28 — Sanity API stabilization Phase 6: services/blog release and measurement remain open
+
+- **IMPLEMENTATION VERIFIED ON PREVIEW:** code-bearing head `676cc68e72c81e9df620554aeed608eadac27013`; Draft PR #559. Service directory and 25 service detail routes passed BG/RU/EN raw first-response smoke on Preview `https://e4169bb4.florial.pages.dev`. Blog index and 19 article routes per locale also passed raw SSR smoke.
+- **CI VERIFIED:** Blog/Studio validation `46113461352`, D1 validation `46113461408`, full SSR/SEO regression `46113461344`, service directory `46113461340`, service details `46113461333`, blog index `46113461336`, blog articles `46113461332` all succeeded. Website and Pages Functions type-check, lint, tests/build, Studio type-check/build and read-only D1 validation/dry-run passed.
+- **OWNER RELEASE APPROVAL — GRANTED (2026-11-29):** the owner explicitly approved lifting the documentation-file hold for PR #559 and proceeding toward release. PR #409 itself remains untouched. Final merge still requires the current PR head to retain successful CI/Preview evidence and a post-merge Production verification.
+- **SANITY MEASUREMENT — OPEN:** Request Logs export and before/after route-family counts cannot yet be validated because the next usage reset is December 1. After reset, export fresh logs and compare `/services`, service detail, blog index and blog article tags/queries, distinguishing API Requests from API CDN Requests and successful from blocked requests. Do not claim a measured reduction from code changes alone.
+- **BROWSER QA — OPEN:** automated raw HTTP/SSR smoke does not replace interactive browser QA or owner visual acceptance. Browser Use was not used in this implementation.
+- No Sanity content/schema, D1 data/schema, Cloudflare settings/secrets, DNS, orders, emails or Production state changed.
+
 ## 2026-11-25 — SSR Content v1 Phase 1: homepage parity and verification update (PR #533)
 
 - **IMPLEMENTATION VERIFIED:** branch `feat/ssr-homepage-content-v1`, draft PR #533. The renderer includes the full homepage content sequence and matches the client category-visibility, service-order, featured-product, plant-stock, blog-order and responsive-image contracts. Homepage JSON-LD includes `OnlineStore` and `WebSite`, plus the existing local `GardenStore` entities.

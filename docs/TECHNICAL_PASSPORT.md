@@ -1,3 +1,65 @@
+## 2026-11-29 — Owner-approved PR #559 release checkpoint
+
+- **Owner approval:** granted for PR #559; the previous hold on the four shared documentation files is lifted for this release closeout. PR #409 itself remains untouched.
+- **PR #559:** integration target `main`, source `develop`; release has not yet been performed at this checkpoint.
+- **Production baseline:** `main` SHA `541223d7e8b01094223d53a140c139a99222952b`.
+- **Verified runtime Preview:** source `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`, deployment `caff3dff-0a84-4bab-b52c-da14f324dbaf`.
+- **Current PR-head checks:** Blog/Studio `46244369423` success; full SSR/SEO regression `46244369392` success. The latter correctly resolved the runtime-bearing ancestor and tested the latest PR checkout against the corresponding Preview.
+- **CI correction:** the full SSR/SEO workflow now handles documentation-only PR head commits by resolving the latest runtime-bearing ancestor, rather than waiting for a Pages deployment that is intentionally skipped. The correction itself was validated by the successful full regression run.
+- **Known verification limits:** interactive browser/hydration QA remains unverified; measured Sanity usage attribution remains open until fresh Request Logs are available after 2026-12-01. No Production, Sanity, D1 or Cloudflare configuration changes are recorded in this checkpoint.
+
+## 2026-11-29 — Cloudflare Pages Functions quota and Sanity SSR verification (develop)
+
+- **Develop / Preview:** latest code-bearing `develop` head is `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`, deployed successfully to Preview `caff3dff-0a84-4bab-b52c-da14f324dbaf`. Subsequent documentation-only commits were correctly skipped by Cloudflare with `skip_reason=path_config`. PR #559 remains Draft; `main` / Production SHA `541223d7e8b01094223d53a140c139a99222952b` is unchanged.
+- **Pages Functions usage:** same 00:00–07:00 UTC window: Preview 94,519 → 76 (99.92% lower) after the route-manifest deployment; Preview subrequests 141,939 → 95. Production 7,500 → 487 is not attributed to the develop-only fix. After the CI raw SSR suite, the latest available 29 Nov aggregate was 1,545 Preview + 494 Production = 2,039 requests, including 1,469 Preview test invocations. Analytics is aggregated and does not provide request-path attribution; 29 Nov is a partial day.
+- **Static routes:** `public/_routes.json` additionally excludes `/manager/manifest.webmanifest` and `/manager/sw.js`; tests protect those paths and the global security headers in `public/_headers`.
+- **CI/Preview:** Blog/Studio validation `46236851069` and complete raw first-response SSR/SEO regression `46236851149` passed on the exact Preview. BG/RU/EN route coverage includes services, service details, blog, plants, irrigation catalogue, contacts, Header seed, About, robots and sitemap (1,384 unique canonical URLs).
+- **Sanity snapshot:** 29 Nov usage history: API Requests 0 and API CDN Requests 2,000. Monthly snapshot: API Requests 253,868/250,000 and API CDN Requests 131,233/1,000,000. These are daily/monthly aggregates, not an hourly live meter. Fresh Request Logs after 1 Dec are still required for final Sanity usage attribution.
+- No Production deployment, Sanity writes/schema changes, D1 writes/schema changes, Cloudflare settings/secrets, DNS or plan upgrade.
+
+## 2026-11-28 — Cloudflare Pages Functions request-limit remediation (develop)
+
+- **Live usage evidence:** Cloudflare Pages Functions Analytics showed Preview requests of 90,628 (Nov 25), 134,774 (Nov 26), 80,636 (Nov 27) and 119,130 (Nov 28 partial through 07:00 UTC). Production requests were 12,571, 6,212, 11,564 and 7,520. The Nov 28 partial total was 126,650 against the account daily limit of 100,000. Analytics is delayed; post-change savings are not yet measured.
+- **Root cause:** the root `functions/_middleware.ts` was eligible to run for static assets because no explicit Pages `_routes.json` existed in the source. Calling `context.next()` for an asset still incurs the Function invocation. Static asset bypass is now defined in `public/_routes.json`; HTML and XML routes remain eligible, preserving SSR, API handlers, sitemap and services RSS. Existing `public/_headers` retains security headers on static assets.
+- **Cloudflare Preview configuration:** Preview deployments are restricted to `develop` and build-relevant paths. `main` remains the Production branch and Production deployments remain enabled. The manifest-bearing Preview deployment `a278c200-cfaf-4ef6-af0d-cb845de4c135` succeeded from `86ed15a105ab83ac4c0686661e6e23c18ea634c9`; subsequent test/script/workflow-only commits were skipped with `skip_reason=path_config`.
+- **CI:** Blog/Studio validation `46145932038` passed on `83cb44d0a1fdaf250d5c1525a27b225bc03f0d04`, including the new test, build and verification that Vite copied `public/_routes.json` unchanged to `dist/_routes.json`. Full SSR/SEO workflow `46145932128` is waiting for an exact deployment check on a test/workflow-only commit; the branch alias currently points to the manifest-bearing Preview.
+- **Quota/SSR boundary:** Cloudflare reports `fail_open=true` for both environments. This can bypass Functions while the daily limit is exhausted and is a plausible explanation for the missing SSR marker, but exact request-level causation is not captured. Verify raw SSR after the 2026-11-29 00:00 UTC reset.
+- **Safety:** no Production deployment, DNS, secrets, bindings, Sanity writes/schema, D1 writes/schema or paid-plan upgrade. PR #559 remains Draft and unmerged.
+- Detailed evidence, configuration and post-reset acceptance steps: [Cloudflare Pages Functions request-limit remediation](operations/CLOUDFLARE_PAGES_FUNCTIONS_REQUEST_LIMIT_REMEDIATION_2026-11-28.md).
+
+## 2026-11-28 — Browser-side product request single-flight (develop / PR #559)
+
+- `src/lib/routeData/productDetails.ts` now keeps two separate in-flight maps: slug → product identity promise, and dataset/document ID → full detail promise.
+- Concurrent calls for the same slug share the paired equipment/plants identity lookup. Concurrent detail calls for the same product share the full published document query and, for plants/equipment, any related-content enrichment that belongs to that detail load.
+- Existing 30-second completed-result caches remain unchanged. Existing dataset selection, published CDN clients, query tags, product projections and checkout Live API validation are unchanged.
+- Cancellation is caller-local: shared upstream work is allowed to finish, while each caller receives `null` if its own route/effect was cancelled before resolution. Failed pending promises are removed to permit retry.
+- Regression assertions added to `tests/sanity-client-read-cache.test.mjs`.
+- **Verification — CI/Preview passed 2026-11-29:** exact develop head `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`; Blog/Studio validation `46236851069` passed the website test suite, app/Pages type-check, lint, build and Studio type-check/build. Full raw first-response SSR/SEO regression `46236851149` passed on Preview `caff3dff`, including all 275 irrigation equipment products and 60 plants in BG/RU/EN. The in-flight deduplication regression tests are included in the passing website test step.
+- **Still open:** human browser interaction/hydration QA and fresh Sanity Request Logs after the 1 Dec monthly reset. The raw HTTP suite verifies SSR output, not browser-side request counts. No Production or live-service changes.
+
+## 2026-11-28 — Shared Header and catalogue category SSR seed (verified on develop)
+
+- On non-homepage public HTML routes, middleware prepares a locale-scoped Header payload from two published API-CDN queries: a combined production projection for equipment categories, services, site settings, logo and recent blog posts, plus plant categories from the separate plants dataset. Both use v2 Cache API key namespaces so earlier smaller v1 payloads cannot shadow the full category projections.
+- The payload is serialized as `florial-header-ssr-data`. The browser validates locale and payload shape, initializes existing Header state and skips the original six independent initial Header requests and the two separate catalogue category-index requests. The homepage retains its existing richer SSR seed.
+- `querySanityData()` coalesces concurrent cache-miss requests with the same cache key within a Worker isolate. This does not guarantee coalescing across separate isolates.
+- Expected request change on a cold uncached non-homepage HTML request: up to eight browser reads replaced by two server CDN reads; warm Cache API hits should require no Sanity request for these two projections. This expectation is not a measured usage result.
+- Added `tests/sanity-header-ssr-seed.test.mjs` and `scripts/smoke-header-ssr-seed.mjs`. Verified code head `cd1011c9f53267e8f2d5f27b15ec6c2429827c15`; TypeScript, lint, 604 website tests, website build, Studio type-check/build, D1 validation, full SSR/SEO regression and route-specific raw HTTP checks passed. Preview `https://9b89ce6e.florial.pages.dev` verified BG/RU/EN payloads and category product counts. No Production deployment or live service configuration changes. Actual usage reduction remains unmeasured pending fresh Request Logs.
+
+## 2026-11-28 — services and blog SSR/API request stabilization (PR #559 draft)
+
+**Code-bearing head:** `676cc68e72c81e9df620554aeed608eadac27013` on `develop`.  
+**Preview:** https://e4169bb4.florial.pages.dev  
+**Release status:** Draft PR #559; not merged; no Production deployment.
+
+- `/services`: `functions/_middleware.ts` serializes the published service list and role-photo projections already fetched for SSR into `florial-services-ssr-data`. `src/App.tsx` validates the payload locale and initializes `services`, `serviceRolePhotos` and `loadedServicesLanguage` from it. The matching initial client effect therefore skips its repeat requests. Missing/invalid/wrong-locale payloads continue through the existing Sanity CDN fetch path.
+- `/services/{slug}`: middleware serializes the already-fetched published service document into `florial-service-detail-data`, including the requested slug, locale and a client-compatible `slug.current`. App validates slug, locale and document identity; the initial matching request is skipped. Subsequent SPA navigation and locale changes retain the existing `fetchServiceDetails()` path and 60-second in-process cache.
+- Inline JSON is escaped before insertion into the HTML head so content cannot terminate the script element. Payloads are data-only and do not alter visible page markup.
+- Existing blog behavior is retained: `florial-blog-ssr-data` and `florial-blog-article-data` already seed the normal first load and suppress duplicate browser reads. New regression assertions protect both handoffs.
+- No changes to the shared published API-CDN query helper, `perspective=published`, Cache API TTLs, HTML `s-maxage`/stale policy, page SEO, canonical/hreflang, JSON-LD, images, content ordering or localization.
+- Exact-head verification: Blog/Studio validation `46113461352` success; D1 migration validation `46113461408` success (validation/dry-run only, no migration); full SSR/SEO raw first-response regression `46113461344` success; service directory smoke `46113461340` success (26 links, BG/RU/EN); service detail smoke `46113461333` success (25 active detail pages per locale); blog index `46113461336` and article smoke `46113461332` success (19 articles per locale); additional product/catalogue/plant/About checks passed.
+- **Not verified:** real browser interaction/hydration by a human; post-remediation Sanity Request Logs and actual request-count reduction; Production behavior of this unmerged code.
+- **Safety:** no Sanity writes/schema changes, D1 writes/migrations, Cloudflare settings/secrets, DNS, orders, emails or Production deployment. PR #559 remains Draft pending owner release approval.
+
 ## 2026-11-25 — homepage first-response SSR (PR #533, implementation verified)
 
 - Branch: `feat/ssr-homepage-content-v1`; PR #533. Code-bearing head: `0276d4d99256a92c500487f94a501da57b36ca21`.
