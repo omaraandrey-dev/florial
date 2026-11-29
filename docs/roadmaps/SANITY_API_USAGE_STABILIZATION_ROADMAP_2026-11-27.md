@@ -1,4 +1,4 @@
-## 2026-11-28 — Phase 8: browser-side product request single-flight (implementation committed; verification open)
+## 2026-11-28 — Phase 8: browser-side product request single-flight (implementation, CI and Preview verified; browser QA open)
 
 - Audit found that the existing 30-second product identity/detail caches only stored completed results. Two simultaneous React effects or route loads for the same product could both miss the completed cache and issue duplicate Sanity reads before either result was stored.
 - Added `productIdentityInFlight` keyed by slug. Concurrent slug resolutions now share the same paired `production` + `plants` identity lookup.
@@ -7,7 +7,16 @@
 - Existing 30-second completed caches, published API-CDN clients, query tags, product field projections, dataset choice and checkout Live API price validation are unchanged.
 - Added regression assertions in `tests/sanity-client-read-cache.test.mjs`.
 - Implementation commits: `1d8b4a76b39809c8d7ff683c813a16a4eb1f927a`, `668c45746663da863fe18785d988b749aefd242d`, test commits `bd137c44e7e68d89eb4e13f2e373300483089524` and `b32bd59dc6d1f120046020b15b82df97bac2ab13`.
-- **Verification is OPEN:** no CI status/workflow evidence, local test execution or new Preview verification was returned for the latest code commits. Run the full validation before considering this phase complete. No Production release or live-service changes. Actual API usage reduction remains unmeasured pending fresh Request Logs.
+- **Verification — CI/Preview passed 2026-11-29:** exact develop head `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`; Blog/Studio validation `46236851069` passed the website test suite, app/Pages type-check, lint, build and Studio type-check/build. Full raw first-response SSR/SEO regression `46236851149` passed on Preview `caff3dff`, including all 275 irrigation equipment products and 60 plants in BG/RU/EN. The in-flight deduplication regression tests are included in the passing website test step.
+- **Still open:** human browser interaction/hydration QA and fresh Sanity Request Logs after the 1 Dec monthly reset. The raw HTTP suite verifies SSR output, not browser-side request counts. No Production or live-service changes.
+
+## 2026-11-29 — Cloudflare Pages Functions request-limit stabilization
+
+- Added the repository-owned Pages route manifest and static exclusions on `develop`; the 29 Nov follow-up also excludes nested static Manager resources `/manager/manifest.webmanifest` and `/manager/sw.js`. Dynamic SSR HTML, API handlers, sitemap and services RSS remain eligible.
+- Exact Preview deployment `caff3dff` succeeded from `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`. Routing tests, Vite built-manifest validation, Blog/Studio CI `46236851069` and full raw SSR/SEO regression `46236851149` passed.
+- Cloudflare Pages Functions GraphQL Analytics, 00:00–07:00 UTC: Preview requests 94,519 on 28 Nov (before the route-manifest deployment) versus 76 on 29 Nov (after), a 99.92% decrease; Preview subrequests 141,939 versus 95. Production requests also fell 7,500 → 487, but no Production code changed, so that decrease is not attributed to this fix. Analytics lacks path/user-agent/referrer attribution; the comparison is an early partial-day signal, not a full-day causal estimate.
+- Sanity usage snapshot returned on 29 Nov: monthly API Requests 253,868/250,000 and API CDN Requests 130,120/1,000,000. Daily metrics show API 0 and CDN 887 at lastRecorded 00:00Z; they are not a live hourly meter. Retrieve fresh Request Logs after 1 Dec.
+- PR #559 remains Draft. No Production deployment, Sanity writes/schema changes, D1 writes/schema changes, Cloudflare settings/secrets or DNS changes.
 
 # Florial — Sanity API usage stabilization roadmap
 
@@ -18,7 +27,7 @@
 **Canonical branch for development:** `develop`  
 **Production branch:** `main`  
 **Sanity project:** `bxvcy0qs`  
-**Status:** PR #558 is merged into `main` and `develop`; public product/plant catalogue, search, product detail and irrigation-assistant reads use published API CDN. SSR reuse for Header/categories, contacts, services and blog is implemented in Draft PR #559. Phase 8 product slug/detail single-flight is now committed on `develop`; latest handoff head `0d63660c9372f5a607f883b6be2208fe152198d0` (98 commits ahead of `main`). Earlier exact-head CI/Preview passed on `cd1011c9f53267e8f2d5f27b15ec6c2429827c15`; **new Phase 8 commits are not yet CI/test/Preview verified**. Pending: owner release approval, browser QA and fresh Sanity Request Logs after the December 1 usage reset. No Production release is claimed.
+**Status:** PR #558 is merged into `main` and `develop`; public product/plant catalogue, search, product detail and irrigation-assistant reads use published API CDN. SSR reuse for Header/categories, contacts, services and blog plus Phase 8 product slug/detail single-flight are implemented in Draft PR #559. Exact develop head `5a715ea96abcebc39af1ffb6fc52a617c59a59b2` passed Blog/Studio validation `46236851069` and full raw first-response SSR/SEO regression `46236851149` on Preview `caff3dff`. Cloudflare Pages Functions route-manifest remediation is verified on Preview; first-seven-hour Preview invocations fell 94,519 → 76 across the comparable 28/29 Nov UTC windows (99.92%), with path attribution still open. Sanity snapshot on 29 Nov reports monthly API Requests 253,868/250,000 and API CDN Requests 130,120/1,000,000; its daily point is last recorded at 00:00Z. Pending: owner release approval, browser QA and fresh Sanity Request Logs after the 1 Dec monthly reset. No Production release is claimed.
 
 > This file is the portable handoff for this workstream. Any ChatGPT, Claude, Gemini, developer or future conversation must read this roadmap first, then follow `AI_INSTRUCTIONS.md`, `docs/AI/START_HERE.md` and `docs/AI/WORK_PROTOCOL.md`. Update this file at every completed phase. Do not rely on chat history as the source of task status.
 

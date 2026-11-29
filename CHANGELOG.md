@@ -1,3 +1,12 @@
+## 2026-11-29 — Cloudflare Pages Functions post-reset verification (develop / PR #559)
+
+- **Pages Functions requests, same UTC window (00:00–07:00):** Preview fell from 94,519 on 28 Nov (before the route-manifest deployment) to 76 on 29 Nov (after deployment), a 99.92% reduction in Preview invocations. Preview subrequests fell from 141,939 to 95. Production was 7,500 → 487, but no Production code was deployed, so that Production change is not attributed to the develop fix. Combined requests were 102,019 → 563; this aggregate comparison is affected by traffic variation and is not a per-path attribution.
+- **Static route follow-up:** explicitly excluded `/manager/manifest.webmanifest` and `/manager/sw.js`, which are nested static resources not covered by root-only `/*.webmanifest` and `/*.js` patterns. Added routing and built-manifest regression assertions; global security headers in `public/_headers` remain protected.
+- **Exact Preview:** Cloudflare Pages deployment `caff3dff-0a84-4bab-b52c-da14f324dbaf` succeeded from `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
+- **CI:** Blog/Studio validation `46236851069` passed; full raw first-response SSR/SEO regression `46236851149` passed against the exact Preview. Coverage includes homepage, services, 25 service details, 19 blog articles, 60 plants, 17 plant categories, 54 equipment categories, 275 equipment products, contacts, Header seed, About, sitemap (1,384 unique URLs), robots and non-indexable routes in BG/RU/EN.
+- **Sanity usage snapshot (29 Nov):** API Requests 0 and API CDN Requests 887 at the last recorded daily point (00:00 UTC); monthly API Requests 253,868/250,000 and API CDN Requests 130,120/1,000,000. The daily metric is not an hourly live meter; recheck Request Logs after the 1 Dec monthly reset before claiming final Sanity savings.
+- **Release boundary:** PR #559 remains Draft and unmerged. `main` remains `541223d7e8b01094223d53a140c139a99222952b`; no Production deployment, Sanity writes/schema changes, D1 writes/schema changes, Cloudflare settings/secrets or DNS changes.
+
 ## 2026-11-28 — Cloudflare Pages Functions request-limit remediation (develop)
 
 - Read Cloudflare Pages Functions Analytics directly. The Preview worker generated 90,628 requests on Nov 25, 134,774 on Nov 26, 80,636 on Nov 27 and 119,130 on Nov 28 (partial data through 07:00 UTC); Production generated 12,571, 6,212, 11,564 and 7,520 respectively. The Nov 28 partial combined count was already 126,650 against the 100,000/day account limit. Analytics is delayed; these are not post-fix measurements.

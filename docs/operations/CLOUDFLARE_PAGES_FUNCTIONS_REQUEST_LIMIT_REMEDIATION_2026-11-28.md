@@ -2,14 +2,16 @@
 
 ## Current status
 
-**Implementation is on `develop`; Production is unchanged.** Draft PR #559 remains open and unmerged.
+**Static-route remediation is deployed to Preview and verified; Production remains unchanged.** Draft PR #559 remains open and unmerged.
 
-- Current `develop` HEAD: `83cb44d0a1fdaf250d5c1525a27b225bc03f0d04`.
+- Current `develop` HEAD: `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
 - Current `main` / Production code SHA: `541223d7e8b01094223d53a140c139a99222952b`.
-- Latest successful code-bearing Preview containing the route manifest: `a278c200-cfaf-4ef6-af0d-cb845de4c135`, URL https://a278c200.florial.pages.dev, source SHA `86ed15a105ab83ac4c0686661e6e23c18ea634c9`.
-- Branch alias https://develop.florial.pages.dev points to that Preview.
-- Blog and Studio validation run `46145932038` passed on exact `develop` HEAD, including type-check, lint, website tests, website build, built route-manifest validation, read-only migration dry-run, Studio type-check and Studio build.
-- Full SSR/SEO run `46145932128` is waiting for an exact Preview check on the latest test/workflow-only commit. Cloudflare skipped those later commits with `skip_reason=path_config`; the code-bearing Preview is already deployed. Raw SSR verification remains pending because the account daily request limit was exceeded and both environments use `fail_open=true`.
+- Latest successful Preview: `caff3dff-0a84-4bab-b52c-da14f324dbaf`, URL https://caff3dff.florial.pages.dev, exact source SHA `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
+- Blog/Studio validation run `46236851069` passed: application/Pages Functions type-check, lint, website tests/build, route-manifest validation, read-only migration dry-run, Studio type-check and build.
+- Full SSR/SEO raw first-response regression `46236851149` passed against that exact Preview in BG/RU/EN, including all current route families, 404/noindex checks, contacts/Header/About and sitemap.
+- The 29 Nov Cloudflare Analytics comparison and Sanity usage snapshot are recorded below. Request-path attribution and fresh Sanity Request Logs remain open.
+- No Production deployment or live-service data/schema changes were made.
+
 
 ## Cloudflare usage evidence
 
@@ -31,6 +33,51 @@ Script names in the account analytics were:
 - `pages-worker--21633031-production`
 
 The Analytics aggregation available through the connected account exposes date, script and invocation status, but not request URL, path, user-agent or referrer. No usable historical Logs Explorer dataset or log destination was found. Exact external source attribution is therefore **not established**.
+
+## Post-reset measurements and verification — 2026-11-29
+
+### Cloudflare Pages Functions Analytics
+
+Read-only GraphQL Analytics, grouped by date/script, comparing the same first seven UTC hours:
+
+| Window | Preview requests | Production requests | Combined |
+|---|---:|---:|---:|
+| 2026-11-28 00:00–07:00 UTC (before route-manifest deployment) | 94,519 | 7,500 | 102,019 |
+| 2026-11-29 00:00–07:00 UTC (after route-manifest deployment) | 76 | 487 | 563 |
+
+- Preview invocations decreased by 99.92% (94,519 → 76); Preview subrequests decreased from 141,939 to 95.
+- Production decreased from 7,500 to 487, but no Production code was deployed; do not attribute that change to the develop-only route-manifest fix.
+- The combined 99.45% decrease is not a clean causal estimate: overall traffic can vary, and the Analytics grouping does not expose path, user-agent or referrer. The Preview-specific decrease is consistent with the route-manifest fix, but exact request-source attribution remains open.
+- The 29 Nov window is only the first seven hours, not a full-day total. Continue monitoring through the complete UTC day; the account limit is 100,000 Pages Functions requests/day.
+
+### Static asset follow-up
+
+The original extension exclusions used root-only patterns such as `/*.js` and `/*.webmanifest`. The Manager also serves nested static resources, so the manifest now additionally excludes:
+
+- `/manager/manifest.webmanifest`
+- `/manager/sw.js`
+
+`/manager/icons/*` was already excluded. Tests now protect both nested paths and the global security-header rule in `public/_headers`. Exact Preview HTTP checks returned HTTP 200 with the expected manifest, JavaScript and PNG content types. The Vite build validator and routing tests passed.
+
+### Exact-head verification
+
+- Preview deployment `caff3dff` succeeded from `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`.
+- Blog/Studio validation `46236851069`: success.
+- Full SSR/SEO regression `46236851149`: success. It used native Node fetch against the exact Preview and verified the first HTTP response without JavaScript execution. It passed homepage, services (26 links per locale), service details (25 per locale), blog index/articles (19 per locale), plants (60 products + 17 categories per locale), equipment (54 categories + 275 products per locale), contacts, Header seed, About, robots, sitemap (1,384 unique canonical URLs), and non-indexable routes.
+- The earlier docs-only Preview skip no longer blocks this exact-head workflow: the new runtime-input commit created a Preview and the regression resolved that exact deployment successfully.
+
+### Sanity usage snapshot
+
+The Sanity snapshot returned for 29 Nov reports API Requests `0` and API CDN Requests `887` at `lastRecorded=2026-11-29T00:00:00Z`. Monthly totals are API Requests `253,868 / 250,000` and API CDN Requests `130,120 / 1,000,000`. Treat the daily values as the last recorded boundary snapshot, not a live hourly meter. The monthly direct API allowance remains exceeded until the next monthly reset; use fresh Request Logs after 1 Dec to assess successful request traffic and the effect of PR #559.
+
+### Remaining work
+
+- Keep PR #559 Draft; do not merge or deploy to Production without explicit owner approval.
+- Monitor a complete Cloudflare UTC day and preserve the Preview/Production distinction.
+- After the Sanity monthly reset on 1 Dec, retrieve fresh Request Logs and compare direct API Requests versus API CDN Requests by query tag/route/status.
+- Keep request-path attribution open until a usable path/user-agent/referrer data source is available.
+- Do not change `fail_open`, plan, DNS, bindings, secrets or Production settings as part of this remediation.
+
 
 ## Root cause identified in repository configuration
 

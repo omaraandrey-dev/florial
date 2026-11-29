@@ -1,14 +1,13 @@
-## 2026-11-28 — Cloudflare Pages Functions daily request limit
+## 2026-11-29 — Cloudflare Pages Functions daily request limit — post-reset verification
 
-- **STATIC-ASSET INVOCATION FIX — IMPLEMENTED ON DEVELOP:** root middleware previously made static assets eligible for Pages Functions. Added `public/_routes.json` to exclude static asset extensions/directories while keeping SSR HTML, `/api/*`, sitemap and RSS eligible. Existing `public/_headers` preserves static security headers.
-- **PREVIEW BUILD FILTER — VERIFIED:** Cloudflare Preview is restricted to `develop` and build-relevant paths. The manifest-bearing deployment `a278c200` succeeded; later test/script/workflow-only commits were skipped with `skip_reason=path_config`. Production branch `main` and Production deployment enablement remain unchanged.
-- **CI — VERIFIED:** Blog/Studio run `46145932038` passed on `83cb44d0a1fdaf250d5c1525a27b225bc03f0d04`, including website tests/build and validation that `dist/_routes.json` matches the source manifest.
-- **SSR — OPEN:** full SSR/SEO run `46145932128` is waiting for a Pages check on the latest test/workflow-only commit. The current branch Preview alias points to the successful route-manifest deployment. Re-run raw SSR checks after the Cloudflare daily quota reset (2026-11-29 00:00 UTC).
-- **USAGE EFFECT — OPEN:** Cloudflare Analytics is delayed. The available 28 Nov partial total (through 07:00 UTC) was 126,650 requests: 119,130 Preview and 7,520 Production. This is not a post-fix measurement. Compare a complete post-reset day/hour window before claiming savings.
-- **REQUEST SOURCE ATTRIBUTION — OPEN:** current Analytics aggregation exposes date/script/status, not URL, path, user-agent or referrer. No usable historical Logs Explorer dataset or destination was found. Exact share of requests from static assets versus external Preview traffic is not known.
-- **FAIL-OPEN — CONFIRMED CONFIGURATION / EFFECT TO VERIFY:** Preview and Production both report `fail_open=true`. This may explain missing SSR while the daily limit is exceeded; verify SSR after reset. Do not change fail-open mode or upgrade plan without a separate decision.
-- **PRODUCTION — UNCHANGED:** latest successful Production deployment remains `691be01b-aadf-429b-a417-fec55ddc67fb`, source SHA `541223d7e8b01094223d53a140c139a99222952b`. PR #559 remains Draft; no merge or Production deployment.
+- **STATIC-ASSET INVOCATION FIX — VERIFIED ON PREVIEW:** `public/_routes.json` excludes static bundles/assets and now explicitly excludes nested Manager resources `/manager/manifest.webmanifest` and `/manager/sw.js`. `/manager/icons/*` remains excluded. SSR HTML, `/api/*`, sitemap and services RSS remain eligible. The global security-header rule in `public/_headers` is protected by tests.
+- **EXACT-HEAD CI — VERIFIED:** Blog/Studio run `46236851069` passed; full raw first-response SSR/SEO run `46236851149` passed against Preview `https://caff3dff.florial.pages.dev`, source `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`. Coverage includes all public route families in BG/RU/EN, 1,384 unique sitemap URLs, 404/noindex checks, contacts/Header seed and About.
+- **USAGE EFFECT — MEASURED, ATTRIBUTION QUALIFIED:** same 00:00–07:00 UTC window: Preview Pages Functions requests 94,519 (28 Nov, before route manifest) → 76 (29 Nov, after), a 99.92% decrease; Preview subrequests 141,939 → 95. Production 7,500 → 487, but no Production code was deployed, so this change is not attributed to the develop fix. The combined decrease is affected by traffic variation; analytics has no path/user-agent/referrer attribution. The 29 Nov figures cover only the first seven UTC hours, not a full day.
+- **SANITY MONTHLY QUOTA — STILL EXCEEDED:** 29 Nov snapshot shows monthly API Requests 253,868/250,000 and API CDN Requests 130,120/1,000,000. The daily values (API 0; CDN 887) have `lastRecorded=2026-11-29T00:00:00Z` and are not an hourly live meter. Recheck Request Logs after the 1 Dec monthly reset.
+- **FAIL-OPEN — CONFIGURATION UNCHANGED:** Preview and Production still report `fail_open=true`. Raw SSR/SEO regression now passes after the daily reset; do not change fail-open mode or upgrade the plan without a separate owner decision.
+- **PRODUCTION — UNCHANGED:** `main` remains `541223d7e8b01094223d53a140c139a99222952b`; PR #559 remains Draft/unmerged. No Production deployment, Sanity writes/schema changes, D1 writes/schema changes, Cloudflare settings/secrets or DNS changes.
 - Detailed record: [Cloudflare Pages Functions request-limit remediation](../operations/CLOUDFLARE_PAGES_FUNCTIONS_REQUEST_LIMIT_REMEDIATION_2026-11-28.md).
+
 
 ## 2026-11-28 — GitHub Actions CI consolidation verification
 
@@ -19,12 +18,12 @@
 - **Release guard — ACTIVE:** PR #559 remains Draft/unmerged; no Production deployment or main-branch change is authorized by this verification.
 - Detailed evidence and follow-up order: [GitHub Actions CI consolidation](../operations/GITHUB_ACTIONS_CI_CONSOLIDATION_2026-11-28.md).
 
-## 2026-11-28 — New open verification items: product single-flight
+## 2026-11-28 — Browser-side product request single-flight — CI/Preview verified 2026-11-29
 
-- **CI/test verification — OPEN:** product slug/detail in-flight deduplication was committed to `develop` in Draft PR #559. The GitHub connector returned no workflow runs/status checks for the latest commit `b32bd59dc6d1f120046020b15b82df97bac2ab13`. Run the full repository validation and review failures before treating the change as verified.
-- **Preview/browser verification — OPEN:** no new Preview deployment or interactive browser QA has been performed for these commits.
-- **Behavioral review — OPEN:** verify that concurrent callers share only same-slug and same dataset/document requests, cancellation remains caller-local, rejected requests can retry, and both equipment and plant detail pages preserve their existing content.
-- **Usage measurement — OPEN:** no before/after request counts are available yet. Compare fresh Sanity Request Logs by request tag/query and status after the usage reset; distinguish successful requests from blocked attempts.
+- **IMPLEMENTATION — VERIFIED ON DEVELOP:** product slug/detail in-flight deduplication remains in Draft PR #559. Concurrent slug lookups share the paired dataset identity request; concurrent detail loads share the full dataset/document request and enrichment work. Per-caller cancellation and rejected-promise retry behavior are covered by `tests/sanity-client-read-cache.test.mjs`.
+- **CI — VERIFIED:** exact head `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`, Blog/Studio validation `46236851069` passed the website test suite, type-check, lint and build. Full SSR/SEO regression `46236851149` passed against exact Preview `caff3dff`, including plant and equipment detail pages across BG/RU/EN.
+- **STILL OPEN:** browser-level interactive/hydration QA and real Sanity request-count attribution. Retrieve fresh Request Logs after the 1 Dec monthly reset; distinguish direct API Requests from API CDN Requests and blocked from successful traffic.
+- No Production release or live-service configuration/data changes. PR #559 remains Draft pending explicit owner approval.
 
 ## 2026-11-28 — Sanity API stabilization Phase 6: services/blog release and measurement remain open
 

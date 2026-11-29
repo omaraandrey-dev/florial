@@ -1,3 +1,12 @@
+## 2026-11-29 — Cloudflare Pages Functions quota and Sanity SSR verification (develop)
+
+- **Develop / Preview:** exact code head `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`; Cloudflare Preview `caff3dff-0a84-4bab-b52c-da14f324dbaf` succeeded. PR #559 remains Draft; `main` / Production SHA `541223d7e8b01094223d53a140c139a99222952b` is unchanged.
+- **Pages Functions usage:** same 00:00–07:00 UTC window: Preview 94,519 → 76 (99.92% lower) after the route-manifest deployment; Preview subrequests 141,939 → 95. Production 7,500 → 487 is not attributed to the develop-only fix. Analytics is aggregated and does not provide request-path attribution; 29 Nov is a partial day.
+- **Static routes:** `public/_routes.json` additionally excludes `/manager/manifest.webmanifest` and `/manager/sw.js`; tests protect those paths and the global security headers in `public/_headers`.
+- **CI/Preview:** Blog/Studio validation `46236851069` and complete raw first-response SSR/SEO regression `46236851149` passed on the exact Preview. BG/RU/EN route coverage includes services, service details, blog, plants, irrigation catalogue, contacts, Header seed, About, robots and sitemap (1,384 unique canonical URLs).
+- **Sanity snapshot:** 29 Nov last-recorded daily point: API Requests 0, API CDN Requests 887; monthly API Requests 253,868/250,000 and API CDN Requests 130,120/1,000,000. Daily data timestamp is 00:00 UTC, not an hourly live meter. Fresh Request Logs after 1 Dec are still required for final Sanity usage attribution.
+- No Production deployment, Sanity writes/schema changes, D1 writes/schema changes, Cloudflare settings/secrets, DNS or plan upgrade.
+
 ## 2026-11-28 — Cloudflare Pages Functions request-limit remediation (develop)
 
 - **Live usage evidence:** Cloudflare Pages Functions Analytics showed Preview requests of 90,628 (Nov 25), 134,774 (Nov 26), 80,636 (Nov 27) and 119,130 (Nov 28 partial through 07:00 UTC). Production requests were 12,571, 6,212, 11,564 and 7,520. The Nov 28 partial total was 126,650 against the account daily limit of 100,000. Analytics is delayed; post-change savings are not yet measured.
@@ -15,7 +24,8 @@
 - Existing 30-second completed-result caches remain unchanged. Existing dataset selection, published CDN clients, query tags, product projections and checkout Live API validation are unchanged.
 - Cancellation is caller-local: shared upstream work is allowed to finish, while each caller receives `null` if its own route/effect was cancelled before resolution. Failed pending promises are removed to permit retry.
 - Regression assertions added to `tests/sanity-client-read-cache.test.mjs`.
-- **Verification boundary:** code and test files are committed on `develop`; no CI run, local test run or Preview verification has yet been returned for these latest commits. No Production or live-service changes. Usage impact is not measured.
+- **Verification — CI/Preview passed 2026-11-29:** exact develop head `5a715ea96abcebc39af1ffb6fc52a617c59a59b2`; Blog/Studio validation `46236851069` passed the website test suite, app/Pages type-check, lint, build and Studio type-check/build. Full raw first-response SSR/SEO regression `46236851149` passed on Preview `caff3dff`, including all 275 irrigation equipment products and 60 plants in BG/RU/EN. The in-flight deduplication regression tests are included in the passing website test step.
+- **Still open:** human browser interaction/hydration QA and fresh Sanity Request Logs after the 1 Dec monthly reset. The raw HTTP suite verifies SSR output, not browser-side request counts. No Production or live-service changes.
 
 ## 2026-11-28 — Shared Header and catalogue category SSR seed (verified on develop)
 
