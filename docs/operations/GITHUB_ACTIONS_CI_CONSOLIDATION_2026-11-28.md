@@ -1,3 +1,13 @@
+# Final CI correction and release evidence — 2026-11-29
+
+- The full SSR/SEO workflow previously timed out when the current PR head was documentation-only and Cloudflare correctly skipped a new Preview deployment.
+- `.github/workflows/ssr-seo-regression.yml` now resolves the latest runtime-bearing ancestor using the checked-out commit history. It waits for the Cloudflare Pages check on that runtime-bearing SHA, while the regression scripts execute from the current exact PR checkout.
+- Exact PR head `b61f746afacf1ec6179f87c22faffc68daf55436`: Blog/Studio validation run `46244767165` success; full SSR/SEO regression run `46244767156` success. The regression selected runtime source `5a715ea96abcebc39af1ffb6fc52a617c59a59b2` and Preview `https://caff3dff.florial.pages.dev`.
+- PR #559 merged to Production as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; Pages deployment `1918801c-fb73-4be3-9c41-25f33329ee90` succeeded.
+- This correction avoids unnecessary Pages deployments for documentation-only commits and prevents false CI failures; it does not weaken the runtime-bearing deployment check.
+
+---
+
 # GitHub Actions CI consolidation — 2026-11-28
 
 ## Scope and baseline

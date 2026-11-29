@@ -1,3 +1,14 @@
+## 2026-11-29 — PR #559 released; measurement and QA follow-ups
+
+- **RESOLVED — owner release approval and Production deployment:** PR #559 merged as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; Cloudflare Production deployment `1918801c-fb73-4be3-9c41-25f33329ee90` succeeded from the exact SHA. `main` and `develop` are synchronized.
+- **OPEN — Sanity usage attribution:** monthly direct API usage remains 253,868/250,000. First post-release sample: monthly API CDN 133,703/1,000,000; 29 Nov daily API 0 and CDN 4,470. This daily bucket spans before and after the 08:57 UTC deployment, so it cannot isolate post-release behavior. Export Request Logs after 2026-12-01 reset and separate successful/blocked direct API requests from API-CDN requests.
+- **OPEN — Cloudflare post-release measurement:** collect the first complete UTC-day Pages Functions request/subrequest totals after Production deployment. Compare Production with its own pre-release baseline; keep Preview/test traffic separate.
+- **OPEN — browser interaction/hydration QA:** automated raw HTTP SSR/SEO passed on Preview; interactive browser behavior and request count after hydration have not been verified.
+- **OPEN — contacts address discrepancy:** Production `/contacts` displays `ул. „Хан Крум“, 8230 Несебър (до магазин Janet)`; the previously owner-confirmed official address is `Черно море 28, Несебър`. Do not edit Sanity until the owner confirms the current intended public address and explicitly approves the content change.
+- No Sanity content/schema, D1 data/schema, Cloudflare settings/secrets, DNS or Production configuration changes were made by the release.
+
+---
+
 ## 2026-11-29 — PR #559 owner release approval
 
 - **RESOLVED:** owner approval to release PR #559 has been explicitly granted. The previous hold on updating `CHANGELOG.md`, `docs/AI/CURRENT_STATE.md`, `docs/AI/OPEN_QUESTIONS.md` and `docs/TECHNICAL_PASSPORT.md` is lifted for this release closeout only. PR #409 itself remains untouched.
