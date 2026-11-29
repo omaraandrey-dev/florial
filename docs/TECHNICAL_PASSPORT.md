@@ -1,3 +1,13 @@
+## 2026-11-29 — regular Header seed projection reduction (develop; verification pending)
+
+- In `functions/_middleware.ts`, the non-homepage Header seed now omits the unused `imageAlt`, `imageAltEn`, and `imageAltRu` service fields while retaining `imageUrl`, localized names/descriptions, slug, ordering and layout metadata.
+- The same three unused service ALT fields are omitted from the client-side `headerServiceQuery` fallback in `src/App.tsx`.
+- The regular seed's three `headerBlogPosts` now project only `_id`, `slug`, and localized `title` with BG fallback. The homepage's `latestPosts` query and derived `headerBlogPosts` are deliberately unchanged.
+- Category projections and `productCount` are deliberately unchanged. No Header component/UI, Sanity documents/schema, Cloudflare configuration or Production deployment was changed.
+- Regression coverage was added in `tests/sanity-header-ssr-seed.test.mjs`. Exact-head automated checks and measured payload/request impact remain pending; do not claim quantified savings until measured.
+
+---
+
 ## 2026-11-29 — authoritative business address roles
 
 - **Registered company address:** гр. Несебър, ул. „Черно море“ №28, България. This is the company's legal/registered address.
