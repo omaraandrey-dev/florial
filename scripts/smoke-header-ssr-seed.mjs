@@ -23,6 +23,21 @@ for (const locale of locales) {
   }
 
   if (payload.language !== locale.code) throw new Error('Wrong Header SSR locale for ' + url)
+  for (const service of payload.services) {
+    for (const field of ['imageAlt', 'imageAltEn', 'imageAltRu']) {
+      if (Object.hasOwn(service, field)) throw new Error('Header SSR service projection still includes unused ' + field + ': ' + url)
+    }
+  }
+  for (const post of payload.headerBlogPosts) {
+    for (const field of ['cover', 'publishedAt', 'tags']) {
+      if (Object.hasOwn(post, field)) throw new Error('Header SSR blog projection still includes unused ' + field + ': ' + url)
+    }
+    if (typeof post.translations?.[locale.code]?.title !== 'string') {
+      throw new Error('Header SSR blog title is missing for ' + locale.code + ': ' + url)
+    }
+  }
+  const seedBytes = Buffer.byteLength(match[1], 'utf8')
+  console.log('INFO ' + locale.code + ' Header seed JSON: ' + seedBytes + ' UTF-8 bytes; full HTML: ' + Buffer.byteLength(html, 'utf8') + ' UTF-8 bytes')
   for (const field of ['equipmentCategories', 'plantCategories', 'services', 'headerBlogPosts']) {
     if (!Array.isArray(payload[field])) throw new Error('Header SSR field is not an array: ' + field + ' (' + url + ')')
   }
