@@ -1,3 +1,10 @@
+## 2026-11-29 — active develop work: compact Header seed
+
+- Latest implementation work is being carried on `develop` from the synchronized baseline. The regular non-homepage Header seed now has narrower service and blog projections; homepage `latestPosts`, category projections and `productCount` remain unchanged.
+- A regression test was added for the SSR projections and client fallback. Exact-head automated verification and Preview/measurement are pending. This work has not changed `main`, Production, Sanity documents/schema or Cloudflare settings.
+
+---
+
 # Documentation synchronization — 2026-11-29
 
 - Current unified roadmap: [ROADMAP_STATUS_INDEX_2026-11-29.md](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md). It is the authoritative cross-workstream handoff as of this date.
