@@ -2,7 +2,7 @@
 
 - **IN PROGRESS — exact-head verification:** the regular non-homepage Header SSR payload has been narrowed: unused service image ALT fields removed from both SSR and client fallback projections; three blog menu entries reduced to ID, slug and localized title. A regression test covers the projection boundaries.
 - **UNCHANGED BY DESIGN:** homepage `latestPosts`, category payloads and `productCount`, Header UI, and all Sanity documents/schema.
-- **OPEN — verification and measurement:** run the exact-head test suite/type-check/lint/build and applicable Preview checks. After deployment, compare actual Header seed response bytes and Sanity request logs; do not infer savings from code size alone. No Production release has been made by this work.
+- **RESOLVED — automated verification:** Blog/Studio run `46267236784` passed on exact PR head `d6de2ec7124d3e05d7df8747b47ff26c28983c4a` (620/620 tests, app/Pages and Studio type-checks, lint, website and Studio builds). Full SSR/SEO regression run `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. **OPEN — measurement:** compare actual Header seed response bytes and post-release Sanity request logs; query count is unchanged and no quantified savings are claimed. No Production release has been made by this work.
 
 ---
 
