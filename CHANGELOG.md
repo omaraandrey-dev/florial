@@ -1,3 +1,13 @@
+## 2026-11-29 — compact non-homepage Header SSR payload (develop)
+
+- Reduced the regular non-homepage Header SSR seed's active-service projection to fields consumed by the shared shell; removed the unused service image ALT triplet from both the middleware query and the matching browser fallback query. The service image URL and all menu/homepage fields remain.
+- Reduced the three regular Header blog entries to `_id`, `slug` and the requested localized title with Bulgarian fallback. Cover, caption, tags, publication date and teaser description are no longer fetched solely for the Header menu.
+- Kept the homepage's separate `latestPosts` projection unchanged. Equipment/plant category projections, including `productCount`, are unchanged.
+- Added a focused regression test for both compact projections and the fallback parity.
+- Code/test commits are on `develop`; exact-head CI, Preview and payload-size/production measurement are pending. No Sanity content/schema, Header UI, Production or Cloudflare configuration was changed.
+
+---
+
 ## 2026-11-29 — unified roadmap and address-role documentation synchronization
 
 - Added [the unified roadmap status index](docs/roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md) as the current cross-workstream source of status and priorities. Updated START_HERE and the active roadmap summaries to point to it.
