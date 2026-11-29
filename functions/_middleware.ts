@@ -398,10 +398,7 @@ async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<str
       translations { bg { name, shortDescription }, ru { name, shortDescription }, en { name, shortDescription } },
       "slug": { "current": coalesce(slug.current, slug) },
       sortOrder, serviceCategory, serviceLayout,
-      "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url),
-      "imageAlt": coalesce(image.alt, mainImage.alt, hero.image.alt),
-      "imageAltEn": coalesce(image.altEn, mainImage.altEn, hero.image.altEn),
-      "imageAltRu": coalesce(image.altRu, mainImage.altRu, hero.image.altRu)
+      "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)
     },
     "siteSettings": *[_type == "siteSettings"][0] { siteName },
     "logo": *[_type == "photo" && coalesce(slug.current, slug) == "oficialno-logo-florial-gradinski-centar"][0] {
@@ -413,13 +410,10 @@ async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<str
       "logoHeight": image.asset->metadata.dimensions.height
     },
     "headerBlogPosts": *[_type == "blogPost" && isPublished == true && defined(publishedAt)] | order(publishedAt desc)[0...3] {
-      _id, slug, publishedAt, tags,
-      "cover": { "asset": cover.asset->{"url": url}, "alt": cover.alt, "caption": cover.caption },
+      _id, slug,
       "translations": {
         "${language}": {
-          "title": coalesce(translations.${language}.title, translations.bg.title),
-          "shortDescription": coalesce(translations.${language}.shortDescription, translations.bg.shortDescription),
-          "coverAlt": coalesce(translations.${language}.coverAlt, translations.bg.coverAlt)
+          "title": coalesce(translations.${language}.title, translations.bg.title)
         }
       }
     }
