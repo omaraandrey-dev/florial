@@ -1,7 +1,8 @@
 ## 2026-11-30 — validation checkpoint and roadmap status reconciliation
 
-- Re-verified current GitHub refs: main 7587431a9b03a1e443fdfb725201014a6fc63938; develop d4d909d0e7b003659a1001e10c9f8d42295733f2; develop ahead 63 / behind 0.
-- Confirmed the three stale SSR seed test assertions are already corrected. Exact code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests and all build/type/lint checks) and full SSR/SEO run 46410937018. Seven subsequent commits changed documentation only.
+- Re-verified GitHub: main 7587431a9b03a1e443fdfb725201014a6fc63938 remains an ancestor of develop.
+- At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
+- Confirmed the three stale SSR seed test assertions are already corrected. Exact code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests and all build/type/lint checks) and full SSR/SEO run 46410937018.
 - Re-verified Cloudflare Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c (success, runtime source d2fb95a1a63dde9ad14941849713d0adc12c159d) and current Production deployment b7a43e9c-4784-4ac2-835a-837a72687153 (success, main source 7587431a9b03a1e443fdfb725201014a6fc63938).
 - Read-only Sanity Usage API snapshot for 2026-11-30: API Requests 253,868 / 250,000; API CDN Requests 147,482 / 1,000,000. Direct API zero daily counts after quota exhaustion are not interpreted as proof of zero attempts.
 - Reconciled the Sanity API stabilization roadmap status board and refreshed CURRENT_STATE, TECHNICAL_PASSPORT and OPEN_QUESTIONS. No runtime code, tests, Sanity content/schema, D1, Cloudflare configuration/secrets or Production deployment changed in this documentation update.
