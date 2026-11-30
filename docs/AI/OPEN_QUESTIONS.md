@@ -1,3 +1,12 @@
+## 2026-11-30 — branch synchronization — RESOLVED; CI follow-up OPEN
+
+- `develop` now includes Production `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; main HEAD `7587431a9b03a1e443fdfb725201014a6fc63938` is an ancestor. GitHub compare: develop ahead 43, behind 0.
+- The merge preserved the exact prior develop tree and did not change runtime code, tests, Sanity, D1, Cloudflare settings or Production.
+- **OPEN — CI regression:** validation run `46390965796` on main commit `7587431a9b03a1e443fdfb725201014a6fc63938` failed 3/620 tests: test 200 in `tests/homepage-ssr-seed.test.mjs`, tests 572 and 575 in `tests/sanity-header-ssr-seed.test.mjs`. Failure details indicate assertions still expect the old `initialBlogPosts/headerBlogPosts` Header seed contract, while current code intentionally removed menu-only blog seed data. Full SSR/SEO regression run `46390965706` passed. Exact merge-commit CI is not confirmed.
+- **OPEN — delivery tariff CDN:** owner decision resolved; implementation is on develop only. Run exact-head validation and Preview before considering Production release. Checkout/order validation stays Live.
+
+---
+
 ## 2026-11-30 — Delivery tariff CDN decision — RESOLVED
 
 - **OWNER DECISION:** Delivery tariffs change approximately once a year or less often. A short Sanity API CDN cache propagation delay is acceptable.
