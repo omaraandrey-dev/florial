@@ -14,7 +14,7 @@ Verification: exact code/test validation passed 581/581 Node tests, application/
 
 # FLORIAL — обязательные инструкции для ИИ и разработчиков
 
-Repo: `omaraandrey-dev/florial` · source branch: `main` · Production: https://florial-bg.com
+Repo: `omaraandrey-dev/florial` · development branch: `develop` · Production branch: `main` · Production: https://florial-bg.com
 
 ## Единый источник истины
 Вся постоянная документация Florial хранится только в этом GitHub-репозитории: инструкции, технический паспорт, бизнес-ТЗ, конфигурации, changelog и открытые вопросы. GitHub main — источник истины для кода и документации. Sanity — опубликованный каталог и контент. Cloudflare Pages — публикация и runtime. Cloudflare D1 — заказы и Manager. Resend — email.
