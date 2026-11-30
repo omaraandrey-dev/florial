@@ -1,5 +1,12 @@
 ## 2026-11-30 — latest verified project checkpoint
 
+## 2026-11-30 — CI two-tier SSR validation (implementation on develop)
+
+- Added Draft-PR quick SSR smoke workflow and representative runner; it checks BG/RU/EN first-response routes, robots, sitemap and noindex pages without querying Sanity inventory directly.
+- Full SSR/SEO regression is now gated to Ready PRs and later commits to Ready PRs; it remains mandatory for relevant Production pushes and manual dispatch. Full dynamic route coverage is preserved.
+- Policy and scope: [Two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- Implementation is in PR #568. Final quick-smoke run, Ready-PR full regression and Production release remain pending. No measured API/Functions savings are claimed.
+
 - GitHub main (Production): 7587431a9b03a1e443fdfb725201014a6fc63938. Main is an ancestor of develop.
 - At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
 - The code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check/build) and full SSR/SEO run 46410937018.
