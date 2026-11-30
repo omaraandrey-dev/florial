@@ -3,7 +3,8 @@
 - **PASSED:** Quick smoke on exact Preview for PR #568 runtime SHA (44 HTTP requests, BG/RU/EN coverage).
 - **PASSED:** Full SSR/SEO regression on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`, including exact Cloudflare Pages deployment check.
 - **PASSED BY DESIGN:** PR #569 has no runtime change; quick HTTP smoke skips rather than falling back to Production.
-- **IN PROGRESS:** Ready-PR validation workflow on PR #569 exact head.
+- **PASSED:** PR #569 merged into main (`9244ea16e741744ad243aa6b02798240faa7bd2f`); post-merge validation and Cloudflare Pages deployment both succeeded.
+- **NOT RUN / NOT REQUIRED BY PATH FILTER:** Production full SSR regression on this merge because the change contained no runtime-bearing application paths. Full SSR/SEO regression passed on the exact Ready PR #568 Preview before the CI-only merge.
 - **PENDING:** merge PR #569 after all exact-head checks pass; verify Production Pages deployment and full raw HTTP regression.
 - **RESOLVED BY DESIGN:** workflow-only PRs without a runtime-bearing commit must skip quick HTTP smoke, never use Production as a Preview fallback.
 - Broader PR #568 remains separate; do not merge it as part of this CI-only task.
