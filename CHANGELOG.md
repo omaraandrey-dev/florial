@@ -1,5 +1,13 @@
 ## 2026-11-30 — validation checkpoint and roadmap status reconciliation
 
+## 2026-11-30 — two-tier SSR/SEO CI implementation (develop)
+
+- Added a representative BG/RU/EN quick SSR smoke for Draft PRs. It derives one plant product, one equipment product, one service and one blog article from published server-rendered index pages; checks homepage, categories, details, contacts, About, robots, sitemap and noindex routes without direct Sanity inventory queries.
+- Added `.github/workflows/ssr-quick-smoke.yml`; it waits for the exact Cloudflare Pages Preview associated with the latest runtime-bearing ancestor and runs only while the PR is Draft.
+- Updated `.github/workflows/ssr-seo-regression.yml`: full regression is gated to Ready PRs, subsequent commits to Ready PRs, Production pushes and manual dispatch. Tests/workflow-only paths no longer independently trigger the full suite; quick-smoke file is excluded from full-suite triggers.
+- Full dynamic SSR/SEO coverage remains intact for the release gate. No application runtime, Sanity data/schema, D1, Cloudflare configuration/secrets, DNS, checkout or order behavior changed in this CI task.
+- Implementation is on develop and included in PR #568. Quick workflow execution, Ready-PR full validation and Production release are pending exact-head verification. No measured Sanity API or Pages Functions savings are claimed.
+
 - Re-verified GitHub: main 7587431a9b03a1e443fdfb725201014a6fc63938 remains an ancestor of develop.
 - At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
 - Confirmed the three stale SSR seed test assertions are already corrected. Exact code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests and all build/type/lint checks) and full SSR/SEO run 46410937018.
