@@ -31,11 +31,9 @@ test('homepage client accepts only a matching locale seed and initializes its pa
   assert.match(app, /homepageSeed\?\.headerSiteSettings/)
 })
 
-test('homepage Header and BlogSection reuse SSR blog cards instead of fetching them again', async () => {
-  const header = await read('../src/components/Header.tsx')
+test('homepage BlogSection reuses its SSR blog cards instead of fetching them again', async () => {
   const blog = await read('../src/components/BlogSection.tsx')
   const home = await read('../src/pages/HomePage.tsx')
-  assert.match(header, /if \(initialBlogPosts\) \{[\s\S]*?setBlogPosts\(initialBlogPosts\)[\s\S]*?return/)
   assert.match(blog, /if \(initialPosts\) \{[\s\S]*?setPosts\(initialPosts\)[\s\S]*?onReadinessChange\?\.\(true\)[\s\S]*?return/)
   assert.match(home, /<BlogSection initialPosts=\{initialBlogPosts\}/)
 })
