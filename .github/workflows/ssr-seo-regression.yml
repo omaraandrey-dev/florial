@@ -22,6 +22,7 @@ on:
       - "scripts/smoke-service-details-ssr.mjs"
       - "scripts/smoke-services-directory-ssr.mjs"
       - "scripts/smoke-ssr-regression.mjs"
+      - "scripts/lib/cloudflare-email.mjs"
 
   push:
     branches: [main]
