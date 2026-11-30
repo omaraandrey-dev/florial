@@ -1,5 +1,12 @@
 ## 2026-11-30 — Branch synchronization and delivery tariff CDN checkpoint
 
+## 0. GitHub Actions — двухуровневая SSR/SEO проверка (2026-11-30)
+
+- **Реализовано на develop:** быстрый representative smoke для Draft PR и полный динамический regression для Ready PR, последующих коммитов Ready PR и Production push.
+- Полный охват маршрутов сохранён; быстрый smoke не выполняет прямые Sanity inventory queries. Ожидаемая нагрузка quick smoke — около 40–45 HTTP запросов, не фактическая метрика API/Functions.
+- Документация: [Two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- **Открыто:** выполнить quick smoke на точном Preview, затем full regression на Ready PR, объединить PR #568 в main и проверить Production deployment.
+
 - `main` = `7587431a9b03a1e443fdfb725201014a6fc63938`; `develop` includes it through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`. GitHub compare: develop ahead 43, behind 0. No force-push or history rewrite; pre-sync develop tree preserved.
 - Additional sequential documentation commits have landed on `develop` since the merge. `main` remains an ancestor with zero commits missing from `develop`; the ahead count is intentionally left dynamic and should be read from GitHub compare.
 - PR #566 was merged into main and Production deployment `b7a43e9c-4784-4ac2-835a-837a72687153` succeeded from exact main SHA. The branch synchronization itself did not trigger a Production deployment.
