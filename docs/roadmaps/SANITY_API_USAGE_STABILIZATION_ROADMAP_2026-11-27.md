@@ -1,3 +1,15 @@
+## 2026-11-30 — current checkpoint after exact-head CI and Preview validation
+
+- Current develop HEAD: d4d909d0e7b003659a1001e10c9f8d42295733f2; Production main HEAD: 7587431a9b03a1e443fdfb725201014a6fc63938. GitHub compare: develop ahead 63, behind 0.
+- The exact validated code/test head is e33599b66c4b69816e189acdc3b50fffe68d0c50. Seven commits after that SHA change documentation only; compare confirms no runtime or test files changed.
+- Blog/Studio validation run 46410937076: success, 620/620 tests, app/Pages type-check, lint, website build, route-manifest validation, read-only migration dry-run, Studio type-check/build. Full SSR/SEO run 46410937018: success.
+- Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded from runtime-bearing source d2fb95a1a63dde9ad14941849713d0adc12c159d; exact raw HTTP SSR/SEO regression passed BG/RU/EN. This Preview includes the CDN tariff change; no interactive browser QA is claimed.
+- PR #568 remains Draft/open, head develop, base main; no Production release has been authorized or performed.
+- Cloudflare Production remains deployment b7a43e9c-4784-4ac2-835a-837a72687153, source main SHA 7587431a9b03a1e443fdfb725201014a6fc63938, status success.
+- Sanity usage snapshot on 2026-11-30: direct API Requests 253,868 / 250,000; API CDN Requests 147,482 / 1,000,000. Daily API/CDN counts: Nov 28 1 / 70,897, Nov 29 0 / 14,936, Nov 30 0 / 3,313. Because the direct API allowance was already exhausted, zero daily direct counts do not prove zero attempted calls. Request Logs/attribution remain open for the 2026-12-01 reset.
+- Next open items: fresh post-reset Request Logs and usage attribution; interactive browser/hydration QA (do not spend Browser Use credits without approval); explicit owner approval before Production release.
+
+---
 ## 2026-11-30 — Owner-approved delivery tariff CDN migration (develop)
 
 - **DECISION RESOLVED:** delivery tariffs change approximately once a year or less often; short CDN cache propagation is acceptable for the public informational display.
@@ -80,16 +92,16 @@ The task is not to maximize API CDN usage blindly. Every migration must preserve
 
 ## 3. Baseline and evidence
 
-### 3.1 Usage snapshot (read-only, 2026-11-27)
+### 3.1 Usage snapshot (read-only, updated 2026-11-30)
 
-Latest snapshot available to this workstream:
-- API Requests: **253,866 / 250,000 (101.55%)** — allowance exceeded; Sanity reports further API/API-CDN/bandwidth usage blocked.
-- API CDN Requests: **49,483 / 1,000,000 (~4.95%)**.
-- Bandwidth: **22,483,973,605 bytes (~22.48 GB / 100 GB)**.
-- Metric timestamp: `2026-11-27T00:00:00Z`; this is a daily-boundary snapshot, not an hourly meter.
+Latest Sanity Usage API snapshot for project bxvcy0qs:
+- API Requests: **253,868 / 250,000 (101.55%)** — monthly allowance exceeded by 3,868.
+- API CDN Requests: **147,482 / 1,000,000 (14.75%)**.
+- Last recorded daily boundary: 2026-11-30T00:00:00Z; daily history is not a live hourly meter.
+- Daily history (direct API / API CDN): Nov 25 71,053 / 3,027; Nov 26 82,243 / 2,366; Nov 27 39,074 / 17,246; Nov 28 1 / 70,897; Nov 29 0 / 14,936; Nov 30 0 / 3,313.
+- Last separately verified bandwidth figure remains the 2026-11-27 snapshot: 22,483,973,605 bytes (~22.48 GB / 100 GB); no newer bandwidth value is asserted here.
 
-Because the direct API allowance has been exhausted, the static counter does not prove that the application has stopped issuing requests. Calls may be blocked and therefore absent from billable usage. The next month's reset and/or request logs are needed to measure the post-remediation successful traffic rate.
-
+Because the direct API allowance was already exhausted, the zero daily direct counts on Nov 29–30 do not prove that no calls were attempted; blocked requests may not appear in billable counters. A fresh post-reset Request Logs export is required to distinguish successful, blocked and failed calls and attribute traffic by request family. The connected Sanity tools currently expose usage snapshots/history but no Request Logs export action.
 ### 3.2 Historical anomaly
 
 The request-history audit recorded:
@@ -163,7 +175,7 @@ Acceptance:
 - No broad replacement of all Live clients with CDN clients.
 
 ### Phase 2 — remediate public published reads
-**Status: IMPLEMENTED ON DEVELOP — public product/plant prices and stock display moved to the published API CDN; cart weight metadata also uses CDN; delivery-zone tariffs use the published API CDN (owner-approved; short cache propagation is acceptable); checkout submitted-price validation remains Live; equipment orders intentionally have no stock/quantity validation. Exact-head CI/Preview/raw-HTTP checks passed; fresh Request Logs validation remains pending.**
+**Status: IMPLEMENTED ON DEVELOP — public catalogue, search, product details, irrigation-assistant catalogue/BOM reads, cart weight metadata and delivery-zone tariffs use the published API CDN. Checkout submitted-price validation and plant variant out-of-stock validation remain Live; equipment orders intentionally have no stock/quantity validation. Exact-head CI and Preview/raw-HTTP checks passed; fresh Request Logs attribution remains pending.**
 
 Priority order:
 1. Browser catalogue loading in `src/App.tsx`: inspect all consumers of catalogue fields, cart behavior, price/stock updates and page navigation. Move only safe published catalogue projections to CDN; do not silently weaken price/stock freshness. If a smaller identity/content projection can be used, prefer it.
@@ -211,7 +223,7 @@ Safety boundary:
 Code head at time of the CDN migration: `9472f55b264de4477576d738c941ba92a8af9004`. The complete PR head `412da0af82d2a45a1b7c6774027d489fa6f2bba1` passed Blog/Studio validation, full SSR/SEO regression, equipment product SSR/raw-HTTP smoke and D1 migration validation. Cloudflare Pages Preview succeeded at `https://11b3c25b.florial.pages.dev`. Browser-interaction QA was not performed because Browser Use credits were unavailable; no browser-rendered functional result is claimed. Fresh Sanity Request Logs validation remains pending until the December 1 usage reset.
 
 ### Phase 3 — request attribution and monitoring
-**Status: IMPLEMENTED ON DEVELOP — requestTagPrefix and family tags cover browser, checkout, Manager, SSR middleware, sitemap/feed, CI smoke and admin migration scripts; exact-head CI passed; fresh Request Logs confirmation remains pending**
+**Status: TAGGING IMPLEMENTED AND CI-VERIFIED ON DEVELOP — requestTagPrefix and family tags cover browser, checkout, Manager, SSR middleware, sitemap/feed, CI smoke and admin migration scripts. Appearance of tags and successful/blocked request attribution in Sanity Request Logs remain unverified until a fresh post-reset export is available. Automated monitoring is not started.**
 
 Tasks:
 1. Add Sanity request tags to application-owned requests, using stable names for request families, for example:
@@ -238,7 +250,7 @@ Acceptance:
 - No Production monitoring infrastructure is changed without approval.
 
 ### Phase 4 — regression protection and load verification
-**Status: IN PROGRESS — direct Live API allowlist and CDN/request-tag regression tests added; exact-head CI, Preview and raw SSR/SEO smoke passed; browser functional and controlled request-volume checks remain open**
+**Status: AUTOMATED REGRESSION AND RAW HTTP SSR/SEO VERIFICATION PASSED — direct Live API allowlist and CDN/request-tag regression tests pass; exact-head CI and BG/RU/EN Preview raw HTTP checks passed. Interactive browser/hydration QA and controlled request-volume measurement remain open.**
 
 Tasks:
 1. Add a repository test that detects public runtime modules importing or invoking direct Live clients outside an explicit allowlist.
@@ -258,7 +270,7 @@ Acceptance:
 - The observed request profile shows public reads on API CDN; any remaining Live API usage is attributable.
 
 ### Phase 5 — release and post-release verification
-**Status: BLOCKED pending owner release approval**
+**Status: BLOCKED PENDING EXPLICIT OWNER APPROVAL — PR #568 is Draft/open; no merge or Production release has occurred.**
 
 Tasks:
 1. Review full diff, tests, security implications and exact commit.
@@ -297,24 +309,25 @@ Acceptance:
 
 If Request Logs, a CI failure, or a correctness concern prevents safe completion in two days, prioritize correctness and leave the affected item explicitly open rather than forcing a risky release.
 
-## 6. Current status board
+## 6. Current status board (updated 2026-11-30)
 
 | Work item | Status | Evidence / next action |
 |---|---|---|
-| SSR direct API spike remediation | RELEASED | PRs #553–#555; exact Production deployment recorded above |
-| Sanity usage baseline | RECORDED | 253,866 / 250,000 API requests; daily-boundary snapshot |
-| Exact attribution of Nov 25–27 requests | PARTIAL | Existing archive reviewed; fresh post-remediation export needed to validate tags and request statuses |
-| Full Live API callsite inventory | COMPLETE | Explicit application-owned clients/endpoints, middleware, sitemap/feed, Manager, scripts and CI smoke paths searched and classified; Studio built-in traffic requires Request Logs |
-| Public catalogue migration | BLOCKED ON OWNER DECISION | Full projection includes price/stock; do not move until displayed freshness policy is agreed |
-| Public search migration | BLOCKED ON OWNER DECISION | Search projections include price/stock; design a split or approve the CDN freshness window |
-| Product detail full-read policy | PARTIAL / KEEP LIVE COMMERCIAL FIELDS | Slug resolution and related content use CDN; full detail with price/stock remains Live |
-| Support / irrigation assistant / cart paths | PARTIAL | Cart weight fallback uses CDN; delivery fees and irrigation BOM price/stock reads remain Live |
-| Order validation live path | KEEP LIVE | Re-reads current prices and checks plant variant `outOfStock`; current equipment query does not select/check `stockStatus` — confirm whether a separate stock-validation change is needed |
-| Request tagging | IMPLEMENTED / CI VERIFIED | SDK, raw SSR middleware, sitemap/feed, checkout, Manager, browser and admin scripts tagged; exact-head tests passed; fresh Request Logs must confirm tags appear in Sanity |
-| Automated monitoring | NOT STARTED | Start with usage/log review; AE requires separate approval |
-| Regression guard | CI VERIFIED | `tests/sanity-live-api-tagging.test.mjs` and `tests/sanity-public-cdn-reads.test.mjs` passed within exact-head npm test/Studio validation; Preview and raw HTTP smoke passed |
-| Production release of new browser changes | BLOCKED | Draft PR #557; requires exact-SHA Preview/CI verification and separate owner release approval |
-| Services/blog SSR seed reuse | IMPLEMENTED ON DEVELOP / PREVIEW VERIFIED | `/services` and `/services/{slug}` now reuse validated SSR payloads; blog index/article seed behavior retained. Draft PR #559. Exact-head CI + BG/RU/EN raw HTTP smoke passed; owner release approval and post-reset Request Logs measurement remain pending |
+| SSR direct API spike remediation | RELEASED | PRs #553–#555; Production deployment evidence recorded above |
+| Sanity usage baseline | RECORDED — quota exceeded | 253,868 / 250,000 direct API Requests; 147,482 / 1,000,000 API CDN Requests as of 2026-11-30 |
+| Exact attribution of Nov 25–30 requests | OPEN / PARTIAL | Existing archive reviewed; request tags are in code, but a fresh post-reset Request Logs export is required to distinguish successful, blocked and failed calls |
+| Full Live API callsite inventory | COMPLETE | Application-owned clients/endpoints, middleware, sitemap/feed, Manager, scripts and CI smoke paths searched and classified; Studio built-in traffic requires Request Logs |
+| Public catalogue migration | IMPLEMENTED ON DEVELOP / PREVIEW VERIFIED | Owner-approved published CDN reads for displayed prices/stock; checkout remains authoritative Live |
+| Public search migration | IMPLEMENTED ON DEVELOP / PREVIEW VERIFIED | Public search projections use published CDN clients; exact-head regression passed |
+| Product detail full reads | IMPLEMENTED ON DEVELOP / PREVIEW VERIFIED | Published product detail and related catalogue reads use CDN; server-side order validation remains Live |
+| Support / irrigation assistant / cart paths | IMPLEMENTED ON DEVELOP / PREVIEW VERIFIED | Delivery tariffs, irrigation assistant catalogue/BOM and cart weight metadata use CDN |
+| Order validation live path | KEEP LIVE — INTENTIONAL | Current submitted prices and plant variant outOfStock are validated server-side; irrigation equipment is made-to-order and must not be gated by warehouse quantity/status |
+| Request tagging | IMPLEMENTED / CI VERIFIED | SDK, raw SSR middleware, sitemap/feed, checkout, Manager, browser and admin scripts tagged; Sanity Request Logs confirmation pending |
+| Automated monitoring | NOT STARTED | Begin with post-reset Usage API + Request Logs review; any new Production monitoring binding requires separate approval |
+| Regression guard | CI VERIFIED | Direct-Live allowlist and public-CDN/request-tag regression tests passed on validated code/test head; exact CI and Preview raw HTTP SSR/SEO passed |
+| Interactive browser QA | OPEN | Catalogue, product details, search, cart and irrigation assistant hydration/interactions remain unverified; do not spend Browser Use credits without owner approval |
+| Production release of current develop changes | BLOCKED PENDING OWNER APPROVAL | PR #568 is Draft/open, base main; exact CI/Preview validation passed; no Production merge/deployment has occurred |
+| Services/blog SSR seed reuse | IMPLEMENTED / PREVIEW VERIFIED; RELEASE STATUS TRACKED SEPARATELY | Reuses validated SSR payloads; blog index/article behavior retained. Check release history in the unified roadmap index before treating as Production work |
 
 ## 7. Required status update format
 
