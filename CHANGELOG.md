@@ -8,7 +8,8 @@
 - Initial isolated Draft run exposed the Production-fallback edge case; workflow corrected. The isolated PR #569 has no runtime Preview, so its HTTP smoke correctly skips.
 - Verified exact-Preview quick smoke on PR #568 runtime SHA: 44 HTTP requests, 1,384 unique sitemap URLs, all representative BG/RU/EN groups passed; no direct Sanity inventory queries.
 - Verified full SSR/SEO regression on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`; exact Pages deployment check and complete regression succeeded.
-- PR #569 Ready-PR validation is running; merge and Production release remain pending. These HTTP results do not measure Sanity API or Pages Functions usage.
+- PR #569 merged into `main` on 2026-11-30 as `9244ea16e741744ad243aa6b02798240faa7bd2f`. Post-merge `validate` passed and Cloudflare Pages reported `Deployed successfully` for that exact commit.
+- The merge changed CI workflows, smoke runner, test assertions and documentation only; it did not change application runtime. Therefore the push did not match the full SSR regression runtime paths. The Ready-PR full regression had already passed on exact Preview for PR #568. No Sanity API or Pages Functions savings are inferred from HTTP counts.
 
 ## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
 
