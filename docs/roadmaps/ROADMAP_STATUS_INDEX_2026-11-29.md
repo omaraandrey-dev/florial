@@ -1,3 +1,11 @@
+## CI two-tier SSR validation — IMPLEMENTED IN ISOLATED PR, VALIDATION PENDING
+
+- Draft PRs: representative first-response smoke across BG/RU/EN; no direct Sanity inventory queries.
+- Ready PRs and relevant main pushes: complete dynamic SSR/SEO regression remains mandatory.
+- No runtime Preview in a workflow-only PR means smoke skip; no Production fallback.
+- Implementation: [PR #569](https://github.com/omaraandrey-dev/florial/pull/569); policy: [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- Final exact-head smoke, Ready-PR full regression and Production release still pending.
+
 ## 1.3 Regular Header seed and Portfolio menu — IMPLEMENTED, PREVIEW VERIFIED, MEASURED
 
 - Header Portfolio now contains five fixed localized links: all blog articles first, then the landscape project, irrigation system cost, palms and olive tree. Header no longer fetches recent blog posts on the client or includes menu-only blog records in either SSR seed.
