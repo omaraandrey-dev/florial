@@ -4,7 +4,7 @@
 - **IMPLEMENTED ON DEVELOP:** `src/pages/IrrigationSupportPage.tsx` now uses published `sanityClient` (`useCdn: true`) instead of `sanityLiveClient`. GROQ projection, request tag `browser.delivery.zones`, localization and loading/error/empty UI remain unchanged.
 - **REGRESSION ADDED:** `tests/sanity-live-api-tagging.test.mjs` requires the delivery page to use the published CDN client and tag. The remaining direct browser SDK read is authenticated Manager plant-category operations.
 - **SAFETY BOUNDARY:** `functions/api/orders.ts` checkout validation remains on the direct Live API; order prices/availability validation and checkout calculations were not modified. No Sanity writes, D1 changes, Cloudflare settings/secrets or Production changes.
-- Code commit: `d2fb95a1a63dde9ad14941849713d0adc12c159d`; test commit: `c8ea1cb7cf89dc49c1744d21ba3640215f5a1835`. Exact-head CI/Preview and live usage attribution are pending; no measured savings or Production release is claimed.
+- Code commit: `d2fb95a1a63dde9ad14941849713d0adc12c159d`; original CDN regression-test commit: `c8ea1cb7cf89dc49c1744d21ba3640215f5a1835`. Exact-head Blog/Studio validation `46410937076` passed (620/620 tests, app/Pages and Studio type-check/build, lint and website build); full SSR/SEO regression `46410937018` passed against Preview `https://839b9b2f.florial.pages.dev` (deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c`, source `d2fb95a1a63dde9ad14941849713d0adc12c159d`). The current PR head is `e33599b66c4b69816e189acdc3b50fffe68d0c50`; PR #568 is Draft. Production release remains pending. Fresh Sanity Request Logs/usage attribution and interactive browser QA remain open; no measured savings are claimed.
 
 ---
 
