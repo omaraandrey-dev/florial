@@ -44,7 +44,7 @@ async function html(path, label, locale, marker, expectedStatus = 200) {
   const { response, body } = await request(path, label, expectedStatus)
   assert.match(response.headers.get('content-type') || '', /text\/html/i, label + ': content type')
   if (expectedStatus !== 200) return body
-  assert.match(body, new RegExp('<html\b[^>]*lang="' + locale + '"', 'i'), label + ': html lang')
+  assert.match(body, new RegExp('<html\\b[^>]*lang="' + locale + '"', 'i'), label + ': html lang')
   if (marker) assert.ok(body.includes(marker), label + ': expected SSR marker missing: ' + marker)
   assert.match(body, /<h1\b[^>]*>[\s\S]*?<\/h1>/i, label + ': H1 missing')
   assert.match(body, /<meta\b[^>]*name="description"[^>]*content="[^"]+"/i, label + ': meta description missing')
@@ -126,7 +126,7 @@ for (const path of ['/cart', '/search', '/withdrawal']) {
   for (const locale of LOCALES) {
     const { response, body } = await request(localizedPath(path, locale), path + ' [' + locale + ']')
     assert.match(response.headers.get('content-type') || '', /text\/html/i, path + ' [' + locale + ']: content type')
-    assert.match(body, new RegExp('<html\b[^>]*lang="' + locale + '"', 'i'), path + ' [' + locale + ']: html lang')
+    assert.match(body, new RegExp('<html\\b[^>]*lang="' + locale + '"', 'i'), path + ' [' + locale + ']: html lang')
     assert.match(body, /<meta\b[^>]*name="robots"[^>]*content="noindex, nofollow"/i, path + ' [' + locale + ']: noindex, nofollow')
   }
   console.log('PASS ' + path + ' — noindex, nofollow BG/RU/EN')
