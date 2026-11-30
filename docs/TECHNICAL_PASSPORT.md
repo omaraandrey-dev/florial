@@ -15,7 +15,7 @@
 - This is owner-approved because tariffs are expected to change roughly annually or less often; a short CDN cache propagation delay is acceptable for this informational display.
 - Checkout/order validation remains separate and authoritative: `functions/api/orders.ts` still uses the direct Live API for server-side product/price validation. No checkout calculation or tariff source was changed.
 - Regression coverage now asserts the support page uses the published CDN client and is excluded from the direct-Live-client allowlist. Authenticated Manager reads/writes remain Live.
-- Implemented on `develop`; CI/Preview verification and Production release are pending. No measured usage reduction is claimed yet.
+- Implemented on `develop`; exact-head CI and Preview validation passed (runs `46410937076` / `46410937018`; Preview `https://839b9b2f.florial.pages.dev`, deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c`). Production release remains pending. No measured usage reduction is claimed yet.
 
 ---
 
