@@ -1,3 +1,13 @@
+## 2026-11-30 — Owner-approved delivery tariff CDN migration (develop)
+
+- **DECISION RESOLVED:** delivery tariffs change approximately once a year or less often; short CDN cache propagation is acceptable for the public informational display.
+- **IMPLEMENTED ON DEVELOP:** `src/pages/IrrigationSupportPage.tsx` now uses published `sanityClient` (`useCdn: true`) instead of `sanityLiveClient`. GROQ projection, request tag `browser.delivery.zones`, localization and loading/error/empty UI remain unchanged.
+- **REGRESSION ADDED:** `tests/sanity-live-api-tagging.test.mjs` requires the delivery page to use the published CDN client and tag. The remaining direct browser SDK read is authenticated Manager plant-category operations.
+- **SAFETY BOUNDARY:** `functions/api/orders.ts` checkout validation remains on the direct Live API; order prices/availability validation and checkout calculations were not modified. No Sanity writes, D1 changes, Cloudflare settings/secrets or Production changes.
+- Code commit: `d2fb95a1a63dde9ad14941849713d0adc12c159d`; test commit: `c8ea1cb7cf89dc49c1744d21ba3640215f5a1835`. Exact-head CI/Preview and live usage attribution are pending; no measured savings or Production release is claimed.
+
+---
+
 ## 2026-11-29 — PR #559 Production release
 
 - PR #559 was merged into `main` as `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; The runtime release commit is `90bcdec0126f7d64d8594c1df848c9f567cafb3d`. Documentation-only PRs #561 and #562 then merged; current `main` and `develop` remain synchronized. These documentation-only commits did not change runtime code or trigger a Production deployment.
@@ -153,7 +163,7 @@ Acceptance:
 - No broad replacement of all Live clients with CDN clients.
 
 ### Phase 2 — remediate public published reads
-**Status: IMPLEMENTED ON DEVELOP — public product/plant prices and stock display moved to the published API CDN; cart weight metadata also uses CDN; delivery-zone tariffs remain Live; checkout submitted-price validation remains Live; equipment orders intentionally have no stock/quantity validation. Exact-head CI/Preview/raw-HTTP checks passed; fresh Request Logs validation remains pending.**
+**Status: IMPLEMENTED ON DEVELOP — public product/plant prices and stock display moved to the published API CDN; cart weight metadata also uses CDN; delivery-zone tariffs use the published API CDN (owner-approved; short cache propagation is acceptable); checkout submitted-price validation remains Live; equipment orders intentionally have no stock/quantity validation. Exact-head CI/Preview/raw-HTTP checks passed; fresh Request Logs validation remains pending.**
 
 Priority order:
 1. Browser catalogue loading in `src/App.tsx`: inspect all consumers of catalogue fields, cart behavior, price/stock updates and page navigation. Move only safe published catalogue projections to CDN; do not silently weaken price/stock freshness. If a smaller identity/content projection can be used, prefer it.
@@ -345,7 +355,7 @@ A GitHub code search was performed for `sanityLiveClient`, `plantsClient`, `api.
 | `src/App.tsx` catalogue effect | Full equipment and plant catalogue queries use `sanityLiveClient` / `plantsClient`; projections include price, stock, weight, descriptions, images, categories and plant variants | **MOVE TO CDN candidate**, but price/stock freshness decision required. Server order validation is authoritative; displayed data may be stale for the CDN cache window |
 | `src/lib/routeData/search.ts` | Two full product search queries (equipment + plants) use direct clients; results include descriptions, price and stock | **MOVE TO CDN candidate**, subject to the same display-freshness decision |
 | `src/lib/routeData/productDetails.ts` | Slug resolution already uses CDN; full equipment/plant details still use direct clients and include price/stock and related product data | **SPLIT / NEEDS REVIEW**. Preserve fresh critical fields; investigate CDN for descriptive fields and narrow Live API projection for price/stock |
-| `src/pages/IrrigationSupportPage.tsx` | Public delivery-zone configuration is read from direct Live API on page load; includes fee and localized display data | **CDN candidate**, but confirm whether fees must update immediately. This affects displayed delivery information, not the server's order validation |
+| `src/pages/IrrigationSupportPage.tsx` | Public delivery-zone configuration is read through the published API CDN; includes fee and localized display data | **MOVED TO CDN on 2026-11-30** after owner confirmed tariffs change annually or less often. Checkout/order validation remains Live and authoritative |
 | `src/pages/IrrigationAssistantPage.tsx` | User-triggered SKU lookup for BOM items and automation products; projection includes price, stock, VAT and weight | **SPLIT / NEEDS REVIEW**. It is interactive and used to build a commercial BOM; do not silently stale price/stock |
 | `src/App.tsx` cart weight fallback | Reads only `_id, weightKg` for equipment items missing weight in an older persisted cart | **MOVE TO CDN** candidate; weight is published product metadata and does not determine authoritative order price |
 
