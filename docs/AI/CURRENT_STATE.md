@@ -1,3 +1,14 @@
+## 2026-11-30 — branch synchronization completed; tariff CDN pending validation
+
+- GitHub `main` HEAD: `7587431a9b03a1e443fdfb725201014a6fc63938` (Production branch).
+- GitHub `develop` now contains `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; parents: previous develop `7ddd18b18c9716c0931121010a87093a992c316f` + main `7587431a9b03a1e443fdfb725201014a6fc63938`. Compare: ahead 43 / behind 0. No history rewrite or force push.
+- The merge commit preserved the previous develop tree exactly. Existing work, including the public delivery-tariff CDN migration, is still present on develop and has not been deployed to Production.
+- Latest known Production deployment remains `b7a43e9c-4784-4ac2-835a-837a72687153` from main commit `7587431a9b03a1e443fdfb725201014a6fc63938` (success).
+- CI caveat: main commit run `46390965796` failed 3/620 stale homepage/Header SSR seed tests; run `46390965706` full SSR/SEO regression passed. No CI status for the merge commit was available at documentation time.
+- **Next:** reconcile the three stale assertions with current Header/SSR behavior on develop, then run exact-head Blog/Studio validation and SSR/SEO Preview checks before considering the delivery-tariff CDN change for a future Production release.
+
+---
+
 ## 2026-11-30 — Sanity API stabilization: delivery tariffs moved to CDN on develop
 
 - Owner approved using Sanity's published API CDN for the public delivery-zone tariff display because rates change approximately annually or less often and short cache propagation is acceptable.
