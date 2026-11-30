@@ -1,3 +1,13 @@
+## 2026-11-30 — SSR seed test correction and exact-head validation (PR #568)
+
+- **Test correction on develop:** updated `tests/homepage-ssr-seed.test.mjs` so it checks the homepage `BlogSection` SSR seed reuse without requiring menu-only blog records in Header. Updated `tests/sanity-header-ssr-seed.test.mjs` to inspect only the actual `<Header />` props, while explicitly keeping the homepage `initialBlogPosts` flow separate. No application runtime code was changed by this correction.
+- **Exact-head Blog/Studio validation passed:** GitHub Actions run `46410937076`, commit `e33599b66c4b69816e189acdc3b50fffe68d0c50`; 620/620 tests passed, plus application/Pages type-check, lint, website build, route-manifest validation, migration syntax/dry-run, Studio type-check and Studio build.
+- **Exact-head full SSR/SEO regression passed:** run `46410937018`, same PR head `e33599b66c4b69816e189acdc3b50fffe68d0c50`. It resolved runtime-bearing source `d2fb95a1a63dde9ad14941849713d0adc12c159d` and Preview deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c` (`https://839b9b2f.florial.pages.dev`, success). BG/RU/EN raw HTTP SSR/SEO regression passed across homepage, services, 25 service details, 19 blog articles, 60 plants, 17 plant categories, 54 equipment categories, 275 equipment products, contacts, Header seed, About, robots, sitemap (1,384 URLs) and noindex routes.
+- **Delivery tariff CDN validation:** `IrrigationSupportPage` CDN implementation and `browser.delivery.zones` regression assertion are included in the validated head; checkout/order validation in `functions/api/orders.ts` remains Live. No measured reduction in Sanity requests is claimed.
+- PR [#568](https://github.com/omaraandrey-dev/florial/pull/568) is Draft and open for validation/review only. `main` remains `7587431a9b03a1e443fdfb725201014a6fc63938`; no merge, Production deployment, Sanity writes, D1 changes or Cloudflare configuration/secrets changes occurred. Interactive browser/hydration QA remains unperformed.
+
+---
+
 ## 2026-11-30 — main/develop synchronized; delivery tariff CDN remains develop-only
 
 - **Branch synchronization completed:** `main` HEAD `7587431a9b03a1e443fdfb725201014a6fc63938` is now an ancestor of `develop`. Merge commit: `2bd63860471c63b83d98f63d1927e1d24b517823`; parents are previous develop `7ddd18b18c9716c0931121010a87093a992c316f` and main `7587431a9b03a1e443fdfb725201014a6fc63938`. Post-merge GitHub compare: develop ahead 43, behind 0.
