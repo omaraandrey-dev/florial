@@ -1,7 +1,8 @@
 ## 2026-11-30 — current checkpoint after exact-head CI and Preview validation
 
-- Current develop HEAD: d4d909d0e7b003659a1001e10c9f8d42295733f2; Production main HEAD: 7587431a9b03a1e443fdfb725201014a6fc63938. GitHub compare: develop ahead 63, behind 0.
-- The exact validated code/test head is e33599b66c4b69816e189acdc3b50fffe68d0c50. Seven commits after that SHA change documentation only; compare confirms no runtime or test files changed.
+- At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
+- Production main HEAD: 7587431a9b03a1e443fdfb725201014a6fc63938.
+- The exact validated code/test head is e33599b66c4b69816e189acdc3b50fffe68d0c50.
 - Blog/Studio validation run 46410937076: success, 620/620 tests, app/Pages type-check, lint, website build, route-manifest validation, read-only migration dry-run, Studio type-check/build. Full SSR/SEO run 46410937018: success.
 - Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded from runtime-bearing source d2fb95a1a63dde9ad14941849713d0adc12c159d; exact raw HTTP SSR/SEO regression passed BG/RU/EN. This Preview includes the CDN tariff change; no interactive browser QA is claimed.
 - PR #568 remains Draft/open, head develop, base main; no Production release has been authorized or performed.
