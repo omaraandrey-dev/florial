@@ -1,9 +1,9 @@
-## 2026-11-30 — branch synchronization — RESOLVED; CI follow-up OPEN
+## 2026-11-30 — branch synchronization and SSR/Preview validation — RESOLVED; usage attribution OPEN
 
-- `develop` now includes Production `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; main HEAD `7587431a9b03a1e443fdfb725201014a6fc63938` is an ancestor. GitHub compare: develop ahead 43, behind 0.
+- `develop` includes Production `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; main HEAD `7587431a9b03a1e443fdfb725201014a6fc63938` is an ancestor. At validation checkpoint, GitHub compare: develop ahead 56, behind 0.
 - The merge preserved the exact prior develop tree and did not change runtime code, tests, Sanity, D1, Cloudflare settings or Production.
-- **OPEN — CI regression:** validation run `46390965796` on main commit `7587431a9b03a1e443fdfb725201014a6fc63938` failed 3/620 tests: test 200 in `tests/homepage-ssr-seed.test.mjs`, tests 572 and 575 in `tests/sanity-header-ssr-seed.test.mjs`. Failure details indicate assertions still expect the old `initialBlogPosts/headerBlogPosts` Header seed contract, while current code intentionally removed menu-only blog seed data. Full SSR/SEO regression run `46390965706` passed. Exact merge-commit CI is not confirmed.
-- **OPEN — delivery tariff CDN:** owner decision resolved; implementation is on develop only. Run exact-head validation and Preview before considering Production release. Checkout/order validation stays Live.
+- **RESOLVED — stale CI assertions:** corrected `tests/homepage-ssr-seed.test.mjs` and `tests/sanity-header-ssr-seed.test.mjs` to distinguish homepage BlogSection seed reuse from the Header props. Exact-head validation run `46410937076` passed 620/620 tests, application/Pages type-check, lint, website build, Pages route manifest, read-only dry-run and Studio type-check/build. Exact-head full SSR/SEO run `46410937018` passed.
+- **RESOLVED — delivery tariff CDN code/Preview validation:** implementation on `develop` passed the regression suite and Preview raw-HTTP SSR/SEO run against deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c` (`https://839b9b2f.florial.pages.dev`), built from `d2fb95a1a63dde9ad14941849713d0adc12c159d`. Checkout/order validation stays Live. PR #568 is Draft; no Production release has occurred.
 
 ---
 
@@ -13,7 +13,10 @@
 - **IMPLEMENTED ON DEVELOP:** `src/pages/IrrigationSupportPage.tsx` now uses the published `sanityClient` instead of `sanityLiveClient`; query tag `browser.delivery.zones` and all UI behavior remain unchanged.
 - **REGRESSION:** `tests/sanity-live-api-tagging.test.mjs` now expects only authenticated Manager category reads among the remaining direct browser SDK callsites and explicitly guards the delivery page's CDN client/tag.
 - **UNCHANGED:** checkout/order validation in `functions/api/orders.ts` remains Live API and authoritative. No Sanity writes, D1 changes, Cloudflare configuration changes or Production release.
-- **PENDING:** exact-head CI and Preview/raw-HTTP validation; post-reset Sanity Request Logs and usage attribution. Do not claim measured savings before logs/usage evidence.
+- **RESOLVED:** exact-head CI and Preview/raw-HTTP validation; see run IDs `46410937076` and `46410937018` above.
+- **OPEN — Sanity usage attribution:** collect Request Logs after the 2026-12-01 quota reset and separate successful/blocked direct API requests from API-CDN requests. Do not claim measured savings from code or Preview alone.
+- **OPEN — interactive browser QA:** hydration, navigation, search, product and cart interactions remain unverified; raw HTTP regression is not browser QA.
+- **PENDING:** owner-approved Production release decision. No measured savings are claimed before fresh Sanity logs/usage evidence.
 
 ---
 
