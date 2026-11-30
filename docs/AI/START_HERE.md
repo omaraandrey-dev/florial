@@ -75,3 +75,9 @@ Manager: [FLORIAL_MANAGER_ARCHITECTURE](../FLORIAL_MANAGER_ARCHITECTURE.md); [Se
 ## Irrigation engineer assistant — bounded resumption
 
 The owner resumed the bounded lawn-layout work on 2026-11-22. PR #473 delivered the perimeter-first R-VAN layout and cart BOM; PRs #476/#477 added balanced mixed zones and the owner-only order PDF. The current implementation and limitations are documented in the engineering guides above. This does **not** authorize the broader historical Rain Bird 3500 stage-8 roadmap; that work remains paused until separately approved. The historical pause record remains available at [PAUSED_WORK_IRRIGATION_ENGINEER_ASSISTANT_2026-11-16.md](PAUSED_WORK_IRRIGATION_ENGINEER_ASSISTANT_2026-11-16.md).
+
+
+## Current CI validation policy
+
+- Draft/Ready PR SSR validation is defined in [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- Draft PR: representative quick smoke; Ready PR and Production push: full dynamic SSR/SEO regression.
