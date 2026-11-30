@@ -1,3 +1,14 @@
+## 2026-11-30 — GitHub branch synchronization checkpoint
+
+- `develop` has been synchronized with the latest Production history from `main` (`25d1906e47b19e9f39176096d003a3f66bc0af2b`) using a two-parent merge commit; the pre-sync `develop` history and its application changes are retained.
+- The quick SSR smoke workflow now includes the `BASE_SHA` ancestry guard from `main`: when no runtime-bearing commit belongs to the PR, it skips HTTP smoke rather than treating a base-branch/Production deployment as a PR Preview.
+- The full SSR/SEO workflow and validated SSR seed test files are identical to `main`. The public delivery-tariff CDN change and its regression test remain on `develop`; checkout/order validation remains on Live API.
+- Before synchronization, exact `develop` head `6ce7d629732327db1ca7930bed08e2eb18b02339` passed `validate` (run `46418816169`) and full SSR/SEO regression (run `46418815945`). Quick smoke was skipped on that Ready-PR event; an earlier Draft quick-smoke run `46417665295` succeeded. The new merge commit must receive its own checks before PR integration is considered ready.
+- PR #568 remains open, targets `main`, and is Ready for review (`draft=false`). It is not merged. No Production release, Sanity write, D1 change, Cloudflare configuration/secret change, DNS change, or Resend action was performed by this synchronization.
+- Still open: exact-merge-head CI/Preview validation; owner decision before any `develop → main` Production release; post-reset Sanity Request Logs/usage attribution; interactive browser/hydration QA. HTTP smoke counts are not Sanity API usage measurements.
+
+---
+
 ## 2026-11-30 — current checkpoint after exact-head CI and Preview validation
 
 - At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.

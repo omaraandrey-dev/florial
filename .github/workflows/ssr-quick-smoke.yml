@@ -38,14 +38,22 @@ jobs:
         id: runtime_revision
         env:
           TARGET_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
           source_sha="$(git log -1 --format=%H "${TARGET_SHA}" -- functions src public package.json package-lock.json vite.config.ts index.html)"
           if [ -z "${source_sha}" ]; then source_sha="${TARGET_SHA}"; fi
           echo "source_sha=${source_sha}" >> "${GITHUB_OUTPUT}"
-          echo "Draft PR head: ${TARGET_SHA}"
-          echo "Latest runtime-bearing ancestor: ${source_sha}"
+          if git merge-base --is-ancestor "${source_sha}" "${BASE_SHA}"; then
+            echo "has_preview=false" >> "${GITHUB_OUTPUT}"
+            echo "No runtime-bearing commit exists in this PR; no Preview is available. Quick HTTP smoke will be skipped rather than falling back to Production."
+          else
+            echo "has_preview=true" >> "${GITHUB_OUTPUT}"
+            echo "Draft PR head: ${TARGET_SHA}"
+            echo "Latest runtime-bearing ancestor: ${source_sha}"
+          fi
       - name: Wait for exact Cloudflare Pages Preview
+        if: steps.runtime_revision.outputs.has_preview == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ steps.runtime_revision.outputs.source_sha }}
@@ -71,4 +79,8 @@ jobs:
           echo "Timed out waiting for Preview deployment for ${TARGET_SHA}"
           exit 1
       - name: Run representative BG/RU/EN first-response smoke
+        if: steps.runtime_revision.outputs.has_preview == 'true'
         run: node scripts/smoke-quick-ssr.mjs
+      - name: Skip HTTP smoke when PR has no runtime Preview
+        if: steps.runtime_revision.outputs.has_preview == 'false'
+        run: echo "No PR Preview exists for this workflow/docs-only change; no Production fallback was used."

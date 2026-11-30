@@ -59,3 +59,10 @@ The full regression previously checked 1,384 sitemap URLs plus inventory-derived
 - Exact workflow execution and Quick smoke result: pending after the final workflow/script commit.
 - Ready-PR full regression: pending after the Draft quick smoke passes and the PR is marked Ready.
 - Production merge and deployment: pending exact-head CI/Preview validation and owner-authorized release.
+
+
+## 2026-11-30 — branch synchronization closeout
+
+- The policy file on `main` includes the explicit `BASE_SHA` ancestry check. The synchronized `develop` workflow uses that same guard and skips when the PR has no runtime-bearing revision outside the base branch; it never falls back to Production.
+- Exact pre-sync `develop` head `6ce7d629732327db1ca7930bed08e2eb18b02339`: quick smoke run `46417665295` passed on the Draft event; later Ready-PR `validate` run `46418816169` and full SSR/SEO run `46418815945` passed. The new merge commit requires fresh exact-SHA checks.
+- PR #568 is open and Ready; it has not been merged to `main`. No Production release is authorized by this branch synchronization.
