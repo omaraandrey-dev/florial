@@ -1,6 +1,7 @@
 ## 2026-11-30 — Branch synchronization and delivery tariff CDN checkpoint
 
 - `main` = `7587431a9b03a1e443fdfb725201014a6fc63938`; `develop` includes it through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`. GitHub compare: develop ahead 43, behind 0. No force-push or history rewrite; pre-sync develop tree preserved.
+- Current `develop` HEAD after the sequential documentation updates: `164b3bc0a5cb2dec22fe25e9ceadfe5a61f55298`; latest GitHub compare: ahead 51, behind 0.
 - PR #566 was merged into main and Production deployment `b7a43e9c-4784-4ac2-835a-837a72687153` succeeded from exact main SHA. The branch synchronization itself did not trigger a Production deployment.
 - Public delivery tariffs now use Sanity API CDN on develop only; checkout/order validation remains Live. Exact-head CI/Preview and Production release remain pending.
 - Main SHA validation run `46390965796` failed 3/620 legacy Header/SSR assertions (tests 200, 572, 575); full SSR/SEO regression `46390965706` passed. No exact merge-commit CI result available yet.
