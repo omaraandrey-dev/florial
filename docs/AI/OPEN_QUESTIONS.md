@@ -1,3 +1,12 @@
+## 2026-11-30 — two-tier SSR CI — isolated PR #569
+
+- **IN PROGRESS:** final isolated Draft quick-smoke run after no-Preview guard.
+- **PENDING:** Ready-PR full SSR/SEO regression on an exact runtime-bearing Preview; verify subsequent Ready synchronize behavior.
+- **PENDING:** merge PR #569 after all exact-head checks pass; verify Production Pages deployment and full raw HTTP regression.
+- **RESOLVED BY DESIGN:** workflow-only PRs without a runtime-bearing commit must skip quick HTTP smoke, never use Production as a Preview fallback.
+- Broader PR #568 remains separate; do not merge it as part of this CI-only task.
+- No Sanity API or Pages Functions savings are claimed until provider usage/request logs are measured.
+
 ## 2026-11-29 — Portfolio menu blog-seed removal
 
 - **IMPLEMENTED IN DEVELOP:** Header Portfolio now has five fixed localized links (all blog articles first, then landscape project, irrigation system cost, palms, olives); no Header client-side blog fetch or SSR blog-post seed remains.
