@@ -5,7 +5,7 @@
 - Policy and exact scope: [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
 - Isolated PR #569 contains two workflow files, one smoke script, two SSR seed test assertion corrections and documentation. The broader integration PR #568 remains separate and untouched.
 - Exact-Preview quick smoke passed on PR #568 runtime SHA: 44 HTTP requests and all representative BG/RU/EN route groups passed. Full SSR/SEO regression also passed on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`.
-- On isolated PR #569, quick HTTP smoke correctly skipped because it contains no runtime-bearing change/Preview; latest Ready-PR validation is running.
+- PR #569 merged into `main` as `9244ea16e741744ad243aa6b02798240faa7bd2f`. Post-merge validation passed; Cloudflare Pages deployment for the exact merge commit succeeded. No application runtime changed in this CI-only release.
 - No merge, Production release, Sanity write, D1 change or Cloudflare configuration change has occurred. No API/Functions savings are measured.
 
 ## 2026-11-29 — active develop task: curated Portfolio menu
