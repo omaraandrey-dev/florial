@@ -5,7 +5,8 @@
 - No runtime Preview in a workflow-only PR means smoke skip; no Production fallback.
 - Two stale SSR seed test assertions were aligned to current Header/Portfolio behavior so the main-branch validation suite can pass; no application runtime changed.
 - Implementation: [PR #569](https://github.com/omaraandrey-dev/florial/pull/569); policy: [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
-- Final exact-head smoke, Ready-PR full regression and Production release still pending.
+- Exact-Preview quick smoke and full SSR/SEO regression passed on Ready integration PR #568 revisions (44 HTTP requests for quick smoke; full regression successful).
+- PR #569's workflow-only quick HTTP check correctly skips without a PR Preview; Ready-PR validation is in progress. Merge and Production release remain pending.
 
 ## 1.3 Regular Header seed and Portfolio menu — IMPLEMENTED, PREVIEW VERIFIED, MEASURED
 
