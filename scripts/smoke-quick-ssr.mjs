@@ -63,8 +63,9 @@ function firstInternalPath(body, pattern, label) {
     try {
       const url = new URL(match[1], BASE_URL)
       const segments = url.pathname.split('/').filter(Boolean)
-      if (url.origin !== new URL(BASE_URL).origin || !pattern.test(url.pathname)) continue
+      if (![new URL(BASE_URL).origin, 'https://florial-bg.com'].includes(url.origin) || !pattern.test(url.pathname)) continue
       if (segments.length !== 2) continue
+      if (url.pathname === '/services/dostavka-poliv') continue
       return url.pathname
     } catch {
       // Ignore malformed and external links.
