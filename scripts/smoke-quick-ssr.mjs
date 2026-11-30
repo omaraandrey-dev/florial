@@ -123,8 +123,10 @@ await checkLocalizedGroup('/about', 'About', 'data-florial-ssr="about"', 'about-
 
 for (const path of ['/cart', '/search', '/withdrawal']) {
   for (const locale of LOCALES) {
-    const body = await html(localizedPath(path, locale), path + ' [' + locale + ']', locale, '', 200)
-    assert.match(body, /<meta\b[^>]*name="robots"[^>]*content="noindex, nofollow"/i, path + ' [' + locale + ']: noindex, nofollow')
+    const { response, body } = await request(localizedPath(path, locale), path + ' [' + locale + ']')
+    assert.match(response.headers.get('content-type') || '', /text\/html/i, path + ' [' + locale + ']: content type')
+    assert.match(body, new RegExp('<html\\b[^>]*lang="' + locale + '"', 'i'), path + ' [' + locale + ']: html lang')
+    assert.match(body, /<meta\\b[^>]*name="robots"[^>]*content="noindex, nofollow"/i, path + ' [' + locale + ']: noindex, nofollow')
   }
   console.log('PASS ' + path + ' — noindex, nofollow BG/RU/EN')
 }
