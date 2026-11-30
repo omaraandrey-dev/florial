@@ -1,0 +1,86 @@
+name: Florial quick SSR smoke
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "functions/_middleware.ts"
+      - "functions/_lib/**"
+      - "src/content/**"
+      - "src/pages/**"
+      - "scripts/smoke-quick-ssr.mjs"
+      - "scripts/smoke-*-ssr.mjs"
+      - "scripts/lib/cloudflare-email.mjs"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: florial-ssr-quick-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick-smoke:
+    if: github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Resolve latest runtime-bearing revision
+        id: runtime_revision
+        env:
+          TARGET_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          source_sha="$(git log -1 --format=%H "${TARGET_SHA}" -- functions src public package.json package-lock.json vite.config.ts index.html)"
+          if [ -z "${source_sha}" ]; then source_sha="${TARGET_SHA}"; fi
+          echo "source_sha=${source_sha}" >> "${GITHUB_OUTPUT}"
+          if git merge-base --is-ancestor "${source_sha}" "${BASE_SHA}"; then
+            echo "has_preview=false" >> "${GITHUB_OUTPUT}"
+            echo "No runtime-bearing commit exists in this PR; no Preview is available. Quick HTTP smoke will be skipped rather than falling back to Production."
+          else
+            echo "has_preview=true" >> "${GITHUB_OUTPUT}"
+            echo "Draft PR head: ${TARGET_SHA}"
+            echo "Latest runtime-bearing ancestor: ${source_sha}"
+          fi
+      - name: Wait for exact Cloudflare Pages Preview
+        if: steps.runtime_revision.outputs.has_preview == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ steps.runtime_revision.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            checks="$(curl -fsSL -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${GITHUB_TOKEN}" "https://api.github.com/repos/${GITHUB_REPOSITORY}/commits/${TARGET_SHA}/check-runs")"
+            status="$(printf '%s' "${checks}" | jq -r '[.check_runs[] | select(.name == "Cloudflare Pages")] | last | .status // empty')"
+            conclusion="$(printf '%s' "${checks}" | jq -r '[.check_runs[] | select(.name == "Cloudflare Pages")] | last | .conclusion // empty')"
+            details_url="$(printf '%s' "${checks}" | jq -r '[.check_runs[] | select(.name == "Cloudflare Pages")] | last | .details_url // empty')"
+            if [ "${status}" = "completed" ]; then
+              if [ "${conclusion}" != "success" ]; then echo "Cloudflare Pages Preview failed: ${details_url}"; exit 1; fi
+              deployment_id="$(printf '%s' "${details_url}" | sed -nE 's#.*pages/view/florial/([0-9a-f-]+).*#\1#p')"
+              if [ -z "${deployment_id}" ]; then echo "Could not extract Preview deployment ID from ${details_url}"; exit 1; fi
+              deployment_short_id="${deployment_id:0:8}"
+              echo "BASE_URL=https://${deployment_short_id}.florial.pages.dev" >> "${GITHUB_ENV}"
+              echo "Resolved exact Preview https://${deployment_short_id}.florial.pages.dev from ${TARGET_SHA}"
+              exit 0
+            fi
+            echo "Waiting for Cloudflare Pages check on ${TARGET_SHA} (attempt ${attempt}/60; status=${status:-pending})"
+            sleep 10
+          done
+          echo "Timed out waiting for Preview deployment for ${TARGET_SHA}"
+          exit 1
+      - name: Run representative BG/RU/EN first-response smoke
+        if: steps.runtime_revision.outputs.has_preview == 'true'
+        run: node scripts/smoke-quick-ssr.mjs
+      - name: Skip HTTP smoke when PR has no runtime Preview
+        if: steps.runtime_revision.outputs.has_preview == 'false'
+        run: echo "No PR Preview exists for this workflow/docs-only change; no Production fallback was used."

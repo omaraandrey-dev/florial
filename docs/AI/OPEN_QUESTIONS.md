@@ -1,3 +1,14 @@
+## 2026-11-30 — two-tier SSR CI — isolated PR #569
+
+- **PASSED:** Quick smoke on exact Preview for PR #568 runtime SHA (44 HTTP requests, BG/RU/EN coverage).
+- **PASSED:** Full SSR/SEO regression on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`, including exact Cloudflare Pages deployment check.
+- **PASSED BY DESIGN:** PR #569 has no runtime change; quick HTTP smoke skips rather than falling back to Production.
+- **IN PROGRESS:** Ready-PR validation workflow on PR #569 exact head.
+- **PENDING:** merge PR #569 after all exact-head checks pass; verify Production Pages deployment and full raw HTTP regression.
+- **RESOLVED BY DESIGN:** workflow-only PRs without a runtime-bearing commit must skip quick HTTP smoke, never use Production as a Preview fallback.
+- Broader PR #568 remains separate; do not merge it as part of this CI-only task.
+- No Sanity API or Pages Functions savings are claimed until provider usage/request logs are measured.
+
 ## 2026-11-29 — Portfolio menu blog-seed removal
 
 - **IMPLEMENTED IN DEVELOP:** Header Portfolio now has five fixed localized links (all blog articles first, then landscape project, irrigation system cost, palms, olives); no Header client-side blog fetch or SSR blog-post seed remains.

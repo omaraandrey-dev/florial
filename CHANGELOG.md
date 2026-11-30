@@ -1,3 +1,15 @@
+## 2026-11-30 — two-tier SSR/SEO CI validation (isolated PR #569)
+
+- Added a Draft-PR representative BG/RU/EN SSR smoke and retained the full dynamic SSR/SEO regression for Ready PRs and relevant Production pushes.
+- Added an explicit no-Preview guard: when a PR has no runtime-bearing commit outside the base branch, the quick smoke skips rather than using Production as a fallback.
+- The quick runner validates homepage, plant/equipment categories and products, services, blog, contacts, About, robots, sitemap and noindex routes. It derives detail routes from SSR HTML and does not query Sanity inventories directly.
+- Isolated scope: two workflow files, one smoke script, two corrected SSR seed test files and CI documentation only. The test corrections align stale assertions in main with the current Header/Portfolio implementation; they do not change application runtime. No application runtime, Sanity, D1, Cloudflare settings/secrets, DNS, Resend or commerce behavior changed.
+- Policy: `docs/operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md`.
+- Initial isolated Draft run exposed the Production-fallback edge case; workflow corrected. The isolated PR #569 has no runtime Preview, so its HTTP smoke correctly skips.
+- Verified exact-Preview quick smoke on PR #568 runtime SHA: 44 HTTP requests, 1,384 unique sitemap URLs, all representative BG/RU/EN groups passed; no direct Sanity inventory queries.
+- Verified full SSR/SEO regression on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`; exact Pages deployment check and complete regression succeeded.
+- PR #569 Ready-PR validation is running; merge and Production release remain pending. These HTTP results do not measure Sanity API or Pages Functions usage.
+
 ## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
 
 - Replaced automatically loaded recent blog cards in the Header Portfolio submenu with five fixed links: the full blog index first, followed by the landscape project, irrigation cost, palm garden and olive garden articles. BG/RU/EN labels use the existing localized URL helper.

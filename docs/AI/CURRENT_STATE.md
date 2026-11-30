@@ -1,3 +1,13 @@
+## 2026-11-30 — CI two-tier SSR validation — isolated implementation in PR #569
+
+- Draft PRs use a representative BG/RU/EN raw first-response smoke; Ready PRs retain full dynamic SSR/SEO regression; relevant pushes to main retain full Production regression.
+- The quick workflow detects when a PR has no runtime-bearing commit outside base and skips instead of falling back to Production.
+- Policy and exact scope: [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- Isolated PR #569 contains two workflow files, one smoke script, two SSR seed test assertion corrections and documentation. The broader integration PR #568 remains separate and untouched.
+- Exact-Preview quick smoke passed on PR #568 runtime SHA: 44 HTTP requests and all representative BG/RU/EN route groups passed. Full SSR/SEO regression also passed on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`.
+- On isolated PR #569, quick HTTP smoke correctly skipped because it contains no runtime-bearing change/Preview; latest Ready-PR validation is running.
+- No merge, Production release, Sanity write, D1 change or Cloudflare configuration change has occurred. No API/Functions savings are measured.
+
 ## 2026-11-29 — active develop task: curated Portfolio menu
 
 - Implemented fixed Portfolio navigation links for /blog and four selected published articles; removed menu-only recent-post loading from Header and the shared Header SSR seed.
