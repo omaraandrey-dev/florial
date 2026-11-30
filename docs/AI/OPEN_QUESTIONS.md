@@ -1,3 +1,14 @@
+## 2026-11-30 — latest checkpoint: CI and Preview RESOLVED; usage attribution, browser QA and release approval OPEN
+
+- Current develop HEAD d4d909d0e7b003659a1001e10c9f8d42295733f2; main HEAD 7587431a9b03a1e443fdfb725201014a6fc63938; develop ahead 63 / behind 0.
+- The validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed runs 46410937076 and 46410937018. Seven subsequent commits are documentation-only.
+- Delivery tariff CDN Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded. PR #568 remains Draft/open; no Production release.
+- Sanity usage snapshot 2026-11-30: direct API 253,868 / 250,000; API CDN 147,482 / 1,000,000. Direct API zero counts after quota exhaustion are not proof that no calls were attempted.
+- **OPEN:** obtain fresh Request Logs after the 2026-12-01 reset and attribute successful/blocked/failed requests; connected Sanity tools currently expose Usage API snapshots/history, not Request Logs export.
+- **OPEN:** interactive browser/hydration QA. Do not spend Browser Use credits or request a top-up without owner approval.
+- **PENDING:** explicit owner approval before merging PR #568 or releasing the tariff CDN change to Production.
+
+---
 ## 2026-11-30 — branch synchronization and SSR/Preview validation — RESOLVED; usage attribution OPEN
 
 - `develop` includes Production `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; main HEAD `7587431a9b03a1e443fdfb725201014a6fc63938` is an ancestor. At validation checkpoint, GitHub compare: develop ahead 56, behind 0.
