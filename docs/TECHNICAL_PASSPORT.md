@@ -1,3 +1,13 @@
+## 2026-11-30 — Delivery-zone tariff read path (develop)
+
+- Public `IrrigationSupportPage` reads published `deliveryZone` documents through `sanityClient` with `useCdn: true`; the query tag remains `browser.delivery.zones`.
+- This is owner-approved because tariffs are expected to change roughly annually or less often; a short CDN cache propagation delay is acceptable for this informational display.
+- Checkout/order validation remains separate and authoritative: `functions/api/orders.ts` still uses the direct Live API for server-side product/price validation. No checkout calculation or tariff source was changed.
+- Regression coverage now asserts the support page uses the published CDN client and is excluded from the direct-Live-client allowlist. Authenticated Manager reads/writes remain Live.
+- Implemented on `develop`; CI/Preview verification and Production release are pending. No measured usage reduction is claimed yet.
+
+---
+
 ## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
 
 - Replaced automatically loaded recent blog cards in the Header Portfolio submenu with five fixed links: the full blog index first, followed by the landscape project, irrigation cost, palm garden and olive garden articles. BG/RU/EN labels use the existing localized URL helper.
