@@ -1,3 +1,13 @@
+## 2026-11-30 — validation checkpoint and roadmap status reconciliation
+
+- Re-verified current GitHub refs: main 7587431a9b03a1e443fdfb725201014a6fc63938; develop d4d909d0e7b003659a1001e10c9f8d42295733f2; develop ahead 63 / behind 0.
+- Confirmed the three stale SSR seed test assertions are already corrected. Exact code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests and all build/type/lint checks) and full SSR/SEO run 46410937018. Seven subsequent commits changed documentation only.
+- Re-verified Cloudflare Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c (success, runtime source d2fb95a1a63dde9ad14941849713d0adc12c159d) and current Production deployment b7a43e9c-4784-4ac2-835a-837a72687153 (success, main source 7587431a9b03a1e443fdfb725201014a6fc63938).
+- Read-only Sanity Usage API snapshot for 2026-11-30: API Requests 253,868 / 250,000; API CDN Requests 147,482 / 1,000,000. Direct API zero daily counts after quota exhaustion are not interpreted as proof of zero attempts.
+- Reconciled the Sanity API stabilization roadmap status board and refreshed CURRENT_STATE, TECHNICAL_PASSPORT and OPEN_QUESTIONS. No runtime code, tests, Sanity content/schema, D1, Cloudflare configuration/secrets or Production deployment changed in this documentation update.
+- Remaining: fresh Request Logs after the 2026-12-01 reset, interactive browser QA, and explicit owner approval for any Production release. PR #568 remains Draft/open.
+
+---
 ## 2026-11-30 — SSR seed test correction and exact-head validation (PR #568)
 
 - **Test correction on develop:** updated `tests/homepage-ssr-seed.test.mjs` so it checks the homepage `BlogSection` SSR seed reuse without requiring menu-only blog records in Header. Updated `tests/sanity-header-ssr-seed.test.mjs` to inspect only the actual `<Header />` props, while explicitly keeping the homepage `initialBlogPosts` flow separate. No application runtime code was changed by this correction.
