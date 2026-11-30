@@ -1,13 +1,14 @@
-## 2026-11-30 — current checkpoint: exact-head CI and Preview passed; tariff CDN remains develop-only
+## 2026-11-30 — latest verified project checkpoint
 
-- GitHub `main` HEAD: `7587431a9b03a1e443fdfb725201014a6fc63938` (Production branch).
-- GitHub `develop` now contains `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; parents: previous develop `7ddd18b18c9716c0931121010a87093a992c316f` + main `7587431a9b03a1e443fdfb725201014a6fc63938`. At the validation checkpoint GitHub compare showed develop ahead 56 / behind 0. No history rewrite or force push.
-- At the checkpoint after seven sequential documentation updates, `develop` was `5790785cb5627970c6216c7ed62412f5cd7e7c24` (ahead 50 / behind 0). Further documentation-only commits followed; `main` remains an ancestor and `develop` has no behind commits. Query GitHub compare for the live ahead count.
-- The merge commit preserved the previous develop tree exactly. Existing work, including the public delivery-tariff CDN migration, is still present on develop and has not been deployed to Production.
-- Latest known Production deployment remains `b7a43e9c-4784-4ac2-835a-837a72687153` from main commit `7587431a9b03a1e443fdfb725201014a6fc63938` (success).
-- **RESOLVED — stale SSR seed tests:** exact-head Blog/Studio validation run `46410937076` passed 620/620 tests, application/Pages type-check, lint, website build, Pages route-manifest validation, read-only dry-run and Studio type-check/build. Full SSR/SEO regression run `46410937018` passed on the same PR head.
-- **Next:** after the Sanity quota reset, inspect Request Logs/usage attribution and keep direct API vs CDN separate. Interactive browser/hydration QA remains open. Any Production release of the tariff CDN change requires a separate owner-approved release; PR #568 remains Draft.
+- GitHub main (Production): 7587431a9b03a1e443fdfb725201014a6fc63938. Develop HEAD: d4d909d0e7b003659a1001e10c9f8d42295733f2. Compare: develop ahead 63, behind 0; main is an ancestor.
+- The code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check/build) and full SSR/SEO run 46410937018. Seven subsequent commits are documentation-only; no source/test files changed.
+- Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded from runtime source d2fb95a1a63dde9ad14941849713d0adc12c159d. BG/RU/EN raw HTTP SSR/SEO regression passed. Browser hydration/interaction QA remains unperformed.
+- PR #568 is Draft/open from develop to main. It has not been merged. No Production release of the tariff CDN migration has occurred.
+- Cloudflare Production deployment remains b7a43e9c-4784-4ac2-835a-837a72687153 from main SHA 7587431a9b03a1e443fdfb725201014a6fc63938 (success).
+- Sanity Usage API snapshot 2026-11-30: direct API Requests 253,868 / 250,000; API CDN Requests 147,482 / 1,000,000. Direct API daily counts were 1 on Nov 28 and 0 on Nov 29–30, but the direct quota was already exhausted, so zero does not prove zero attempted calls.
+- Open: fresh Request Logs attribution after the 2026-12-01 quota reset; browser interaction/hydration QA; owner approval before Production release. The connected Sanity tools expose usage snapshot/history but no Request Logs export action.
 
+---
 ---
 
 ## 2026-11-30 — Sanity API stabilization: delivery tariffs moved to CDN on develop
