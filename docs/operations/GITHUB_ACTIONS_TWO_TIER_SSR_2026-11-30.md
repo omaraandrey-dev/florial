@@ -51,5 +51,6 @@ The previous full regression inventory contained 1,384 sitemap URLs. The quick s
 - A first isolated Draft run revealed that a workflow-only PR could otherwise resolve the base branch's Production deployment. The quick workflow was corrected to detect the absence of a PR runtime commit and skip rather than fall back to Production.
 - Verified quick smoke on exact Preview for PR #568 runtime SHA: 44 HTTP requests, 1,384 unique sitemap URLs, all representative BG/RU/EN groups passed.
 - Verified full SSR/SEO regression on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`: exact Cloudflare Pages deployment check and complete regression succeeded.
-- PR #569 itself has no runtime-bearing changes; its quick HTTP smoke correctly skips. Ready-PR validation is running; merge and Production release remain pending.
+- PR #569 merged into `main` as `9244ea16e741744ad243aa6b02798240faa7bd2f`. Post-merge GitHub validation and Cloudflare Pages deployment both succeeded.
+- Because the merge contains no application runtime changes, the Production full-regression path filter did not run. The Ready-PR full SSR/SEO regression had passed on exact Preview for PR #568.
 - No measured Sanity API or Pages Functions savings are claimed.
