@@ -20,7 +20,7 @@ permissions:
   checks: read
 
 concurrency:
-  group: florial-ssr-quick-${ github.event.pull_request.number || github.ref }
+  group: florial-ssr-quick-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,12 +32,12 @@ jobs:
       - name: Checkout exact PR head
         uses: actions/checkout@v4
         with:
-          ref: ${ github.event.pull_request.head.sha }
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
       - name: Resolve latest runtime-bearing revision
         id: runtime_revision
         env:
-          TARGET_SHA: ${ github.event.pull_request.head.sha }
+          TARGET_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           source_sha="$(git log -1 --format=%H "${TARGET_SHA}" -- functions src public package.json package-lock.json vite.config.ts index.html)"
@@ -47,8 +47,8 @@ jobs:
           echo "Latest runtime-bearing ancestor: ${source_sha}"
       - name: Wait for exact Cloudflare Pages Preview
         env:
-          GITHUB_TOKEN: ${ github.token }
-          TARGET_SHA: ${ steps.runtime_revision.outputs.source_sha }
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ steps.runtime_revision.outputs.source_sha }}
         run: |
           set -euo pipefail
           for attempt in $(seq 1 60); do
