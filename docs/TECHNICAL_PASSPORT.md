@@ -1,3 +1,12 @@
+## 2026-11-30 — latest branch, validation and deployment checkpoint
+
+- main: 7587431a9b03a1e443fdfb725201014a6fc63938; develop: d4d909d0e7b003659a1001e10c9f8d42295733f2; develop ahead 63 / behind 0.
+- Exact code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed CI runs 46410937076 (620/620 and all listed build/type/lint checks) and 46410937018 (full BG/RU/EN SSR/SEO regression). Seven later commits are documentation-only.
+- Delivery tariff CDN Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded from runtime commit d2fb95a1a63dde9ad14941849713d0adc12c159d. Checkout validation remains Live. PR #568 is Draft/open; no Production release.
+- Production deployment b7a43e9c-4784-4ac2-835a-837a72687153 remains successful from main SHA 7587431a9b03a1e443fdfb725201014a6fc63938.
+- Sanity usage snapshot 2026-11-30: direct API 253,868 / 250,000; API CDN 147,482 / 1,000,000. Post-reset Request Logs attribution, interactive browser QA and owner release approval remain open.
+
+---
 ## 2026-11-30 — main/develop synchronization and exact-head validation
 
 - `main` Production HEAD: `7587431a9b03a1e443fdfb725201014a6fc63938`.
