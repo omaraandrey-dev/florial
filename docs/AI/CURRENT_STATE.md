@@ -1,12 +1,12 @@
-## 2026-11-30 — branch synchronization completed; tariff CDN pending validation
+## 2026-11-30 — current checkpoint: exact-head CI and Preview passed; tariff CDN remains develop-only
 
 - GitHub `main` HEAD: `7587431a9b03a1e443fdfb725201014a6fc63938` (Production branch).
-- GitHub `develop` now contains `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; parents: previous develop `7ddd18b18c9716c0931121010a87093a992c316f` + main `7587431a9b03a1e443fdfb725201014a6fc63938`. Compare: ahead 43 / behind 0. No history rewrite or force push.
+- GitHub `develop` now contains `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; parents: previous develop `7ddd18b18c9716c0931121010a87093a992c316f` + main `7587431a9b03a1e443fdfb725201014a6fc63938`. At the validation checkpoint GitHub compare showed develop ahead 56 / behind 0. No history rewrite or force push.
 - At the checkpoint after seven sequential documentation updates, `develop` was `5790785cb5627970c6216c7ed62412f5cd7e7c24` (ahead 50 / behind 0). Further documentation-only commits followed; `main` remains an ancestor and `develop` has no behind commits. Query GitHub compare for the live ahead count.
 - The merge commit preserved the previous develop tree exactly. Existing work, including the public delivery-tariff CDN migration, is still present on develop and has not been deployed to Production.
 - Latest known Production deployment remains `b7a43e9c-4784-4ac2-835a-837a72687153` from main commit `7587431a9b03a1e443fdfb725201014a6fc63938` (success).
-- CI caveat: main commit run `46390965796` failed 3/620 stale homepage/Header SSR seed tests; run `46390965706` full SSR/SEO regression passed. No CI status for the merge commit was available at documentation time.
-- **Next:** reconcile the three stale assertions with current Header/SSR behavior on develop, then run exact-head Blog/Studio validation and SSR/SEO Preview checks before considering the delivery-tariff CDN change for a future Production release.
+- **RESOLVED — stale SSR seed tests:** exact-head Blog/Studio validation run `46410937076` passed 620/620 tests, application/Pages type-check, lint, website build, Pages route-manifest validation, read-only dry-run and Studio type-check/build. Full SSR/SEO regression run `46410937018` passed on the same PR head.
+- **Next:** after the Sanity quota reset, inspect Request Logs/usage attribution and keep direct API vs CDN separate. Interactive browser/hydration QA remains open. Any Production release of the tariff CDN change requires a separate owner-approved release; PR #568 remains Draft.
 
 ---
 
@@ -16,7 +16,7 @@
 - `src/pages/IrrigationSupportPage.tsx` now imports and calls `sanityClient` (`useCdn: true`) instead of `sanityLiveClient`; query fields, tag `browser.delivery.zones`, localization and UI states are unchanged.
 - Regression test updated: delivery tariff page must use CDN; remaining direct browser SDK read is the authenticated Manager plant-category operation.
 - Checkout/order validation remains Live API and unchanged. Implementation commits: `d2fb95a1a63dde9ad14941849713d0adc12c159d`, `c8ea1cb7cf89dc49c1744d21ba3640215f5a1835`.
-- CI/Preview validation and Production release are pending; no live Sanity, D1, Cloudflare or Production changes and no measured usage reduction are claimed.
+- Exact-head CI and Preview validation passed (runs `46410937076` / `46410937018`; Preview `https://839b9b2f.florial.pages.dev`). Production release remains pending. No live Sanity writes, D1 changes, Cloudflare configuration changes or measured usage reduction are claimed.
 
 ---
 
