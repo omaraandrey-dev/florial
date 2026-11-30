@@ -1,7 +1,8 @@
 ## 2026-11-30 — latest verified project checkpoint
 
-- GitHub main (Production): 7587431a9b03a1e443fdfb725201014a6fc63938. Develop HEAD: d4d909d0e7b003659a1001e10c9f8d42295733f2. Compare: develop ahead 63, behind 0; main is an ancestor.
-- The code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check/build) and full SSR/SEO run 46410937018. Seven subsequent commits are documentation-only; no source/test files changed.
+- GitHub main (Production): 7587431a9b03a1e443fdfb725201014a6fc63938. Main is an ancestor of develop.
+- At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
+- The code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check/build) and full SSR/SEO run 46410937018.
 - Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded from runtime source d2fb95a1a63dde9ad14941849713d0adc12c159d. BG/RU/EN raw HTTP SSR/SEO regression passed. Browser hydration/interaction QA remains unperformed.
 - PR #568 is Draft/open from develop to main. It has not been merged. No Production release of the tariff CDN migration has occurred.
 - Cloudflare Production deployment remains b7a43e9c-4784-4ac2-835a-837a72687153 from main SHA 7587431a9b03a1e443fdfb725201014a6fc63938 (success).
