@@ -3,7 +3,7 @@
 - Added a Draft-PR representative BG/RU/EN SSR smoke and retained the full dynamic SSR/SEO regression for Ready PRs and relevant Production pushes.
 - Added an explicit no-Preview guard: when a PR has no runtime-bearing commit outside the base branch, the quick smoke skips rather than using Production as a fallback.
 - The quick runner validates homepage, plant/equipment categories and products, services, blog, contacts, About, robots, sitemap and noindex routes. It derives detail routes from SSR HTML and does not query Sanity inventories directly.
-- Isolated scope: two workflow files, one smoke script and CI documentation only. No application runtime, Sanity, D1, Cloudflare settings/secrets, DNS, Resend or commerce behavior changed.
+- Isolated scope: two workflow files, one smoke script, two corrected SSR seed test files and CI documentation only. The test corrections align stale assertions in main with the current Header/Portfolio implementation; they do not change application runtime. No application runtime, Sanity, D1, Cloudflare settings/secrets, DNS, Resend or commerce behavior changed.
 - Policy: `docs/operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md`.
 - Initial isolated Draft run exposed the Production-fallback edge case; workflow corrected. Final isolated quick rerun and Ready-PR full regression remain pending. No merge or Production release yet.
 - A prior integration-branch run passed quick smoke (44 HTTP requests; 1,384 unique sitemap URLs) on exact Preview. This is not a measurement of Sanity API or Pages Functions usage.
