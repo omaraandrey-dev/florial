@@ -3,6 +3,7 @@
 - Draft PRs: representative first-response smoke across BG/RU/EN; no direct Sanity inventory queries.
 - Ready PRs and relevant main pushes: complete dynamic SSR/SEO regression remains mandatory.
 - No runtime Preview in a workflow-only PR means smoke skip; no Production fallback.
+- Two stale SSR seed test assertions were aligned to current Header/Portfolio behavior so the main-branch validation suite can pass; no application runtime changed.
 - Implementation: [PR #569](https://github.com/omaraandrey-dev/florial/pull/569); policy: [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
 - Final exact-head smoke, Ready-PR full regression and Production release still pending.
 
