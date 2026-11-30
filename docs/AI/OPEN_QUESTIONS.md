@@ -1,3 +1,13 @@
+## 2026-11-30 — Delivery tariff CDN decision — RESOLVED
+
+- **OWNER DECISION:** Delivery tariffs change approximately once a year or less often. A short Sanity API CDN cache propagation delay is acceptable.
+- **IMPLEMENTED ON DEVELOP:** `src/pages/IrrigationSupportPage.tsx` now uses the published `sanityClient` instead of `sanityLiveClient`; query tag `browser.delivery.zones` and all UI behavior remain unchanged.
+- **REGRESSION:** `tests/sanity-live-api-tagging.test.mjs` now expects only authenticated Manager category reads among the remaining direct browser SDK callsites and explicitly guards the delivery page's CDN client/tag.
+- **UNCHANGED:** checkout/order validation in `functions/api/orders.ts` remains Live API and authoritative. No Sanity writes, D1 changes, Cloudflare configuration changes or Production release.
+- **PENDING:** exact-head CI and Preview/raw-HTTP validation; post-reset Sanity Request Logs and usage attribution. Do not claim measured savings before logs/usage evidence.
+
+---
+
 ## 2026-11-29 — Portfolio menu blog-seed removal
 
 - **IMPLEMENTED IN DEVELOP:** Header Portfolio now has five fixed localized links (all blog articles first, then landscape project, irrigation system cost, palms, olives); no Header client-side blog fetch or SSR blog-post seed remains.
