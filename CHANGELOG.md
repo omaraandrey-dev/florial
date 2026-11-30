@@ -1,3 +1,38 @@
+## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
+
+- Replaced automatically loaded recent blog cards in the Header Portfolio submenu with five fixed links: the full blog index first, followed by the landscape project, irrigation cost, palm garden and olive garden articles. BG/RU/EN labels use the existing localized URL helper.
+- Removed the Header-only blog list from the non-homepage SSR seed and from the homepage-derived Header prop. The homepage BlogSection still receives its own latest/pinned article data; the /blog index and article pages are unchanged.
+- Removed the nested blogPost GROQ projection from fetchHeaderSeed(); bumped its production Cache API namespace from shell-v3 to shell-v4 to prevent stale payload reuse.
+- **Request-count boundary:** the blog projection was a field inside the existing combined production GROQ request, not a separate Sanity request. This change removes that subquery and its returned records, but does not reduce the two upstream CDN request calls used by the shared Header seed (production + plants). Actual usage impact remains unmeasured. Sanity live read verification was blocked by the current API Requests quota; the four article slugs were confirmed against the public published blog index/article links.
+- No Sanity documents/schema, homepage BlogSection data, routes, Header layout, Cloudflare settings/secrets, D1 or Production were changed.
+- **Preview measurement:** BG Header seed JSON 119,015 bytes versus the previous Preview 119,880 (−865 / −0.72%); RU 119,015 versus 119,861 (−846 / −0.71%); EN 119,015 versus 119,707 (−692 / −0.58%). This is the seed JSON payload only, not a reduction in Sanity API request count.
+- **CI passed on PR head `3d80f2d0d5b8dac3d639d8853aa83a017592b607`:** Blog/Studio validation run `46275219030` (620/620 tests, application/Pages type-check, lint, website build, Pages route manifest, Studio type-check/build); full SSR/SEO regression run `46275219071` passed against Preview `https://60d7bb2b.florial.pages.dev` for BG/RU/EN and all tested public route groups. Preview runtime-bearing source was `67ad271cacf468d30deeb6c67684b1f0d9b65aa4`.
+- Interactive browser/hydration QA was not run. PR #566 remains Draft; main and Production are unchanged.
+
+---
+
+## 2026-11-29 — Header seed cache versioning and live payload measurement
+
+- **Cache correction:** the Preview was returning the previous broad Header seed despite the compact GROQ projection in source. The Header production-seed cache key was still shell-v2; changed it to shell-v3 so the candidate no longer reuses the old projection entry.
+- **Live Preview:** Cloudflare Pages deployment b8f3eb48-9a7a-46d5-aeae-e2368e9746e4, source commit 73ff350f17382506c3dfdfec009a1d5d706613ef, successful. Live SSR response now contains no service imageAlt/imageAltEn/imageAltRu fields and no blog cover/publishedAt/tags fields.
+- **Measured Header seed JSON (BG /contacts):** Production baseline 130,735 UTF-8 bytes; Preview 119,880 bytes; reduction 10,855 bytes (8.30%). The same Preview smoke reports RU 119,861 bytes and EN 119,707 bytes. This is payload-size reduction, not fewer GROQ requests.
+- **Regression strengthened:** scripts/smoke-header-ssr-seed.mjs now asserts the removed fields are absent in live HTML and prints seed/full-HTML byte counts for BG/RU/EN. The static regression test expects cache namespace shell-v3.
+- **Exact current PR-head CI:** Blog/Studio validation run 46269769639 — success, 620/620 tests, application/Pages and Studio type-checks, lint and both builds; full SSR/SEO regression run 46269769777 — success against https://b8f3eb48.florial.pages.dev for all route groups/locales.
+- **Still open:** post-reset Sanity Request Logs / API usage attribution after 2026-12-01; interactive browser hydration/navigation/cart QA. Browser Use could not start because the connected Browser Use project has insufficient credits; no top-up was requested or performed. Raw HTTP smoke is not interactive browser QA.
+- PR #566 remains Draft for owner review. main remains 87eb382445723de8951fcc58695a4d19a3a00c4c; no Production deployment, Sanity content/schema write or Cloudflare settings/secrets change was made.
+
+---
+
+## 2026-11-29 — compact non-homepage Header SSR payload (develop)
+
+- Reduced the regular non-homepage Header SSR seed's active-service projection to fields consumed by the shared shell; removed the unused service image ALT triplet from both the middleware query and the matching browser fallback query. The service image URL and all menu/homepage fields remain.
+- Reduced the three regular Header blog entries to `_id`, `slug` and the requested localized title with Bulgarian fallback. Cover, caption, tags, publication date and teaser description are no longer fetched solely for the Header menu.
+- Kept the homepage's separate `latestPosts` projection unchanged. Equipment/plant category projections, including `productCount`, are unchanged.
+- Added a focused regression test for both compact projections and the fallback parity.
+- Code/test commits are on `develop`. Blog/Studio validation run `46267236784` passed on code/test head `d6de2ec7124d3e05d7df8747b47ff26c28983c4a` (620/620 tests, app/Pages type-check, lint, website build, Studio type-check/build and read-only checks). Full SSR/SEO regression run `46267236786` passed against Preview `https://621258c3.florial.pages.dev`, built from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. After documentation closeout, both workflows also passed on current PR head `bbd87c305d1cb84275760a9d8f2db8007da8c07c`: validate run `46267506697` and full-regression run `46267506717`. Payload-byte and post-release Sanity usage measurement remain open; query count is unchanged. No Sanity content/schema, Header UI, Production or Cloudflare configuration was changed.
+
+---
+
 ## 2026-11-29 — unified roadmap and address-role documentation synchronization
 
 - Added [the unified roadmap status index](docs/roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md) as the current cross-workstream source of status and priorities. Updated START_HERE and the active roadmap summaries to point to it.

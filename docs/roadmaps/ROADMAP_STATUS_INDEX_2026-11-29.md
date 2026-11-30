@@ -1,3 +1,12 @@
+## 1.3 Regular Header seed and Portfolio menu — IMPLEMENTED, PREVIEW VERIFIED, MEASURED
+
+- Header Portfolio now contains five fixed localized links: all blog articles first, then the landscape project, irrigation system cost, palms and olive tree. Header no longer fetches recent blog posts on the client or includes menu-only blog records in either SSR seed.
+- Homepage BlogSection latest/pinned posts, the /blog index and article detail reads remain unchanged. Services, category projections, productCount, site settings and logo remain in the shared Header seed.
+- Header cache namespace bumped from shell-v3 to shell-v4. Preview runtime commit `67ad271cacf468d30deeb6c67684b1f0d9b65aa4`; deployment `https://60d7bb2b.florial.pages.dev` confirms no menu-only blog data in the BG/RU/EN SSR seed.
+- **Measured seed JSON:** BG 119,015 bytes (−865 / −0.72% vs prior Preview); RU 119,015 (−846 / −0.71%); EN 119,015 (−692 / −0.58%). This measures only the serialized Header seed.
+- Validation run `46275219030` passed (620/620 tests, app/Pages type-check, lint, website and Studio builds); full SSR/SEO run `46275219071` passed against Preview for BG/RU/EN and all tested public route groups.
+- The removed blog projection was nested in the existing combined production GROQ request; total Header seed CDN call count remains two. **Open:** Sanity Request Logs after 2026-12-01 reset and interactive browser/hydration QA. No Production release; PR #566 remains Draft.
+
 # Florial — единый реестр дорожных карт и текущих приоритетов
 
 **Срез:** 29.11.2026  

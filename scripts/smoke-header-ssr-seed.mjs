@@ -23,7 +23,15 @@ for (const locale of locales) {
   }
 
   if (payload.language !== locale.code) throw new Error('Wrong Header SSR locale for ' + url)
-  for (const field of ['equipmentCategories', 'plantCategories', 'services', 'headerBlogPosts']) {
+  for (const service of payload.services) {
+    for (const field of ['imageAlt', 'imageAltEn', 'imageAltRu']) {
+      if (Object.hasOwn(service, field)) throw new Error('Header SSR service projection still includes unused ' + field + ': ' + url)
+    }
+  }
+  if (Object.hasOwn(payload, 'headerBlogPosts')) throw new Error('Header SSR payload must not contain menu-only blog posts: ' + url)
+  const seedBytes = Buffer.byteLength(match[1], 'utf8')
+  console.log('INFO ' + locale.code + ' Header seed JSON: ' + seedBytes + ' UTF-8 bytes; full HTML: ' + Buffer.byteLength(html, 'utf8') + ' UTF-8 bytes')
+  for (const field of ['equipmentCategories', 'plantCategories', 'services']) {
     if (!Array.isArray(payload[field])) throw new Error('Header SSR field is not an array: ' + field + ' (' + url + ')')
   }
   if (!payload.siteSettings || typeof payload.siteSettings !== 'object') {
@@ -42,5 +50,5 @@ for (const locale of locales) {
     }
   }
 
-  console.log('PASS ' + locale.code + ' ' + url + ' — shared Header seed contains categories, services, site settings and recent posts')
+  console.log('PASS ' + locale.code + ' ' + url + ' — shared Header seed contains categories, services and site settings; curated portfolio links require no blog seed')
 }

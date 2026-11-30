@@ -1,3 +1,38 @@
+## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
+
+- Replaced automatically loaded recent blog cards in the Header Portfolio submenu with five fixed links: the full blog index first, followed by the landscape project, irrigation cost, palm garden and olive garden articles. BG/RU/EN labels use the existing localized URL helper.
+- Removed the Header-only blog list from the non-homepage SSR seed and from the homepage-derived Header prop. The homepage BlogSection still receives its own latest/pinned article data; the /blog index and article pages are unchanged.
+- Removed the nested blogPost GROQ projection from fetchHeaderSeed(); bumped its production Cache API namespace from shell-v3 to shell-v4 to prevent stale payload reuse.
+- **Request-count boundary:** the blog projection was a field inside the existing combined production GROQ request, not a separate Sanity request. This change removes that subquery and its returned records, but does not reduce the two upstream CDN request calls used by the shared Header seed (production + plants). Actual usage impact remains unmeasured. Sanity live read verification was blocked by the current API Requests quota; the four article slugs were confirmed against the public published blog index/article links.
+- No Sanity documents/schema, homepage BlogSection data, routes, Header layout, Cloudflare settings/secrets, D1 or Production were changed.
+- **Preview measurement:** BG Header seed JSON 119,015 bytes versus the previous Preview 119,880 (−865 / −0.72%); RU 119,015 versus 119,861 (−846 / −0.71%); EN 119,015 versus 119,707 (−692 / −0.58%). This is the seed JSON payload only, not a reduction in Sanity API request count.
+- **CI passed on PR head `3d80f2d0d5b8dac3d639d8853aa83a017592b607`:** Blog/Studio validation run `46275219030` (620/620 tests, application/Pages type-check, lint, website build, Pages route manifest, Studio type-check/build); full SSR/SEO regression run `46275219071` passed against Preview `https://60d7bb2b.florial.pages.dev` for BG/RU/EN and all tested public route groups. Preview runtime-bearing source was `67ad271cacf468d30deeb6c67684b1f0d9b65aa4`.
+- Interactive browser/hydration QA was not run. PR #566 remains Draft; main and Production are unchanged.
+
+---
+
+## 2026-11-29 — Header seed cache versioning and live payload measurement
+
+- **Cache correction:** the Preview was returning the previous broad Header seed despite the compact GROQ projection in source. The Header production-seed cache key was still shell-v2; changed it to shell-v3 so the candidate no longer reuses the old projection entry.
+- **Live Preview:** Cloudflare Pages deployment b8f3eb48-9a7a-46d5-aeae-e2368e9746e4, source commit 73ff350f17382506c3dfdfec009a1d5d706613ef, successful. Live SSR response now contains no service imageAlt/imageAltEn/imageAltRu fields and no blog cover/publishedAt/tags fields.
+- **Measured Header seed JSON (BG /contacts):** Production baseline 130,735 UTF-8 bytes; Preview 119,880 bytes; reduction 10,855 bytes (8.30%). The same Preview smoke reports RU 119,861 bytes and EN 119,707 bytes. This is payload-size reduction, not fewer GROQ requests.
+- **Regression strengthened:** scripts/smoke-header-ssr-seed.mjs now asserts the removed fields are absent in live HTML and prints seed/full-HTML byte counts for BG/RU/EN. The static regression test expects cache namespace shell-v3.
+- **Exact current PR-head CI:** Blog/Studio validation run 46269769639 — success, 620/620 tests, application/Pages and Studio type-checks, lint and both builds; full SSR/SEO regression run 46269769777 — success against https://b8f3eb48.florial.pages.dev for all route groups/locales.
+- **Still open:** post-reset Sanity Request Logs / API usage attribution after 2026-12-01; interactive browser hydration/navigation/cart QA. Browser Use could not start because the connected Browser Use project has insufficient credits; no top-up was requested or performed. Raw HTTP smoke is not interactive browser QA.
+- PR #566 remains Draft for owner review. main remains 87eb382445723de8951fcc58695a4d19a3a00c4c; no Production deployment, Sanity content/schema write or Cloudflare settings/secrets change was made.
+
+---
+
+## 2026-11-29 — regular Header seed projection reduction (develop; CI and Preview verified)
+
+- In `functions/_middleware.ts`, the non-homepage Header seed now omits the unused `imageAlt`, `imageAltEn`, and `imageAltRu` service fields while retaining `imageUrl`, localized names/descriptions, slug, ordering and layout metadata.
+- The same three unused service ALT fields are omitted from the client-side `headerServiceQuery` fallback in `src/App.tsx`.
+- The regular seed's three `headerBlogPosts` now project only `_id`, `slug`, and localized `title` with BG fallback. The homepage's `latestPosts` query and derived `headerBlogPosts` are deliberately unchanged.
+- Category projections and `productCount` are deliberately unchanged. No Header component/UI, Sanity documents/schema, Cloudflare configuration or Production deployment was changed.
+- Regression coverage was added in `tests/sanity-header-ssr-seed.test.mjs`. Exact-head Blog/Studio validation `46267236784` passed 620/620 tests plus app/Pages type-check, lint, website build and Studio type-check/build. Full SSR/SEO regression `46267236786` passed against Preview `https://621258c3.florial.pages.dev` from runtime-bearing commit `b3c4df790bc3a26041cd83811c0ed81fd40e8d6f`. Query count is unchanged. Actual response-byte and post-release Sanity usage impact have not yet been measured; do not claim quantified savings.
+
+---
+
 ## 2026-11-29 — authoritative business address roles
 
 - **Registered company address:** гр. Несебър, ул. „Черно море“ №28, България. This is the company's legal/registered address.

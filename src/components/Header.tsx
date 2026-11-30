@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import './Header.css'
 import { useI18n, type Language } from '../lib/i18n'
 import { getOrderedServiceEntries } from '../lib/servicesOrder'
 import { handleInternalLinkClick, localizedHref } from '../lib/navigation'
-import { blogSlug, blogTranslation, fetchBlogPosts, type BlogPostCard } from '../lib/blog'
 import { getSanityImageProps } from '../lib/sanityImage'
 import type {
   ServiceItem,
@@ -12,9 +11,15 @@ import type {
   SiteSettings,
 } from '../types'
 
+const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = [
+  { slug: 'podroben-landshaften-proekt-gradina', title: { bg: 'Подробен ландшафтен проект за градина', ru: 'Подробный ландшафтный проект сада', en: 'Detailed garden landscape project' } },
+  { slug: 'cena-sistema-avtomatichno-napoyavane-burgas', title: { bg: 'Цена на автоматична поливна система в Несебър', ru: 'Стоимость системы автоматического полива в Несебре', en: 'Automatic irrigation system cost in Nessebar' } },
+  { slug: 'nov-vnos-palmi-2025', title: { bg: 'Палми за градината', ru: 'Пальмы для сада', en: 'Palm trees for the garden' } },
+  { slug: 'maslina-sredizemnomorie', title: { bg: 'Маслината в градината', ru: 'Олива в саду', en: 'Olive tree in the garden' } },
+]
+
 interface HeaderProps {
   services: ServiceItem[]
-  initialBlogPosts?: BlogPostCard[]
   categories: CategoryItem[]
   plantCategories: CategoryItem[]
   cart: CartItem[]
@@ -29,7 +34,6 @@ interface HeaderProps {
 
 export function Header({
   services,
-  initialBlogPosts,
   categories,
   plantCategories,
   cart,
@@ -46,18 +50,7 @@ export function Header({
   const [isPlantsOpen, setIsPlantsOpen] = useState(false)
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const [isPortfolioOpen, setIsPortfolioOpen] = useState(false)
-  const [blogPosts, setBlogPosts] = useState<BlogPostCard[]>(() => initialBlogPosts || [])
   const [searchQuery, setSearchQuery] = useState('')
-
-  useEffect(() => {
-    if (initialBlogPosts) {
-      setBlogPosts(initialBlogPosts)
-      return
-    }
-    let active = true
-    fetchBlogPosts(3, language).then((posts) => { if (active) setBlogPosts(posts) }).catch((error) => console.error('Florial recent blog posts could not load:', error))
-    return () => { active = false }
-  }, [language, initialBlogPosts])
 
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
   const totalCartPrice = cart.reduce(
@@ -358,13 +351,14 @@ export function Header({
                 <svg className={`h-5 w-5 transition-transform ${isPortfolioOpen ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
               <div id="florial-menu-portfolio" hidden={!isPortfolioOpen} className="mb-3 ml-4 space-y-1 border-l-2 border-emerald-200 pl-3">
-                  {blogPosts.map((post) => {
-                    const content = blogTranslation(post, language)
-                    return <a key={post._id} href={localizedHref('/blog/' + encodeURIComponent(blogSlug(post)), language)} onClick={closeMenu} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">{content.title}</a>
-                  })}
                   <a href={localizedHref('/blog', language)} onClick={closeMenu} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 no-underline">
                     {language === 'ru' ? 'Все статьи блога' : language === 'en' ? 'All blog articles' : 'Всички статии в блога'} →
                   </a>
+                  {PORTFOLIO_ARTICLES.map((article) => (
+                    <a key={article.slug} href={localizedHref('/blog/' + encodeURIComponent(article.slug), language)} onClick={closeMenu} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
+                      {article.title[language]}
+                    </a>
+                  ))}
                 </div>
             </div>
 

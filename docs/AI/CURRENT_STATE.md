@@ -1,3 +1,24 @@
+## 2026-11-29 — active develop task: curated Portfolio menu
+
+- Implemented fixed Portfolio navigation links for /blog and four selected published articles; removed menu-only recent-post loading from Header and the shared Header SSR seed.
+- The homepage BlogSection remains unchanged. The combined Header seed still uses two Sanity CDN requests; only the nested blogPost projection was removed, so no API request-count savings are claimed.
+- Four public slugs were confirmed through the live public blog index/article links. Sanity MCP read was blocked by the exhausted API Requests quota.
+- CI passed on PR head `3d80f2d0d5b8dac3d639d8853aa83a017592b607`: validation run `46275219030` (620/620 tests, type-checks, lint, website/Studio builds) and full SSR/SEO run `46275219071` against Preview `https://60d7bb2b.florial.pages.dev`.
+- Preview Header seed JSON is 119,015 bytes in BG/RU/EN; compared with the previous Preview this saves 865/846/692 bytes respectively. This is payload reduction, not fewer Sanity API calls.
+- Preview runtime-bearing commit: `67ad271cacf468d30deeb6c67684b1f0d9b65aa4`; final test/docs head: `3d80f2d0d5b8dac3d639d8853aa83a017592b607`. PR #566 remains Draft; Production/main unchanged.
+
+---
+
+## 2026-11-29 — active develop work: compact Header seed verified
+
+- Code/test/docs are in PR #566 on develop; current exact head before this documentation refresh: 2e15b7458cede8b25e79343d6bc510d541e2b804. Main remains unchanged.
+- Cache namespace changed to shell-v3 after the Preview was found serving the previous broad shell-v2 payload. Successful live Preview deployment b8f3eb48 from runtime commit 73ff350f17382506c3dfdfec009a1d5d706613ef now returns compact fields.
+- BG Header seed JSON: Production baseline 130,735 bytes; Preview 119,880 bytes (−10,855 / −8.30%). RU 119,861; EN 119,707. Live smoke asserts removed fields are absent.
+- Exact-head Blog/Studio validation 46269769639 and full SSR/SEO regression 46269769777 both passed; 620/620 tests, builds/type-checks, and all raw HTTP route/locales regression.
+- Open: Sanity Request Logs after 2026-12-01 reset and interactive browser/hydration QA. Browser Use was unavailable due insufficient credits; no top-up or Production change was made. PR #566 remains Draft for owner review.
+
+---
+
 # Documentation synchronization — 2026-11-29
 
 - Current unified roadmap: [ROADMAP_STATUS_INDEX_2026-11-29.md](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md). It is the authoritative cross-workstream handoff as of this date.

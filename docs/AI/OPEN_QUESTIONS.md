@@ -1,3 +1,25 @@
+## 2026-11-29 — Portfolio menu blog-seed removal
+
+- **IMPLEMENTED IN DEVELOP:** Header Portfolio now has five fixed localized links (all blog articles first, then landscape project, irrigation system cost, palms, olives); no Header client-side blog fetch or SSR blog-post seed remains.
+- **CODE SCOPE:** removed the nested blogPost projection from the combined non-homepage Header GROQ query and bumped Cache API namespace to shell-v4. Homepage BlogSection and blog index/article reads remain unchanged.
+- **IMPORTANT:** this removes a nested projection, not a standalone Sanity API request. The shared Header seed still makes two CDN calls (production + plants); request-count reduction is not claimed.
+- **RESOLVED — CI/Preview:** Blog/Studio validation run `46275219030` passed (620/620 tests, application/Pages type-check, lint, website build, Studio type-check/build); full SSR/SEO regression run `46275219071` passed against Preview `https://60d7bb2b.florial.pages.dev` for BG/RU/EN and public route groups.
+- **MEASURED — Header seed JSON only:** BG 119,015 bytes (−865 / −0.72% vs prior Preview), RU 119,015 (−846 / −0.71%), EN 119,015 (−692 / −0.58%). This does not reduce Sanity API request count because the removed projection was part of the existing combined query.
+- **OPEN:** Sanity live read-only query remains blocked by monthly API Requests quota; after the 2026-12-01 reset, verify usage attribution. Interactive browser/hydration QA remains unperformed. No Production release or Sanity write was made.
+
+---
+
+## 2026-11-29 — regular Header seed optimization
+
+- **RESOLVED — implementation, live Preview and payload measurement:** service ALT fields removed from SSR/fallback; regular Header blog entries reduced to ID/slug/localized title. Cache namespace bumped from shell-v2 to shell-v3 after Preview was observed serving the old cached projection. Live Preview b8f3eb48 confirms the removed fields are absent.
+- **MEASURED:** BG Header seed JSON fell from Production baseline 130,735 bytes to Preview 119,880 bytes (−10,855 bytes / 8.30%). RU 119,861; EN 119,707. GROQ query count is unchanged.
+- **RESOLVED — exact-head CI:** PR head 2e15b7458cede8b25e79343d6bc510d541e2b804; Blog/Studio run 46269769639 success (620/620); full SSR/SEO run 46269769777 success against Preview https://b8f3eb48.florial.pages.dev.
+- **OPEN — Sanity usage attribution:** collect Request Logs after the 2026-12-01 reset; separate direct API, blocked direct API and CDN requests. Payload reduction alone does not prove fewer requests.
+- **OPEN — interactive browser QA:** hydration, navigation, search, product and cart interactions remain unverified. Browser Use could not start because the connected project has insufficient credits; no top-up was requested. Raw HTTP smoke is not a substitute.
+- **UNCHANGED:** homepage latestPosts, category projections and productCount, Header UI, Sanity documents/schema, Production and Cloudflare settings/secrets. PR #566 remains Draft; no merge.
+
+---
+
 ## 2026-11-29 — unified roadmap and owner-confirmed address roles
 
 - The current cross-workstream status is consolidated in [ROADMAP_STATUS_INDEX_2026-11-29.md](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md). It supersedes the 23 Nov dated index as the current handoff; older records remain historical.
