@@ -11,7 +11,11 @@ test('shared header SSR seed replaces repeated browser-side header requests', as
   for (const fragment of ['function readHeaderSeed(language: string)', 'if (homepageSeed || initialHeaderSeed)']) {
     assert.ok(app.includes(fragment), 'app missing: ' + fragment)
   }
-  assert.doesNotMatch(app, /headerBlogPosts|initialBlogPosts=\{homepageSeed/)
+  const headerStart = app.indexOf('<Header')
+  const headerEnd = app.indexOf('/>', headerStart)
+  assert.ok(headerStart >= 0 && headerEnd > headerStart, 'shared Header component invocation is present')
+  assert.doesNotMatch(app.slice(headerStart, headerEnd), /headerBlogPosts|initialBlogPosts/)
+  assert.doesNotMatch(app, /headerBlogPosts/)
 })
 
 test('combined header query preserves every existing header data family', async () => {
@@ -54,5 +58,9 @@ test('non-homepage header seed requests only fields consumed by the shell', asyn
   assert.ok(productionQueryStart >= 0 && plantQueryStart > productionQueryStart, 'SSR Header production query boundaries are present')
   const productionQuery = middleware.slice(productionQueryStart, plantQueryStart)
   assert.doesNotMatch(productionQuery, /_type == "blogPost"/)
-  assert.doesNotMatch(app, /headerBlogPosts|initialBlogPosts=\{homepageSeed/)
+  const headerStart = app.indexOf('<Header')
+  const headerEnd = app.indexOf('/>', headerStart)
+  assert.ok(headerStart >= 0 && headerEnd > headerStart, 'shared Header component invocation is present')
+  assert.doesNotMatch(app.slice(headerStart, headerEnd), /headerBlogPosts|initialBlogPosts/)
+  assert.doesNotMatch(app, /headerBlogPosts/)
 })
