@@ -204,7 +204,7 @@ Implemented on `develop`:
 Safety boundary:
 - `functions/api/orders.ts` remains on direct Live API for current submitted prices; plant variant `outOfStock` is checked there. Equipment stock/quantity is intentionally not checked at checkout under the owner-confirmed made-to-order policy.
 - **Owner-confirmed business rule (2026-11-28):** all irrigation equipment is currently sold to order. Customers may place orders without equipment stock being held in or checked against a warehouse quantity. There is no quantitative warehouse accounting for irrigation equipment at this stage. Do not add checkout rejection or availability gating based on equipment `stockStatus` or `stockQuantity`. The absence of equipment stock validation is intentional, not an open correctness gap. A future informational status such as “available to order” / “in stock” may be shown without quantitative stock enforcement, subject to a separate owner decision.
-- Delivery-zone tariff read in `src/pages/IrrigationSupportPage.tsx` remains Live; Manager plant-category operations remain Live/authenticated.
+- Public delivery-zone tariff read in `src/pages/IrrigationSupportPage.tsx` now uses the published API CDN (owner-approved 2026-11-30); authenticated Manager plant-category operations remain Live.
 - No Sanity writes, schema changes, D1 changes, Cloudflare settings/secrets changes or Production deployment are part of this migration.
 - CDN freshness must be measured after the monthly reset; the API CDN may serve cached published values and the approximately 60-second window is not a guarantee of exact refresh timing.
 
