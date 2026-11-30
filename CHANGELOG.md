@@ -1,3 +1,13 @@
+## 2026-11-30 — Public delivery tariffs moved to Sanity API CDN (develop)
+
+- Changed `src/pages/IrrigationSupportPage.tsx` to use the existing published `sanityClient` (`useCdn: true`) for public delivery-zone tariffs. The query, fields, sorting, localization, loading/error/empty states and request tag `browser.delivery.zones` are unchanged.
+- Owner confirmed delivery tariffs change roughly annually or less often; a short CDN propagation delay is acceptable. The published API CDN is therefore the correct read path for this informational page.
+- Updated `tests/sanity-live-api-tagging.test.mjs`: the support-page request is no longer classified as a direct Live API callsite; a regression assertion now requires the published CDN client and preserves the request tag. Authenticated Manager category operations remain on Live API.
+- Checkout/order validation in `functions/api/orders.ts` is unchanged and remains authoritative on the Live API. No Sanity documents/schema, D1, Cloudflare settings/secrets, Header, menu, Footer or Production were changed.
+- Code commit: `d2fb95a1a63dde9ad14941849713d0adc12c159d`; regression-test commit: `c8ea1cb7cf89dc49c1744d21ba3640215f5a1835`. CI/Preview validation is pending for the updated develop head; no measured request savings or Production release is claimed.
+
+---
+
 ## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
 
 - Replaced automatically loaded recent blog cards in the Header Portfolio submenu with five fixed links: the full blog index first, followed by the landscape project, irrigation cost, palm garden and olive garden articles. BG/RU/EN labels use the existing localized URL helper.
