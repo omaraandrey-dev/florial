@@ -2,6 +2,7 @@
 
 - GitHub `main` HEAD: `7587431a9b03a1e443fdfb725201014a6fc63938` (Production branch).
 - GitHub `develop` now contains `main` through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`; parents: previous develop `7ddd18b18c9716c0931121010a87093a992c316f` + main `7587431a9b03a1e443fdfb725201014a6fc63938`. Compare: ahead 43 / behind 0. No history rewrite or force push.
+- After the subsequent seven documentation updates, current `develop` HEAD is `5790785cb5627970c6216c7ed62412f5cd7e7c24`; latest compare is ahead 50 / behind 0. `main` remains `7587431a9b03a1e443fdfb725201014a6fc63938`.
 - The merge commit preserved the previous develop tree exactly. Existing work, including the public delivery-tariff CDN migration, is still present on develop and has not been deployed to Production.
 - Latest known Production deployment remains `b7a43e9c-4784-4ac2-835a-837a72687153` from main commit `7587431a9b03a1e443fdfb725201014a6fc63938` (success).
 - CI caveat: main commit run `46390965796` failed 3/620 stale homepage/Header SSR seed tests; run `46390965706` full SSR/SEO regression passed. No CI status for the merge commit was available at documentation time.
