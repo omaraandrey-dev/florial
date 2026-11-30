@@ -1,5 +1,12 @@
 ## 2026-11-30 — latest checkpoint: CI and Preview RESOLVED; usage attribution, browser QA and release approval OPEN
 
+## 2026-11-30 — CI two-tier SSR validation — implementation in progress
+
+- Implemented Draft-PR quick smoke and Ready-PR full regression gating on develop; see [two-tier SSR validation policy](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- **OPEN — exact workflow validation:** confirm the current Draft PR quick smoke succeeds against the Preview tied to its latest runtime-bearing SHA.
+- **OPEN — release-gate validation:** convert PR #568 to Ready only after quick smoke passes, then confirm full regression succeeds on the exact current PR head. Confirm a later synchronize on a Ready PR would trigger full regression.
+- **OPEN — Production release:** merge only after exact-head checks pass; verify the resulting Pages Production deployment and raw HTTP regression. No API/Functions savings are measured by request-count estimates alone.
+
 - Main HEAD 7587431a9b03a1e443fdfb725201014a6fc63938 remains an ancestor of develop.
 - At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
 - The validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed runs 46410937076 and 46410937018.
