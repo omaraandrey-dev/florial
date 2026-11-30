@@ -1,3 +1,13 @@
+## 2026-11-30 — Sanity API stabilization: delivery tariffs moved to CDN on develop
+
+- Owner approved using Sanity's published API CDN for the public delivery-zone tariff display because rates change approximately annually or less often and short cache propagation is acceptable.
+- `src/pages/IrrigationSupportPage.tsx` now imports and calls `sanityClient` (`useCdn: true`) instead of `sanityLiveClient`; query fields, tag `browser.delivery.zones`, localization and UI states are unchanged.
+- Regression test updated: delivery tariff page must use CDN; remaining direct browser SDK read is the authenticated Manager plant-category operation.
+- Checkout/order validation remains Live API and unchanged. Implementation commits: `d2fb95a1a63dde9ad14941849713d0adc12c159d`, `c8ea1cb7cf89dc49c1744d21ba3640215f5a1835`.
+- CI/Preview validation and Production release are pending; no live Sanity, D1, Cloudflare or Production changes and no measured usage reduction are claimed.
+
+---
+
 ## 2026-11-29 — active develop task: curated Portfolio menu
 
 - Implemented fixed Portfolio navigation links for /blog and four selected published articles; removed menu-only recent-post loading from Header and the shared Header SSR seed.
