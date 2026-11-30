@@ -1,3 +1,14 @@
+## 2026-11-30 — main/develop branch synchronization
+
+- `main` Production HEAD: `7587431a9b03a1e443fdfb725201014a6fc63938`.
+- `develop` synchronization merge: `2bd63860471c63b83d98f63d1927e1d24b517823`, with parents previous develop `7ddd18b18c9716c0931121010a87093a992c316f` and main `7587431a9b03a1e443fdfb725201014a6fc63938`.
+- Post-merge compare: develop ahead 43, behind 0; main is an ancestor of develop. The merge tree is identical to the pre-sync develop tree; this was a history synchronization only, with no runtime changes.
+- The approved delivery-tariff read-path migration remains in develop and has not been released. See the Sanity API usage stabilization roadmap and Open Questions.
+- CI status: main commit Blog/Studio validation run `46390965796` failed 3 stale homepage/Header SSR seed assertions; full SSR/SEO regression `46390965706` passed. Exact merge-commit CI remains unconfirmed.
+- Latest known Production deployment: `b7a43e9c-4784-4ac2-835a-837a72687153`, source SHA `7587431a9b03a1e443fdfb725201014a6fc63938`, success.
+
+---
+
 ## 2026-11-30 — Delivery-zone tariff read path (develop)
 
 - Public `IrrigationSupportPage` reads published `deliveryZone` documents through `sanityClient` with `useCdn: true`; the query tag remains `browser.delivery.zones`.
