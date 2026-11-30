@@ -1,3 +1,14 @@
+## 2026-11-30 — main/develop synchronized; delivery tariff CDN remains develop-only
+
+- **Branch synchronization completed:** `main` HEAD `7587431a9b03a1e443fdfb725201014a6fc63938` is now an ancestor of `develop`. Merge commit: `2bd63860471c63b83d98f63d1927e1d24b517823`; parents are previous develop `7ddd18b18c9716c0931121010a87093a992c316f` and main `7587431a9b03a1e443fdfb725201014a6fc63938`. Post-merge GitHub compare: develop ahead 43, behind 0.
+- The merge commit deliberately preserves the exact pre-sync develop tree (`ed22e263d79fae5dbd941877aaea65fb61264ed2)); no source, tests, data, Sanity, D1, Cloudflare configuration or Production files were changed by the synchronization. Six runtime/test files from the main-side merge were verified byte-identical on both branches before sync; main-side documentation content was present in develop, with newer develop-specific roadmap/status updates retained.
+- PR #567 was superseded by this merge commit and is closed; no force-push, reset, rebase, branch deletion or Production deployment was performed.
+- **Production state remains unchanged by this sync:** main remains the deployed Production branch. Its latest known deployment is `b7a43e9c-4784-4ac2-835a-837a72687153`, source commit `7587431a9b03a1e443fdfb725201014a6fc63938`, status success.
+- **Delivery tariff CDN change:** the owner-approved change remains on develop only: `src/pages/IrrigationSupportPage.tsx` uses the published API CDN; checkout/order validation in `functions/api/orders.ts` remains Live. Exact-head CI/Preview validation and Production release are not yet confirmed.
+- **CI evidence boundary:** GitHub Actions run `46390965796` for main commit `7587431a9b03a1e443fdfb725201014a6fc63938` failed 3 of 620 tests (tests 200, 572, 575; stale homepage/Header SSR seed assertions); full SSR/SEO regression run `46390965706` succeeded. No Actions run/status was returned for merge commit `2bd63860471c63b83d98f63d1927e1d24b517823` at the time of this entry. Do not claim exact-merge CI success.
+
+---
+
 ## 2026-11-30 — Public delivery tariffs moved to Sanity API CDN (develop)
 
 - Changed `src/pages/IrrigationSupportPage.tsx` to use the existing published `sanityClient` (`useCdn: true`) for public delivery-zone tariffs. The query, fields, sorting, localization, loading/error/empty states and request tag `browser.delivery.zones` are unchanged.
