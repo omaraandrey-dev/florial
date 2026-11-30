@@ -1,11 +1,11 @@
-## 2026-11-30 — GitHub branch synchronization checkpoint
+## 2026-11-30 — current integration checkpoint
 
-- `develop` has been synchronized with the latest Production history from `main` (`25d1906e47b19e9f39176096d003a3f66bc0af2b`) using a two-parent merge commit; the pre-sync `develop` history and its application changes are retained.
-- The quick SSR smoke workflow now includes the `BASE_SHA` ancestry guard from `main`: when no runtime-bearing commit belongs to the PR, it skips HTTP smoke rather than treating a base-branch/Production deployment as a PR Preview.
-- The full SSR/SEO workflow and validated SSR seed test files are identical to `main`. The public delivery-tariff CDN change and its regression test remain on `develop`; checkout/order validation remains on Live API.
-- Before synchronization, exact `develop` head `6ce7d629732327db1ca7930bed08e2eb18b02339` passed `validate` (run `46418816169`) and full SSR/SEO regression (run `46418815945`). Quick smoke was skipped on that Ready-PR event; an earlier Draft quick-smoke run `46417665295` succeeded. The new merge commit must receive its own checks before PR integration is considered ready.
-- PR #568 remains open, targets `main`, and is Ready for review (`draft=false`). It is not merged. No Production release, Sanity write, D1 change, Cloudflare configuration/secret change, DNS change, or Resend action was performed by this synchronization.
-- Still open: exact-merge-head CI/Preview validation; owner decision before any `develop → main` Production release; post-reset Sanity Request Logs/usage attribution; interactive browser/hydration QA. HTTP smoke counts are not Sanity API usage measurements.
+- Branches synchronized: `develop` contains `main` through merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (94 ahead / 0 behind).
+- Exact merge-head `validate` `46428652500`, full SSR/SEO `46428652502` and Cloudflare Pages Preview check passed. Draft quick smoke had previously passed; Ready-PR quick smoke was skipped as configured.
+- Public delivery tariffs use the published Sanity CDN on develop. Checkout/order validation and plant variant out-of-stock validation remain Live API. No Production release.
+- **Release status:** PR #568 is open, Ready and mergeable, but remains unmerged pending explicit owner approval.
+- **Measurement still open:** collect post-reset Request Logs and attribute direct API/CDN requests; current aggregate usage snapshots do not prove measured savings.
+- **Browser QA still open:** interactive hydration/navigation/cart checks remain unperformed.
 
 ---
 

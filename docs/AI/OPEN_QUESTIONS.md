@@ -1,11 +1,12 @@
-## 2026-11-30 — GitHub branch synchronization checkpoint
+## 2026-11-30 — current open items after branch synchronization
 
-- `develop` has been synchronized with the latest Production history from `main` (`25d1906e47b19e9f39176096d003a3f66bc0af2b`) using a two-parent merge commit; the pre-sync `develop` history and its application changes are retained.
-- The quick SSR smoke workflow now includes the `BASE_SHA` ancestry guard from `main`: when no runtime-bearing commit belongs to the PR, it skips HTTP smoke rather than treating a base-branch/Production deployment as a PR Preview.
-- The full SSR/SEO workflow and validated SSR seed test files are identical to `main`. The public delivery-tariff CDN change and its regression test remain on `develop`; checkout/order validation remains on Live API.
-- Before synchronization, exact `develop` head `6ce7d629732327db1ca7930bed08e2eb18b02339` passed `validate` (run `46418816169`) and full SSR/SEO regression (run `46418815945`). Quick smoke was skipped on that Ready-PR event; an earlier Draft quick-smoke run `46417665295` succeeded. The new merge commit must receive its own checks before PR integration is considered ready.
-- PR #568 remains open, targets `main`, and is Ready for review (`draft=false`). It is not merged. No Production release, Sanity write, D1 change, Cloudflare configuration/secret change, DNS change, or Resend action was performed by this synchronization.
-- Still open: exact-merge-head CI/Preview validation; owner decision before any `develop → main` Production release; post-reset Sanity Request Logs/usage attribution; interactive browser/hydration QA. HTTP smoke counts are not Sanity API usage measurements.
+- **RESOLVED:** `develop` synchronized with Production `main` at merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c`; GitHub compare is 94 ahead / 0 behind.
+- **PASSED:** exact merge-head `validate` run `46428652500`, full SSR/SEO run `46428652502`, and Cloudflare Pages Preview check.
+- **EXPECTED SKIP:** quick-smoke run `46428652275` skipped because PR #568 is Ready, not Draft. Prior Draft smoke `46417665295` passed. No Production fallback was used.
+- **OPEN — release approval:** PR [#568](https://github.com/omaraandrey-dev/florial/pull/568) remains open, Ready and mergeable, but unmerged. Explicit owner approval is required before `develop → main` and Production release.
+- **OPEN — Sanity measurement:** obtain post-reset Request Logs and attribute successful/blocked/failed direct API requests by request tag and route. No usage reduction is claimed yet.
+- **OPEN — browser QA:** interactive hydration/navigation/catalogue/search/product/cart checks remain unperformed. Do not spend Browser Use credits without owner approval.
+- No Sanity writes, D1 changes, Cloudflare configuration/secrets changes, DNS changes or Resend actions occurred during synchronization.
 
 ---
 

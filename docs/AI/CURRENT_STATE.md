@@ -1,11 +1,12 @@
-## 2026-11-30 — GitHub branch synchronization checkpoint
+## 2026-11-30 — develop/main synchronization and exact-head verification
 
-- `develop` has been synchronized with the latest Production history from `main` (`25d1906e47b19e9f39176096d003a3f66bc0af2b`) using a two-parent merge commit; the pre-sync `develop` history and its application changes are retained.
-- The quick SSR smoke workflow now includes the `BASE_SHA` ancestry guard from `main`: when no runtime-bearing commit belongs to the PR, it skips HTTP smoke rather than treating a base-branch/Production deployment as a PR Preview.
-- The full SSR/SEO workflow and validated SSR seed test files are identical to `main`. The public delivery-tariff CDN change and its regression test remain on `develop`; checkout/order validation remains on Live API.
-- Before synchronization, exact `develop` head `6ce7d629732327db1ca7930bed08e2eb18b02339` passed `validate` (run `46418816169`) and full SSR/SEO regression (run `46418815945`). Quick smoke was skipped on that Ready-PR event; an earlier Draft quick-smoke run `46417665295` succeeded. The new merge commit must receive its own checks before PR integration is considered ready.
-- PR #568 remains open, targets `main`, and is Ready for review (`draft=false`). It is not merged. No Production release, Sanity write, D1 change, Cloudflare configuration/secret change, DNS change, or Resend action was performed by this synchronization.
-- Still open: exact-merge-head CI/Preview validation; owner decision before any `develop → main` Production release; post-reset Sanity Request Logs/usage attribution; interactive browser/hydration QA. HTTP smoke counts are not Sanity API usage measurements.
+- **Branch sync:** `develop` contains current Production `main` through two-parent merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (parents: pre-sync develop `6ce7d629732327db1ca7930bed08e2eb18b02339` and main `25d1906e47b19e9f39176096d003a3f66bc0af2b`). GitHub compare: 94 commits ahead, 0 behind. No force-push, rebase, reset or history rewrite.
+- **Exact merge-head checks:** `validate` run [46428652500](https://github.com/omaraandrey-dev/florial/actions/runs/46428652500) passed; full SSR/SEO regression run [46428652502](https://github.com/omaraandrey-dev/florial/actions/runs/46428652502) passed; Cloudflare Pages Preview check completed successfully for the same commit.
+- **Quick smoke:** run `46428652275` was skipped because PR #568 was already Ready (not Draft). This is the configured two-tier behavior, not a failure. The earlier Draft quick smoke run `46417665295` passed. The workflow on develop includes the `BASE_SHA` ancestry guard and never substitutes Production for a missing Preview.
+- **PR #568:** open, Ready for review, mergeable, base `main`, head `cae0b5a8927d193210aa254e0a6bf09f526e172c`. It remains unmerged; no Production release has occurred.
+- **Remaining scope in PR #568:** public delivery-tariff display in `src/pages/IrrigationSupportPage.tsx` now reads from the published Sanity CDN; its regression test is in `tests/sanity-live-api-tagging.test.mjs`. Checkout/order validation remains on Live API. Other PR changes are documentation/status updates.
+- **Safety boundary:** no Production merge/deployment, Sanity write, D1 change, Cloudflare settings/secrets change, DNS change or Resend action was performed by this synchronization.
+- **Still open:** owner decision before any `develop → main` release; post-reset Sanity Request Logs/usage attribution; interactive browser/hydration QA. CI/Preview validation of the synchronized head is complete. HTTP smoke counts are not Sanity API usage measurements.
 
 ---
 
