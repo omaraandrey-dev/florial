@@ -35,7 +35,7 @@ test('Header SSR category payload also satisfies the full catalogue category sta
   assert.match(app, /initialHeaderSeed \? \[\.\.\.initialHeaderSeed\.equipmentCategories, \.\.\.initialHeaderSeed\.plantCategories\]/)
 })
 
-test('non-homepage fallback loads About page services separately from static navigation', async () => {
+test('non-homepage fallback loads page service cards separately from static navigation', async () => {
   const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
 
@@ -46,7 +46,7 @@ test('non-homepage fallback loads About page services separately from static nav
   assert.match(ssrServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
   assert.doesNotMatch(ssrServices, /imageAlt(?:En|Ru)?/)
 
-  const fallbackStart = app.indexOf('const aboutServiceQuery = `')
+  const fallbackStart = app.indexOf('const shellServiceQuery = `')
   const fallbackEnd = app.indexOf('\n    `', fallbackStart)
   assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart, 'client fallback service query boundaries are present')
   const clientServices = app.slice(fallbackStart, fallbackEnd)
