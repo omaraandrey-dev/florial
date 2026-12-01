@@ -45,7 +45,7 @@ const IRRIGATION_MENU_ITEMS: StaticMenuItem[] = [
 const SERVICE_MENU_ITEMS: StaticMenuItem[] = [
   { slug: 'all', title: { bg: 'Всички услуги', ru: 'Все услуги', en: 'All services' } },
   { slug: 'landscape', title: { bg: 'Ландшафтен дизайн', ru: 'Ландшафтный дизайн', en: 'Landscape Design' } },
-  { slug: 'gardening', title: { bg: 'Озеленяване', ru: 'Озеленение', en: 'Landscaping' } },
+  { slug: 'gardening', title: { bg: 'Озеленяване', ru: 'Озеленение', en: 'Gardening' } },
   { slug: 'irrigation', title: { bg: 'Поливни системи', ru: 'Системы полива', en: 'Irrigation Systems' } },
   { slug: 'lawn', title: { bg: 'Тревен чим', ru: 'Рулонный газон', en: 'Roll Turf' } },
   { slug: 'delivery', title: { bg: 'Доставка на поливно оборудване за инженери', ru: 'Доставка оборудования для специалистов по поливу', en: 'Irrigation Equipment Delivery for Professionals' } },
