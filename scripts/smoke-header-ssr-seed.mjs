@@ -6,7 +6,7 @@ for (const locale of locales) {
  const categoryResponse = await fetch(categoryUrl, { headers: { Accept: 'text/html' } })
  if (!categoryResponse.ok) throw new Error('Category SSR request failed (' + categoryResponse.status + '): ' + categoryUrl)
  const categoryHtml = await categoryResponse.text()
- const match = categoryHtml.match(/<script id="florial-category-index-ssr-data" type="application\\/json">([\\s\\S]*?)<\\/script>/)
+  const match = categoryHtml.match(/<script id="florial-category-index-ssr-data" type="application\/json">([\s\S]*?)<\/script>/)
  if (!match) throw new Error('Missing category-index SSR payload: ' + categoryUrl)
  let payload
  try { payload = JSON.parse(match[1]) } catch (error) { throw new Error('Invalid category-index JSON: ' + String(error)) }
