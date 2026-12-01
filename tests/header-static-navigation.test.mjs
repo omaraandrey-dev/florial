@@ -68,5 +68,7 @@ test('Header no longer receives Sanity category or service arrays', async () => 
   const invocation = app.slice(headerStart, headerEnd)
   for (const field of ['services=', 'categories=', 'plantCategories=']) assert.ok(!invocation.includes(field), `App still passes ${field} to Header`)
   assert.match(app, /const \[categories, setCategories\]/)
-  assert.match(app, /const \[headerPlantCategories, setHeaderPlantCategories\]/)
+  assert.match(app, /const categoryQuery =/)
+  assert.match(app, /const plantCategoryQuery =/)
+  assert.doesNotMatch(app, /headerCategoryQuery|headerPlantCategoryQuery|headerServiceQuery|setHeaderCategories|setHeaderPlantCategories|setHeaderServices/)
 })
