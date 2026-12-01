@@ -1,3 +1,10 @@
+## 2026-12-01 — Static Header navigation implementation in develop
+
+- Header plants, irrigation equipment and services menus now use fixed BG/RU/EN link arrays, following the Portfolio menu pattern.
+- Read-only published Sanity inventory confirmed the current eight direct plant-root categories and ten direct irrigation-root categories. All menu slugs and service destinations are documented in [the static Header navigation audit](../audits/2026-12-01-static-header-navigation.md).
+- Catalogue and service data loading remain unchanged; only Header menu generation is static.
+- Focused regression test added. Exact-head CI/Preview and Production release verification pending.
+
 ## 2026-12-01 — PR #568 released to Production
 
 - PR #568 merged into `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`; `develop` was fast-forward synchronized to this commit.
