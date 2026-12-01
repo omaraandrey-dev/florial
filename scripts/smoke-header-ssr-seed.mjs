@@ -1,54 +1,27 @@
-const baseUrl = String(process.env.BASE_URL || process.env.PREVIEW_URL || '').replace(/\/+$/, '')
+const baseUrl = String(process.env.BASE_URL || process.env.PREVIEW_URL || '').replace(/\\/+$/, '')
 if (!baseUrl) throw new Error('BASE_URL or PREVIEW_URL must point to the exact Florial Preview or Production deployment')
-
-const locales = [
-  { code: 'bg', query: '' },
-  { code: 'ru', query: '?lang=ru' },
-  { code: 'en', query: '?lang=en' },
-]
-
+const locales = [{ code: 'bg', query: '' }, { code: 'ru', query: '?lang=ru' }, { code: 'en', query: '?lang=en' }]
 for (const locale of locales) {
-  const url = baseUrl + '/contacts' + locale.query
-  const response = await fetch(url, { headers: { Accept: 'text/html' } })
-  if (!response.ok) throw new Error('Header SSR seed request failed (' + response.status + '): ' + url)
-  const html = await response.text()
-  const match = html.match(/<script id="florial-header-ssr-data" type="application\/json">([\s\S]*?)<\/script>/)
-  if (!match) throw new Error('Missing shared Header SSR payload: ' + url)
-
-  let payload
-  try {
-    payload = JSON.parse(match[1])
-  } catch (error) {
-    throw new Error('Invalid shared Header SSR JSON for ' + url + ': ' + String(error))
-  }
-
-  if (payload.language !== locale.code) throw new Error('Wrong Header SSR locale for ' + url)
-  for (const service of payload.services) {
-    for (const field of ['imageAlt', 'imageAltEn', 'imageAltRu']) {
-      if (Object.hasOwn(service, field)) throw new Error('Header SSR service projection still includes unused ' + field + ': ' + url)
-    }
-  }
-  if (Object.hasOwn(payload, 'headerBlogPosts')) throw new Error('Header SSR payload must not contain menu-only blog posts: ' + url)
-  const seedBytes = Buffer.byteLength(match[1], 'utf8')
-  console.log('INFO ' + locale.code + ' Header seed JSON: ' + seedBytes + ' UTF-8 bytes; full HTML: ' + Buffer.byteLength(html, 'utf8') + ' UTF-8 bytes')
-  for (const field of ['equipmentCategories', 'plantCategories', 'services']) {
-    if (!Array.isArray(payload[field])) throw new Error('Header SSR field is not an array: ' + field + ' (' + url + ')')
-  }
-  if (!payload.siteSettings || typeof payload.siteSettings !== 'object') {
-    throw new Error('Header SSR site settings are missing: ' + url)
-  }
-  if (!html.includes('florial-contacts-ssr-data')) {
-    throw new Error('Contacts page SSR payload is missing alongside Header seed: ' + url)
-  }
-
-  for (const [dataset, categories] of [
-    ['equipment', payload.equipmentCategories],
-    ['plants', payload.plantCategories],
-  ]) {
-    if (categories.length && typeof categories[0].productCount !== 'number') {
-      throw new Error('Header SSR ' + dataset + ' categories do not include catalogue product counts: ' + url)
-    }
-  }
-
-  console.log('PASS ' + locale.code + ' ' + url + ' — shared Header seed contains categories, services and site settings; curated portfolio links require no blog seed')
+ const categoryUrl = baseUrl + '/category/rastenia' + locale.query
+ const categoryResponse = await fetch(categoryUrl, { headers: { Accept: 'text/html' } })
+ if (!categoryResponse.ok) throw new Error('Category SSR request failed (' + categoryResponse.status + '): ' + categoryUrl)
+ const categoryHtml = await categoryResponse.text()
+ const match = categoryHtml.match(/<script id="florial-category-index-ssr-data" type="application\\/json">([\\s\\S]*?)<\\/script>/)
+ if (!match) throw new Error('Missing category-index SSR payload: ' + categoryUrl)
+ let payload
+ try { payload = JSON.parse(match[1]) } catch (error) { throw new Error('Invalid category-index JSON: ' + String(error)) }
+ if (payload.language !== locale.code) throw new Error('Wrong category-index locale: ' + categoryUrl)
+ for (const field of ['equipmentCategories', 'plantCategories']) {
+  if (!Array.isArray(payload[field])) throw new Error('Missing category array ' + field)
+  if (payload[field].length && typeof payload[field][0].productCount !== 'number') throw new Error('Missing productCount in ' + field)
+ }
+ for (const field of ['services', 'siteSettings', 'logo']) if (Object.hasOwn(payload, field)) throw new Error('Category seed includes unrelated data: ' + field)
+ console.log('PASS ' + locale.code + ' category seed contains only category data (' + Buffer.byteLength(match[1], 'utf8') + ' bytes)')
+ const contactsUrl = baseUrl + '/contacts' + locale.query
+ const contactsResponse = await fetch(contactsUrl, { headers: { Accept: 'text/html' } })
+ if (!contactsResponse.ok) throw new Error('Contacts SSR request failed (' + contactsResponse.status + '): ' + contactsUrl)
+ const contactsHtml = await contactsResponse.text()
+ if (!contactsHtml.includes('florial-contacts-ssr-data')) throw new Error('Contacts SSR payload missing: ' + contactsUrl)
+ if (contactsHtml.includes('florial-category-index-ssr-data')) throw new Error('Contacts received unnecessary category seed: ' + contactsUrl)
+ console.log('PASS ' + locale.code + ' contacts page has no category-index seed')
 }

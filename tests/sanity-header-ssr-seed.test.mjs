@@ -1,97 +1,57 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
 
-test('shared header SSR seed replaces repeated browser-side header requests', async () => {
-  const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
-  for (const fragment of ['async function fetchHeaderSeed(', 'header/production/shell-v4/', 'header/plants/categories-v2', 'florial-header-ssr-data', 'const sanityQueryInFlight = new Map', 'sanityQueryInFlight.get(inFlightKey)', '!isHomepage', '!isManager']) {
-    assert.ok(middleware.includes(fragment), 'middleware missing: ' + fragment)
-  }
-  for (const fragment of ['function readHeaderSeed(language: string)', 'if (homepageSeed || initialHeaderSeed)']) {
-    assert.ok(app.includes(fragment), 'app missing: ' + fragment)
-  }
-  const headerStart = app.indexOf('<Header')
-  const headerEnd = app.indexOf('/>', headerStart)
-  assert.ok(headerStart >= 0 && headerEnd > headerStart, 'shared Header component invocation is present')
-  assert.doesNotMatch(app.slice(headerStart, headerEnd), /headerBlogPosts|initialBlogPosts/)
-  assert.doesNotMatch(app, /headerBlogPosts/)
+test('category-index SSR seed is restricted to pages that consume the category tree', async () => {
+ const middleware = await read('../functions/_middleware.ts')
+ const app = await read('../src/App.tsx')
+ assert.ok(middleware.includes('async function fetchCategoryIndexSeed('))
+ assert.ok(middleware.includes("const needsCategoryIndexSeed = path === '/about' || path.startsWith('/category/') || path.startsWith('/product/') || path.startsWith('/products/')"))
+ assert.ok(middleware.includes('florial-category-index-ssr-data'))
+ assert.ok(middleware.includes('sanity/production/category-tree-v5'))
+ assert.ok(middleware.includes('sanity/plants/category-tree-v5'))
+ assert.ok(!middleware.includes('fetchHeaderSeed') && !middleware.includes('florial-header-ssr-data'))
+ assert.ok(app.includes('function readCategoryIndexSeed(language: string)'))
+ assert.ok(app.includes('florial-category-index-ssr-data'))
+ assert.ok(app.includes("const needsCategoryIndex = isHomepageRoute || normalizedRoutePath === '/about' || Boolean(activeCategorySlug) || Boolean(activeProductSlug)"))
 })
 
-test('combined header query preserves every existing header data family', async () => {
-  const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
-  for (const fragment of ['"equipmentCategories": *[_type == "category"]', '"services": *[_type == "service" && isActive != false]', '"siteSettings": *[_type == "siteSettings"][0]', '"logo": *[_type == "photo"']) {
-    assert.ok(middleware.includes(fragment), 'combined query missing: ' + fragment)
-  }
+test('category-index SSR payload contains only category data', async () => {
+ const middleware = await read('../functions/_middleware.ts')
+ const start = middleware.indexOf('async function fetchCategoryIndexSeed(')
+ const end = middleware.indexOf('async function querySanityData<T>(', start)
+ assert.ok(start >= 0 && end > start)
+ const seed = middleware.slice(start, end)
+ assert.ok(seed.includes('"equipmentCategories": *[_type == "category"]'))
+ assert.ok(seed.includes('*[_type == "category" && defined(coalesce(slug.current, slug))]'))
+ assert.ok(seed.includes('"productCount": count('))
+ assert.ok(seed.includes('"isPlantCategory": true'))
+ assert.doesNotMatch(seed, /_type == "service"|siteSettings|"logo"|logoUrl/)
+ assert.ok(seed.includes('equipmentCategories: production.equipmentCategories'))
+ assert.ok(seed.includes('plantCategories: plants'))
+ assert.doesNotMatch(seed, /services:|siteSettings:/)
 })
 
-test('Header SSR category payload also satisfies the full catalogue category state', async () => {
-  const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
-  assert.match(middleware, /"productCount": count\(\*\[_type == "product"/)
-  assert.match(middleware, /"imageUrl": coalesce\(image\.asset->url, externalImageUrl\)/)
-  assert.match(app, /useState\(!\(homepageSeed \|\| initialHeaderSeed\)\)/)
-  assert.match(app, /useRef\(Boolean\(homepageSeed \|\| initialHeaderSeed\)\)/)
-  assert.match(app, /initialHeaderSeed \? \[\.\.\.initialHeaderSeed\.equipmentCategories, \.\.\.initialHeaderSeed\.plantCategories\]/)
+test('unrelated routes do not request category data and homepage fallback requests only page services', async () => {
+ const app = await read('../src/App.tsx')
+ const start = app.indexOf('// Homepage service cards have a narrow fallback')
+ const end = app.indexOf('// The six homepage plant cards', start)
+ assert.ok(start >= 0 && end > start)
+ const fallback = app.slice(start, end)
+ assert.ok(fallback.includes('if (homepageSeed || !isHomepageRoute)'))
+ assert.ok(fallback.includes('sanityClient.fetch(shellServiceQuery)'))
+ assert.doesNotMatch(fallback, /headerSettingsQuery|headerLogoQuery|siteSettings|logoUrl/)
+ assert.ok(app.includes('if (!needsCategoryIndex)'))
 })
 
-test('non-homepage fallback loads page service cards separately from static navigation', async () => {
-  const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
-
-  const servicesStart = middleware.indexOf('"services": *[_type == "service" && isActive != false]')
-  const settingsStart = middleware.indexOf('"siteSettings":', servicesStart)
-  assert.ok(servicesStart >= 0 && settingsStart > servicesStart, 'SSR service projection boundaries are present')
-  const ssrServices = middleware.slice(servicesStart, settingsStart)
-  assert.match(ssrServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
-  assert.doesNotMatch(ssrServices, /imageAlt(?:En|Ru)?/)
-
-  const fallbackStart = app.indexOf('const shellServiceQuery = `')
-  const fallbackEnd = app.indexOf('\n    `', fallbackStart)
-  assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart, 'client fallback service query boundaries are present')
-  const clientServices = app.slice(fallbackStart, fallbackEnd)
-  assert.match(clientServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
-  assert.doesNotMatch(clientServices, /imageAlt(?:En|Ru)?/)
-
-  const productionQueryStart = middleware.indexOf('const productionQuery = `')
-  const plantQueryStart = middleware.indexOf('const plantQuery = `', productionQueryStart)
-  assert.ok(productionQueryStart >= 0 && plantQueryStart > productionQueryStart, 'SSR Header production query boundaries are present')
-  const productionQuery = middleware.slice(productionQueryStart, plantQueryStart)
-  assert.doesNotMatch(productionQuery, /_type == "blogPost"/)
-  const headerStart = app.indexOf('<Header')
-  const headerEnd = app.indexOf('/>', headerStart)
-  assert.ok(headerStart >= 0 && headerEnd > headerStart, 'shared Header component invocation is present')
-  assert.doesNotMatch(app.slice(headerStart, headerEnd), /headerBlogPosts|initialBlogPosts/)
-  assert.doesNotMatch(app, /headerBlogPosts/)
-})
-
-test('Header navigation uses fixed localized menu definitions rather than Sanity menu props', async () => {
-  const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8')
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
-
-  assert.match(header, /const PLANT_MENU_ITEMS: StaticMenuItem\[\] = \[/)
-  assert.match(header, /const IRRIGATION_MENU_ITEMS: StaticMenuItem\[\] = \[/)
-  assert.match(header, /const SERVICE_MENU_ITEMS: StaticMenuItem\[\] = \[/)
-  assert.match(header, /PLANT_MENU_ITEMS\.map\(/)
-  assert.match(header, /IRRIGATION_MENU_ITEMS\.map\(/)
-  assert.match(header, /SERVICE_MENU_ITEMS\.map\(/)
-  assert.doesNotMatch(header, /getOrderedServiceEntries|plantCategories|categories\.filter|services\.map/)
-  assert.doesNotMatch(header, /services: ServiceItem\[\]|categories: CategoryItem\[\]|plantCategories: CategoryItem\[\]/)
-
-  const headerStart = app.indexOf('<Header')
-  const headerEnd = app.indexOf('/>', headerStart)
-  assert.ok(headerStart >= 0 && headerEnd > headerStart)
-  assert.doesNotMatch(app.slice(headerStart, headerEnd), /services=|categories=|plantCategories=/)
-
-  for (const slug of [
-    'landshaften-arhitekt',
-    'gardinar',
-    'polivni-sistemi',
-    'trevni-ploshti',
-    'dostavka-poliv',
-    'palmi-yuki',
-    'maslini',
-    'controllers',
-    'sprinklers',
-  ]) assert.ok(header.includes(slug), 'static menu is missing route: ' + slug)
+test('Header brand identity is static and independent from Sanity', async () => {
+ const header = await read('../src/components/Header.tsx')
+ const app = await read('../src/App.tsx')
+ const middleware = await read('../functions/_middleware.ts')
+ assert.ok(header.includes('const FLORIAL_BRAND = {'))
+ assert.ok(header.includes('logoUrl: \'https://cdn.sanity.io/images/bxvcy0qs/production/70904998847fbf96afd2f2994203b4ddc45a75f2-841x289.png\''))
+ assert.doesNotMatch(header, /SiteSettings|siteSettings|sanityClient|siteName/)
+ assert.doesNotMatch(app, /headerSiteSettings|SiteSettings|siteSettings=\{/)
+ assert.doesNotMatch(middleware, /headerSettingsQuery|headerSiteSettings|"logo": \*\[_type == "photo"/)
 })

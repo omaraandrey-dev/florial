@@ -75,17 +75,19 @@ test('homepage features specimen plants instead of citrus in the six plant categ
   assert.ok(!home.includes("'plants-citrus'"))
 })
 
-test('shared page service data preserves homepage service cards and About page service images', async () => {
-  const app = await read('../src/App.tsx')
-  const headerQueryStart = app.indexOf('const shellServiceQuery')
-  const headerQueryEnd = app.indexOf('const headerSettingsQuery', headerQueryStart)
-  const headerQuery = app.slice(headerQueryStart, headerQueryEnd)
-  assert.ok(headerQuery.includes('"imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)'))
-  assert.ok(headerQuery.includes('sortOrder, serviceCategory, serviceLayout'))
-  assert.match(app, /<AboutPage\s+services=\{shellServices\}\s+categories=\{categories\}\s+initialRolePhotos=\{initialAboutSeed\?\.language === language \? initialAboutSeed\.rolePhotos : undefined\}\s*\/>/)
-  assert.ok(app.includes('services={shellServices}\n          categories={visibleCategories'))
+test('homepage service fallback is isolated to the homepage and excludes Header identity', async () => {
+ const app = await read('../src/App.tsx')
+ const start = app.indexOf('// Homepage service cards have a narrow fallback')
+ const end = app.indexOf('// The six homepage plant cards', start)
+ assert.ok(start >= 0 && end > start)
+ const fallback = app.slice(start, end)
+ assert.ok(fallback.includes('if (homepageSeed || !isHomepageRoute)'))
+ assert.ok(fallback.includes('const shellServiceQuery'))
+ assert.ok(fallback.includes('sanityClient.fetch(shellServiceQuery)'))
+ assert.doesNotMatch(fallback, /headerSettingsQuery|headerLogoQuery|siteSettings|logoUrl/)
+ assert.ok(app.includes('services={shellServices}'))
+ assert.ok(app.includes('<AboutPage'))
 })
-
 
 test('currentService is initialized before the SEO effect reads it during the first render', async () => {
   const app = await read('../src/App.tsx')
@@ -228,12 +230,12 @@ test('landscape service direction reserves the long page layout while its lazy m
 })
 
 
-test('blog route skips the unrelated full category indexes and keeps them available after navigation', async () => {
-  const app = await read('../src/App.tsx')
-  assert.match(app, /const isBlogRoute = normalizedRoutePath === '\/blog' \|\| normalizedRoutePath\.startsWith\('\/blog\/'\)/)
-  assert.match(app, /if \(isBlogRoute \|\| categoriesLoaded\.current\)/)
-  assert.match(app, /categoriesLoaded\.current = true/)
-  assert.match(app, /\}, \[isBlogRoute\]\)/)
+test('category index loads only on pages that consume the category tree', async () => {
+ const app = await read('../src/App.tsx')
+ assert.ok(app.includes("const needsCategoryIndex = isHomepageRoute || normalizedRoutePath === '/about' || Boolean(activeCategorySlug) || Boolean(activeProductSlug)"))
+ assert.ok(app.includes('if (!needsCategoryIndex)'))
+ assert.ok(app.includes('}, [isHomepageRoute, normalizedRoutePath, activeCategorySlug, activeProductSlug])'))
+ assert.match(app, /categoriesLoaded\.current = true/)
 })
 
 test('blog lazy-load and data-load states reserve page space and show matching skeletons', async () => {

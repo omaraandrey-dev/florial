@@ -3,12 +3,27 @@ import './Header.css'
 import { useI18n, type Language } from '../lib/i18n'
 import { handleInternalLinkClick, localizedHref } from '../lib/navigation'
 import { getSanityImageProps } from '../lib/sanityImage'
-import type {
-  CartItem,
-  SiteSettings,
-} from '../types'
+import type { CartItem } from '../types'
 
 type StaticMenuItem = { slug: string; title: Record<Language, string> }
+
+// Stable brand identity: no Sanity Content Lake/API query is needed for Header branding.
+const FLORIAL_BRAND = {
+  name: 'Florial',
+  logoUrl: 'https://cdn.sanity.io/images/bxvcy0qs/production/70904998847fbf96afd2f2994203b4ddc45a75f2-841x289.png',
+  logoWidth: 841,
+  logoHeight: 289,
+  logoAlt: {
+    bg: 'Официално лого на градински център Florial в България — синя водна капка, зелено листо и надпис FLORIAL ГРАДИНСКИ ЦЕНТЪР',
+    ru: 'Логотип Florial: синяя капля воды, зелёный лист и надпись «Садовый центр»',
+    en: 'Florial logo with a blue water droplet, green leaf and Garden Centre lettering',
+  },
+  logoTitle: {
+    bg: 'Официално лого на Florial — градински център',
+    ru: 'Официальный логотип Florial — садовый центр',
+    en: 'Official Florial logo — garden centre',
+  },
+} as const
 
 const PLANT_MENU_ITEMS: StaticMenuItem[] = [
   { slug: 'palmi-yuki', title: { bg: 'Палми и юки', ru: 'Пальмы и юкки', en: 'Palms and Yuccas' } },
@@ -60,7 +75,6 @@ const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = 
 
 interface HeaderProps {
   cart: CartItem[]
-  siteSettings?: SiteSettings | null
   onNavigateHome: () => void
   onNavigateCategory: (slug?: string, id?: string) => void
   onNavigateContacts: () => void
@@ -70,7 +84,6 @@ interface HeaderProps {
 
 export function Header({
   cart,
-  siteSettings,
   onNavigateCategory,
   onNavigateContacts,
   onNavigateCart,
@@ -83,6 +96,7 @@ export function Header({
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const [isPortfolioOpen, setIsPortfolioOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const [logoFailed, setLogoFailed] = useState(false)
 
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
   const totalCartPrice = cart.reduce(
@@ -90,25 +104,9 @@ export function Header({
     0
   )
 
-  const logoImageSrc = siteSettings?.logoUrl || '/logo.png'
-  // Match the existing rendered logo widths at each breakpoint; only the downloaded source changes.
-  const logoImageProps = getSanityImageProps(
-    logoImageSrc,
-    '(min-width: 768px) 200px, (min-width: 640px) 156px, 80px',
-    480
-  )
-  const logoAlt = language === 'ru'
-    ? siteSettings?.logoAltRu
-    : language === 'en'
-      ? siteSettings?.logoAltEn
-      : siteSettings?.logoAlt
-  const logoTitle = language === 'ru'
-    ? siteSettings?.logoTitleRu
-    : language === 'en'
-      ? siteSettings?.logoTitleEn
-      : siteSettings?.logoTitle
-  const logoAccessibleAlt = logoAlt || siteSettings?.logoAssetAltText || logoTitle || siteSettings?.logoAssetTitle || siteSettings?.siteName || 'Florial'
-  const logoImageTitle = logoTitle || siteSettings?.logoAssetTitle
+  const logoImageProps = getSanityImageProps(FLORIAL_BRAND.logoUrl, '(min-width: 768px) 200px, (min-width: 640px) 156px, 80px', 480)
+  const logoAccessibleAlt = FLORIAL_BRAND.logoAlt[language]
+  const logoImageTitle = FLORIAL_BRAND.logoTitle[language]
   const logoHomeLabel = language === 'ru'
     ? 'Florial — главная страница'
     : language === 'en'
@@ -170,23 +168,21 @@ export function Header({
             aria-label={logoHomeLabel}
             className="florial-header-logo flex h-full min-w-0 shrink-0 items-center justify-start text-left no-underline"
           >
-            {siteSettings?.logoUrl ? (
+            {!logoFailed ? (
               <img
                 {...logoImageProps}
                 alt={logoAccessibleAlt}
-                title={logoImageTitle || undefined}
-                width={logoImageProps.width || siteSettings?.logoWidth || 1547}
-                height={logoImageProps.height || siteSettings?.logoHeight || 581}
+                title={logoImageTitle}
+                width={logoImageProps.width || FLORIAL_BRAND.logoWidth}
+                height={logoImageProps.height || FLORIAL_BRAND.logoHeight}
                 loading="eager"
                 decoding="async"
                 className="florial-header-logo-image block h-[60px] max-w-[100px] object-contain object-left sm:h-[78px] sm:max-w-[160px] md:h-[100px] md:max-w-[230px]"
-                onError={(event) => {
-                  event.currentTarget.style.display = 'none'
-                }}
+                onError={() => setLogoFailed(true)}
               />
             ) : (
               <span className="florial-header-logo-fallback text-lg font-black tracking-tight text-emerald-800 sm:text-2xl md:text-3xl">
-                FLORIAL<span className="text-emerald-500">.BG</span>
+                {FLORIAL_BRAND.name.toUpperCase()}<span className="text-emerald-500">.BG</span>
               </span>
             )}
           </a>
