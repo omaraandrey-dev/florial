@@ -1,3 +1,15 @@
+## 2026-12-01 — Static Header navigation — Production release verified
+
+- PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- `Header.tsx` owns fixed localized menu definitions; it no longer accepts category/service arrays from Sanity. The static menu matches the current published category inventory: 16 non-root plant categories and 10 direct children of `vsichko-za-polivane`, plus each root catalogue link.
+- Services menu has six fixed destinations: `/services`, `/services/category/landshaften-arhitekt`, `/services/category/gardinar`, `/services/category/polivni-sistemi`, `/services/category/trevni-ploshti`, `/services/dostavka-poliv`.
+- `App.tsx` no longer passes dynamic menu arrays to Header; two client fallback category-list queries that existed only for Header menus were removed. Catalogue category SSR data remains in App state for catalogue routing. Page-level service data remains for About/Home page cards. Homepage featured/category content is unchanged.
+- Exact-head validation run `46621304565` passed all 622 tests, application/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` deployed exact merge SHA successfully; both build and deploy stages passed. Aliases: `florial-bg.com`, `www.florial-bg.com`.
+- No Sanity writes/schema changes, D1 changes, Cloudflare settings/secrets, DNS or Resend changes. Interactive browser/hydration QA remains separate and unverified.
+
+---
+
 ## 2026-12-01 — Static Header navigation
 
 - `Header.tsx` now owns fixed localized menu definitions for plants, irrigation equipment and services. Menu contents no longer depend on category/service arrays from Sanity.
