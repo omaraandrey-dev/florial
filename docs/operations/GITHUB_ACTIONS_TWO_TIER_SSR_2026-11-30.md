@@ -3,7 +3,9 @@
 - Draft quick-smoke workflow now runs both `scripts/smoke-quick-ssr.mjs` and `scripts/smoke-header-ssr-seed.mjs` against the exact Pages Preview URL.
 - The focused Header runner checks BG/RU/EN category-index payloads contain only category data and that contacts pages do not receive that payload.
 - The workflow path filter includes its own workflow file so later workflow changes can trigger the Draft quick-smoke job.
-- This workflow-only change is on develop. The currently recorded run 46632123854 used the previously active workflow definition; the focused runner was separately inspected and its target Preview behavior was checked with read-only raw-HTML requests. The new workflow step still needs an execution on a subsequent qualifying PR event.
+- The focused runner now checks category, product and About routes receive the category-index seed, while homepage, services, blog and contacts do not; all seven route classes are checked in BG/RU/EN. It validates the category payload locale, category arrays and absence of unrelated fields.
+- The quick-smoke workflow supports both Draft PR events and manual `workflow_dispatch`. Manual runs require the exact deployment-specific `https://<deployment>.florial.pages.dev` Preview URL; aliases and Production URLs are rejected.
+- The earlier run 46633545205 passed the previous, narrower category/contacts check. The expanded route matrix is awaiting its exact-head execution; do not treat the earlier run as validation of the expanded checks.
 
 ---
 

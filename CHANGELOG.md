@@ -1,5 +1,15 @@
 ## 2026-12-01 — Header identity and category-index loading separated
 
+## 2026-12-01 — Expanded category-index SSR route-boundary smoke
+
+- Extended `scripts/smoke-header-ssr-seed.mjs` to validate BG/RU/EN category, product and About routes receive the category-index seed, while homepage, services, blog and contacts do not. The test validates seed language, category arrays, productCount and excludes unrelated fields.
+- Added a manual `workflow_dispatch` path to `.github/workflows/ssr-quick-smoke.yml`; it requires an exact deployment-specific Cloudflare Pages Preview URL and does not fall back to Production.
+- The previous successful run 46633545205 covered the earlier, narrower check only. Exact-head validation of the expanded route matrix is pending.
+- No application runtime, Sanity data/schema, Cloudflare configuration, D1 data/schema, Resend, DNS or Production files were changed.
+
+---
+
+
 - PR #576 implements a static Florial brand identity in Header: the site name and localized logo ALT/TITLE are code-owned; Header no longer receives siteSettings or requests the logo/site name from Sanity.
 - The official logo is referenced by its fixed asset URL and transformed through the existing image helper. The image itself is still served by Sanity's CDN; this is not a Sanity Content Lake/GROQ query.
 - The former shared Header SSR payload is replaced with a category-index-only payload. It is injected only on /about, /category/*, /product/* and /products/*; homepage uses its own combined content seed. Other routes do not receive the category-index payload.
