@@ -1,7 +1,7 @@
 ## 2026-12-01 — Static Header navigation implementation
 
 - Replaced Sanity-generated Header menu entries for plants, irrigation equipment and services with fixed localized BG/RU/EN link lists, following the existing Portfolio menu pattern.
-- Plant menu: All plants plus the eight current direct child categories of the published plants root. Irrigation menu: all equipment plus the ten current direct child categories of the published irrigation root.
+- Plant menu: All plants plus the all 16 current published plant categories (including nested subcategories, excluding the root). Irrigation menu: all equipment plus the ten current direct child categories of the published irrigation root.
 - Services menu: All services, landscape architect, gardener, irrigation systems engineer, rolled turf specialist and the existing irrigation-equipment delivery page.
 - Header no longer receives or maps Sanity category/service arrays. App catalogue/service state and SSR seed remain unchanged for their existing page and catalogue roles.
 - Added `tests/header-static-navigation.test.mjs` and audit `docs/audits/2026-12-01-static-header-navigation.md`.
