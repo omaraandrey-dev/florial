@@ -17,7 +17,15 @@ Read-only Sanity Production query against project `bxvcy0qs`, dataset `plants`, 
 5. `tsvetya-i-rozi`
 6. `ekzotichni-rasteniya`
 7. `soliteri-edrorazmerni`
-8. `interiorni-rasteniya`
+8. `igol_listni`
+9. `shirokolistni-darveta`
+10. `rasteniya-zhiv-plet`
+11. `tsaftyashti-hrasti`
+12. `mnogogodishni-tsvetya`
+13. `sezonni-tsvetya`
+14. `pochvopokrivni`
+15. `dekorativni-trevi`
+16. `interiorni-rasteniya`
 
 The fixed menu also includes the root `/category/rastenia` link first. The 16 category links preserve the current Header's complete flat list and ordering, including conifers, broadleaf trees, hedges, flowering shrubs, perennial/seasonal flowers, ground covers and ornamental grasses.
 
