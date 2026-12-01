@@ -1,3 +1,18 @@
+## 2026-12-01 — develop/main reconciliation completed
+
+- Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
+- Merge parents: previous `develop` `63793bf90841cad525bcab9192f63caa6c1b7e0e`; Production `main` `77d1789da91887a7b6329692041d0f08fae6d1af`. GitHub compare after synchronization: `develop` ahead 25 / behind 0; `main` is an ancestor of `develop`.
+- Recovery ref preserved: `backup/develop-pre-reconciliation-2026-12-01` at the pre-sync develop SHA. No force-push, reset, rebase or history rewrite.
+- Conflict resolution: use the final Production `src/App.tsx` and `src/components/Header.tsx` as the authoritative implementation; this preserves `shellServices` for About/Home page cards while keeping the static Header independent of Sanity category/service menu arrays. The develop-only static-navigation regression test was retained and adapted to the final `*_MENU_ITEMS` implementation.
+- PR #575 closed as merged by the two-parent synchronization commit. Superseded Draft PR #572 closed without merging; its regression test remains in `develop`.
+- Exact reconciliation validation: GitHub Actions run [46627787867](https://github.com/omaraandrey-dev/florial/actions/runs/46627787867) succeeded — 625/625 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Preview deployment `8e16aa86-b085-47ad-b205-6471876cb35c` succeeded from exact develop merge SHA; URL: https://8e16aa86.florial.pages.dev. This confirms build/deploy, not interactive browser QA or full raw-HTTP SSR regression.
+- Cloudflare Pages project read-only configuration confirms Production branch `main` and Preview branch include `develop`. Production configuration was not changed.
+- GitHub branch-protection endpoint returned 403 for this integration; repository rulesets endpoint returned an empty list. Effective branch protection settings therefore remain **NOT CONFIRMED** and must be checked by an authorized repository administrator in GitHub Settings.
+- No Production `main` changes, Sanity writes, D1 changes, Cloudflare settings/secrets changes, DNS or Resend actions occurred.
+
+---
+
 ## 2026-12-01 — Static Header navigation released and deployed
 
 - **RESOLVED:** PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
@@ -5,7 +20,7 @@
 - **PASSED:** exact-head CI run `46621304565` — 622/622 tests; app/Pages type-check; lint; website build; route manifest; read-only migration dry-run; Studio type-check/build.
 - **PASSED:** Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab`, exact source SHA `b74062ca371ac681297f52148016fa6391d3f7a6`, build and deploy stages successful; aliases `florial-bg.com` and `www.florial-bg.com`.
 - Header menus no longer depend on Sanity category/service arrays. Catalogue SSR/category data, homepage sections, About/Home page service cards, site settings and logo remain intact.
-- **OPEN:** `develop` is currently diverged from `main` and contains an earlier overlapping static-menu draft. No force-push/reset or automatic branch rewrite was performed; branch reconciliation is a separate decision.
+- **RESOLVED — branch reconciliation:** `develop` now contains Production `main` through merge commit `1ad090806b36aface4b61e118d5ea1e8d96273a4` (parents: previous develop `63793bf90841cad525bcab9192f63caa6c1b7e0e` and main `77d1789da91887a7b6329692041d0f08fae6d1af`). Compare at sync: 25 ahead / 0 behind. Recovery ref: `backup/develop-pre-reconciliation-2026-12-01`.
 - **OPEN:** interactive browser/hydration QA. Production homepage HTML was opened and rendered; specialist URLs are present in App routing and sitemap, but this turn did not complete interactive browser checks.
 
 ---
