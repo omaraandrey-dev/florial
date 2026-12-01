@@ -2066,8 +2066,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col">
       <Header
         cart={cart}
-        onNavigateHome={navigateToHome}
-        onNavigateService={navigateToService}
         onNavigateCategory={navigateToCategory}
         onNavigateContacts={navigateToContacts}
         onNavigateCart={navigateToCart}
