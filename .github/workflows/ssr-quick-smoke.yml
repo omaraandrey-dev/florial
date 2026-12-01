@@ -11,6 +11,7 @@ on:
       - "src/pages/**"
       - "scripts/smoke-quick-ssr.mjs"
       - "scripts/smoke-*-ssr.mjs"
+      - ".github/workflows/ssr-quick-smoke.yml"
       - "scripts/lib/cloudflare-email.mjs"
       - "package.json"
       - "package-lock.json"
