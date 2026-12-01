@@ -55,8 +55,6 @@ const SERVICE_MENU_LINKS: { path: string; title: Record<Language, string> }[] = 
 interface HeaderProps {
   cart: CartItem[]
   siteSettings?: SiteSettings | null
-  onNavigateHome: () => void
-  onNavigateService: (slug?: string, id?: string) => void
   onNavigateCategory: (slug?: string, id?: string) => void
   onNavigateContacts: () => void
   onNavigateCart: () => void
@@ -66,7 +64,6 @@ interface HeaderProps {
 export function Header({
   cart,
   siteSettings,
-  onNavigateService,
   onNavigateCategory,
   onNavigateContacts,
   onNavigateCart,
