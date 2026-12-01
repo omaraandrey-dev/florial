@@ -81,6 +81,9 @@ jobs:
       - name: Run representative BG/RU/EN first-response smoke
         if: steps.runtime_revision.outputs.has_preview == 'true'
         run: node scripts/smoke-quick-ssr.mjs
+      - name: Verify page-scoped category-index SSR seed
+        if: steps.runtime_revision.outputs.has_preview == 'true'
+        run: node scripts/smoke-header-ssr-seed.mjs
       - name: Skip HTTP smoke when PR has no runtime Preview
         if: steps.runtime_revision.outputs.has_preview == 'false'
         run: echo "No PR Preview exists for this workflow/docs-only change; no Production fallback was used."
