@@ -68,7 +68,7 @@ jobs:
           PREVIEW_URL: ${{ inputs.preview_url }}
         run: |
           set -euo pipefail
-          case "${PREVIEW_URL}" in https://*.florial.pages.dev) ;; *) echo "Expected an exact https://<deployment>.florial.pages.dev URL"; exit 1 ;; esac
+          if [[ ! "${PREVIEW_URL}" =~ ^https://[0-9a-f]{8}\.florial\.pages\.dev$ ]]; then echo "Expected an exact deployment-specific https://<8-hex-id>.florial.pages.dev URL (aliases and Production URLs are not accepted)"; exit 1; fi
           echo "BASE_URL=${PREVIEW_URL%/}" >> "${GITHUB_ENV}"
           echo "Using explicitly supplied Preview: ${PREVIEW_URL}"
       - name: Wait for exact Cloudflare Pages Preview
