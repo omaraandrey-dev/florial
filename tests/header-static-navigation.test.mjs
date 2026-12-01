@@ -92,6 +92,6 @@ test('Header logo ALT text is localized without repeating the Florial brand name
   const end = header.indexOf('\n  },', start)
   assert.ok(start >= 0 && end > start, 'localized logo ALT block is present')
   const alt = header.slice(start, end)
-  for (const locale of ['bg', 'ru', 'en']) assert.match(alt, new RegExp('\\\\b' + locale + ':'))
+  for (const locale of ['bg', 'ru', 'en']) assert.ok(alt.includes(locale + ':'), 'missing localized logo ALT: ' + locale)
   assert.doesNotMatch(alt, /florial|флориал/i)
 })
