@@ -1,3 +1,14 @@
+## 2026-12-01 — Header identity and category-index separation: final release-gate verification
+
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) remains open, Ready for review, and mergeable; no Production merge/deployment has been performed.
+- Final checked `develop` HEAD: `5ed3eeb1a4da40a35ccbff3b5351dbcb1227c644`. Exact-head Blog and Studio validation run [46650699361](https://github.com/omaraandrey-dev/florial/actions/runs/46650699361) passed: 624/624 tests, app/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Exact-head full SSR/SEO regression run [46650699410](https://github.com/omaraandrey-dev/florial/actions/runs/46650699410) passed against Preview `https://05ff1c9b.florial.pages.dev`. It also passed the expanded category-index route-boundary smoke (21 HTTP requests, seven route classes in BG/RU/EN), all catalogue/content routes, 1,384 sitemap URLs and noindex routes.
+- The Ready-PR quick smoke run [46650699331](https://github.com/omaraandrey-dev/florial/actions/runs/46650699331) was skipped by the configured Draft-only condition; this is expected. The separate expanded smoke had already passed, and the full regression on the final runtime-bearing revision passed the category-index check again.
+- `develop` is 73 commits ahead of `main` and 0 behind; the PR changes 16 files. The current source/runtime changes are validated. Interactive browser/hydration QA remains unperformed. Sanity Request Logs/usage attribution has not yet been measured, so no numeric API savings are claimed.
+- No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production changes were made.
+
+---
+
 ## 2026-12-01 — Header identity and category-index loading separated
 
 
