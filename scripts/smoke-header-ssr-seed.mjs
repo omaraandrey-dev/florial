@@ -57,8 +57,9 @@ function discoverProductPath(html) {
  for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/gi)) {
   try {
    const url = new URL(match[1], baseUrl)
-   if (url.origin !== new URL(baseUrl).origin) continue
-   if (/^\/(product|products)\/[^/]+/.test(url.pathname)) return url.pathname
+   if (![new URL(baseUrl).origin, 'https://florial-bg.com'].includes(url.origin)) continue
+   const segments = url.pathname.split('/').filter(Boolean)
+   if (/^\/(product|products)\//.test(url.pathname) && segments.length === 2) return url.pathname
   } catch {
    // Ignore malformed and external links.
   }
