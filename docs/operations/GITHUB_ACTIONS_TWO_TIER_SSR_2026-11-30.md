@@ -1,3 +1,12 @@
+## 2026-12-01 — focused category-index SSR smoke added
+
+- Draft quick-smoke workflow now runs both `scripts/smoke-quick-ssr.mjs` and `scripts/smoke-header-ssr-seed.mjs` against the exact Pages Preview URL.
+- The focused Header runner checks BG/RU/EN category-index payloads contain only category data and that contacts pages do not receive that payload.
+- The workflow path filter includes its own workflow file so later workflow changes can trigger the Draft quick-smoke job.
+- This workflow-only change is on develop. The currently recorded run 46632123854 used the previously active workflow definition; the focused runner was separately inspected and its target Preview behavior was checked with read-only raw-HTML requests. The new workflow step still needs an execution on a subsequent qualifying PR event.
+
+---
+
 # Florial — two-tier SSR/SEO validation policy (2026-11-30)
 
 ## Purpose
