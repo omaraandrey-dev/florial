@@ -1,3 +1,15 @@
+## 2026-12-01 — Header identity and category-index separation
+
+- **IMPLEMENTED ON develop / PR #576 — pending full release gate:** Header brand identity is static and no longer reads siteSettings/logo from Sanity Content Lake. The official image itself remains a Sanity CDN asset request.
+- **IMPLEMENTED:** category-index SSR payload is route-scoped to About, category and product pages. Homepage uses its combined homepage seed; contacts, services and blog do not receive category-index data. About is intentionally included because AboutPage reads category images.
+- **PASSED:** validation run 46632122008 — 624/624 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build.
+- **PASSED:** Draft quick smoke run 46632123854 — 44 HTTP requests against exact Preview https://05ff1c9b.florial.pages.dev. Additional read-only Preview checks confirmed localized payload shape and route exclusions.
+- **OPEN:** full SSR/SEO regression was skipped while PR #576 is Draft; it must run after the PR is marked Ready. Production release still requires explicit owner approval.
+- **OPEN:** actual Sanity API request reduction is not measured. Use fresh Request Logs/usage attribution; do not infer savings from payload contents or HTTP smoke counts.
+- No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS or Resend actions were performed.
+
+---
+
 ## 2026-12-01 — develop/main reconciliation completed
 
 - Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
