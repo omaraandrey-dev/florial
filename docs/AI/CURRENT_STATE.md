@@ -1,3 +1,111 @@
+## 2026-12-01 — PR #576 interactive Preview smoke completed
+
+- A read-only interactive browser session was completed against Preview `https://71c192b7.florial.pages.dev` (not Production). The page hydrated and rendered its Header and main content; the irrigation controllers category rendered with its category navigation.
+- The visible language selector changed the category page to Russian and back to English. Confirmed Russian URL `/category/controllers?lang=ru`, document language `ru`, H1 `Контроллеры и программаторы для автоматического полива`; confirmed English URL `/category/controllers?lang=en`, document language `en`, H1 `Controllers and Programmers for Automatic Irrigation`.
+- The interactive run also navigated from the homepage/menu to the irrigation controllers category. No forms were submitted and no cart/order data was changed. One automated menu interaction was reported as intercepted by an overlay and required a programmatic click workaround; treat this as an automation caveat requiring owner-side mobile menu spot-check, not as a confirmed user-facing defect.
+- Browser console errors were **not captured** by the browser session; do not claim a clean console. Hydration and visible interaction smoke passed, but this is not exhaustive device/browser QA.
+- Browser Use's separate integration remains credit-blocked; the interactive check above used the available Firecrawl browser session. Sanity request-level attribution remains unavailable from the current connector, so actual request savings are still unmeasured.
+
+---
+
+## 2026-12-01 — PR #576 exact-head CI and Preview HTTP verification
+
+- Current `develop` HEAD at verification start: `de1f60eb670d751b7ab56c95179b1aeb781e78dd`; Production `main`: `77d1789da91887a7b6329692041d0f08fae6d1af`. PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) remains open, Ready for review, mergeable, 86 commits ahead / 0 behind; no merge or Production release.
+- Exact-HEAD GitHub Actions: validation [46655404838](https://github.com/omaraandrey-dev/florial/actions/runs/46655404838) **success**; full SSR/SEO regression [46655404821](https://github.com/omaraandrey-dev/florial/actions/runs/46655404821) **success**; quick smoke [46655404867](https://github.com/omaraandrey-dev/florial/actions/runs/46655404867) skipped by the configured Draft-only condition for a Ready PR.
+- Runtime-bearing Preview [https://71c192b7.florial.pages.dev](https://71c192b7.florial.pages.dev) is confirmed deployed successfully from `6f385719c2fd629b75b90d235925a785e11babd7`; deployment ID `71c192b7-35bc-4c8d-867d-d48890f6d3cb`. Read-only HTTP checks returned 200 for BG homepage/category/About, RU and EN homepage/About/category routes. Locales are query-based (`?lang=ru` / `?lang=en`), not path prefixes.
+- Raw HTML inspection confirmed static Header logo identity, no `florial-header-ssr-data`, homepage combined seed on homepage, and `florial-category-index-ssr-data` on category pages with only `language`, `equipmentCategories`, `plantCategories`. No interactive browser/hydration QA was performed; Browser Use previously returned `insufficient_credits`.
+- A separate Pages deployment for documentation-only HEAD `de1f60eb670d751b7ab56c95179b1aeb781e78dd` (ID `81afe631-af41-450e-a4d4-7d40ff5a9b69`) is **skipped** with `skip_reason=path_config`; it is not a failed build and the runtime-bearing Preview above remains the tested deployment.
+- Sanity Request Logs/request attribution are not exposed by the currently available Sanity connector actions; only aggregate usage counters are available. Measured API savings therefore remain unproven until request-level attribution and an approved Production release.
+- No application source/tests, Sanity documents/schema, D1, Cloudflare settings/secrets, DNS, Resend or Production resources were changed. This update is documentation-only. Release gate remains explicit owner approval for `develop → main`.
+
+---
+
+## 2026-12-01 — Cloudflare Pages Functions baseline captured (read-only)
+
+- Cloudflare GraphQL Analytics dataset `pagesFunctionsInvocationsAdaptiveGroups` is available for this account and returned daily Pages Functions metrics. This is separate from Sanity's metered usage counters.
+- Full UTC day 2026-11-30, Production script `pages-worker--21633031-production`: 3,532 requests; 7,119 subrequests; 0 errors.
+- Full UTC day 2026-11-30, Preview script: 14,871 requests; 24,215 subrequests; 0 errors (14,860 + 11 requests; 24,203 + 12 subrequests, split by success/clientDisconnected).
+- Full UTC day 2026-11-29, Production: 2,692 requests; 5,151 subrequests; 0 errors (2,690 + 2; 5,150 + 1).
+- Full UTC day 2026-11-28, Production: 7,520 requests; 12,649 subrequests; 0 errors.
+- 2026-12-01 is partial at query time: Production 1,959 requests / 3,692 subrequests; Preview 21,334 requests / 34,898 subrequests. Do not compare a partial day with full days or attribute the Nov 30–Dec 1 changes to PR #576, which is not in Production.
+- The full-day 2026-11-30 Production figures are a pre-PR-#576 reference point, not a causal before/after proof. Continue collecting full UTC days after any approved release and compare like-for-like periods.
+- Source query grouped by date, Pages script, invocation status and usage model; no Cloudflare settings or resources were modified.
+
+---
+
+## 2026-12-01 — Sanity usage snapshot after monthly reset (aggregate only)
+
+- Project `bxvcy0qs`, month-to-date snapshot: direct API requests 0; API CDN requests 9,839. Daily history: 2026-11-27 39,074 / 17,246; 2026-11-28 1 / 70,897; 2026-11-29 0 / 14,936; 2026-11-30 1 / 13,680; 2026-12-01 0 / 9,839 (direct / CDN).
+- These are metered aggregate totals. They do not expose query tags/routes, do not prove absence of blocked attempts, and cannot establish causal savings. Sanity Request Logs / request attribution remain outstanding.
+
+---
+
+## 2026-12-01 — PR #576 release-gate work resumed
+
+- Current repository state checked live: `develop` HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679`; Production `main` HEAD `77d1789da91887a7b6329692041d0f08fae6d1af`. PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) is open, Ready for review, mergeable, base `main`, head `develop`; no merge or Production release performed.
+- The current PR HEAD's `validate` run [46653144647](https://github.com/omaraandrey-dev/florial/actions/runs/46653144647) and `full-regression` run [46653144635](https://github.com/omaraandrey-dev/florial/actions/runs/46653144635) both completed successfully. The Ready-PR `quick-smoke` job was skipped by the configured Draft-only condition.
+- The full PR diff (16 files) was re-read. It contains the Header static brand identity, category-index SSR route scoping, regression tests, the focused smoke runner/workflow changes and documentation. No new code changes were made in this checkpoint.
+- Cloudflare Pages API confirms the successful Preview deployment `71c192b7` was built from runtime-bearing source commit `6f385719c2fd629b75b90d235925a785e11babd7`. A newer Preview deployment `5c05e8ac` for the documentation-only HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679` is queued and has not completed.
+- Interactive Browser Use QA was attempted read-only against the deployment-specific Preview but the Browser Use service returned `insufficient_credits`; no browser interaction was performed. Raw HTTP/SSR CI is not a substitute for this QA. Continue when Browser Use credits are available.
+- Sanity usage snapshot for 2026-12-01 reports month-to-date `apirequests=0`, `apicdnrequests=9839`; daily history: Nov 27 39,074 direct / 17,246 CDN; Nov 28 1 / 70,897; Nov 29 0 / 14,936; Nov 30 1 / 13,680; Dec 1 0 / 9,839. These are aggregate metered counters only. They do not attribute requests to routes/tags or prove blocked attempts/savings; Request Logs/attribution are still required.
+- **Release gate remains open:** explicit owner approval is required before merging `develop → main` and releasing Production. Do not merge automatically merely because CI is green. No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production actions were made.
+
+---
+
+## 2026-12-01 — PR #576 final source audit and validation after logo ALT correction
+
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) remains Ready for review, open and mergeable; it has not been merged. Production release still requires explicit owner approval.
+- Final source-bearing revision: `6f385719c2fd629b75b90d235925a785e11babd7` (localized logo ALT correction); final checked PR branch checkpoint: `db1b0b46c9dbccafa8ce44a0d124d3e29364f470`. At this checkpoint `develop` was 80 commits ahead of `main`, 0 behind; the PR diff contained 16 files.
+- Exact-head validation [run 46652563489](https://github.com/omaraandrey-dev/florial/actions/runs/46652563489) passed: 625/625 tests, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build.
+- Exact-head full SSR/SEO regression [run 46652563693](https://github.com/omaraandrey-dev/florial/actions/runs/46652563693) passed against deployment-specific Preview `https://71c192b7.florial.pages.dev`, built from runtime-bearing revision `6f385719c2fd629b75b90d235925a785e11babd7`. It covered all route groups and locales; the 21-request category-index boundary smoke passed across seven route classes in BG/RU/EN.
+- The Ready-PR quick smoke [run 46652563633](https://github.com/omaraandrey-dev/florial/actions/runs/46652563633) was skipped by the configured Draft-only condition; this is expected, not a failure.
+- Final diff review confirmed: Header identity is static; Content Lake queries for site name/logo metadata are removed; the logo image remains on Sanity CDN; category-index data is route-scoped; equipment `production` and plants `plants` remain separate Sanity dataset queries; static menu links are preserved. Logo ALT is localized in BG/RU/EN and does not repeat the brand name.
+- Still open: interactive browser/hydration QA; measured Sanity API savings after an approved Production release using Request Logs/usage attribution; explicit owner approval for merge and Production release. No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production actions were performed.
+
+---
+
+## 2026-12-01 — PR #576 final release-gate checkpoint
+
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) is Ready for review, open, unmerged and reported mergeable. No Production merge/deployment has occurred.
+- Exact validation checkpoint HEAD: a00cf4e750a3370c9612313b542d4b3ef37e7928. Production main is 76 commits behind develop and is an ancestor (0 commits ahead of develop).
+- Exact-head validation [run 46651706550](https://github.com/omaraandrey-dev/florial/actions/runs/46651706550) passed: 624/624 tests, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build.
+- Exact-head full SSR/SEO regression [run 46651706276](https://github.com/omaraandrey-dev/florial/actions/runs/46651706276) passed against deployment-specific Preview https://05ff1c9b.florial.pages.dev, built from runtime-bearing revision 18a3246f8d5ffb68e538ec559278c97adaa3297a. It covered homepage, services and 25 service details, blog and 19 articles, 60 plants/17 plant categories, 54 equipment categories/275 products, contacts, About, robots, 1,384 sitemap URLs and noindex routes in BG/RU/EN.
+- The same full regression passed the focused category-index boundary smoke: 21 HTTP requests across seven route classes in BG/RU/EN. Category/product/About receive the category-index seed; homepage/services/blog/contacts do not.
+- Quick-smoke run [46651706192](https://github.com/omaraandrey-dev/florial/actions/runs/46651706192) was skipped because the PR is Ready rather than Draft; this is expected under the two-tier workflow.
+- The PR changes 16 files. Header brand name and localized logo metadata are static; the logo image itself remains on Sanity CDN. Header no longer queries Content Lake for site name/logo metadata. Category-index SSR data is route-scoped; page-specific catalogue and service data remain available where consumed.
+- No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production changes were made.
+- Still open: interactive browser/hydration QA (do not spend Browser Use credits without owner approval); measured Sanity API savings (measure only after an approved Production release using Request Logs/usage attribution); explicit owner approval for develop → main merge and Production release. No merge or Production deployment is authorized by this checkpoint.
+
+---
+
+
+## 2026-12-01 — Header brand and category-index separation on develop
+
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) is open, Ready for review, mergeable, base `main`, head `develop`. It is not merged; no Production deployment has occurred.
+- Final checked `develop` HEAD: `5ed3eeb1a4da40a35ccbff3b5351dbcb1227c644`. The PR diff is 16 files; `develop` is 73 commits ahead of `main`, 0 behind.
+- Exact-head validation run [46650699361](https://github.com/omaraandrey-dev/florial/actions/runs/46650699361) passed: 624/624 tests, app/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Exact-head full SSR/SEO regression [46650699410](https://github.com/omaraandrey-dev/florial/actions/runs/46650699410) passed against Preview `https://05ff1c9b.florial.pages.dev`. It covered BG/RU/EN homepage, services and 25 service details, blog index and 19 articles, 60 plants/17 plant categories, 54 equipment categories/275 products, contacts, About, robots, sitemap (1,384 unique URLs), noindex routes, and the expanded 21-request category-index route-boundary check.
+- The exact-head Ready-PR quick smoke [46650699331](https://github.com/omaraandrey-dev/florial/actions/runs/46650699331) was skipped as designed because quick smoke is Draft-only. The expanded focused smoke also passed on the earlier exact source revision [run 46649801042](https://github.com/omaraandrey-dev/florial/actions/runs/46649801042); the final full regression independently reran the same category-index route-boundary script.
+- Static Header identity removes the Content Lake lookups for site name and logo metadata. The logo image itself still loads from the Sanity CDN; this remains a CDN asset request, not a GROQ/Content Lake query.
+- Category-index SSR data is included only on `/about`, `/category/*`, `/product/*` and `/products/*`. Homepage keeps its own combined seed; services, blog and contacts do not receive the category-index seed. About intentionally needs category imagery. Homepage-only service fallback remains scoped to the homepage.
+- **Not yet measured:** actual Sanity API request reduction. After an approved Production release, measure with fresh Request Logs/usage attribution; do not infer savings from CI or payload size.
+- **Not yet performed:** interactive browser/hydration QA. Raw HTTP SSR checks do not prove post-hydration interactions.
+- No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production actions were performed.
+## 2026-12-01 — develop/main reconciliation completed
+
+- Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
+- Merge parents: previous `develop` `63793bf90841cad525bcab9192f63caa6c1b7e0e`; Production `main` `77d1789da91887a7b6329692041d0f08fae6d1af`. GitHub compare after synchronization: `develop` ahead 25 / behind 0; `main` is an ancestor of `develop`.
+- Recovery ref preserved: `backup/develop-pre-reconciliation-2026-12-01` at the pre-sync develop SHA. No force-push, reset, rebase or history rewrite.
+- Conflict resolution: use the final Production `src/App.tsx` and `src/components/Header.tsx` as the authoritative implementation; this preserves `shellServices` for About/Home page cards while keeping the static Header independent of Sanity category/service menu arrays. The develop-only static-navigation regression test was retained and adapted to the final `*_MENU_ITEMS` implementation.
+- PR #575 closed as merged by the two-parent synchronization commit. Superseded Draft PR #572 closed without merging; its regression test remains in `develop`.
+- Exact reconciliation validation: GitHub Actions run [46627787867](https://github.com/omaraandrey-dev/florial/actions/runs/46627787867) succeeded — 625/625 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Preview deployment `8e16aa86-b085-47ad-b205-6471876cb35c` succeeded from exact develop merge SHA; URL: https://8e16aa86.florial.pages.dev. This confirms build/deploy, not interactive browser QA or full raw-HTTP SSR regression.
+- Cloudflare Pages project read-only configuration confirms Production branch `main` and Preview branch include `develop`. Production configuration was not changed.
+- GitHub branch-protection endpoint returned 403 for this integration; repository rulesets endpoint returned an empty list. Effective branch protection settings therefore remain **NOT CONFIRMED** and must be checked by an authorized repository administrator in GitHub Settings.
+- No Production `main` changes, Sanity writes, D1 changes, Cloudflare settings/secrets changes, DNS or Resend actions occurred.
+
+---
+
 ## 2026-12-01 — Static Header navigation released and deployed
 
 - **RESOLVED:** PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
@@ -5,7 +113,7 @@
 - **PASSED:** exact-head CI run `46621304565` — 622/622 tests; app/Pages type-check; lint; website build; route manifest; read-only migration dry-run; Studio type-check/build.
 - **PASSED:** Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab`, exact source SHA `b74062ca371ac681297f52148016fa6391d3f7a6`, build and deploy stages successful; aliases `florial-bg.com` and `www.florial-bg.com`.
 - Header menus no longer depend on Sanity category/service arrays. Catalogue SSR/category data, homepage sections, About/Home page service cards, site settings and logo remain intact.
-- **OPEN:** `develop` is currently diverged from `main` and contains an earlier overlapping static-menu draft. No force-push/reset or automatic branch rewrite was performed; branch reconciliation is a separate decision.
+- **RESOLVED — branch reconciliation:** `develop` now contains Production `main` through merge commit `1ad090806b36aface4b61e118d5ea1e8d96273a4` (parents: previous develop `63793bf90841cad525bcab9192f63caa6c1b7e0e` and main `77d1789da91887a7b6329692041d0f08fae6d1af`). Compare at sync: 25 ahead / 0 behind. Recovery ref: `backup/develop-pre-reconciliation-2026-12-01`.
 - **OPEN:** interactive browser/hydration QA. Production homepage HTML was opened and rendered; specialist URLs are present in App routing and sitemap, but this turn did not complete interactive browser checks.
 
 ---

@@ -11,9 +11,18 @@ on:
       - "src/pages/**"
       - "scripts/smoke-quick-ssr.mjs"
       - "scripts/smoke-*-ssr.mjs"
+      - "scripts/smoke-header-ssr-seed.mjs"
+      - ".github/workflows/ssr-quick-smoke.yml"
       - "scripts/lib/cloudflare-email.mjs"
       - "package.json"
       - "package-lock.json"
+
+  workflow_dispatch:
+    inputs:
+      preview_url:
+        description: Exact Cloudflare Pages Preview URL for the checked-out develop revision
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -25,20 +34,21 @@ concurrency:
 
 jobs:
   quick-smoke:
-    if: github.event.pull_request.draft == true
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout exact PR head
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - name: Resolve latest runtime-bearing revision
         id: runtime_revision
         env:
           TARGET_SHA: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        if: github.event_name == 'pull_request'
         run: |
           set -euo pipefail
           source_sha="$(git log -1 --format=%H "${TARGET_SHA}" -- functions src public package.json package-lock.json vite.config.ts index.html)"
@@ -52,8 +62,17 @@ jobs:
             echo "Draft PR head: ${TARGET_SHA}"
             echo "Latest runtime-bearing ancestor: ${source_sha}"
           fi
+      - name: Set manually supplied Preview URL
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PREVIEW_URL: ${{ inputs.preview_url }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${PREVIEW_URL}" =~ ^https://[0-9a-f]{8}\.florial\.pages\.dev$ ]]; then echo "Expected an exact deployment-specific https://<8-hex-id>.florial.pages.dev URL (aliases and Production URLs are not accepted)"; exit 1; fi
+          echo "BASE_URL=${PREVIEW_URL%/}" >> "${GITHUB_ENV}"
+          echo "Using explicitly supplied Preview: ${PREVIEW_URL}"
       - name: Wait for exact Cloudflare Pages Preview
-        if: steps.runtime_revision.outputs.has_preview == 'true'
+        if: github.event_name == 'pull_request' && steps.runtime_revision.outputs.has_preview == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ steps.runtime_revision.outputs.source_sha }}
@@ -79,8 +98,11 @@ jobs:
           echo "Timed out waiting for Preview deployment for ${TARGET_SHA}"
           exit 1
       - name: Run representative BG/RU/EN first-response smoke
-        if: steps.runtime_revision.outputs.has_preview == 'true'
+        if: (github.event_name == 'pull_request' && steps.runtime_revision.outputs.has_preview == 'true') || github.event_name == 'workflow_dispatch'
         run: node scripts/smoke-quick-ssr.mjs
+      - name: Verify page-scoped category-index SSR seed
+        if: (github.event_name == 'pull_request' && steps.runtime_revision.outputs.has_preview == 'true') || github.event_name == 'workflow_dispatch'
+        run: node scripts/smoke-header-ssr-seed.mjs
       - name: Skip HTTP smoke when PR has no runtime Preview
-        if: steps.runtime_revision.outputs.has_preview == 'false'
+        if: github.event_name == 'pull_request' && steps.runtime_revision.outputs.has_preview == 'false'
         run: echo "No PR Preview exists for this workflow/docs-only change; no Production fallback was used."

@@ -373,42 +373,25 @@ function getSanityRequestTag(dataset: string, cachePath: string): string {
 
 const sanityQueryInFlight = new Map<string, Promise<unknown>>()
 
-type HeaderProductionSeed = {
+type CategoryIndexProductionSeed = {
   equipmentCategories: any[]
-  services: any[]
-  siteSettings: Record<string, unknown> | null
-  logo: Record<string, unknown> | null
 }
 
-async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<string, unknown>> {
-  const productionQuery = `{
-    "equipmentCategories": *[_type == "category"] | order(sortOrder asc, name asc) {
-      _id, name, translations { bg { name }, ru { name }, en { name } },
-      "slug": { "current": coalesce(slug.current, slug) },
-      sortOrder, "parentId": parent->_id,
-      "productCount": count(*[_type == "product" && isActive != false && defined(slug) && (category._ref == ^._id || ^._id in categories[]._ref)]),
-      "imageUrl": image.asset->url,
-      "imageAlt": image.alt, "imageAltEn": image.altEn, "imageAltRu": image.altRu,
-      "imageTitle": image.title, "imageTitleEn": image.titleEn, "imageTitleRu": image.titleRu,
-      "isPlantCategory": false
-    },
-    "services": *[_type == "service" && isActive != false] | order(sortOrder asc, name asc) {
-      _id, name, shortDescription,
-      translations { bg { name, shortDescription }, ru { name, shortDescription }, en { name, shortDescription } },
-      "slug": { "current": coalesce(slug.current, slug) },
-      sortOrder, serviceCategory, serviceLayout,
-      "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)
-    },
-    "siteSettings": *[_type == "siteSettings"][0] { siteName },
-    "logo": *[_type == "photo" && coalesce(slug.current, slug) == "oficialno-logo-florial-gradinski-centar"][0] {
-      title, titleEn, titleRu,
-      "logoUrl": image.asset->url,
-      "logoAlt": image.alt, "logoAltEn": image.altEn, "logoAltRu": image.altRu,
-      "logoAssetTitle": image.asset->title, "logoAssetAltText": image.asset->altText,
-      "logoWidth": image.asset->metadata.dimensions.width,
-      "logoHeight": image.asset->metadata.dimensions.height
-    },
-  }`
+async function fetchCategoryIndexSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<string, unknown>> {
+  const productionQuery = `
+    {
+      "equipmentCategories": *[_type == "category"] | order(sortOrder asc, name asc) {
+        _id, name, translations { bg { name }, ru { name }, en { name } },
+        "slug": { "current": coalesce(slug.current, slug) },
+        sortOrder, "parentId": parent->_id,
+        "productCount": count(*[_type == "product" && isActive != false && defined(slug) && (category._ref == ^._id || ^._id in categories[]._ref)]),
+        "imageUrl": image.asset->url,
+        "imageAlt": image.alt, "imageAltEn": image.altEn, "imageAltRu": image.altRu,
+        "imageTitle": image.title, "imageTitleEn": image.titleEn, "imageTitleRu": image.titleRu,
+        "isPlantCategory": false
+      }
+    }
+  `
   const plantQuery = `
     *[_type == "category" && defined(coalesce(slug.current, slug))] | order(sortOrder asc, name asc) {
       _id, name, translations { bg { name }, ru { name }, en { name } },
@@ -422,37 +405,12 @@ async function fetchHeaderSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<str
     }
   `
   const [production, plants] = await Promise.all([
-    querySanityData<HeaderProductionSeed>('production', productionQuery, {}, 'header/production/shell-v4/' + language, 300),
-    querySanityData<any[]>('plants', plantQuery, {}, 'header/plants/categories-v2', 300),
+    querySanityData<CategoryIndexProductionSeed>('production', productionQuery, {}, 'sanity/production/category-tree-v5', 300),
+    querySanityData<any[]>('plants', plantQuery, {}, 'sanity/plants/category-tree-v5', 300),
   ])
-  if (!production || !Array.isArray(production.equipmentCategories) ||
-      !Array.isArray(production.services) ||
-      !Array.isArray(plants)) {
-    throw new Error('Sanity header seed is incomplete')
-  }
-  const logo = production.logo || {}
-  return {
-    language,
-    equipmentCategories: production.equipmentCategories,
-    plantCategories: plants,
-    services: production.services,
-    siteSettings: {
-      ...(production.siteSettings || {}),
-      logoUrl: logo.logoUrl || null,
-      logoAlt: logo.logoAlt || null,
-      logoAltEn: logo.logoAltEn || null,
-      logoAltRu: logo.logoAltRu || null,
-      logoAssetTitle: logo.logoAssetTitle || null,
-      logoAssetAltText: logo.logoAssetAltText || null,
-      logoTitle: logo.title || null,
-      logoTitleEn: logo.titleEn || null,
-      logoTitleRu: logo.titleRu || null,
-      logoWidth: logo.logoWidth || null,
-      logoHeight: logo.logoHeight || null,
-    },
-  }
+  if (!production || !Array.isArray(production.equipmentCategories) || !Array.isArray(plants)) throw new Error('Sanity category index seed is incomplete')
+  return { language, equipmentCategories: production.equipmentCategories, plantCategories: plants }
 }
-
 async function querySanityData<T>(
   dataset: string,
   query: string,
@@ -1208,17 +1166,6 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
       "imageUrl": image.asset->url
     }
   `
-  const headerSettingsQuery = `{
-    "siteName": *[_type == "siteSettings"][0].siteName,
-    "logo": *[_type == "photo" && coalesce(slug.current, slug) == "oficialno-logo-florial-gradinski-centar"][0] {
-      title, titleEn, titleRu,
-      "logoUrl": image.asset->url,
-      "logoAlt": image.alt, "logoAltEn": image.altEn, "logoAltRu": image.altRu,
-      "logoAssetTitle": image.asset->title, "logoAssetAltText": image.asset->altText,
-      "logoWidth": image.asset->metadata.dimensions.width,
-      "logoHeight": image.asset->metadata.dimensions.height
-    }
-  }`
   const blogProjection = homepageBlogProjection(language)
   const pinnedQuery = '*[_type == "blogPost" && isPublished == true && defined(publishedAt) && slug.current in $slugs]' + blogProjection
   const latestQuery = '*[_type == "blogPost" && isPublished == true && defined(publishedAt)] | order(publishedAt desc)[0...10]' + blogProjection
@@ -1229,8 +1176,7 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
     "services": ${serviceQuery},
     "hero": ${heroQuery},
     "pinnedPosts": ${pinnedQuery},
-    "latestPosts": ${latestQuery},
-    "headerSettings": ${headerSettingsQuery}
+    "latestPosts": ${latestQuery}
   }`
   const plantsHomepageQuery = `{
     "plantCategories": ${plantCategoryQuery},
@@ -1243,7 +1189,7 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
     querySanityData<any>('production', productionHomepageQuery, { slugs: HOMEPAGE_PINNED_SLUGS }, 'homepage/production-combined-v2', 60),
     querySanityData<any>('plants', plantsHomepageQuery, {}, 'homepage/plants-combined-v2', 60),
   ])
-  const { equipmentCategories, featuredEquipment, services, hero, pinnedPosts, latestPosts, headerSettings } = production || {}
+  const { equipmentCategories, featuredEquipment, services, hero, pinnedPosts, latestPosts } = production || {}
   const { plantCategories, featuredPlants } = plants || {}
 
   const collections = [
@@ -1260,25 +1206,6 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
     return post ? [post as Record<string, unknown>] : []
   })
 
-  if (!headerSettings || typeof headerSettings !== 'object') {
-    throw new Error('Homepage header settings query returned an invalid result')
-  }
-
-  const logo = (headerSettings as any).logo || {}
-  const headerSiteSettings = {
-    siteName: (headerSettings as any).siteName || null,
-    logoUrl: logo.logoUrl || null,
-    logoAlt: logo.logoAlt || null,
-    logoAltEn: logo.logoAltEn || null,
-    logoAltRu: logo.logoAltRu || null,
-    logoAssetTitle: logo.logoAssetTitle || null,
-    logoAssetAltText: logo.logoAssetAltText || null,
-    logoTitle: logo.title || null,
-    logoTitleEn: logo.titleEn || null,
-    logoTitleRu: logo.titleRu || null,
-    logoWidth: logo.logoWidth || null,
-    logoHeight: logo.logoHeight || null,
-  }
 
   const html = renderHomepageHtml({
     equipmentCategories,
@@ -1303,7 +1230,6 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
       heroImageUrl: hero?.imageUrl || null,
       pinnedPosts: orderedPinnedPosts,
       latestPosts,
-      headerSiteSettings,
     },
   }
 }
@@ -2456,39 +2382,37 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   let response = await handleRequest(context)
   const url = new URL(context.request.url)
   const path = url.pathname.replace(/\/+$/, '') || '/'
-  const isHomepage = path === '/' || path === '/index.html'
   const isManager = path === '/manager' || path.startsWith('/manager/')
   const contentType = response.headers.get('content-type') || ''
 
+  const needsCategoryIndexSeed = path === '/about' || path.startsWith('/category/') || path.startsWith('/product/') || path.startsWith('/products/')
   if (
     context.request.method === 'GET' &&
     response.status === 200 &&
     contentType.includes('text/html') &&
-    !isHomepage &&
+    needsCategoryIndexSeed &&
     !isManager &&
     !path.startsWith('/api/')
   ) {
     try {
       const languageParam = url.searchParams.get('lang')
       const language: 'bg' | 'ru' | 'en' = languageParam === 'ru' ? 'ru' : languageParam === 'en' ? 'en' : 'bg'
-      const seed = await fetchHeaderSeed(language)
-      const seedScript = '<script id="florial-header-ssr-data" type="application/json">' +
+      const seed = await fetchCategoryIndexSeed(language)
+      const seedScript = '<script id="florial-category-index-ssr-data" type="application/json">' +
         serializeInlineJson(seed) + '</script>'
       const html = await response.text()
-      if (!html.includes('id="florial-header-ssr-data"') && html.includes('</head>')) {
+      if (!html.includes('id="florial-category-index-ssr-data"') && html.includes('</head>')) {
         const headers = new Headers(response.headers)
         headers.delete('content-length')
         headers.delete('content-encoding')
         headers.delete('etag')
         headers.delete('content-md5')
         response = new Response(html.replace(/<\/head>/i, seedScript + '</head>'), {
-          status: response.status,
-          statusText: response.statusText,
-          headers,
+          status: response.status, statusText: response.statusText, headers,
         })
       }
     } catch (error) {
-      console.error('Florial shared header SSR seed unavailable; browser fallback remains enabled:', error)
+      console.error('Florial category index SSR seed unavailable; page-level fallback remains enabled:', error)
     }
   }
 

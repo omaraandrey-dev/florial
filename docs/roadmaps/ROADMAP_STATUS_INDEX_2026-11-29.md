@@ -1,3 +1,25 @@
+## 2026-12-01 — PR #576 interactive Preview smoke completed
+
+- A read-only interactive browser session was completed against Preview `https://71c192b7.florial.pages.dev` (not Production). The page hydrated and rendered its Header and main content; the irrigation controllers category rendered with its category navigation.
+- The visible language selector changed the category page to Russian and back to English. Confirmed Russian URL `/category/controllers?lang=ru`, document language `ru`, H1 `Контроллеры и программаторы для автоматического полива`; confirmed English URL `/category/controllers?lang=en`, document language `en`, H1 `Controllers and Programmers for Automatic Irrigation`.
+- The interactive run also navigated from the homepage/menu to the irrigation controllers category. No forms were submitted and no cart/order data was changed. One automated menu interaction was reported as intercepted by an overlay and required a programmatic click workaround; treat this as an automation caveat requiring owner-side mobile menu spot-check, not as a confirmed user-facing defect.
+- Browser console errors were **not captured** by the browser session; do not claim a clean console. Hydration and visible interaction smoke passed, but this is not exhaustive device/browser QA.
+- Browser Use's separate integration remains credit-blocked; the interactive check above used the available Firecrawl browser session. Sanity request-level attribution remains unavailable from the current connector, so actual request savings are still unmeasured.
+
+---
+
+## 2026-12-01 — PR #576 exact-head CI and Preview HTTP verification
+
+- Current `develop` HEAD at verification start: `de1f60eb670d751b7ab56c95179b1aeb781e78dd`; Production `main`: `77d1789da91887a7b6329692041d0f08fae6d1af`. PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) remains open, Ready for review, mergeable, 86 commits ahead / 0 behind; no merge or Production release.
+- Exact-HEAD GitHub Actions: validation [46655404838](https://github.com/omaraandrey-dev/florial/actions/runs/46655404838) **success**; full SSR/SEO regression [46655404821](https://github.com/omaraandrey-dev/florial/actions/runs/46655404821) **success**; quick smoke [46655404867](https://github.com/omaraandrey-dev/florial/actions/runs/46655404867) skipped by the configured Draft-only condition for a Ready PR.
+- Runtime-bearing Preview [https://71c192b7.florial.pages.dev](https://71c192b7.florial.pages.dev) is confirmed deployed successfully from `6f385719c2fd629b75b90d235925a785e11babd7`; deployment ID `71c192b7-35bc-4c8d-867d-d48890f6d3cb`. Read-only HTTP checks returned 200 for BG homepage/category/About, RU and EN homepage/About/category routes. Locales are query-based (`?lang=ru` / `?lang=en`), not path prefixes.
+- Raw HTML inspection confirmed static Header logo identity, no `florial-header-ssr-data`, homepage combined seed on homepage, and `florial-category-index-ssr-data` on category pages with only `language`, `equipmentCategories`, `plantCategories`. No interactive browser/hydration QA was performed; Browser Use previously returned `insufficient_credits`.
+- A separate Pages deployment for documentation-only HEAD `de1f60eb670d751b7ab56c95179b1aeb781e78dd` (ID `81afe631-af41-450e-a4d4-7d40ff5a9b69`) is **skipped** with `skip_reason=path_config`; it is not a failed build and the runtime-bearing Preview above remains the tested deployment.
+- Sanity Request Logs/request attribution are not exposed by the currently available Sanity connector actions; only aggregate usage counters are available. Measured API savings therefore remain unproven until request-level attribution and an approved Production release.
+- No application source/tests, Sanity documents/schema, D1, Cloudflare settings/secrets, DNS, Resend or Production resources were changed. This update is documentation-only. Release gate remains explicit owner approval for `develop → main`.
+
+---
+
 ## 2026-12-01 — Header navigation: RELEASED TO PRODUCTION
 
 - PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
@@ -6,7 +28,7 @@
 - Dynamic menu props and the two client fallback category-list queries used only for Header navigation were removed. Catalogue SSR category data and page-level service data remain available for catalogue/About/Home content.
 - Exact-head CI `46621304565` passed: 622/622 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build.
 - Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from the exact merge commit. Interactive browser/hydration QA remains a separate open verification item.
-- **Separate branch issue:** `develop` has diverged from `main` and contains an earlier overlapping draft of this menu work. Do not force-reset it; reconcile with a reviewed merge if the owner wants the branches synchronized.
+- **RESOLVED — separate branch issue:** `develop` now contains Production `main` via two-parent merge `1ad090806b36aface4b61e118d5ea1e8d96273a4`; at sync compare was 25 ahead / 0 behind. Previous develop history and a recovery ref are preserved; no force-push/reset/rebase.
 
 ---
 
@@ -75,6 +97,18 @@
 **Production runtime release:** PR #559, commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; Cloudflare Pages deployment `1918801c-fb73-4be3-9c41-25f33329ee90` — success. Более поздние коммиты до начала этой синхронизации содержали только документацию.  
 **Назначение:** единственная актуальная сводка всех самостоятельных дорожных карт. Подробные планы сохраняют технические детали и историю; при расхождении текущего статуса приоритет имеет этот реестр. Исторические индексы с датой 23.11 и более ранние не удаляются и не считаются актуальной точкой входа.
 
+## 2026-12-01 — PR #576: release gate in progress
+
+- PR #576 is Ready, open and mergeable. Validation checkpoint HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679`; documentation closeout commit `4668f1120f46d3c06f60d870efcd3297aaf6c67c`; Production `main` remains `77d1789da91887a7b6329692041d0f08fae6d1af`. GitHub compare at the validation checkpoint: `develop` 84 ahead / 0 behind; `main` is an ancestor.
+- Exact validation and full SSR/SEO regression passed (runs 46653144647 and 46653144635). The Draft-only quick smoke was skipped because the PR is Ready.
+- Runtime-bearing Preview source `6f385719c2fd629b75b90d235925a785e11babd7` deployed successfully at `https://71c192b7.florial.pages.dev`. A later docs-only Preview for HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679` was queued (`5c05e8ac`) and had not completed at last check.
+- Interactive browser QA was attempted read-only but blocked by Browser Use `insufficient_credits`; it remains incomplete.
+- Sanity Dec 1 aggregate: 0 direct API / 9,839 CDN. Cloudflare Pages Functions baseline now captured: Nov 30 full UTC day Production 3,532 requests / 7,119 subrequests / 0 errors; Dec 1 partial at query time 1,959 / 3,692 / 0. Full details and limitations are recorded in CHANGELOG/CURRENT_STATE.
+- Request Logs/query-tag attribution remain required for measured Sanity savings. Cloudflare metrics are aggregate operational data, not causal evidence for PR #576.
+- **No merge or Production release:** explicit owner approval is required after browser QA and final exact-head release checks.
+
+---
+
 ## 1. Текущий приоритет — проверка результата последнего релиза
 
 ### 1.1 Sanity API usage stabilization — RELEASED, измерение эффекта открыто
@@ -83,7 +117,7 @@
 
 - PR #559 объединён в Production 29.11.2026; runtime commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`.
 - Cloudflare Pages Production deployment `1918801c-fb73-4be3-9c41-25f33329ee90` успешен.
-- Сразу после релиза `main` и `develop` были синхронизированы. **Текущее состояние на 30.11.2026 отличается:** при последнем сравнении перед этим документационным обновлением `develop` опережал `main` на 40 коммитов и отставал на 1 коммит (GitHub compare); ветки остаются разошедшимися. Точное число ahead/behind нужно перепроверить перед интеграцией. Не выполнять force-push или автоматическое выравнивание.
+- После релиза ветки последовательно синхронизировались; последнее актуальное состояние проверено через GitHub: `main` является предком `develop`, `develop` не отстаёт от `main`. Точное число ahead меняется при документационных коммитах; проверять compare непосредственно перед каждым релизом. Не выполнять force-push или автоматическое выравнивание.
 - В релиз вошли повторное использование SSR-данных, сокращение повторных публичных Sanity reads, single-flight для параллельных запросов карточек товаров и исключение статических ресурсов из Pages Functions.
 - Последний снимок Sanity 29.11: monthly API Requests 253,868/250,000; API CDN Requests 133,703/1,000,000. Дневной API 0 / CDN 4,470 — смешанное окно до и после деплоя, не нормализованный post-release показатель.
 - **30.11 — DEVELOP ONLY; CI/PREVIEW VERIFIED:** публичное отображение тарифов доставки на `IrrigationSupportPage` использует опубликованный API CDN после решения владельца. Exact-head Blog/Studio validation `46410937076` passed (620/620 tests plus app/Pages and Studio type-check/build, lint and website build); full SSR/SEO regression `46410937018` passed against Preview `https://839b9b2f.florial.pages.dev` (deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c`, runtime source `d2fb95a1a63dde9ad14941849713d0adc12c159d`). PR #568 remains Draft; `main` does not yet contain this migration. Checkout/order validation remains Live. Fresh Sanity Request Logs and usage attribution remain open; no measured savings claimed.
@@ -174,13 +208,14 @@
 
 ## 9. Рекомендуемая последовательность дальнейшей работы
 
-1. После 01.12 получить Sanity Request Logs и определить фактическую динамику прямых API / CDN запросов.
-2. Получить полный день Cloudflare Production Functions metrics, не смешивая Preview и тестовые запуски.
-3. Выполнить browser hydration/interaction QA; сохранить точные сценарии и фактический результат.
-4. Затем перейти к коммерческому потоку Google Shopping: закрыть валидацию Product Schema, согласовать Merchant Center и бизнес-правила, затем проектировать feed.
-5. Local SEO remediation планировать отдельно, сохраняя два разных адреса — юридический и садового центра.
-6. Manager Push закрыть реальной Android/Chrome приёмкой.
-7. Core Web Vitals измерять отдельным baseline, не возобновляя широкие оптимизации без решения владельца.
+1. Закрыть release gate PR #576: дождаться доступности интерактивной browser/hydration QA, повторно подтвердить exact-head CI/Preview и получить явное разрешение владельца на merge `develop → main` и Production release.
+2. После одобренного Production release получить Sanity Request Logs и определить фактическую динамику прямых API / CDN запросов по tags/routes; не делать выводов по одним агрегатам.
+3. Получить полный UTC-день Cloudflare Production Pages Functions metrics, не смешивая Preview и тестовые запуски.
+4. Выполнить и задокументировать browser hydration/interaction QA для Header, меню, языков, каталогов, поиска, карточки товара, корзины и irrigation assistant.
+5. Затем перейти к коммерческому потоку Google Shopping: закрыть валидацию Product Schema, согласовать Merchant Center и бизнес-правила, затем проектировать feed.
+6. Local SEO remediation планировать отдельно, сохраняя два разных адреса — юридический и садового центра.
+7. Manager Push закрыть реальной Android/Chrome приёмкой.
+8. Core Web Vitals измерять отдельным baseline, не возобновляя широкие оптимизации без решения владельца.
 
 ## 10. Правила актуализации реестра
 

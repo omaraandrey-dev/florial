@@ -25,7 +25,6 @@ import type {
   Product,
   ServiceItem,
   ServiceRolePhoto,
-  SiteSettings,
   CartItem,
 } from './types'
 
@@ -205,41 +204,21 @@ function readAboutSeed(language: string): AboutSeed | null {
   }
 }
 
-type HeaderSeed = {
+type CategoryIndexSeed = {
   language: string
   equipmentCategories: CategoryItem[]
   plantCategories: CategoryItem[]
-  services: ServiceItem[]
-  siteSettings: SiteSettings | null
 }
 
-function readHeaderSeed(language: string): HeaderSeed | null {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  if (path === '/' || path === '/index.html') return null
-  const element = document.getElementById('florial-header-ssr-data')
+function readCategoryIndexSeed(language: string): CategoryIndexSeed | null {
+  const element = document.getElementById('florial-category-index-ssr-data')
   if (!element?.textContent) return null
   try {
-    const payload = JSON.parse(element.textContent) as Partial<HeaderSeed>
-    if (
-      payload.language !== language ||
-      !Array.isArray(payload.equipmentCategories) ||
-      !Array.isArray(payload.plantCategories) ||
-      !Array.isArray(payload.services) ||
-      !payload.siteSettings ||
-      typeof payload.siteSettings !== 'object'
-    ) return null
-    return {
-      language,
-      equipmentCategories: payload.equipmentCategories as CategoryItem[],
-      plantCategories: payload.plantCategories as CategoryItem[],
-      services: payload.services as ServiceItem[],
-      siteSettings: payload.siteSettings as SiteSettings,
-    }
-  } catch {
-    return null
-  }
+    const payload = JSON.parse(element.textContent) as Partial<CategoryIndexSeed>
+    if (payload.language !== language || !Array.isArray(payload.equipmentCategories) || !Array.isArray(payload.plantCategories)) return null
+    return { language, equipmentCategories: payload.equipmentCategories as CategoryItem[], plantCategories: payload.plantCategories as CategoryItem[] }
+  } catch { return null }
 }
-
 type HomepageSeed = {
   language: string
   equipmentCategories: CategoryItem[]
@@ -250,7 +229,6 @@ type HomepageSeed = {
   heroImageUrl: string | null
   pinnedPosts: BlogPostCard[]
   latestPosts: BlogPostCard[]
-  headerSiteSettings: SiteSettings | null
   blogSectionPosts: BlogPostCard[]
 }
 
@@ -270,9 +248,7 @@ function readHomepageSeed(language: string): HomepageSeed | null {
       !Array.isArray(payload.featuredEquipment) ||
       !Array.isArray(payload.services) ||
       !Array.isArray(payload.pinnedPosts) ||
-      !Array.isArray(payload.latestPosts) ||
-      !payload.headerSiteSettings ||
-      typeof payload.headerSiteSettings !== 'object'
+      !Array.isArray(payload.latestPosts)
     ) return null
 
     const pinnedPosts = payload.pinnedPosts as BlogPostCard[]
@@ -289,7 +265,6 @@ function readHomepageSeed(language: string): HomepageSeed | null {
       heroImageUrl: typeof payload.heroImageUrl === 'string' ? payload.heroImageUrl : null,
       pinnedPosts,
       latestPosts,
-      headerSiteSettings: payload.headerSiteSettings as SiteSettings,
       blogSectionPosts: [
         ...pinnedPosts,
         ...latestPosts.filter((post) => !pinnedSlugs.has(blogSlug(post))).slice(0, 1),
@@ -544,7 +519,7 @@ class ServicePageErrorBoundary extends React.Component<ServicePageErrorBoundaryP
 export default function App({ onHomepageReady }: { onHomepageReady?: () => void } = {}) {
   const { t, language, localize } = useI18n()
   const [homepageSeed] = useState(() => readHomepageSeed(language))
-  const [initialHeaderSeed] = useState(() => readHeaderSeed(language))
+  const [initialCategoryIndexSeed] = useState(() => readCategoryIndexSeed(language))
   const [initialServiceDirectorySeed] = useState(() => readServiceDirectorySeed(language))
   const [initialServiceDetailSeed] = useState(() => readServiceDetailSeed(getRouteState().activeServiceSlug, language))
   const [initialContactsSeed] = useState(() => readContactsSeed(language))
@@ -552,23 +527,22 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const [initialProductRouteSeed] = useState(() => readProductRouteSeed(getRouteState().activeProductSlug, language))
   const initialProductRouteSeedUsed = useRef(false)
   const [products, setProducts] = useState<Product[]>([])
-  const [shellServices, setShellServices] = useState<ServiceItem[]>(() => homepageSeed?.services || initialHeaderSeed?.services || [])
-  const [headerSiteSettings, setHeaderSiteSettings] = useState<SiteSettings | null>(() => homepageSeed?.headerSiteSettings || initialHeaderSeed?.siteSettings || null)
+  const [shellServices, setShellServices] = useState<ServiceItem[]>(() => homepageSeed?.services || [])
   const [homePlantCategories, setHomePlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || [])
   const [homeFeaturedPlants, setHomeFeaturedPlants] = useState<Product[]>(() => homepageSeed?.featuredPlants || [])
   const [homeFeaturedEquipment, setHomeFeaturedEquipment] = useState<Product[]>(() => homepageSeed?.featuredEquipment || [])
   const [homeHeroImageUrl, setHomeHeroImageUrl] = useState<string | null>(() => homepageSeed?.heroImageUrl || null)
-  const [headerDataReady, setHeaderDataReady] = useState(Boolean(homepageSeed || initialHeaderSeed))
+  const headerDataReady = true
   const [homeCategoriesAndHeroReady, setHomeCategoriesAndHeroReady] = useState(Boolean(homepageSeed))
   const [homeFeaturedPlantsReady, setHomeFeaturedPlantsReady] = useState(Boolean(homepageSeed))
   const [homeFeaturedEquipmentReady, setHomeFeaturedEquipmentReady] = useState(Boolean(homepageSeed))
   const [homeBlogReady, setHomeBlogReady] = useState(Boolean(homepageSeed))
-  const [loadingCategories, setLoadingCategories] = useState(!(homepageSeed || initialHeaderSeed))
-  const [categoriesDataReady, setCategoriesDataReady] = useState(Boolean(homepageSeed || initialHeaderSeed))
+  const [loadingCategories, setLoadingCategories] = useState(!(homepageSeed || initialCategoryIndexSeed))
+  const [categoriesDataReady, setCategoriesDataReady] = useState(Boolean(homepageSeed || initialCategoryIndexSeed))
   const [searchProducts, setSearchProducts] = useState<Product[]>([])
   const [loadingSearchResults, setLoadingSearchResults] = useState(false)
-  const [categories, setCategories] = useState<CategoryItem[]>(() => homepageSeed ? [...homepageSeed.equipmentCategories, ...homepageSeed.plantCategories] : initialHeaderSeed ? [...initialHeaderSeed.equipmentCategories, ...initialHeaderSeed.plantCategories] : [])
-  const categoriesLoaded = useRef(Boolean(homepageSeed || initialHeaderSeed))
+  const [categories, setCategories] = useState<CategoryItem[]>(() => homepageSeed ? [...homepageSeed.equipmentCategories, ...homepageSeed.plantCategories] : initialCategoryIndexSeed ? [...initialCategoryIndexSeed.equipmentCategories, ...initialCategoryIndexSeed.plantCategories] : [])
+  const categoriesLoaded = useRef(Boolean(homepageSeed || initialCategoryIndexSeed))
   const [currentCategoryDetails, setCurrentCategoryDetails] = useState<CategoryItem | null>(null)
   const [loadingCategoryDetails, setLoadingCategoryDetails] = useState(false)
   const [services, setServices] = useState<ServiceItem[]>(() => initialServiceDirectorySeed?.services || [])
@@ -607,7 +581,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const [routeRevision, setRouteRevision] = useState(0)
 
   const normalizedRoutePath = window.location.pathname.replace(/\/+$/, '') || '/'
-  const isBlogRoute = normalizedRoutePath === '/blog' || normalizedRoutePath.startsWith('/blog/')
   const isHomepageRoute = normalizedRoutePath === '/' || normalizedRoutePath === '/index.html'
 
   useEffect(() => {
@@ -958,12 +931,11 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     setIrrigationProject(null)
   }
 
-  // Fallback shell requests are limited to site identity and the About page's service cards.
-  // Navigation links are static in Header and never depend on Sanity category/service projections.
+  // Homepage service cards have a narrow fallback only when the combined homepage SSR seed is unavailable.
+  // Header brand identity and navigation are static and never trigger Sanity requests.
   useEffect(() => {
     let cancelled = false
-    if (homepageSeed || initialHeaderSeed) return () => { cancelled = true }
-
+    if (homepageSeed || !isHomepageRoute) return () => { cancelled = true }
     const shellServiceQuery = `
       *[_type == "service" && isActive != false] | order(sortOrder asc, name asc) {
         _id, name, shortDescription,
@@ -973,57 +945,14 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)
       }
     `
-    const headerSettingsQuery = `*[_type == "siteSettings"][0] { siteName }`
-    const headerLogoQuery = `
-      *[_type == "photo" && coalesce(slug.current, slug) == "oficialno-logo-florial-gradinski-centar"][0] {
-        title, titleEn, titleRu,
-        "logoUrl": image.asset->url,
-        "logoAlt": image.alt, "logoAltEn": image.altEn, "logoAltRu": image.altRu,
-        "logoAssetTitle": image.asset->title, "logoAssetAltText": image.asset->altText,
-        "logoWidth": image.asset->metadata.dimensions.width,
-        "logoHeight": image.asset->metadata.dimensions.height
-      }
-    `
-
-    const shellRequests = [
-      sanityClient.fetch(shellServiceQuery)
-        .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid shell service response')
-          if (!cancelled) setShellServices(data)
-        })
-        .catch((error) => { console.error('Shell: не удалось загрузить услуги:', error); throw error }),
-      sanityClient.fetch(headerSettingsQuery)
-        .then((data) => { if (!cancelled) setHeaderSiteSettings((previous) => ({ ...(previous || {}), ...(data || {}) })) })
-        .catch((error) => { console.error('Header: не удалось загрузить название сайта:', error); throw error }),
-      sanityClient.fetch(headerLogoQuery)
-        .then((data) => {
-          if (cancelled) return
-          setHeaderSiteSettings((previous) => ({
-            ...(previous || {}),
-            logoUrl: data?.logoUrl || null,
-            logoAlt: data?.logoAlt || null,
-            logoAltEn: data?.logoAltEn || null,
-            logoAltRu: data?.logoAltRu || null,
-            logoAssetTitle: data?.logoAssetTitle || null,
-            logoAssetAltText: data?.logoAssetAltText || null,
-            logoTitle: data?.title || null,
-            logoTitleEn: data?.titleEn || null,
-            logoTitleRu: data?.titleRu || null,
-            logoWidth: data?.logoWidth || null,
-            logoHeight: data?.logoHeight || null,
-          }))
-        })
-        .catch((error) => { console.error('Header: не удалось загрузить логотип:', error); throw error }),
-    ]
-    void Promise.allSettled(shellRequests).then((results) => {
-      if (!cancelled && results.every((result) => result.status === 'fulfilled')) {
-        setHeaderDataReady(true)
-      }
-    })
-
+    sanityClient.fetch(shellServiceQuery)
+      .then((data) => {
+        if (!Array.isArray(data)) throw new Error('Invalid homepage service fallback response')
+        if (!cancelled) setShellServices(data)
+      })
+      .catch((error) => console.error('Homepage: не удалось загрузить услуги:', error))
     return () => { cancelled = true }
-  }, [])
-
+  }, [homepageSeed, isHomepageRoute])
   // The six homepage plant cards are requested only while the homepage is active.
   // This is intentionally separate from the complete category index used by catalogue routes.
   useEffect(() => {
@@ -1241,18 +1170,18 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     return () => { cancelled = true }
   }, [needsCatalogue, activeCategorySlug, categories, loadingCategories, loadedCatalogueTypes])
 
-  // Page data is loaded independently from the Header. Product, category and service
-  // readiness are tracked separately so unrelated routes do not wait for the catalogue.
-  // Первоначальная загрузка данных из Sanity.
-  // Каждый раздел загружается независимо: ошибка одного запроса не должна
-  // блокировать категории, услуги, настройки сайта или логотип.
+  // Page data is loaded independently from the static Header.
+  // The complete category index is requested only by pages that consume it.
+  // Service, product and page-specific content retain their own loading paths.
   useEffect(() => {
     let cancelled = false
 
-    if (isBlogRoute || categoriesLoaded.current) {
-      if (isBlogRoute) setLoadingCategories(false)
+    const needsCategoryIndex = isHomepageRoute || normalizedRoutePath === '/about' || Boolean(activeCategorySlug) || Boolean(activeProductSlug)
+    if (!needsCategoryIndex) {
+      setLoadingCategories(false)
       return () => { cancelled = true }
     }
+    if (categoriesLoaded.current) return () => { cancelled = true }
 
     setLoadingCategories(true)
 
@@ -1326,7 +1255,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     return () => {
       cancelled = true
     }
-  }, [isBlogRoute])
+  }, [isHomepageRoute, normalizedRoutePath, activeCategorySlug, activeProductSlug])
 
   // Homepage recommendations are curated explicitly in the plants dataset via isFeatured.
   // Load only a small published projection on the homepage; never infer popularity from sort order.
@@ -2044,7 +1973,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         onNavigateContacts={navigateToContacts}
         onNavigateCart={navigateToCart}
         onSearch={navigateToSearch}
-        siteSettings={headerSiteSettings}
       />
 
       <React.Suspense fallback={
