@@ -1,3 +1,13 @@
+## 2026-12-01 — Static Header menu implementation in progress on feature branch
+
+- Implemented fixed localized menu definitions for plant categories, irrigation equipment categories and the six agreed service destinations.
+- Header no longer accepts dynamic services/categories/plantCategories props; App no longer passes these arrays. The client fallback category requests used only by Header navigation were removed.
+- Catalogue category SSR seed, homepage category/product/service content, About page service data and site identity/logo loading are preserved.
+- Existing service specialist routes were verified in App routing and sitemap; the delivery route remains `/services/dostavka-poliv`.
+- Feature branch: `feat/static-header-navigation-2026-12-01`. PR/CI/Production status will be recorded after validation.
+
+---
+
 ## 2026-12-01 — current verified release state
 
 - **Production main:** `e7a89563e2c44f5335eb694d960d557320e3fe9d` — PR #568 merged.

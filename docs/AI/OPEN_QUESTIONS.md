@@ -1,3 +1,13 @@
+## 2026-12-01 — Header static navigation implementation
+
+- **IMPLEMENTED ON FEATURE BRANCH — pending CI/review:** fixed BG/RU/EN menu lists for plants, irrigation equipment and services.
+- Static plant list mirrors all currently published non-root plant categories; static equipment list mirrors the 10 current direct children of the all-irrigation category. New Sanity categories will not appear in Header automatically.
+- Service links target the existing specialist direction routes and the existing delivery page.
+- **Still required:** exact-head CI, PR review, merge to `main`, Production deployment verification and branch synchronization.
+- No Sanity data/schema, D1, Cloudflare settings/secrets, DNS or Resend changes are part of this work.
+
+---
+
 ## 2026-12-01 — release completed; remaining verification items
 
 - **RESOLVED:** owner instructed completion of final PR review, Production merge and documentation closeout.

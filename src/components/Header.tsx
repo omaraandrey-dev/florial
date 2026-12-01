@@ -1,15 +1,55 @@
 import React, { useState } from 'react'
 import './Header.css'
 import { useI18n, type Language } from '../lib/i18n'
-import { getOrderedServiceEntries } from '../lib/servicesOrder'
 import { handleInternalLinkClick, localizedHref } from '../lib/navigation'
 import { getSanityImageProps } from '../lib/sanityImage'
 import type {
-  ServiceItem,
-  CategoryItem,
   CartItem,
   SiteSettings,
 } from '../types'
+
+type StaticMenuItem = { slug: string; title: Record<Language, string> }
+
+const PLANT_MENU_ITEMS: StaticMenuItem[] = [
+  { slug: 'palmi-yuki', title: { bg: 'Палми и юки', ru: 'Пальмы и юкки', en: 'Palms and Yuccas' } },
+  { slug: 'maslini', title: { bg: 'Маслини', ru: 'Оливы', en: 'Olive Trees' } },
+  { slug: 'tsitrusi', title: { bg: 'Цитруси', ru: 'Цитрусовые', en: 'Citrus Plants' } },
+  { slug: 'darveta-i-hrasti', title: { bg: 'Дървета и декоративни храсти', ru: 'Деревья и декоративные кустарники', en: 'Trees and Ornamental Shrubs' } },
+  { slug: 'tsvetya-i-rozi', title: { bg: 'Цветя и рози', ru: 'Цветы и розы', en: 'Flowers and Roses' } },
+  { slug: 'ekzotichni-rasteniya', title: { bg: 'Екзотични растения', ru: 'Экзотические растения', en: 'Exotic Plants' } },
+  { slug: 'soliteri-edrorazmerni', title: { bg: 'Солитери и едроразмерни растения', ru: 'Солитеры и крупномерные растения', en: 'Specimen and Large Plants' } },
+  { slug: 'igol_listni', title: { bg: 'Иглолистни дървета и храсти', ru: 'Хвойные деревья и кустарники', en: 'Coniferous Trees and Shrubs' } },
+  { slug: 'shirokolistni-darveta', title: { bg: 'Широколистни дървета', ru: 'Лиственные деревья', en: 'Broadleaf Trees' } },
+  { slug: 'rasteniya-zhiv-plet', title: { bg: 'Растения за жив плет', ru: 'Растения для живой изгороди', en: 'Hedge Plants' } },
+  { slug: 'tsaftyashti-hrasti', title: { bg: 'Цъфтящи декоративни храсти', ru: 'Цветущие декоративные кустарники', en: 'Flowering Ornamental Shrubs' } },
+  { slug: 'mnogogodishni-tsvetya', title: { bg: 'Многогодишни цветя', ru: 'Многолетние цветы', en: 'Perennial Flowers' } },
+  { slug: 'sezonni-tsvetya', title: { bg: 'Сезонни цветя', ru: 'Сезонные цветы', en: 'Seasonal Flowers' } },
+  { slug: 'pochvopokrivni', title: { bg: 'Почвопокривни растения', ru: 'Почвопокровные растения', en: 'Ground Cover Plants' } },
+  { slug: 'dekorativni-trevi', title: { bg: 'Декоративни треви и злаци', ru: 'Декоративные травы и злаки', en: 'Ornamental Grasses' } },
+  { slug: 'interiorni-rasteniya', title: { bg: 'Интериорни растения', ru: 'Комнатные растения', en: 'Indoor Plants' } },
+]
+
+const IRRIGATION_MENU_ITEMS: StaticMenuItem[] = [
+  { slug: 'controllers', title: { bg: 'Контролери', ru: 'Контроллеры полива', en: 'Irrigation Controllers' } },
+  { slug: 'sprinklers', title: { bg: 'Разпръсквачи', ru: 'Дождеватели', en: 'Sprinklers' } },
+  { slug: 'nozzles', title: { bg: 'Дюзи', ru: 'Форсунки', en: 'Nozzles' } },
+  { slug: 'shahti', title: { bg: 'Шахти', ru: 'Клапанные боксы', en: 'Valve Boxes' } },
+  { slug: 'klapani', title: { bg: 'Клапани', ru: 'Клапаны для полива', en: 'Irrigation Valves' } },
+  { slug: 'trabi-fitingi-aksesoari', title: { bg: 'Тръби, фитинги и аксесоари', ru: 'Трубы, фитинги и аксессуары', en: 'Pipes, Fittings & Accessories' } },
+  { slug: 'drugi-komponenti-za-polivane', title: { bg: 'Други компоненти за поливане', ru: 'Другие компоненты для полива', en: 'Other Irrigation Components' } },
+  { slug: 'gotovi-komplekti-za-polivane', title: { bg: 'Готови комплекти за автоматично поливане', ru: 'Готовые комплекты автоматического полива', en: 'Ready-made Automatic Irrigation Kits' } },
+  { slug: 'filtri-regulatori-nalyagane', title: { bg: 'Филтри и регулатори на налягане', ru: 'Фильтры и регуляторы давления', en: 'Filters & Pressure Regulators' } },
+  { slug: 'kapkovo-napoyavane', title: { bg: 'Капково напояване', ru: 'Капельный полив', en: 'Drip Irrigation' } },
+]
+
+const SERVICE_MENU_ITEMS: StaticMenuItem[] = [
+  { slug: 'all', title: { bg: 'Всички услуги', ru: 'Все услуги', en: 'All services' } },
+  { slug: 'landscape', title: { bg: 'Ландшафтен дизайн', ru: 'Ландшафтный дизайн', en: 'Landscape Design' } },
+  { slug: 'gardening', title: { bg: 'Озеленяване', ru: 'Озеленение', en: 'Gardening' } },
+  { slug: 'irrigation', title: { bg: 'Поливни системи', ru: 'Системы полива', en: 'Irrigation Systems' } },
+  { slug: 'lawn', title: { bg: 'Тревен чим', ru: 'Рулонный газон', en: 'Roll Turf' } },
+  { slug: 'delivery', title: { bg: 'Доставка на поливно оборудване за инженери', ru: 'Доставка оборудования для специалистов по поливу', en: 'Irrigation Equipment Delivery for Professionals' } },
+]
 
 const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = [
   { slug: 'podroben-landshaften-proekt-gradina', title: { bg: 'Подробен ландшафтен проект за градина', ru: 'Подробный ландшафтный проект сада', en: 'Detailed garden landscape project' } },
@@ -19,13 +59,9 @@ const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = 
 ]
 
 interface HeaderProps {
-  services: ServiceItem[]
-  categories: CategoryItem[]
-  plantCategories: CategoryItem[]
   cart: CartItem[]
   siteSettings?: SiteSettings | null
   onNavigateHome: () => void
-  onNavigateService: (slug?: string, id?: string) => void
   onNavigateCategory: (slug?: string, id?: string) => void
   onNavigateContacts: () => void
   onNavigateCart: () => void
@@ -33,18 +69,14 @@ interface HeaderProps {
 }
 
 export function Header({
-  services,
-  categories,
-  plantCategories,
   cart,
   siteSettings,
-  onNavigateService,
   onNavigateCategory,
   onNavigateContacts,
   onNavigateCart,
   onSearch,
 }: HeaderProps) {
-  const { t, language, setLanguage, localize } = useI18n()
+  const { t, language, setLanguage } = useI18n()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false)
   const [isPlantsOpen, setIsPlantsOpen] = useState(false)
@@ -126,17 +158,6 @@ export function Header({
     setIsPlantsOpen(false)
     setIsServicesOpen(false)
   }
-
-  const renderCategory = (category: CategoryItem): React.ReactNode => (
-    <a
-      key={category._id}
-      href={localizedHref('/category/' + encodeURIComponent(category.slug?.current || category._id), language)}
-      onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(category.slug?.current, category._id) })}
-      className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline"
-    >
-      {localize(category, 'name') || category.name}
-    </a>
-  )
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm">
@@ -276,9 +297,9 @@ export function Header({
                   <a href={localizedHref('/category/rastenia', language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory('rastenia') })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 no-underline">
                     {t('Всички растения')}
                   </a>
-                  {plantCategories.filter((category) => category.slug?.current !== 'rastenia').map((category) => (
-                    <a key={category._id} href={localizedHref(`/category/${encodeURIComponent(category.slug?.current || category._id)}`, language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(category.slug?.current, category._id) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
-                      {localize(category, 'name') || category.name}
+                  {PLANT_MENU_ITEMS.map((item) => (
+                    <a key={item.slug} href={localizedHref(`/category/${encodeURIComponent(item.slug)}`, language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(item.slug) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
+                      {item.title[language]}
                     </a>
                   ))}
                 </div>
@@ -301,11 +322,11 @@ export function Header({
                   <a href={localizedHref('/category/vsichko-za-polivane', language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory('vsichko-za-polivane') })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 no-underline">
                     {t('Цялото оборудване за поливане')}
                   </a>
-                  {categories
-                    .filter((category) => category.parentId === categories.find((item) => item.slug?.current === 'vsichko-za-polivane')?._id)
-                    .filter((category) => !category.isPlantCategory)
-                    .sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999) || a.name.localeCompare(b.name, 'bg'))
-                    .map((category) => renderCategory(category))}
+                  {IRRIGATION_MENU_ITEMS.map((item) => (
+                    <a key={item.slug} href={localizedHref(`/category/${encodeURIComponent(item.slug)}`, language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(item.slug) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
+                      {item.title[language]}
+                    </a>
+                  ))}
                 </div>
             </div>
 
@@ -323,21 +344,21 @@ export function Header({
                 </svg>
               </button>
               <div id="florial-menu-services" hidden={!isServicesOpen} className="mb-3 ml-4 space-y-1 border-l-2 border-emerald-200 pl-3">
-                  <a href={localizedHref('/services', language)} onClick={closeMenu} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 no-underline">
-                    {language === 'ru' ? 'Все услуги' : language === 'en' ? 'All services' : 'Всички услуги'}
-                  </a>
-                  {getOrderedServiceEntries(services).map((entry) => {
-                    if (entry.kind === 'delivery') {
-                      return (
-                        <a key="service-delivery" href={localizedHref('/services/dostavka-poliv', language)} onClick={closeMenu} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
-                          {language === 'ru' ? 'Доставка оборудования и консультация инженера' : language === 'en' ? 'Equipment delivery & engineer consultation' : 'Доставка на оборудване и консултация с инженер'}
-                        </a>
-                      )
-                    }
-                    const service = entry.service
+                  {SERVICE_MENU_ITEMS.map((item) => {
+                    const href = item.slug === 'all'
+                      ? '/services'
+                      : item.slug === 'landscape'
+                        ? '/services/category/landshaften-arhitekt'
+                        : item.slug === 'gardening'
+                          ? '/services/category/gardinar'
+                          : item.slug === 'irrigation'
+                            ? '/services/category/polivni-sistemi'
+                            : item.slug === 'lawn'
+                              ? '/services/category/trevni-ploshti'
+                              : '/services/dostavka-poliv'
                     return (
-                      <a key={service._id} href={localizedHref(`/services/${encodeURIComponent(service.slug?.current || service._id)}`, language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateService(service.slug?.current, service._id) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
-                        {localize(service, 'name') || service.name}
+                      <a key={item.slug} href={localizedHref(href, language)} onClick={closeMenu} className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm ${item.slug === 'all' ? 'font-semibold text-emerald-800' : 'text-slate-700'} transition hover:bg-emerald-50 hover:text-emerald-800 no-underline`}>
+                        {item.title[language]}
                       </a>
                     )
                   })}

@@ -1,3 +1,13 @@
+## 2026-12-01 — Header navigation: static menu conversion
+
+- In progress: replace Sanity-generated Header menu entries for plants, irrigation equipment and services with fixed localized definitions.
+- Plants menu mirrors the currently published plant category tree; equipment menu mirrors current top-level irrigation equipment categories. Future categories remain available through their catalogue root pages but do not silently enter Header.
+- Services menu has six fixed links, including the four specialist direction pages and separate engineer delivery page.
+- Implementation is isolated to Header/App menu wiring and regression tests. Catalogue SSR/category data and homepage category/service sections remain dynamic and unchanged.
+- Pending exact-head CI, PR review, merge and Production verification.
+
+---
+
 ## 2026-12-01 — PR #568 released to Production
 
 - PR #568 merged into `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`; `develop` was fast-forward synchronized to this commit.
