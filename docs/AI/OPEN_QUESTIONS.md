@@ -1,3 +1,10 @@
+## 2026-12-01 — Static Header navigation
+
+- **IMPLEMENTED ON DEVELOP — verification pending:** plants and irrigation equipment menus use fixed localized links based on the currently published direct root categories; services menu uses the four existing specialist pages and the existing delivery page.
+- New categories added in Sanity will not appear in the Header automatically. They remain available through the catalogue root and category navigation.
+- App catalogue/service data loading and SSR seeds are retained; no Sanity writes or schema changes were made.
+- **OPEN — release gate:** complete exact-head validation and Preview/SSR regression; merge `develop → main` only if all checks pass; verify Production deployment against the merge SHA.
+
 ## 2026-12-01 — release completed; remaining verification items
 
 - **RESOLVED:** owner instructed completion of final PR review, Production merge and documentation closeout.
