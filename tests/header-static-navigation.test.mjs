@@ -1,0 +1,72 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
+
+test('Header plant and irrigation menus are fixed localized link lists', async () => {
+  const header = await read('../src/components/Header.tsx')
+  const expectedPlantSlugs = [
+    'palmi-yuki',
+    'maslini',
+    'tsitrusi',
+    'darveta-i-hrasti',
+    'tsvetya-i-rozi',
+    'ekzotichni-rasteniya',
+    'soliteri-edrorazmerni',
+    'interiorni-rasteniya',
+  ]
+  const expectedIrrigationSlugs = [
+    'controllers',
+    'sprinklers',
+    'nozzles',
+    'shahti',
+    'klapani',
+    'trabi-fitingi-aksesoari',
+    'drugi-komponenti-za-polivane',
+    'gotovi-komplekti-za-polivane',
+    'filtri-regulatori-nalyagane',
+    'kapkovo-napoyavane',
+  ]
+
+  for (const slug of expectedPlantSlugs) assert.ok(header.includes(`slug: '${slug}'`), `plant menu is missing ${slug}`)
+  for (const slug of expectedIrrigationSlugs) assert.ok(header.includes(`slug: '${slug}'`), `irrigation menu is missing ${slug}`)
+  assert.match(header, /localizedHref\('\/category\/rastenia'/)
+  assert.match(header, /localizedHref\('\/category\/vsichko-za-polivane'/)
+  assert.match(header, /PLANT_MENU_LINKS\.map\(/)
+  assert.match(header, /IRRIGATION_MENU_LINKS\.map\(/)
+  assert.doesNotMatch(header, /plantCategories|categories\.filter|categories\.find|services\.map|getOrderedServiceEntries|renderCategory/)
+})
+
+test('Header services menu links to the approved fixed service destinations', async () => {
+  const header = await read('../src/components/Header.tsx')
+  const expectedPaths = [
+    '/services/category/landshaften-arhitekt',
+    '/services/category/gardinar',
+    '/services/category/polivni-sistemi',
+    '/services/category/trevni-ploshti',
+    '/services/dostavka-poliv',
+  ]
+  for (const path of expectedPaths) assert.ok(header.includes(`path: '${path}'`), `service menu is missing ${path}`)
+  assert.match(header, /SERVICE_MENU_LINKS\.map\(/)
+  assert.match(header, /localizedHref\('\/services', language\)/)
+  assert.doesNotMatch(header, /getOrderedServiceEntries|services\.map/)
+})
+
+test('Header no longer receives Sanity category or service arrays', async () => {
+  const header = await read('../src/components/Header.tsx')
+  const app = await read('../src/App.tsx')
+  const propsStart = header.indexOf('interface HeaderProps')
+  const propsEnd = header.indexOf('\n}', propsStart)
+  assert.ok(propsStart >= 0 && propsEnd > propsStart)
+  const props = header.slice(propsStart, propsEnd)
+  for (const field of ['services:', 'categories:', 'plantCategories:']) assert.ok(!props.includes(field), `HeaderProps still contains ${field}`)
+
+  const headerStart = app.indexOf('<Header\n')
+  const headerEnd = app.indexOf('/>', headerStart)
+  assert.ok(headerStart >= 0 && headerEnd > headerStart)
+  const invocation = app.slice(headerStart, headerEnd)
+  for (const field of ['services=', 'categories=', 'plantCategories=']) assert.ok(!invocation.includes(field), `App still passes ${field} to Header`)
+  assert.match(app, /const \[categories, setCategories\]/)
+  assert.match(app, /const \[headerPlantCategories, setHeaderPlantCategories\]/)
+})
