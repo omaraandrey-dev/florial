@@ -2,10 +2,11 @@
 
 - **IMPLEMENTED ON develop / PR #576 — pending full release gate:** Header brand identity is static and no longer reads siteSettings/logo from Sanity Content Lake. The official image itself remains a Sanity CDN asset request.
 - **IMPLEMENTED:** category-index SSR payload is route-scoped to About, category and product pages. Homepage uses its combined homepage seed; contacts, services and blog do not receive category-index data. About is intentionally included because AboutPage reads category images.
-- **PASSED:** validation run 46632122008 — 624/624 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build.
-- **PASSED:** Draft quick smoke run 46632123854 — 44 HTTP requests against exact Preview https://05ff1c9b.florial.pages.dev. Additional read-only Preview checks confirmed localized payload shape and route exclusions.
-- **OPEN:** full SSR/SEO regression was skipped while PR #576 is Draft; it must run after the PR is marked Ready. Production release still requires explicit owner approval.
-- **OPEN:** actual Sanity API request reduction is not measured. Use fresh Request Logs/usage attribution; do not infer savings from payload contents or HTTP smoke counts.
+- **RESOLVED — validation:** PR integration run [46643743016](https://github.com/omaraandrey-dev/florial/actions/runs/46643743016) passed 624/624 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
+- **RESOLVED — focused and full SSR:** current-head quick smoke [46633545205](https://github.com/omaraandrey-dev/florial/actions/runs/46633545205) passed the category-index seed test; full SSR/SEO [46643742756](https://github.com/omaraandrey-dev/florial/actions/runs/46643742756) passed against the exact Preview across BG/RU/EN route groups.
+- **OPEN — Production release:** PR #576 is Ready for review and mergeable but remains unmerged. Obtain explicit owner approval before merging develop into main or deploying to Production.
+- **OPEN — Sanity usage attribution:** actual request reduction is not measured. After any approved Production release, collect fresh Request Logs/usage attribution; do not infer savings from payload contents or HTTP smoke counts.
+- **OPEN — interactive QA:** browser hydration/menu/navigation interaction checks remain unperformed; raw HTTP SSR regression does not replace browser QA. Do not spend Browser Use credits without owner approval.
 - No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS or Resend actions were performed.
 
 ---
