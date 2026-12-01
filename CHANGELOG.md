@@ -1,5 +1,18 @@
 ## 2026-12-01 — Header identity and category-index loading separated
 
+
+- Current PR: [#576](https://github.com/omaraandrey-dev/florial/pull/576), develop → main; PR is Ready for review, open, unmerged and reported mergeable.
+- Exact current PR HEAD: 5ed3eeb1a4da40a35ccbff3b5351dbcb1227c644. Production main remains 77d1789da91887a7b6329692041d0f08fae6d1af; GitHub compare confirms develop is 73 commits ahead and 0 behind, with main as the merge base/ancestor.
+- Latest runtime-bearing revision resolved by the full-regression workflow: 18a3246f8d5ffb68e538ec559278c97adaa3297a; the exact deployment-specific Preview was https://05ff1c9b.florial.pages.dev.
+- Exact current-HEAD validation [run 46650699361](https://github.com/omaraandrey-dev/florial/actions/runs/46650699361) passed: 624/624 tests, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build.
+- Exact current-HEAD full SSR/SEO regression [run 46650699410](https://github.com/omaraandrey-dev/florial/actions/runs/46650699410) passed. It verified BG/RU/EN homepage, services and 25 service details, blog and 19 articles, 60 plants/17 plant categories, 54 equipment categories/275 products, contacts, About, robots, 1,384 sitemap URLs and noindex routes. The focused category-index route-boundary smoke passed 21 HTTP requests across seven route classes and all three locales.
+- Quick-smoke check [run 46650699331](https://github.com/omaraandrey-dev/florial/actions/runs/46650699331) was skipped because PR #576 is Ready rather than Draft; this is the configured two-tier workflow behavior, not a failed check. An expanded standalone quick smoke previously passed on earlier PR HEAD 90c8a73f4c2bbf8a76bc37458ca16dc0e3d06393 (run 46649977444); the current full regression independently covers the expanded category-index boundaries.
+- Code scope: Header brand name and localized logo metadata are static; the logo file itself remains served from Sanity CDN. Header no longer queries Sanity for site identity/logo metadata. Category-index SSR seed is limited to About/category/product routes; homepage keeps its combined seed; services/blog/contacts do not receive the category-index seed. Page-specific catalogue/service data remains available where consumed.
+- No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production changes were made.
+- Still open: interactive browser/hydration QA (not performed; do not spend Browser Use credits without owner approval); measured Sanity API savings (only measurable after an approved Production release using Request Logs/usage attribution); explicit owner approval for develop → main merge and Production release. No merge or Production deployment is authorized by this checkpoint.
+
+---
+
 ## 2026-12-01 — Expanded category-index SSR route-boundary smoke
 
 - Extended `scripts/smoke-header-ssr-seed.mjs` to validate BG/RU/EN category, product and About routes receive the category-index seed, while homepage, services, blog and contacts do not. The test validates seed language, category arrays, productCount and excludes unrelated fields.
