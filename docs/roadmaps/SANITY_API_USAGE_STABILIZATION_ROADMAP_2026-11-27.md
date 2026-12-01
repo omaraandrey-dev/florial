@@ -1,3 +1,21 @@
+## 2026-12-01 — post-PR #576 release status (supersedes older checkpoints)
+
+- Production release: PR #576 merged as `235e935859b976478d4252f5228019021ef5fea6`; Cloudflare Pages deployment `d7f4feb3-abcb-462f-ac8b-292c64633a81` succeeded from the exact commit.
+- Live GitHub compare confirms `main` = `develop` at the merge commit.
+- Phase 0: **PARTIALLY COMPLETE** — baseline exists, but request-level attribution is not available in the connected Sanity tools; distinguish aggregate metering from actual attempts/successes/blocked calls.
+- Phase 1: **COMPLETE** — repository-wide Live API inventory and callsite classification.
+- Phase 2: **RELEASED TO PRODUCTION** — public published reads use API CDN where safe; static Header identity and route-scoped category-index SSR are also released. Checkout validation and plant variant out-of-stock validation intentionally remain Live.
+- Phase 3: **TAGGING RELEASED / ATTRIBUTION AND AUTOMATED MONITORING OPEN** — tags and CI guardrails are in code; their appearance in Request Logs has not been verified.
+- Phase 4: **PARTIALLY COMPLETE** — automated regression and raw HTTP SSR/SEO passed; limited interactive Preview smoke passed; broad browser QA and controlled load measurement remain open.
+- Phase 5: **RELEASE COMPLETE / POST-RELEASE VERIFICATION OPEN** — exact Production deployment confirmed; measurement and 24–48-hour run-rate review remain.
+- Phase 6: **RELEASED TO PRODUCTION THROUGH PR #559** — service/blog SSR seed reuse is live.
+- Latest available Sanity aggregate snapshot (2026-12-01): direct API 0; API CDN 9,839. This is not route/tag attribution and does not prove no blocked attempts or measured savings.
+- Cloudflare complete UTC-day baseline before PR #576 (2026-11-30 Production): 3,532 Pages Functions requests / 7,119 subrequests / 0 errors. The 2026-12-01 snapshot was partial and is not comparable.
+- Owner-selected next measurement window: **2026-12-02 to 2026-12-03**. Compare full UTC days and keep Production separate from Preview. Do not claim causal savings without request-level or controlled evidence.
+- No Sanity content/schema, D1, Cloudflare settings/secrets, DNS or other Production configuration changes were part of the PR #576 release.
+
+---
+
 ## 2026-12-01 — public delivery tariff CDN release
 
 - PR #568 merged into Production `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`.
@@ -200,7 +218,7 @@ Acceptance:
 - No broad replacement of all Live clients with CDN clients.
 
 ### Phase 2 — remediate public published reads
-**Status: IMPLEMENTED ON DEVELOP — public catalogue, search, product details, irrigation-assistant catalogue/BOM reads, cart weight metadata and delivery-zone tariffs use the published API CDN. Checkout submitted-price validation and plant variant out-of-stock validation remain Live; equipment orders intentionally have no stock/quantity validation. Exact-head CI and Preview/raw-HTTP checks passed; fresh Request Logs attribution remains pending.**
+**Status: RELEASED TO PRODUCTION — public catalogue, search, product details, irrigation-assistant catalogue/BOM reads, cart weight metadata and delivery-zone tariffs use the published API CDN. PR #576 additionally released static Header identity and route-scoped category-index SSR data. Checkout submitted-price validation and plant variant out-of-stock validation remain Live; equipment orders intentionally have no stock/quantity validation. Actual request savings remain unmeasured pending post-release evidence.**
 
 Priority order:
 1. Browser catalogue loading in `src/App.tsx`: inspect all consumers of catalogue fields, cart behavior, price/stock updates and page navigation. Move only safe published catalogue projections to CDN; do not silently weaken price/stock freshness. If a smaller identity/content projection can be used, prefer it.
@@ -248,7 +266,7 @@ Safety boundary:
 Code head at time of the CDN migration: `9472f55b264de4477576d738c941ba92a8af9004`. The complete PR head `412da0af82d2a45a1b7c6774027d489fa6f2bba1` passed Blog/Studio validation, full SSR/SEO regression, equipment product SSR/raw-HTTP smoke and D1 migration validation. Cloudflare Pages Preview succeeded at `https://11b3c25b.florial.pages.dev`. Browser-interaction QA was not performed because Browser Use credits were unavailable; no browser-rendered functional result is claimed. Fresh Sanity Request Logs validation remains pending until the December 1 usage reset.
 
 ### Phase 3 — request attribution and monitoring
-**Status: TAGGING IMPLEMENTED AND CI-VERIFIED ON DEVELOP — requestTagPrefix and family tags cover browser, checkout, Manager, SSR middleware, sitemap/feed, CI smoke and admin migration scripts. Appearance of tags and successful/blocked request attribution in Sanity Request Logs remain unverified until a fresh post-reset export is available. Automated monitoring is not started.**
+**Status: TAGGING RELEASED AND CI-VERIFIED — requestTagPrefix and family tags cover browser, checkout, Manager, SSR middleware, sitemap/feed, CI smoke and admin migration scripts. Appearance of tags and successful/blocked request attribution in Sanity Request Logs remain unverified; the currently available Sanity connector exposes aggregate usage only. Automated monitoring is not started.**
 
 Tasks:
 1. Add Sanity request tags to application-owned requests, using stable names for request families, for example:
@@ -275,7 +293,7 @@ Acceptance:
 - No Production monitoring infrastructure is changed without approval.
 
 ### Phase 4 — regression protection and load verification
-**Status: AUTOMATED REGRESSION AND RAW HTTP SSR/SEO VERIFICATION PASSED — direct Live API allowlist and CDN/request-tag regression tests pass; exact-head CI and BG/RU/EN Preview raw HTTP checks passed. Interactive browser/hydration QA and controlled request-volume measurement remain open.**
+**Status: AUTOMATED REGRESSION AND RAW HTTP SSR/SEO VERIFICATION PASSED; LIMITED INTERACTIVE PREVIEW SMOKE PASSED — exact-head CI, BG/RU/EN raw HTTP checks and a limited interactive Preview smoke for hydration/menu/category/language switching are recorded. Broad browser QA and controlled post-release request-volume measurement remain open.**
 
 Tasks:
 1. Add a repository test that detects public runtime modules importing or invoking direct Live clients outside an explicit allowlist.
@@ -295,7 +313,7 @@ Acceptance:
 - The observed request profile shows public reads on API CDN; any remaining Live API usage is attributable.
 
 ### Phase 5 — release and post-release verification
-**Status: BLOCKED PENDING EXPLICIT OWNER APPROVAL — PR #568 is Draft/open; no merge or Production release has occurred.**
+**Status: RELEASED; POST-RELEASE VERIFICATION PENDING — the API/CDN and Header/category optimization work is live after PR #576 merge commit `235e935859b976478d4252f5228019021ef5fea6`; exact Production Pages deployment `d7f4feb3-abcb-462f-ac8b-292c64633a81` succeeded. Request attribution, comparable full-day usage profile and broad browser QA remain open.**
 
 Tasks:
 1. Review full diff, tests, security implications and exact commit.
@@ -530,7 +548,7 @@ Do not change catalogue/search query clients until this decision is explicitly s
 
 
 ### Phase 6 — services and blog SSR/API stabilization (added 2026-11-28)
-**Status: IMPLEMENTED ON DEVELOP — service directory and service-detail SSR payload reuse passed exact-head CI and Preview BG/RU/EN raw HTTP smoke. Existing blog index/article payload reuse is retained and regression-tested. Draft PR #559 remains unmerged; owner release approval and post-reset Sanity Request Logs measurement are pending.**
+**Status: RELEASED TO PRODUCTION THROUGH PR #559 — service directory and service-detail SSR payload reuse passed exact-head CI and Preview BG/RU/EN raw HTTP smoke; existing blog index/article payload reuse is retained and regression-tested. Production release is complete; post-release Sanity request attribution remains part of the overall measurement workstream.**
 
 Objective: extend the Sanity API stabilization work to all four public service/blog route families without changing published content or weakening SEO, localization, or freshness behavior.
 
