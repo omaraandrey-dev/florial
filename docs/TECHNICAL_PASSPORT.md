@@ -1,3 +1,12 @@
+## 2026-12-01 — Static Header navigation
+
+- Header navigation for plants, irrigation equipment and services is now defined by fixed localized source-code arrays in `src/components/Header.tsx`, matching the established Portfolio menu approach.
+- Published Sanity read-only inventory confirmed eight direct plant-root child categories and ten direct irrigation-root child categories. The menu links to those explicit slugs plus each catalogue root.
+- Services links are fixed to `/services`, the four existing `/services/category/*` specialist pages and `/services/dostavka-poliv`.
+- Header no longer accepts dynamic Sanity categories/services. Existing App state, Sanity SSR seed, catalogue and service page data loading remain intact.
+- Audit and regression test: `docs/audits/2026-12-01-static-header-navigation.md`, `tests/header-static-navigation.test.mjs`.
+- Exact-head CI, Preview, merge and Production deployment status pending.
+
 ## 2026-12-01 — PR #568 Production release verified
 
 - PR #568 merged into `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`; source branch head immediately before merge: `45116e66773b921bbfac7e4264106b2909ae3aa2`.
