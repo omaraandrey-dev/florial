@@ -1,3 +1,15 @@
+## 2026-12-01 — Static Header navigation released and deployed
+
+- **RESOLVED:** PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- **RESOLVED:** static localized Header menus are deployed to Production. Plant list: all 16 currently published non-root plant categories plus all plants. Irrigation list: 10 current direct child categories plus all irrigation equipment. Services: all services, four specialist pages and the separate engineer delivery page.
+- **PASSED:** exact-head CI run `46621304565` — 622/622 tests; app/Pages type-check; lint; website build; route manifest; read-only migration dry-run; Studio type-check/build.
+- **PASSED:** Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab`, exact source SHA `b74062ca371ac681297f52148016fa6391d3f7a6`, build and deploy stages successful; aliases `florial-bg.com` and `www.florial-bg.com`.
+- Header menus no longer depend on Sanity category/service arrays. Catalogue SSR/category data, homepage sections, About/Home page service cards, site settings and logo remain intact.
+- **OPEN:** `develop` is currently diverged from `main` and contains an earlier overlapping static-menu draft. No force-push/reset or automatic branch rewrite was performed; branch reconciliation is a separate decision.
+- **OPEN:** interactive browser/hydration QA. Production homepage HTML was opened and rendered; specialist URLs are present in App routing and sitemap, but this turn did not complete interactive browser checks.
+
+---
+
 ## 2026-12-01 — Static Header menu implementation in progress on feature branch
 
 - Implemented fixed localized menu definitions for plant categories, irrigation equipment categories and the six agreed service destinations.
