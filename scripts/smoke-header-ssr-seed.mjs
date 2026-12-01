@@ -25,7 +25,7 @@ async function getHtml(path, label) {
  const html = await response.text()
  requestCount += 1
  if (!response.ok) throw new Error(label + ' failed (' + response.status + '): ' + url)
- if (!/text\\/html/i.test(response.headers.get('content-type') || '')) throw new Error(label + ' did not return HTML: ' + url)
+ if (!/text\/html/i.test(response.headers.get('content-type') || '')) throw new Error(label + ' did not return HTML: ' + url)
  requestCache.set(key, html)
  return html
 }
@@ -54,11 +54,11 @@ function assertNoCategorySeed(html, label) {
 }
 
 function discoverProductPath(html) {
- for (const match of html.matchAll(/<a\\b[^>]*href="([^"]+)"[^>]*>/gi)) {
+ for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/gi)) {
   try {
    const url = new URL(match[1], baseUrl)
    if (url.origin !== new URL(baseUrl).origin) continue
-   if (/^\\/(product|products)\\/[^/]+/.test(url.pathname)) return url.pathname
+   if (/^\/(product|products)\/[^/]+/.test(url.pathname)) return url.pathname
   } catch {
    // Ignore malformed and external links.
   }
