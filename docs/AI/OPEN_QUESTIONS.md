@@ -1,3 +1,25 @@
+## 2026-12-01 — post-PR #576 release: remaining questions and acceptance gates
+
+### Sanity API / Cloudflare measurement (OPEN; planned 2–3 December)
+- What are the comparable full-UTC-day Sanity direct API Requests and API CDN Requests after PR #576 Production deployment?
+- Can we obtain Sanity Request Logs through an available export/UI and confirm the deployed request tags, routes, datasets, status classes and blocked attempts? The currently connected Sanity tools expose aggregate usage counters only; tag attribution is **not verified**.
+- What is the Production Pages Functions requests/subrequests profile over the same complete UTC days, excluding Preview and test traffic?
+- Do not report percentage savings or causal attribution from aggregate totals alone. The 2026-12-01 snapshot (0 direct / 9,839 CDN) is a metered aggregate, not proof of zero attempted direct requests.
+- Existing comparable baseline: 2026-11-30 full UTC Production Pages Functions = 3,532 requests / 7,119 subrequests / 0 errors. This is pre-PR-#576 and not a before/after result.
+
+### Browser functional QA (OPEN)
+- Extend the limited Preview smoke (hydration, menu/category navigation and BG/RU/EN language switching) to mobile Header/menu, equipment and plant catalogues, search, product detail, cart and irrigation assistant.
+- Capture browser/device, console errors and observed interaction results. The previous smoke did not capture console errors and is not exhaustive QA.
+
+### Monitoring (OPEN)
+- Request-tag attribution has not been verified in Sanity Request Logs.
+- Automated monitoring/alerts and a monitoring owner/cadence/failure policy are not configured. Reassess only after measured request profile and review of existing Cloudflare capabilities; no Production bindings/settings changes without explicit approval.
+
+### Release status
+- PR #576 is merged; exact Production deployment from `235e935859b976478d4252f5228019021ef5fea6` succeeded. Older entries below that say merge approval/release is pending are historical and superseded by this status.
+
+---
+
 ## 2026-12-01 — PR #576 interactive Preview smoke completed
 
 - A read-only interactive browser session was completed against Preview `https://71c192b7.florial.pages.dev` (not Production). The page hydrated and rendered its Header and main content; the irrigation controllers category rendered with its category navigation.
