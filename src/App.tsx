@@ -552,7 +552,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const [initialProductRouteSeed] = useState(() => readProductRouteSeed(getRouteState().activeProductSlug, language))
   const initialProductRouteSeedUsed = useRef(false)
   const [products, setProducts] = useState<Product[]>([])
-  const [aboutServices, setAboutServices] = useState<ServiceItem[]>(() => homepageSeed?.services || initialHeaderSeed?.services || [])
+  const [shellServices, setShellServices] = useState<ServiceItem[]>(() => homepageSeed?.services || initialHeaderSeed?.services || [])
   const [headerSiteSettings, setHeaderSiteSettings] = useState<SiteSettings | null>(() => homepageSeed?.headerSiteSettings || initialHeaderSeed?.siteSettings || null)
   const [homePlantCategories, setHomePlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || [])
   const [homeFeaturedPlants, setHomeFeaturedPlants] = useState<Product[]>(() => homepageSeed?.featuredPlants || [])
@@ -964,7 +964,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     let cancelled = false
     if (homepageSeed || initialHeaderSeed) return () => { cancelled = true }
 
-    const aboutServiceQuery = `
+    const shellServiceQuery = `
       *[_type == "service" && isActive != false] | order(sortOrder asc, name asc) {
         _id, name, shortDescription,
         translations { bg { name, shortDescription }, ru { name, shortDescription }, en { name, shortDescription } },
@@ -986,12 +986,12 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     `
 
     const shellRequests = [
-      sanityClient.fetch(aboutServiceQuery)
+      sanityClient.fetch(shellServiceQuery)
         .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid About page service response')
-          if (!cancelled) setAboutServices(data)
+          if (!Array.isArray(data)) throw new Error('Invalid shell service response')
+          if (!cancelled) setShellServices(data)
         })
-        .catch((error) => { console.error('About page: не удалось загрузить услуги:', error); throw error }),
+        .catch((error) => { console.error('Shell: не удалось загрузить услуги:', error); throw error }),
       sanityClient.fetch(headerSettingsQuery)
         .then((data) => { if (!cancelled) setHeaderSiteSettings((previous) => ({ ...(previous || {}), ...(data || {}) })) })
         .catch((error) => { console.error('Header: не удалось загрузить название сайта:', error); throw error }),
@@ -2074,7 +2074,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
           <IrrigationAssistantPage onNavigateHome={navigateToHome} onNavigateCart={navigateToCart} onAddToCart={handleAddToCart} onSetIrrigationProject={setIrrigationProject} />
       ) : normalizedRoutePath === '/about' ? (
         <AboutPage
-          services={aboutServices}
+          services={shellServices}
           categories={categories}
           initialRolePhotos={initialAboutSeed?.language === language ? initialAboutSeed.rolePhotos : undefined}
         />
@@ -2265,7 +2265,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         )
       ) : (
         <HomePage
-          services={aboutServices}
+          services={shellServices}
           categories={visibleCategories.filter((category) => !category._id.startsWith('plants-'))}
           plantCategories={homePlantCategories}
           heroImageUrl={homeHeroImageUrl}
