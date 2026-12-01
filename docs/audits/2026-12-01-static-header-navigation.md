@@ -62,7 +62,7 @@ and the existing delivery page `/services/dostavka-poliv`. The first item is the
 - `src/components/Header.tsx` owns fixed BG/RU/EN menu entries for plants, irrigation equipment and services.
 - The Header no longer accepts Sanity category/service arrays or maps live Sanity data to produce navigation links.
 - `src/App.tsx` no longer passes those arrays or the now-unused Header navigation callbacks.
-- Existing application category/service state and SSR seed remain in place for catalogue and page functionality; this is not a removal of Sanity catalogue loading.
+- The full catalogue category tree remains in App state and the shared SSR seed for category routing. Page-level service records remain available for About/Home service cards. The Header no longer receives either dataset. Two client fallback category-list requests used only to populate Header menus were removed; normal catalogue/page data loading remains.
 - Existing Portfolio links, About, Contacts, search, cart, language controls and Header visual structure are preserved.
 - No Sanity writes, schema changes, Cloudflare settings, D1, Resend, DNS or secrets were changed.
 
