@@ -1,3 +1,23 @@
+## 2026-12-01 — Cloudflare Pages Functions baseline captured (read-only)
+
+- Cloudflare GraphQL Analytics dataset `pagesFunctionsInvocationsAdaptiveGroups` is available for this account and returned daily Pages Functions metrics. This is separate from Sanity's metered usage counters.
+- Full UTC day 2026-11-30, Production script `pages-worker--21633031-production`: 3,532 requests; 7,119 subrequests; 0 errors.
+- Full UTC day 2026-11-30, Preview script: 14,871 requests; 24,215 subrequests; 0 errors (14,860 + 11 requests; 24,203 + 12 subrequests, split by success/clientDisconnected).
+- Full UTC day 2026-11-29, Production: 2,692 requests; 5,151 subrequests; 0 errors (2,690 + 2; 5,150 + 1).
+- Full UTC day 2026-11-28, Production: 7,520 requests; 12,649 subrequests; 0 errors.
+- 2026-12-01 is partial at query time: Production 1,959 requests / 3,692 subrequests; Preview 21,334 requests / 34,898 subrequests. Do not compare a partial day with full days or attribute the Nov 30–Dec 1 changes to PR #576, which is not in Production.
+- The full-day 2026-11-30 Production figures are a pre-PR-#576 reference point, not a causal before/after proof. Continue collecting full UTC days after any approved release and compare like-for-like periods.
+- Source query grouped by date, Pages script, invocation status and usage model; no Cloudflare settings or resources were modified.
+
+---
+
+## 2026-12-01 — Sanity usage snapshot after monthly reset (aggregate only)
+
+- Project `bxvcy0qs`, month-to-date snapshot: direct API requests 0; API CDN requests 9,839. Daily history: 2026-11-27 39,074 / 17,246; 2026-11-28 1 / 70,897; 2026-11-29 0 / 14,936; 2026-11-30 1 / 13,680; 2026-12-01 0 / 9,839 (direct / CDN).
+- These are metered aggregate totals. They do not expose query tags/routes, do not prove absence of blocked attempts, and cannot establish causal savings. Sanity Request Logs / request attribution remain outstanding.
+
+---
+
 ## 2026-12-01 — PR #576 release-gate work resumed
 
 - Current repository state checked live: `develop` HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679`; Production `main` HEAD `77d1789da91887a7b6329692041d0f08fae6d1af`. PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) is open, Ready for review, mergeable, base `main`, head `develop`; no merge or Production release performed.

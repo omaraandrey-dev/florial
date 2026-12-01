@@ -77,12 +77,13 @@
 
 ## 2026-12-01 — PR #576: release gate in progress
 
-- PR #576 is Ready, open and mergeable. Exact current `develop` HEAD is `e0b13d4108f85a4072287ea60b63dbf87151a679`; `main` remains `77d1789da91887a7b6329692041d0f08fae6d1af`. GitHub compare at this checkpoint: `develop` 84 ahead / 0 behind; `main` is an ancestor.
-- Exact current-head validation and full SSR/SEO regression both passed (runs 46653144647 and 46653144635). The Draft-only quick smoke was skipped because the PR is Ready.
-- Preview source commit `6f385719c2fd629b75b90d235925a785e11babd7` deployed successfully at `https://71c192b7.florial.pages.dev`. A later docs-only deployment for HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679` is queued (`5c05e8ac`), not yet confirmed deployed.
-- Read-only interactive browser QA could not run: Browser Use returned `insufficient_credits`. Resume when credits are available; do not mark browser QA complete from raw HTTP tests.
-- Sanity 2026-12-01 aggregate snapshot: 0 direct API requests / 9,839 CDN requests month-to-date. Daily counts are recorded in CHANGELOG and CURRENT_STATE; aggregate zero does not prove no blocked attempts or quantify savings. Request Logs/query-tag attribution and full-day Production Pages Functions metrics remain open.
-- **No merge or Production release:** obtain explicit owner approval after browser QA and exact-head release checks.
+- PR #576 is Ready, open and mergeable. Validation checkpoint HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679`; documentation closeout commit `4668f1120f46d3c06f60d870efcd3297aaf6c67c`; Production `main` remains `77d1789da91887a7b6329692041d0f08fae6d1af`. GitHub compare at the validation checkpoint: `develop` 84 ahead / 0 behind; `main` is an ancestor.
+- Exact validation and full SSR/SEO regression passed (runs 46653144647 and 46653144635). The Draft-only quick smoke was skipped because the PR is Ready.
+- Runtime-bearing Preview source `6f385719c2fd629b75b90d235925a785e11babd7` deployed successfully at `https://71c192b7.florial.pages.dev`. A later docs-only Preview for HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679` was queued (`5c05e8ac`) and had not completed at last check.
+- Interactive browser QA was attempted read-only but blocked by Browser Use `insufficient_credits`; it remains incomplete.
+- Sanity Dec 1 aggregate: 0 direct API / 9,839 CDN. Cloudflare Pages Functions baseline now captured: Nov 30 full UTC day Production 3,532 requests / 7,119 subrequests / 0 errors; Dec 1 partial at query time 1,959 / 3,692 / 0. Full details and limitations are recorded in CHANGELOG/CURRENT_STATE.
+- Request Logs/query-tag attribution remain required for measured Sanity savings. Cloudflare metrics are aggregate operational data, not causal evidence for PR #576.
+- **No merge or Production release:** explicit owner approval is required after browser QA and final exact-head release checks.
 
 ---
 
@@ -94,7 +95,7 @@
 
 - PR #559 объединён в Production 29.11.2026; runtime commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`.
 - Cloudflare Pages Production deployment `1918801c-fb73-4be3-9c41-25f33329ee90` успешен.
-- Сразу после релиза `main` и `develop` были синхронизированы. **Текущее состояние на 30.11.2026 отличается:** при последнем сравнении перед этим документационным обновлением `develop` опережал `main` на 40 коммитов и отставал на 1 коммит (GitHub compare); ветки остаются разошедшимися. Точное число ahead/behind нужно перепроверить перед интеграцией. Не выполнять force-push или автоматическое выравнивание.
+- После релиза ветки последовательно синхронизировались; последнее актуальное состояние проверено через GitHub: `main` является предком `develop`, `develop` не отстаёт от `main`. Точное число ahead меняется при документационных коммитах; проверять compare непосредственно перед каждым релизом. Не выполнять force-push или автоматическое выравнивание.
 - В релиз вошли повторное использование SSR-данных, сокращение повторных публичных Sanity reads, single-flight для параллельных запросов карточек товаров и исключение статических ресурсов из Pages Functions.
 - Последний снимок Sanity 29.11: monthly API Requests 253,868/250,000; API CDN Requests 133,703/1,000,000. Дневной API 0 / CDN 4,470 — смешанное окно до и после деплоя, не нормализованный post-release показатель.
 - **30.11 — DEVELOP ONLY; CI/PREVIEW VERIFIED:** публичное отображение тарифов доставки на `IrrigationSupportPage` использует опубликованный API CDN после решения владельца. Exact-head Blog/Studio validation `46410937076` passed (620/620 tests plus app/Pages and Studio type-check/build, lint and website build); full SSR/SEO regression `46410937018` passed against Preview `https://839b9b2f.florial.pages.dev` (deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c`, runtime source `d2fb95a1a63dde9ad14941849713d0adc12c159d`). PR #568 remains Draft; `main` does not yet contain this migration. Checkout/order validation remains Live. Fresh Sanity Request Logs and usage attribution remain open; no measured savings claimed.
