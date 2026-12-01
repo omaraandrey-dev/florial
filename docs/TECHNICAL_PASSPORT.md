@@ -1,3 +1,15 @@
+## 2026-12-01 — Header brand and category-index data separation
+
+- Development scope: PR #576 on develop removes Header's siteSettings prop and the Sanity GROQ lookups previously used for the site name and logo. Brand name, localized ALT/TITLE and the fixed logo asset reference are now code-owned.
+- The logo file remains delivered by Sanity CDN through the existing image helper; the Content Lake/API lookup has been removed. CDN image delivery is not counted as a GROQ query.
+- Shared Header SSR data has been replaced by a category-index-only seed for /about, /category/*, /product/* and /products/*. Homepage keeps its separate combined SSR payload; unrelated routes do not receive the category index. About consumes category images, so its category seed is intentional.
+- Client category loading is gated to homepage, About, category and product routes. Homepage-only service fallback no longer runs on unrelated pages; service pages retain their dedicated data paths.
+- Validation on code/test head 4fbc4e7525632135cf42d81ef15a23c246099f12: 624/624 tests, type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check/build all passed (run 46632122008). Draft quick smoke run 46632123854 passed on Preview runtime ancestor 18a3246f8d5ffb68e538ec559278c97adaa3297a.
+- Read-only Preview checks on https://05ff1c9b.florial.pages.dev verified localized homepage/category/About payloads and absence of category-index seed on contacts/services/blog. Full SSR/SEO run was skipped because PR #576 remained Draft; Production remains unchanged.
+- No Sanity request-log measurement was performed; API usage savings remain unquantified.
+
+---
+
 ## 2026-12-01 — develop/main reconciliation completed
 
 - Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
