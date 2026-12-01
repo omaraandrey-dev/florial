@@ -1,3 +1,15 @@
+## 2026-12-01 — PR #576 release-gate work resumed
+
+- Current repository state checked live: `develop` HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679`; Production `main` HEAD `77d1789da91887a7b6329692041d0f08fae6d1af`. PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) is open, Ready for review, mergeable, base `main`, head `develop`; no merge or Production release performed.
+- The current PR HEAD's `validate` run [46653144647](https://github.com/omaraandrey-dev/florial/actions/runs/46653144647) and `full-regression` run [46653144635](https://github.com/omaraandrey-dev/florial/actions/runs/46653144635) both completed successfully. The Ready-PR `quick-smoke` job was skipped by the configured Draft-only condition.
+- The full PR diff (16 files) was re-read. It contains the Header static brand identity, category-index SSR route scoping, regression tests, the focused smoke runner/workflow changes and documentation. No new code changes were made in this checkpoint.
+- Cloudflare Pages API confirms the successful Preview deployment `71c192b7` was built from runtime-bearing source commit `6f385719c2fd629b75b90d235925a785e11babd7`. A newer Preview deployment `5c05e8ac` for the documentation-only HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679` is queued and has not completed.
+- Interactive Browser Use QA was attempted read-only against the deployment-specific Preview but the Browser Use service returned `insufficient_credits`; no browser interaction was performed. Raw HTTP/SSR CI is not a substitute for this QA. Continue when Browser Use credits are available.
+- Sanity usage snapshot for 2026-12-01 reports month-to-date `apirequests=0`, `apicdnrequests=9839`; daily history: Nov 27 39,074 direct / 17,246 CDN; Nov 28 1 / 70,897; Nov 29 0 / 14,936; Nov 30 1 / 13,680; Dec 1 0 / 9,839. These are aggregate metered counters only. They do not attribute requests to routes/tags or prove blocked attempts/savings; Request Logs/attribution are still required.
+- **Release gate remains open:** explicit owner approval is required before merging `develop → main` and releasing Production. Do not merge automatically merely because CI is green. No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production actions were made.
+
+---
+
 ## 2026-12-01 — PR #576 final source audit and validation after logo ALT correction
 
 - PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) remains Ready for review, open and mergeable; it has not been merged. Production release still requires explicit owner approval.

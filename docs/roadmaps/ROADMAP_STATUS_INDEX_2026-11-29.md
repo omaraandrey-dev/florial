@@ -75,6 +75,17 @@
 **Production runtime release:** PR #559, commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; Cloudflare Pages deployment `1918801c-fb73-4be3-9c41-25f33329ee90` — success. Более поздние коммиты до начала этой синхронизации содержали только документацию.  
 **Назначение:** единственная актуальная сводка всех самостоятельных дорожных карт. Подробные планы сохраняют технические детали и историю; при расхождении текущего статуса приоритет имеет этот реестр. Исторические индексы с датой 23.11 и более ранние не удаляются и не считаются актуальной точкой входа.
 
+## 2026-12-01 — PR #576: release gate in progress
+
+- PR #576 is Ready, open and mergeable. Exact current `develop` HEAD is `e0b13d4108f85a4072287ea60b63dbf87151a679`; `main` remains `77d1789da91887a7b6329692041d0f08fae6d1af`. GitHub compare at this checkpoint: `develop` 84 ahead / 0 behind; `main` is an ancestor.
+- Exact current-head validation and full SSR/SEO regression both passed (runs 46653144647 and 46653144635). The Draft-only quick smoke was skipped because the PR is Ready.
+- Preview source commit `6f385719c2fd629b75b90d235925a785e11babd7` deployed successfully at `https://71c192b7.florial.pages.dev`. A later docs-only deployment for HEAD `e0b13d4108f85a4072287ea60b63dbf87151a679` is queued (`5c05e8ac`), not yet confirmed deployed.
+- Read-only interactive browser QA could not run: Browser Use returned `insufficient_credits`. Resume when credits are available; do not mark browser QA complete from raw HTTP tests.
+- Sanity 2026-12-01 aggregate snapshot: 0 direct API requests / 9,839 CDN requests month-to-date. Daily counts are recorded in CHANGELOG and CURRENT_STATE; aggregate zero does not prove no blocked attempts or quantify savings. Request Logs/query-tag attribution and full-day Production Pages Functions metrics remain open.
+- **No merge or Production release:** obtain explicit owner approval after browser QA and exact-head release checks.
+
+---
+
 ## 1. Текущий приоритет — проверка результата последнего релиза
 
 ### 1.1 Sanity API usage stabilization — RELEASED, измерение эффекта открыто
@@ -174,13 +185,14 @@
 
 ## 9. Рекомендуемая последовательность дальнейшей работы
 
-1. После 01.12 получить Sanity Request Logs и определить фактическую динамику прямых API / CDN запросов.
-2. Получить полный день Cloudflare Production Functions metrics, не смешивая Preview и тестовые запуски.
-3. Выполнить browser hydration/interaction QA; сохранить точные сценарии и фактический результат.
-4. Затем перейти к коммерческому потоку Google Shopping: закрыть валидацию Product Schema, согласовать Merchant Center и бизнес-правила, затем проектировать feed.
-5. Local SEO remediation планировать отдельно, сохраняя два разных адреса — юридический и садового центра.
-6. Manager Push закрыть реальной Android/Chrome приёмкой.
-7. Core Web Vitals измерять отдельным baseline, не возобновляя широкие оптимизации без решения владельца.
+1. Закрыть release gate PR #576: дождаться доступности интерактивной browser/hydration QA, повторно подтвердить exact-head CI/Preview и получить явное разрешение владельца на merge `develop → main` и Production release.
+2. После одобренного Production release получить Sanity Request Logs и определить фактическую динамику прямых API / CDN запросов по tags/routes; не делать выводов по одним агрегатам.
+3. Получить полный UTC-день Cloudflare Production Pages Functions metrics, не смешивая Preview и тестовые запуски.
+4. Выполнить и задокументировать browser hydration/interaction QA для Header, меню, языков, каталогов, поиска, карточки товара, корзины и irrigation assistant.
+5. Затем перейти к коммерческому потоку Google Shopping: закрыть валидацию Product Schema, согласовать Merchant Center и бизнес-правила, затем проектировать feed.
+6. Local SEO remediation планировать отдельно, сохраняя два разных адреса — юридический и садового центра.
+7. Manager Push закрыть реальной Android/Chrome приёмкой.
+8. Core Web Vitals измерять отдельным baseline, не возобновляя широкие оптимизации без решения владельца.
 
 ## 10. Правила актуализации реестра
 
