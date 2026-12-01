@@ -1,3 +1,16 @@
+## 2026-12-01 — Static Header navigation released to Production
+
+- PR [#573](https://github.com/omaraandrey-dev/florial/pull/573) merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- `src/components/Header.tsx` now owns fixed BG/RU/EN menu definitions for plants, irrigation equipment and services. The plants list preserves all 16 current non-root plant categories; the equipment list preserves all 10 current direct children of the all-irrigation category. Both root catalogue links remain first.
+- Services menu is a fixed six-link sequence: all services, landscape design → landscape architect, landscaping → gardener, irrigation systems → irrigation engineer, roll turf → lawn specialist, and engineer-focused irrigation equipment delivery.
+- Removed dynamic category/service arrays from Header props and removed the two client fallback category-list requests used only for Header menu population. The shared page-service projection remains for About/Home page cards; catalogue category SSR data and homepage content seeds remain unchanged.
+- Exact-head GitHub Actions run `46621304565` succeeded: 622/622 tests, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build.
+- Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from exact merge SHA `b74062ca371ac681297f52148016fa6391d3f7a6`; build and deploy stages passed at 2026-12-01 09:57:54 UTC. Production aliases: `https://florial-bg.com` and `https://www.florial-bg.com`.
+- The Production homepage was opened and its Bulgarian content rendered. Specialist routes were verified against the existing App route handling and sitemap; interactive browser/hydration QA was not performed, and the web crawler could not independently open those route URLs.
+- No Sanity documents/schemas, D1, Cloudflare settings/secrets, DNS, Resend, Footer or global Header layout were changed.
+
+---
+
 ## 2026-12-01 — Header navigation switched to fixed menu definitions
 
 - Replaced Sanity-driven Header menu entries for plants, irrigation equipment and services with explicit localized BG/RU/EN definitions in `src/components/Header.tsx`.
