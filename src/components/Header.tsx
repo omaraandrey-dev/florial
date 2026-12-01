@@ -14,9 +14,9 @@ const FLORIAL_BRAND = {
   logoWidth: 841,
   logoHeight: 289,
   logoAlt: {
-    bg: 'Официално лого на градински център Florial в България — синя водна капка, зелено листо и надпис FLORIAL ГРАДИНСКИ ЦЕНТЪР',
-    ru: 'Логотип Florial: синяя капля воды, зелёный лист и надпись «Садовый центр»',
-    en: 'Florial logo with a blue water droplet, green leaf and Garden Centre lettering',
+    bg: 'Официално лого на градински център в България — синя водна капка и зелено листо',
+    ru: 'Логотип садового центра: синяя капля воды и зелёный лист',
+    en: 'Garden centre logo with a blue water droplet and green leaf',
   },
   logoTitle: {
     bg: 'Официално лого на Florial — градински център',
