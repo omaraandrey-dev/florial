@@ -2065,9 +2065,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col">
       <Header
-        services={headerServices}
-        categories={headerCategories.filter((category) => !category._id.startsWith('plants-') && category.slug?.current !== 'electromagnetic-valves')}
-        plantCategories={headerPlantCategories}
         cart={cart}
         onNavigateHome={navigateToHome}
         onNavigateService={navigateToService}
