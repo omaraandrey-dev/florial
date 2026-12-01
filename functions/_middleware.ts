@@ -1189,7 +1189,7 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
     querySanityData<any>('production', productionHomepageQuery, { slugs: HOMEPAGE_PINNED_SLUGS }, 'homepage/production-combined-v2', 60),
     querySanityData<any>('plants', plantsHomepageQuery, {}, 'homepage/plants-combined-v2', 60),
   ])
-  const { equipmentCategories, featuredEquipment, services, hero, pinnedPosts, latestPosts, headerSettings } = production || {}
+  const { equipmentCategories, featuredEquipment, services, hero, pinnedPosts, latestPosts } = production || {}
   const { plantCategories, featuredPlants } = plants || {}
 
   const collections = [

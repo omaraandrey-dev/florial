@@ -248,7 +248,7 @@ function readHomepageSeed(language: string): HomepageSeed | null {
       !Array.isArray(payload.featuredEquipment) ||
       !Array.isArray(payload.services) ||
       !Array.isArray(payload.pinnedPosts) ||
-      !Array.isArray(payload.latestPosts) ||
+      !Array.isArray(payload.latestPosts)
     ) return null
 
     const pinnedPosts = payload.pinnedPosts as BlogPostCard[]
@@ -1171,11 +1171,9 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     return () => { cancelled = true }
   }, [needsCatalogue, activeCategorySlug, categories, loadingCategories, loadedCatalogueTypes])
 
-  // Page data is loaded independently from the Header. Product, category and service
-  // readiness are tracked separately so unrelated routes do not wait for the catalogue.
-  // Первоначальная загрузка данных из Sanity.
-  // Каждый раздел загружается независимо: ошибка одного запроса не должна
-  // блокировать категории, услуги, настройки сайта или логотип.
+  // Page data is loaded independently from the static Header.
+  // The complete category index is requested only by pages that consume it.
+  // Service, product and page-specific content retain their own loading paths.
   useEffect(() => {
     let cancelled = false
 
