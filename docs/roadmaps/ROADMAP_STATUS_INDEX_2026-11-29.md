@@ -1,3 +1,15 @@
+## 2026-12-01 — Header navigation: RELEASED TO PRODUCTION
+
+- PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- Header plants, irrigation equipment and services menus now use fixed BG/RU/EN link definitions. Plant menu preserves all 16 current non-root categories; equipment menu preserves all 10 current direct children of the all-irrigation root; both root links remain first.
+- Services menu has six fixed links: all services, landscape architect, gardener, irrigation systems engineer, lawn specialist and engineer-focused irrigation equipment delivery.
+- Dynamic menu props and the two client fallback category-list queries used only for Header navigation were removed. Catalogue SSR category data and page-level service data remain available for catalogue/About/Home content.
+- Exact-head CI `46621304565` passed: 622/622 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build.
+- Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from the exact merge commit. Interactive browser/hydration QA remains a separate open verification item.
+- **Separate branch issue:** `develop` has diverged from `main` and contains an earlier overlapping draft of this menu work. Do not force-reset it; reconcile with a reviewed merge if the owner wants the branches synchronized.
+
+---
+
 ## 2026-12-01 — Header navigation: static menu conversion
 
 - In progress: replace Sanity-generated Header menu entries for plants, irrigation equipment and services with fixed localized definitions.
