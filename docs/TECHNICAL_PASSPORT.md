@@ -1,3 +1,15 @@
+## 2026-12-01 — PR #568 Production release verified
+
+- PR #568 merged into `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`; source branch head immediately before merge: `45116e66773b921bbfac7e4264106b2909ae3aa2`.
+- Exact-head validation on `develop`: Blog/Studio validation run `46441944813` — success; full SSR/SEO regression run `46441945079` — success; Ready-PR quick smoke `46441944850` — expected skip because PR was Ready, not Draft. Earlier Draft smoke `46417665295` passed.
+- Cloudflare Pages Production deployment `fb6a8b35-1518-4158-a9cf-d8bf9ce38353` deployed exact merge SHA `e7a89563e2c44f5335eb694d960d557320e3fe9d`; all stages including build and deploy succeeded at 2026-12-01 09:12:26 UTC.
+- The public delivery-zone tariff read in `src/pages/IrrigationSupportPage.tsx` uses published `sanityClient` / API CDN and retains request tag `browser.delivery.zones`. Server-side checkout/order price validation in `functions/api/orders.ts` remains on Live API.
+- `develop` was fast-forward synchronized to `main` at the merge commit; compare verification is recorded in the current handoff.
+- Scope exclusions maintained: no Sanity document/schema writes, D1 changes, Cloudflare settings/secrets, DNS, Resend, Header/menu/Footer or global architecture changes.
+- **Still unverified:** fresh Sanity Request Logs and measured post-reset API attribution; interactive browser/hydration/navigation/cart QA. CI/raw HTTP validation does not substitute for browser QA or provider usage measurement.
+
+---
+
 ## 2026-11-30 — develop/main synchronization and exact-head verification
 
 - **Branch sync:** `develop` contains current Production `main` through two-parent merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (parents: pre-sync develop `6ce7d629732327db1ca7930bed08e2eb18b02339` and main `25d1906e47b19e9f39176096d003a3f66bc0af2b`). GitHub compare: 94 commits ahead, 0 behind. No force-push, rebase, reset or history rewrite.
