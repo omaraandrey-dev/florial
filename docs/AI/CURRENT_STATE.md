@@ -1,12 +1,45 @@
-## 2026-11-30 — CI two-tier SSR validation — isolated implementation in PR #569
+## 2026-11-30 — develop/main synchronization and exact-head verification
 
-- Draft PRs use a representative BG/RU/EN raw first-response smoke; Ready PRs retain full dynamic SSR/SEO regression; relevant pushes to main retain full Production regression.
-- The quick workflow detects when a PR has no runtime-bearing commit outside base and skips instead of falling back to Production.
-- Policy and exact scope: [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
-- Isolated PR #569 contains two workflow files, one smoke script, two SSR seed test assertion corrections and documentation. The broader integration PR #568 remains separate and untouched.
-- Exact-Preview quick smoke passed on PR #568 runtime SHA: 44 HTTP requests and all representative BG/RU/EN route groups passed. Full SSR/SEO regression also passed on Ready PR #568 head `6ce7d629732327db1ca7930bed08e2eb18b02339`.
-- PR #569 merged into `main` as `9244ea16e741744ad243aa6b02798240faa7bd2f`. Post-merge validation passed; Cloudflare Pages deployment for the exact merge commit succeeded. No application runtime changed in this CI-only release.
-- No merge, Production release, Sanity write, D1 change or Cloudflare configuration change has occurred. No API/Functions savings are measured.
+- **Branch sync:** `develop` contains current Production `main` through two-parent merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (parents: pre-sync develop `6ce7d629732327db1ca7930bed08e2eb18b02339` and main `25d1906e47b19e9f39176096d003a3f66bc0af2b`). GitHub compare: 94 commits ahead, 0 behind. No force-push, rebase, reset or history rewrite.
+- **Exact merge-head checks:** `validate` run [46428652500](https://github.com/omaraandrey-dev/florial/actions/runs/46428652500) passed; full SSR/SEO regression run [46428652502](https://github.com/omaraandrey-dev/florial/actions/runs/46428652502) passed; Cloudflare Pages Preview check completed successfully for the same commit.
+- **Quick smoke:** run `46428652275` was skipped because PR #568 was already Ready (not Draft). This is the configured two-tier behavior, not a failure. The earlier Draft quick smoke run `46417665295` passed. The workflow on develop includes the `BASE_SHA` ancestry guard and never substitutes Production for a missing Preview.
+- **PR #568:** open, Ready for review, mergeable, base `main`, head `cae0b5a8927d193210aa254e0a6bf09f526e172c`. It remains unmerged; no Production release has occurred.
+- **Remaining scope in PR #568:** public delivery-tariff display in `src/pages/IrrigationSupportPage.tsx` now reads from the published Sanity CDN; its regression test is in `tests/sanity-live-api-tagging.test.mjs`. Checkout/order validation remains on Live API. Other PR changes are documentation/status updates.
+- **Safety boundary:** no Production merge/deployment, Sanity write, D1 change, Cloudflare settings/secrets change, DNS change or Resend action was performed by this synchronization.
+- **Still open:** owner decision before any `develop → main` release; post-reset Sanity Request Logs/usage attribution; interactive browser/hydration QA. CI/Preview validation of the synchronized head is complete. HTTP smoke counts are not Sanity API usage measurements.
+
+---
+
+## 2026-11-30 — latest verified project checkpoint
+
+## 2026-11-30 — CI two-tier SSR validation (implementation on develop)
+
+- Added Draft-PR quick SSR smoke workflow and representative runner; it checks BG/RU/EN first-response routes, robots, sitemap and noindex pages without querying Sanity inventory directly.
+- Full SSR/SEO regression is now gated to Ready PRs and later commits to Ready PRs; it remains mandatory for relevant Production pushes and manual dispatch. Full dynamic route coverage is preserved.
+- Policy and scope: [Two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- Implementation is in PR #568. Final quick-smoke run, Ready-PR full regression and Production release remain pending. No measured API/Functions savings are claimed.
+
+- GitHub main (Production): 7587431a9b03a1e443fdfb725201014a6fc63938. Main is an ancestor of develop.
+- At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
+- The code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed Blog/Studio validation run 46410937076 (620/620 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check/build) and full SSR/SEO run 46410937018.
+- Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded from runtime source d2fb95a1a63dde9ad14941849713d0adc12c159d. BG/RU/EN raw HTTP SSR/SEO regression passed. Browser hydration/interaction QA remains unperformed.
+- PR #568 is Draft/open from develop to main. It has not been merged. No Production release of the tariff CDN migration has occurred.
+- Cloudflare Production deployment remains b7a43e9c-4784-4ac2-835a-837a72687153 from main SHA 7587431a9b03a1e443fdfb725201014a6fc63938 (success).
+- Sanity Usage API snapshot 2026-11-30: direct API Requests 253,868 / 250,000; API CDN Requests 147,482 / 1,000,000. Direct API daily counts were 1 on Nov 28 and 0 on Nov 29–30, but the direct quota was already exhausted, so zero does not prove zero attempted calls.
+- Open: fresh Request Logs attribution after the 2026-12-01 quota reset; browser interaction/hydration QA; owner approval before Production release. The connected Sanity tools expose usage snapshot/history but no Request Logs export action.
+
+---
+---
+
+## 2026-11-30 — Sanity API stabilization: delivery tariffs moved to CDN on develop
+
+- Owner approved using Sanity's published API CDN for the public delivery-zone tariff display because rates change approximately annually or less often and short cache propagation is acceptable.
+- `src/pages/IrrigationSupportPage.tsx` now imports and calls `sanityClient` (`useCdn: true`) instead of `sanityLiveClient`; query fields, tag `browser.delivery.zones`, localization and UI states are unchanged.
+- Regression test updated: delivery tariff page must use CDN; remaining direct browser SDK read is the authenticated Manager plant-category operation.
+- Checkout/order validation remains Live API and unchanged. Implementation commits: `d2fb95a1a63dde9ad14941849713d0adc12c159d`, `c8ea1cb7cf89dc49c1744d21ba3640215f5a1835`.
+- Exact-head CI and Preview validation passed (runs `46410937076` / `46410937018`; Preview `https://839b9b2f.florial.pages.dev`). Production release remains pending. No live Sanity writes, D1 changes, Cloudflare configuration changes or measured usage reduction are claimed.
+
+---
 
 ## 2026-11-29 — active develop task: curated Portfolio menu
 

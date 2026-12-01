@@ -1,3 +1,46 @@
+## 2026-11-30 — develop/main synchronization and exact-head verification
+
+- **Branch sync:** `develop` contains current Production `main` through two-parent merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (parents: pre-sync develop `6ce7d629732327db1ca7930bed08e2eb18b02339` and main `25d1906e47b19e9f39176096d003a3f66bc0af2b`). GitHub compare: 94 commits ahead, 0 behind. No force-push, rebase, reset or history rewrite.
+- **Exact merge-head checks:** `validate` run [46428652500](https://github.com/omaraandrey-dev/florial/actions/runs/46428652500) passed; full SSR/SEO regression run [46428652502](https://github.com/omaraandrey-dev/florial/actions/runs/46428652502) passed; Cloudflare Pages Preview check completed successfully for the same commit.
+- **Quick smoke:** run `46428652275` was skipped because PR #568 was already Ready (not Draft). This is the configured two-tier behavior, not a failure. The earlier Draft quick smoke run `46417665295` passed. The workflow on develop includes the `BASE_SHA` ancestry guard and never substitutes Production for a missing Preview.
+- **PR #568:** open, Ready for review, mergeable, base `main`, head `cae0b5a8927d193210aa254e0a6bf09f526e172c`. It remains unmerged; no Production release has occurred.
+- **Remaining scope in PR #568:** public delivery-tariff display in `src/pages/IrrigationSupportPage.tsx` now reads from the published Sanity CDN; its regression test is in `tests/sanity-live-api-tagging.test.mjs`. Checkout/order validation remains on Live API. Other PR changes are documentation/status updates.
+- **Safety boundary:** no Production merge/deployment, Sanity write, D1 change, Cloudflare settings/secrets change, DNS change or Resend action was performed by this synchronization.
+- **Still open:** owner decision before any `develop → main` release; post-reset Sanity Request Logs/usage attribution; interactive browser/hydration QA. CI/Preview validation of the synchronized head is complete. HTTP smoke counts are not Sanity API usage measurements.
+
+---
+
+## 2026-11-30 — latest branch, validation and deployment checkpoint
+
+- main: 7587431a9b03a1e443fdfb725201014a6fc63938; main remains an ancestor of develop.
+- At the documentation-closeout checkpoint before this update, develop was 614c8c5036f5bb865b32941ae22f1f7e50733f43 (ahead 68 / behind 0 versus main). A comparison from the validated code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 confirms the 12 intervening commits changed documentation files only; no source or test files changed. This closeout adds further documentation-only commits, so query GitHub for the live HEAD.
+- Exact code/test head e33599b66c4b69816e189acdc3b50fffe68d0c50 passed CI runs 46410937076 (620/620 and all listed build/type/lint checks) and 46410937018 (full BG/RU/EN SSR/SEO regression).
+- Delivery tariff CDN Preview deployment 839b9b2f-7fe4-4215-b7fb-540a6680971c succeeded from runtime commit d2fb95a1a63dde9ad14941849713d0adc12c159d. Checkout validation remains Live. PR #568 is Draft/open; no Production release.
+- Production deployment b7a43e9c-4784-4ac2-835a-837a72687153 remains successful from main SHA 7587431a9b03a1e443fdfb725201014a6fc63938.
+- Sanity usage snapshot 2026-11-30: direct API 253,868 / 250,000; API CDN 147,482 / 1,000,000. Post-reset Request Logs attribution, interactive browser QA and owner release approval remain open.
+
+---
+## 2026-11-30 — main/develop synchronization and exact-head validation
+
+- `main` Production HEAD: `7587431a9b03a1e443fdfb725201014a6fc63938`.
+- `develop` synchronization merge: `2bd63860471c63b83d98f63d1927e1d24b517823`, with parents previous develop `7ddd18b18c9716c0931121010a87093a992c316f` and main `7587431a9b03a1e443fdfb725201014a6fc63938`.
+- Post-merge compare confirmed main as an ancestor of develop; at the validation checkpoint develop was ahead 56, behind 0. The merge tree was identical to the pre-sync develop tree; this was a history synchronization only, with no runtime changes.
+- The approved delivery-tariff read-path migration remains in develop and has not been released. Exact-head validation run `46410937076` passed 620/620 tests, app/Pages type-check, lint, website build, route-manifest validation, read-only dry-run and Studio type-check/build. Full SSR/SEO regression run `46410937018` passed on the same PR head.
+- The three stale homepage/Header assertions were corrected in tests only. The homepage BlogSection still receives its own SSR blog seed; Header props do not receive blog records. PR #568 remains Draft; no Production release.
+- Latest known Production deployment: `b7a43e9c-4784-4ac2-835a-837a72687153`, source SHA `7587431a9b03a1e443fdfb725201014a6fc63938`, success.
+
+---
+
+## 2026-11-30 — Delivery-zone tariff read path (develop)
+
+- Public `IrrigationSupportPage` reads published `deliveryZone` documents through `sanityClient` with `useCdn: true`; the query tag remains `browser.delivery.zones`.
+- This is owner-approved because tariffs are expected to change roughly annually or less often; a short CDN cache propagation delay is acceptable for this informational display.
+- Checkout/order validation remains separate and authoritative: `functions/api/orders.ts` still uses the direct Live API for server-side product/price validation. No checkout calculation or tariff source was changed.
+- Regression coverage now asserts the support page uses the published CDN client and is excluded from the direct-Live-client allowlist. Authenticated Manager reads/writes remain Live.
+- Implemented on `develop`; exact-head CI and Preview validation passed (runs `46410937076` / `46410937018`; Preview `https://839b9b2f.florial.pages.dev`, deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c`). Production release remains pending. No measured usage reduction is claimed yet.
+
+---
+
 ## 2026-11-29 — Curated Portfolio menu and removal of Header blog seed (develop)
 
 - Replaced automatically loaded recent blog cards in the Header Portfolio submenu with five fixed links: the full blog index first, followed by the landscape project, irrigation cost, palm garden and olive garden articles. BG/RU/EN labels use the existing localized URL helper.

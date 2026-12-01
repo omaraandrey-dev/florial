@@ -27,13 +27,11 @@ test('remaining direct Sanity SDK client callsites are operational and explicitl
 
   const expected = [
     'manager/plantCategories.ts',
-    'pages/IrrigationSupportPage.tsx',
   ].sort()
   assert.deepEqual(actual.sort(), expected)
 
   const tagsByFile = {
     'manager/plantCategories.ts': ['manager.plant-categories'],
-    'pages/IrrigationSupportPage.tsx': ['browser.delivery.zones'],
   }
 
   const publicCatalogueFiles = [
@@ -129,4 +127,13 @@ test('authenticated blog migration scripts identify their Live API requests', as
 
   const preparation = await read('../scripts/blog-migration/prepare-from-source.mjs')
   assert.match(preparation, /requestTagPrefix: 'florial\.blog-migration\.prepare'/)
+})
+
+
+test('public delivery-zone tariffs use the published API CDN and keep their request tag', async () => {
+  const source = await read('../src/pages/IrrigationSupportPage.tsx')
+  assert.ok(source.includes("import { sanityClient } from '../lib/sanity'"))
+  assert.ok(source.includes('sanityClient.fetch<DeliveryZone[]>('))
+  assert.ok(source.includes('browser.delivery.zones'))
+  assert.doesNotMatch(source, /sanityLiveClient|plantsClient/)
 })

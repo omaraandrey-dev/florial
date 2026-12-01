@@ -76,3 +76,16 @@ Their checks are represented in the full SSR/SEO regression suite. Manual workfl
 - D1 migration tests run only for migration SQL/test changes or manual dispatch.
 - Individual route smoke workflows remain manually runnable.
 - Production push validation and Studio deployment remain protected and are not cancelled by PR concurrency.
+
+
+---
+
+## 2026-11-30 addendum — two-tier SSR/SEO validation
+
+The follow-up two-tier policy is implemented on develop and supersedes the earlier single-full-regression-per-PR trigger policy above:
+
+- Draft PR commits run the representative quick smoke from `scripts/smoke-quick-ssr.mjs` via `.github/workflows/ssr-quick-smoke.yml`.
+- Ready PRs, subsequent Ready-PR commits, relevant Production pushes and manual dispatch retain the full dynamic suite via `.github/workflows/ssr-seo-regression.yml`.
+- Full route coverage is preserved. The quick smoke discovers one published plant product, equipment product, service and article from SSR index HTML and makes no direct Sanity inventory queries.
+- The quick workflow waits for the exact Preview deployment associated with the latest runtime-bearing ancestor. Missing/failed deployment is a hard failure.
+- Exact workflow validation is pending; implementation and acceptance sequence are documented in [GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md](GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).

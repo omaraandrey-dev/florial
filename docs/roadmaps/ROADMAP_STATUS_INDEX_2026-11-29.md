@@ -1,12 +1,29 @@
-## CI two-tier SSR validation — IMPLEMENTED IN ISOLATED PR, VALIDATION PENDING
+## 2026-11-30 — CI integration and delivery-tariff CDN checkpoint
 
-- Draft PRs: representative first-response smoke across BG/RU/EN; no direct Sanity inventory queries.
-- Ready PRs and relevant main pushes: complete dynamic SSR/SEO regression remains mandatory.
-- No runtime Preview in a workflow-only PR means smoke skip; no Production fallback.
-- Two stale SSR seed test assertions were aligned to current Header/Portfolio behavior so the main-branch validation suite can pass; no application runtime changed.
-- Implementation: [PR #569](https://github.com/omaraandrey-dev/florial/pull/569); policy: [two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
-- Exact-Preview quick smoke and full SSR/SEO regression passed on Ready integration PR #568 revisions (44 HTTP requests for quick smoke; full regression successful).
-- PR #569 merged into `main` (`9244ea16e741744ad243aa6b02798240faa7bd2f`); post-merge validation and Cloudflare Pages deployment succeeded. The merge is CI/docs/tests only, so the Production full-regression path filter correctly did not run.
+- **CI integration:** two-tier Draft quick smoke / Ready full SSR regression is now on `main` and synchronized `develop`. Exact synchronized `develop` head `cae0b5a8927d193210aa254e0a6bf09f526e172c` passed `validate` (`46428652500`) and full SSR/SEO (`46428652502`); Cloudflare Pages Preview check succeeded.
+- Quick smoke was correctly skipped on this Ready-PR event (`46428652275`); earlier Draft smoke passed (`46417665295`). The `BASE_SHA` guard prevents Production fallback.
+- `develop` includes `main` with merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c`; compare is 94 ahead / 0 behind.
+- PR #568 is open, Ready and mergeable but not merged. Public delivery tariffs use Sanity CDN on develop; checkout/order validation remains Live. No Production release.
+- **Open:** explicit owner release approval; fresh post-reset Sanity Request Logs and usage attribution; interactive browser/hydration QA. No measured Sanity API savings are claimed.
+
+---
+
+## 2026-11-30 — Branch synchronization and delivery tariff CDN checkpoint
+
+## 0. GitHub Actions — двухуровневая SSR/SEO проверка (2026-11-30)
+
+- **Реализовано на develop:** быстрый representative smoke для Draft PR и полный динамический regression для Ready PR, последующих коммитов Ready PR и Production push.
+- Полный охват маршрутов сохранён; быстрый smoke не выполняет прямые Sanity inventory queries. Ожидаемая нагрузка quick smoke — около 40–45 HTTP запросов, не фактическая метрика API/Functions.
+- Документация: [Two-tier SSR validation](../operations/GITHUB_ACTIONS_TWO_TIER_SSR_2026-11-30.md).
+- **Открыто:** выполнить quick smoke на точном Preview, затем full regression на Ready PR, объединить PR #568 в main и проверить Production deployment.
+
+- `main` = `7587431a9b03a1e443fdfb725201014a6fc63938`; `develop` includes it through merge commit `2bd63860471c63b83d98f63d1927e1d24b517823`. GitHub compare: develop ahead 43, behind 0. No force-push or history rewrite; pre-sync develop tree preserved.
+- Additional sequential documentation commits have landed on `develop` since the merge. `main` remains an ancestor with zero commits missing from `develop`; the ahead count is intentionally left dynamic and should be read from GitHub compare.
+- PR #566 was merged into main and Production deployment `b7a43e9c-4784-4ac2-835a-837a72687153` succeeded from exact main SHA. The branch synchronization itself did not trigger a Production deployment.
+- Public delivery tariffs now use Sanity API CDN on develop only; checkout/order validation remains Live. Exact-head CI/Preview and Production release remain pending.
+- Main SHA validation run `46390965796` failed 3/620 legacy Header/SSR assertions (tests 200, 572, 575); full SSR/SEO regression `46390965706` passed. No exact merge-commit CI result available yet.
+
+---
 
 ## 1.3 Regular Header seed and Portfolio menu — IMPLEMENTED, PREVIEW VERIFIED, MEASURED
 
@@ -33,9 +50,10 @@
 
 - PR #559 объединён в Production 29.11.2026; runtime commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`.
 - Cloudflare Pages Production deployment `1918801c-fb73-4be3-9c41-25f33329ee90` успешен.
-- `main` и `develop` синхронизированы после релиза; дальнейшие коммиты до текущей синхронизации были документационными.
+- Сразу после релиза `main` и `develop` были синхронизированы. **Текущее состояние на 30.11.2026 отличается:** при последнем сравнении перед этим документационным обновлением `develop` опережал `main` на 40 коммитов и отставал на 1 коммит (GitHub compare); ветки остаются разошедшимися. Точное число ahead/behind нужно перепроверить перед интеграцией. Не выполнять force-push или автоматическое выравнивание.
 - В релиз вошли повторное использование SSR-данных, сокращение повторных публичных Sanity reads, single-flight для параллельных запросов карточек товаров и исключение статических ресурсов из Pages Functions.
 - Последний снимок Sanity 29.11: monthly API Requests 253,868/250,000; API CDN Requests 133,703/1,000,000. Дневной API 0 / CDN 4,470 — смешанное окно до и после деплоя, не нормализованный post-release показатель.
+- **30.11 — DEVELOP ONLY; CI/PREVIEW VERIFIED:** публичное отображение тарифов доставки на `IrrigationSupportPage` использует опубликованный API CDN после решения владельца. Exact-head Blog/Studio validation `46410937076` passed (620/620 tests plus app/Pages and Studio type-check/build, lint and website build); full SSR/SEO regression `46410937018` passed against Preview `https://839b9b2f.florial.pages.dev` (deployment `839b9b2f-7fe4-4215-b7fb-540a6680971c`, runtime source `d2fb95a1a63dde9ad14941849713d0adc12c159d`). PR #568 remains Draft; `main` does not yet contain this migration. Checkout/order validation remains Live. Fresh Sanity Request Logs and usage attribution remain open; no measured savings claimed.
 - **Открыто:** после сброса лимита 01.12 выгрузить Request Logs; разделить прямые API success/blocked, API CDN, query tags и маршруты. Не делать вывод о снижении по агрегатам одного неполного дня.
 - **Открыто:** получить первый полный UTC-день Cloudflare Pages Functions после Production release и сравнить Production с его собственным baseline. Preview не смешивать с Production.
 - **Открыто:** интерактивная браузерная проверка hydration, навигации, каталога, поиска, карточки товара и корзины; отдельно проверить количество запросов после hydration. Raw HTTP SSR smoke не заменяет browser QA.
