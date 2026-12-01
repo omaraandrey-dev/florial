@@ -85,3 +85,13 @@ test('Header no longer receives Sanity category or service arrays', async () => 
   assert.match(app, /services=\{shellServices\}/)
   assert.doesNotMatch(app, /headerCategoryQuery|headerPlantCategoryQuery|headerServiceQuery|setHeaderCategories|setHeaderPlantCategories|setHeaderServices/)
 })
+
+test('Header logo ALT text is localized without repeating the Florial brand name', async () => {
+  const header = await read('../src/components/Header.tsx')
+  const start = header.indexOf('logoAlt: {')
+  const end = header.indexOf('\n  },', start)
+  assert.ok(start >= 0 && end > start, 'localized logo ALT block is present')
+  const alt = header.slice(start, end)
+  for (const locale of ['bg', 'ru', 'en']) assert.match(alt, new RegExp('\\\\b' + locale + ':'))
+  assert.doesNotMatch(alt, /florial|флориал/i)
+})
