@@ -4,9 +4,11 @@
 - The logo file remains delivered by Sanity CDN through the existing image helper; the Content Lake/API lookup has been removed. CDN image delivery is not counted as a GROQ query.
 - Shared Header SSR data has been replaced by a category-index-only seed for /about, /category/*, /product/* and /products/*. Homepage keeps its separate combined SSR payload; unrelated routes do not receive the category index. About consumes category images, so its category seed is intentional.
 - Client category loading is gated to homepage, About, category and product routes. Homepage-only service fallback no longer runs on unrelated pages; service pages retain their dedicated data paths.
-- Validation on code/test head 4fbc4e7525632135cf42d81ef15a23c246099f12: 624/624 tests, type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check/build all passed (run 46632122008). Draft quick smoke run 46632123854 passed on Preview runtime ancestor 18a3246f8d5ffb68e538ec559278c97adaa3297a.
-- Read-only Preview checks on https://05ff1c9b.florial.pages.dev verified localized homepage/category/About payloads and absence of category-index seed on contacts/services/blog. Full SSR/SEO run was skipped because PR #576 remained Draft; Production remains unchanged.
-- No Sanity request-log measurement was performed; API usage savings remain unquantified.
+- PR #576 was marked Ready for review; it remains open and unmerged. Current develop head 9ff7313a719075e1c9f24904090e274fe08a9c1b; main remains 77d1789da91887a7b6329692041d0f08fae6d1af (develop ahead 44 / behind 0).
+- Exact PR integration validation [46643743016](https://github.com/omaraandrey-dev/florial/actions/runs/46643743016) passed 624/624 tests, app/Pages Functions type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and Studio build.
+- Full SSR/SEO regression [46643742756](https://github.com/omaraandrey-dev/florial/actions/runs/46643742756) passed against Preview https://05ff1c9b.florial.pages.dev (runtime-bearing ancestor 18a3246f8d5ffb68e538ec559278c97adaa3297a) across all tested BG/RU/EN route groups, including 60 plants, 17 plant categories, 54 equipment categories and 275 equipment products; sitemap validation found 1,384 unique canonical URLs.
+- Current-head quick smoke [46633545205](https://github.com/omaraandrey-dev/florial/actions/runs/46633545205) passed, including the focused category-index smoke for BG/RU/EN and contacts exclusion.
+- No Production merge/deployment or Sanity/D1/Cloudflare configuration writes occurred. Sanity request reduction remains unmeasured until post-release Request Logs/usage attribution.
 
 ---
 
