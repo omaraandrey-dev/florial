@@ -3,7 +3,7 @@
 - Replaced Sanity-driven Header menu entries for plants, irrigation equipment and services with explicit localized BG/RU/EN definitions in `src/components/Header.tsx`.
 - Plant menu keeps the complete current 16 non-root category links plus “All Plants”; equipment menu keeps the 10 current direct child categories plus “All irrigation equipment”.
 - Services menu is now a fixed six-link sequence: all services, landscape design → landscape architect, landscaping → gardener, irrigation systems → irrigation engineer, roll turf → lawn specialist, and engineer-focused irrigation equipment delivery.
-- Removed dynamic category/service props from the Header and removed the client fallback category-list requests that existed only to populate those menu entries. The About page service projection remains because AboutPage uses it; catalogue category data and homepage content seeds remain unchanged.
+- Removed dynamic category/service props from the Header and removed the client fallback category-list requests that existed only to populate those menu entries. The shared page-service projection remains for the service cards used by AboutPage/HomePage when a full page seed is unavailable; catalogue category data and homepage content seeds remain unchanged.
 - All category/service destinations use existing published slugs/routes. No Sanity documents/schemas, D1, Cloudflare settings/secrets, DNS, Resend, Footer or global Header layout were changed.
 
 ---
