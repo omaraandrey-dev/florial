@@ -1,3 +1,13 @@
+## 2026-12-01 — Header brand and category-index separation on develop
+
+- PR #576 contains the Header optimization on develop: static Florial name/logo metadata, no Header siteSettings prop or Content Lake lookups, and category-index SSR data only on routes that consume it.
+- The logo asset remains hosted by Sanity CDN; only the Content Lake/API query for logo metadata was removed.
+- Category index seed is injected for /about, /category/*, /product/* and /products/*. Homepage uses the homepage seed; contacts, services and blog receive no category-index seed. About requires the data for its category imagery.
+- CI run 46632122008 passed 624/624 tests, application/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build. Quick smoke run 46632123854 passed 44 HTTP requests on exact Preview runtime ancestor 18a3246f8d5ffb68e538ec559278c97adaa3297a.
+- Read-only Preview HTML checks passed for BG/RU/EN homepage/category/About and unrelated routes. Full SSR/SEO regression remains pending because PR #576 is Draft. No Production merge/deployment was performed.
+
+---
+
 ## 2026-12-01 — develop/main reconciliation completed
 
 - Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
