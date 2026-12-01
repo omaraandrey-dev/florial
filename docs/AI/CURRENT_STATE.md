@@ -1,3 +1,15 @@
+## 2026-12-01 — current verified release state
+
+- **Production main:** `e7a89563e2c44f5335eb694d960d557320e3fe9d` — PR #568 merged.
+- **develop:** fast-forward synchronized to the same merge commit; no ahead/behind divergence at synchronization time.
+- **Cloudflare Pages:** Production deployment `fb6a8b35-1518-4158-a9cf-d8bf9ce38353`, exact source SHA `e7a89563e2c44f5335eb694d960d557320e3fe9d`, build and deploy stages successful (2026-12-01 09:12:26 UTC).
+- **CI on exact pre-merge develop head `45116e66773b921bbfac7e4264106b2909ae3aa2`:** Blog/Studio validation `46441944813` passed; full SSR/SEO `46441945079` passed. Ready-PR quick smoke `46441944850` skipped as designed; earlier Draft smoke `46417665295` passed.
+- **Released changes:** two-tier SSR CI is in `main`; public delivery-zone tariff display uses published Sanity API CDN; server-side checkout/order validation remains Live API.
+- **Open:** post-reset Sanity Request Logs and actual request attribution; interactive browser/hydration QA. No measured Sanity API savings are claimed. Do not spend Browser Use credits without owner approval.
+- No Sanity content/schema writes, D1 changes, Cloudflare settings/secrets, DNS or Resend changes were performed during this release.
+
+---
+
 ## 2026-11-30 — develop/main synchronization and exact-head verification
 
 - **Branch sync:** `develop` contains current Production `main` through two-parent merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (parents: pre-sync develop `6ce7d629732327db1ca7930bed08e2eb18b02339` and main `25d1906e47b19e9f39176096d003a3f66bc0af2b`). GitHub compare: 94 commits ahead, 0 behind. No force-push, rebase, reset or history rewrite.
