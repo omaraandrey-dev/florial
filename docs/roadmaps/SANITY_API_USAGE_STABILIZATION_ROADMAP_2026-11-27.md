@@ -1,3 +1,16 @@
+## 2026-12-01 — public delivery tariff CDN release
+
+- PR #568 merged into Production `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`.
+- Cloudflare Pages Production deployment `fb6a8b35-1518-4158-a9cf-d8bf9ce38353` succeeded from the exact merge SHA at 2026-12-01 09:12:26 UTC.
+- `src/pages/IrrigationSupportPage.tsx` now reads published delivery-zone tariff documents through the published API CDN. Query, fields, localization, loading/error states and request tag `browser.delivery.zones` remain unchanged.
+- Checkout/order price validation and plant variant out-of-stock validation remain on the direct Live API; the CDN migration does not weaken authoritative server-side validation.
+- Two-tier SSR CI is in Production: Draft PRs use representative quick smoke when an exact Preview exists; Ready PRs and relevant Production runtime pushes retain full SSR/SEO regression.
+- Exact pre-merge develop head `45116e66773b921bbfac7e4264106b2909ae3aa2` passed Blog/Studio validation `46441944813` and full SSR/SEO `46441945079`.
+- **Measurement remains open:** capture post-reset Sanity Request Logs and attribute direct API success/blocked/failure by request tags/routes; compare normalized full UTC days and Cloudflare Pages Functions separately. Do not claim usage savings without this evidence.
+- **Browser QA remains open:** hydration, navigation, catalogue, search, product, cart and irrigation assistant interactions. Do not use Browser Use credits without owner approval.
+
+---
+
 ## 2026-11-30 — current integration checkpoint
 
 - Branches synchronized: `develop` contains `main` through merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (94 ahead / 0 behind).

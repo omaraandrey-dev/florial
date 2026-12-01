@@ -1,3 +1,14 @@
+## 2026-12-01 — PR #568 released to Production
+
+- PR #568 merged into `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`; `develop` was fast-forward synchronized to this commit.
+- Cloudflare Pages Production deployment `fb6a8b35-1518-4158-a9cf-d8bf9ce38353` succeeded from the exact merge SHA at 2026-12-01 09:12:26 UTC.
+- Exact pre-merge `develop` head `45116e66773b921bbfac7e4264106b2909ae3aa2`: validation `46441944813` passed; full SSR/SEO regression `46441945079` passed. Ready-PR quick smoke was skipped as configured; prior Draft smoke passed.
+- Two-tier SSR CI is now released. Public delivery-zone tariffs use published Sanity API CDN; checkout/order validation remains Live API.
+- **Still open in the Sanity stabilization workstream:** fresh post-reset Request Logs/usage attribution and measured Production request profile. No measured savings are claimed.
+- **Still open:** interactive browser/hydration QA for navigation, catalogue, search, product details, cart and irrigation assistant. Raw HTTP regression does not cover these interactions.
+
+---
+
 ## 2026-11-30 — CI integration and delivery-tariff CDN checkpoint
 
 - **CI integration:** two-tier Draft quick smoke / Ready full SSR regression is now on `main` and synchronized `develop`. Exact synchronized `develop` head `cae0b5a8927d193210aa254e0a6bf09f526e172c` passed `validate` (`46428652500`) and full SSR/SEO (`46428652502`); Cloudflare Pages Preview check succeeded.

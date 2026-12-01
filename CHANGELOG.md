@@ -1,3 +1,14 @@
+## 2026-12-01 — PR #568 Production release and branch synchronization
+
+- PR [#568](https://github.com/omaraandrey-dev/florial/pull/568) merged into `main` on 2026-12-01 as merge commit `e7a89563e2c44f5335eb694d960d557320e3fe9d`.
+- Exact pre-merge `develop` head `45116e66773b921bbfac7e4264106b2909ae3aa2`: Blog/Studio validation run `46441944813` passed; full SSR/SEO regression run `46441945079` passed. The Ready-PR quick smoke was correctly skipped (`46441944850`); the earlier Draft smoke passed (`46417665295`).
+- Cloudflare Pages Production deployment `fb6a8b35-1518-4158-a9cf-d8bf9ce38353` succeeded from the exact merge commit `e7a89563e2c44f5335eb694d960d557320e3fe9d` on 2026-12-01 09:12:26 UTC. Deployment URL: https://fb6a8b35.florial.pages.dev; production aliases are managed by Pages.
+- Public delivery-zone tariff display now uses the published Sanity API CDN; checkout/order validation remains on the direct Live API. No Sanity content/schema, D1, Cloudflare settings/secrets, DNS or Resend changes were made.
+- `develop` was fast-forward synchronized to the new `main` merge commit without force-push, rebase or history rewrite.
+- No measured Sanity API savings are claimed. Fresh post-reset Request Logs/usage attribution and interactive browser/hydration QA remain open.
+
+---
+
 ## 2026-11-30 — develop/main synchronization and exact-head verification
 
 - **Branch sync:** `develop` contains current Production `main` through two-parent merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c` (parents: pre-sync develop `6ce7d629732327db1ca7930bed08e2eb18b02339` and main `25d1906e47b19e9f39176096d003a3f66bc0af2b`). GitHub compare: 94 commits ahead, 0 behind. No force-push, rebase, reset or history rewrite.

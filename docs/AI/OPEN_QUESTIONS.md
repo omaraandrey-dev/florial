@@ -1,3 +1,16 @@
+## 2026-12-01 — release completed; remaining verification items
+
+- **RESOLVED:** owner instructed completion of final PR review, Production merge and documentation closeout.
+- **RESOLVED:** PR #568 merged into `main` as `e7a89563e2c44f5335eb694d960d557320e3fe9d`.
+- **RESOLVED:** Cloudflare Pages Production deployment `fb6a8b35-1518-4158-a9cf-d8bf9ce38353` succeeded from that exact SHA; build and deploy stages passed.
+- **RESOLVED:** `develop` fast-forward synchronized to the new `main` HEAD.
+- **PASSED:** exact pre-merge develop head validation `46441944813` and full SSR/SEO `46441945079`; Ready-PR quick smoke skipped by design (`46441944850`), earlier Draft quick smoke passed (`46417665295`).
+- **OPEN — Sanity measurement:** obtain post-reset Request Logs or another authoritative export that distinguishes successful, blocked and failed direct API requests and allows request-tag/route attribution. Do not infer savings from HTTP smoke counts or aggregate CDN counters alone.
+- **OPEN — interactive QA:** hydration, navigation, catalogue/search, product details, cart and irrigation-assistant browser interactions have not been verified. Do not spend Browser Use credits without owner approval.
+- No Sanity writes, D1 changes, Cloudflare configuration/secrets, DNS or Resend actions were performed during release.
+
+---
+
 ## 2026-11-30 — current open items after branch synchronization
 
 - **RESOLVED:** `develop` synchronized with Production `main` at merge commit `cae0b5a8927d193210aa254e0a6bf09f526e172c`; GitHub compare is 94 ahead / 0 behind.
