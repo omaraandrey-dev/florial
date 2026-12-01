@@ -552,9 +552,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const [initialProductRouteSeed] = useState(() => readProductRouteSeed(getRouteState().activeProductSlug, language))
   const initialProductRouteSeedUsed = useRef(false)
   const [products, setProducts] = useState<Product[]>([])
-  const [headerCategories, setHeaderCategories] = useState<CategoryItem[]>(() => homepageSeed?.equipmentCategories || initialHeaderSeed?.equipmentCategories || [])
-  const [headerPlantCategories, setHeaderPlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || initialHeaderSeed?.plantCategories || [])
-  const [headerServices, setHeaderServices] = useState<ServiceItem[]>(() => homepageSeed?.services || initialHeaderSeed?.services || [])
   const [headerSiteSettings, setHeaderSiteSettings] = useState<SiteSettings | null>(() => homepageSeed?.headerSiteSettings || initialHeaderSeed?.siteSettings || null)
   const [homePlantCategories, setHomePlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || [])
   const [homeFeaturedPlants, setHomeFeaturedPlants] = useState<Product[]>(() => homepageSeed?.featuredPlants || [])
@@ -965,29 +962,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     let cancelled = false
     if (homepageSeed || initialHeaderSeed) return () => { cancelled = true }
 
-    const headerCategoryQuery = `
-      *[_type == "category"] | order(sortOrder asc, name asc) {
-        _id, name, translations { bg { name }, ru { name }, en { name } },
-        "slug": { "current": coalesce(slug.current, slug) },
-        sortOrder, "parentId": parent->_id, "isPlantCategory": false
-      }
-    `
-    const headerPlantCategoryQuery = `
-      *[_type == "category" && defined(coalesce(slug.current, slug))] | order(sortOrder asc, name asc) {
-        _id, name, translations { bg { name }, ru { name }, en { name } },
-        "slug": { "current": coalesce(slug.current, slug) },
-        sortOrder, "parentId": parent->_id, "isPlantCategory": true
-      }
-    `
-    const headerServiceQuery = `
-      *[_type == "service" && isActive != false] | order(sortOrder asc, name asc) {
-        _id, name, shortDescription,
-        translations { bg { name, shortDescription }, ru { name, shortDescription }, en { name, shortDescription } },
-        "slug": { "current": coalesce(slug.current, slug) },
-        sortOrder, serviceCategory, serviceLayout,
-        "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)
-      }
-    `
     const headerSettingsQuery = `*[_type == "siteSettings"][0] { siteName }`
     const headerLogoQuery = `
       *[_type == "photo" && coalesce(slug.current, slug) == "oficialno-logo-florial-gradinski-centar"][0] {
@@ -1001,24 +975,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     `
 
     const headerRequests = [
-      sanityClient.fetch(headerCategoryQuery)
-        .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid equipment category response')
-          if (!cancelled) setHeaderCategories(data)
-        })
-        .catch((error) => { console.error('Header: не удалось загрузить категории оборудования:', error); throw error }),
-      publicPlantsClient.fetch(headerPlantCategoryQuery)
-        .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid plant category response')
-          if (!cancelled) setHeaderPlantCategories(data)
-        })
-        .catch((error) => { console.error('Header: не удалось загрузить категории растений:', error); throw error }),
-      sanityClient.fetch(headerServiceQuery)
-        .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid service response')
-          if (!cancelled) setHeaderServices(data)
-        })
-        .catch((error) => { console.error('Header: не удалось загрузить пункты услуг:', error); throw error }),
       sanityClient.fetch(headerSettingsQuery)
         .then((data) => { if (!cancelled) setHeaderSiteSettings((previous) => ({ ...(previous || {}), ...(data || {}) })) })
         .catch((error) => { console.error('Header: не удалось загрузить название сайта:', error); throw error }),
