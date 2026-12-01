@@ -552,9 +552,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const [initialProductRouteSeed] = useState(() => readProductRouteSeed(getRouteState().activeProductSlug, language))
   const initialProductRouteSeedUsed = useRef(false)
   const [products, setProducts] = useState<Product[]>([])
-  const [headerCategories, setHeaderCategories] = useState<CategoryItem[]>(() => homepageSeed?.equipmentCategories || initialHeaderSeed?.equipmentCategories || [])
-  const [headerPlantCategories, setHeaderPlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || initialHeaderSeed?.plantCategories || [])
-  const [headerServices, setHeaderServices] = useState<ServiceItem[]>(() => homepageSeed?.services || initialHeaderSeed?.services || [])
+  const [aboutServices, setAboutServices] = useState<ServiceItem[]>(() => homepageSeed?.services || initialHeaderSeed?.services || [])
   const [headerSiteSettings, setHeaderSiteSettings] = useState<SiteSettings | null>(() => homepageSeed?.headerSiteSettings || initialHeaderSeed?.siteSettings || null)
   const [homePlantCategories, setHomePlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || [])
   const [homeFeaturedPlants, setHomeFeaturedPlants] = useState<Product[]>(() => homepageSeed?.featuredPlants || [])
@@ -960,26 +958,13 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     setIrrigationProject(null)
   }
 
-  // Header has its own compact data requests. Neither page data nor route rendering waits for them.
+  // Fallback shell requests are limited to site identity and the About page's service cards.
+  // Navigation links are static in Header and never depend on Sanity category/service projections.
   useEffect(() => {
     let cancelled = false
     if (homepageSeed || initialHeaderSeed) return () => { cancelled = true }
 
-    const headerCategoryQuery = `
-      *[_type == "category"] | order(sortOrder asc, name asc) {
-        _id, name, translations { bg { name }, ru { name }, en { name } },
-        "slug": { "current": coalesce(slug.current, slug) },
-        sortOrder, "parentId": parent->_id, "isPlantCategory": false
-      }
-    `
-    const headerPlantCategoryQuery = `
-      *[_type == "category" && defined(coalesce(slug.current, slug))] | order(sortOrder asc, name asc) {
-        _id, name, translations { bg { name }, ru { name }, en { name } },
-        "slug": { "current": coalesce(slug.current, slug) },
-        sortOrder, "parentId": parent->_id, "isPlantCategory": true
-      }
-    `
-    const headerServiceQuery = `
+    const aboutServiceQuery = `
       *[_type == "service" && isActive != false] | order(sortOrder asc, name asc) {
         _id, name, shortDescription,
         translations { bg { name, shortDescription }, ru { name, shortDescription }, en { name, shortDescription } },
@@ -1000,25 +985,13 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
       }
     `
 
-    const headerRequests = [
-      sanityClient.fetch(headerCategoryQuery)
+    const shellRequests = [
+      sanityClient.fetch(aboutServiceQuery)
         .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid equipment category response')
-          if (!cancelled) setHeaderCategories(data)
+          if (!Array.isArray(data)) throw new Error('Invalid About page service response')
+          if (!cancelled) setAboutServices(data)
         })
-        .catch((error) => { console.error('Header: не удалось загрузить категории оборудования:', error); throw error }),
-      publicPlantsClient.fetch(headerPlantCategoryQuery)
-        .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid plant category response')
-          if (!cancelled) setHeaderPlantCategories(data)
-        })
-        .catch((error) => { console.error('Header: не удалось загрузить категории растений:', error); throw error }),
-      sanityClient.fetch(headerServiceQuery)
-        .then((data) => {
-          if (!Array.isArray(data)) throw new Error('Invalid service response')
-          if (!cancelled) setHeaderServices(data)
-        })
-        .catch((error) => { console.error('Header: не удалось загрузить пункты услуг:', error); throw error }),
+        .catch((error) => { console.error('About page: не удалось загрузить услуги:', error); throw error }),
       sanityClient.fetch(headerSettingsQuery)
         .then((data) => { if (!cancelled) setHeaderSiteSettings((previous) => ({ ...(previous || {}), ...(data || {}) })) })
         .catch((error) => { console.error('Header: не удалось загрузить название сайта:', error); throw error }),
@@ -1042,7 +1015,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         })
         .catch((error) => { console.error('Header: не удалось загрузить логотип:', error); throw error }),
     ]
-    void Promise.allSettled(headerRequests).then((results) => {
+    void Promise.allSettled(shellRequests).then((results) => {
       if (!cancelled && results.every((result) => result.status === 'fulfilled')) {
         setHeaderDataReady(true)
       }
@@ -2065,12 +2038,8 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col">
       <Header
-        services={headerServices}
-        categories={headerCategories.filter((category) => !category._id.startsWith('plants-') && category.slug?.current !== 'electromagnetic-valves')}
-        plantCategories={headerPlantCategories}
         cart={cart}
         onNavigateHome={navigateToHome}
-        onNavigateService={navigateToService}
         onNavigateCategory={navigateToCategory}
         onNavigateContacts={navigateToContacts}
         onNavigateCart={navigateToCart}
@@ -2105,7 +2074,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
           <IrrigationAssistantPage onNavigateHome={navigateToHome} onNavigateCart={navigateToCart} onAddToCart={handleAddToCart} onSetIrrigationProject={setIrrigationProject} />
       ) : normalizedRoutePath === '/about' ? (
         <AboutPage
-          services={headerServices}
+          services={aboutServices}
           categories={categories}
           initialRolePhotos={initialAboutSeed?.language === language ? initialAboutSeed.rolePhotos : undefined}
         />
@@ -2296,7 +2265,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         )
       ) : (
         <HomePage
-          services={headerServices}
+          services={aboutServices}
           categories={visibleCategories.filter((category) => !category._id.startsWith('plants-'))}
           plantCategories={homePlantCategories}
           heroImageUrl={homeHeroImageUrl}
