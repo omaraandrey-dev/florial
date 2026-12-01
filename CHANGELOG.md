@@ -1,3 +1,15 @@
+## 2026-12-01 — Header identity and category-index loading separated
+
+- PR #576 implements a static Florial brand identity in Header: the site name and localized logo ALT/TITLE are code-owned; Header no longer receives siteSettings or requests the logo/site name from Sanity.
+- The official logo is referenced by its fixed asset URL and transformed through the existing image helper. The image itself is still served by Sanity's CDN; this is not a Sanity Content Lake/GROQ query.
+- The former shared Header SSR payload is replaced with a category-index-only payload. It is injected only on /about, /category/*, /product/* and /products/*; homepage uses its own combined content seed. Other routes do not receive the category-index payload.
+- About remains in scope because AboutPage reads category images. Homepage service fallback is restricted to the homepage; page-specific service data remains separate.
+- Exact-head validation run 46632122008 passed 624/624 Node tests, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Quick smoke run 46632123854 passed 44 HTTP requests on exact Preview https://05ff1c9b.florial.pages.dev (runtime-bearing ancestor 18a3246f8d5ffb68e538ec559278c97adaa3297a). Additional read-only Preview HTML checks confirmed BG/RU/EN homepage seeds contain no siteSettings/logo fields; category and About pages receive only the category-index fields; contacts, services and blog pages do not receive the category-index seed.
+- Full SSR/SEO workflow 46632121963 was skipped while PR #576 remained Draft. No Production merge/deployment, Sanity write, D1 change, Cloudflare configuration/secret change, DNS or Resend action occurred. No measured Sanity API usage reduction is claimed.
+
+---
+
 ## 2026-12-01 — develop/main reconciliation completed
 
 - Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
