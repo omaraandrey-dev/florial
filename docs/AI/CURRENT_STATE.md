@@ -3,8 +3,10 @@
 - PR #576 contains the Header optimization on develop: static Florial name/logo metadata, no Header siteSettings prop or Content Lake lookups, and category-index SSR data only on routes that consume it.
 - The logo asset remains hosted by Sanity CDN; only the Content Lake/API query for logo metadata was removed.
 - Category index seed is injected for /about, /category/*, /product/* and /products/*. Homepage uses the homepage seed; contacts, services and blog receive no category-index seed. About requires the data for its category imagery.
-- CI run 46632122008 passed 624/624 tests, application/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build. Quick smoke run 46632123854 passed 44 HTTP requests on exact Preview runtime ancestor 18a3246f8d5ffb68e538ec559278c97adaa3297a.
-- Read-only Preview HTML checks passed for BG/RU/EN homepage/category/About and unrelated routes. Full SSR/SEO regression remains pending because PR #576 is Draft. No Production merge/deployment was performed.
+- PR #576 is Ready for review and remains unmerged. Current develop head: 9ff7313a719075e1c9f24904090e274fe08a9c1b; main: 77d1789da91887a7b6329692041d0f08fae6d1af; develop is 44 commits ahead and 0 behind.
+- Exact PR integration validation [46643743016](https://github.com/omaraandrey-dev/florial/actions/runs/46643743016) passed 624/624 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
+- Current-head quick smoke [46633545205](https://github.com/omaraandrey-dev/florial/actions/runs/46633545205) and full SSR/SEO regression [46643742756](https://github.com/omaraandrey-dev/florial/actions/runs/46643742756) passed. Full Preview coverage included BG/RU/EN homepage, services, service details, blog, plants, equipment, contacts, About, robots, sitemap and noindex routes.
+- No Production merge/deployment was performed. Sanity request savings remain unmeasured until post-release usage attribution; interactive browser/hydration QA remains open.
 
 ---
 
