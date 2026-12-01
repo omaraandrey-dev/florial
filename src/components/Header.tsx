@@ -51,7 +51,7 @@ const SERVICE_MENU_ITEMS: StaticMenuItem[] = [
   { slug: 'delivery', title: { bg: 'Доставка на поливно оборудване за инженери', ru: 'Доставка оборудования для специалистов по поливу', en: 'Irrigation Equipment Delivery for Professionals' } },
 ]
 
-const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = [ { slug: string; title: Record<Language, string> }[] = [
+const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = [
   { slug: 'podroben-landshaften-proekt-gradina', title: { bg: 'Подробен ландшафтен проект за градина', ru: 'Подробный ландшафтный проект сада', en: 'Detailed garden landscape project' } },
   { slug: 'cena-sistema-avtomatichno-napoyavane-burgas', title: { bg: 'Цена на автоматична поливна система в Несебър', ru: 'Стоимость системы автоматического полива в Несебре', en: 'Automatic irrigation system cost in Nessebar' } },
   { slug: 'nov-vnos-palmi-2025', title: { bg: 'Палми за градината', ru: 'Пальмы для сада', en: 'Palm trees for the garden' } },
