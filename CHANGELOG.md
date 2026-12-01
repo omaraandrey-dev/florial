@@ -1,3 +1,13 @@
+## 2026-12-01 — Header navigation switched to fixed menu definitions
+
+- Replaced Sanity-driven Header menu entries for plants, irrigation equipment and services with explicit localized BG/RU/EN definitions in `src/components/Header.tsx`.
+- Plant menu keeps the complete current 16 non-root category links plus “All Plants”; equipment menu keeps the 10 current direct child categories plus “All irrigation equipment”.
+- Services menu is now a fixed six-link sequence: all services, landscape design → landscape architect, landscaping → gardener, irrigation systems → irrigation engineer, roll turf → lawn specialist, and engineer-focused irrigation equipment delivery.
+- Removed dynamic category/service props from the Header and removed the client fallback category-list requests that existed only to populate those menu entries. The About page service projection remains because AboutPage uses it; catalogue category data and homepage content seeds remain unchanged.
+- All category/service destinations use existing published slugs/routes. No Sanity documents/schemas, D1, Cloudflare settings/secrets, DNS, Resend, Footer or global Header layout were changed.
+
+---
+
 ## 2026-12-01 — PR #568 Production release and branch synchronization
 
 - PR [#568](https://github.com/omaraandrey-dev/florial/pull/568) merged into `main` on 2026-12-01 as merge commit `e7a89563e2c44f5335eb694d960d557320e3fe9d`.
