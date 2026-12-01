@@ -1,7 +1,7 @@
 ## 2026-12-01 — Static Header navigation implementation in develop
 
 - Fixed localized BG/RU/EN menu lists implemented for plants, irrigation equipment and services, following the existing Portfolio pattern.
-- Published Sanity read-only queries confirmed 8 direct plant-root categories and 10 direct irrigation-root categories; exact slugs and service destinations are recorded in `docs/audits/2026-12-01-static-header-navigation.md`.
+- Published Sanity read-only queries confirmed 16 current plant category links (including nested subcategories) and 10 direct irrigation-root categories; exact slugs and service destinations are recorded in `docs/audits/2026-12-01-static-header-navigation.md`.
 - Header component no longer receives Sanity category/service arrays. App catalogue/service state and SSR seeds are preserved.
 - Added focused regression coverage in `tests/header-static-navigation.test.mjs`.
 - **Pending:** exact-head CI, Preview/SSR regression, PR integration to main and Production deployment verification.
