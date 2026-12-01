@@ -41,23 +41,26 @@ test('Header plant and irrigation menus are fixed localized link lists', async (
   for (const slug of expectedIrrigationSlugs) assert.ok(header.includes(`slug: '${slug}'`), `irrigation menu is missing ${slug}`)
   assert.match(header, /localizedHref\('\/category\/rastenia'/)
   assert.match(header, /localizedHref\('\/category\/vsichko-za-polivane'/)
-  assert.match(header, /PLANT_MENU_LINKS\.map\(/)
-  assert.match(header, /IRRIGATION_MENU_LINKS\.map\(/)
+  assert.match(header, /PLANT_MENU_ITEMS\.map\(/)
+  assert.match(header, /IRRIGATION_MENU_ITEMS\.map\(/)
   assert.doesNotMatch(header, /plantCategories|categories\.filter|categories\.find|services\.map|getOrderedServiceEntries|renderCategory/)
 })
 
 test('Header services menu links to the approved fixed service destinations', async () => {
   const header = await read('../src/components/Header.tsx')
+  const expectedSlugs = ['all', 'landscape', 'gardening', 'irrigation', 'lawn', 'delivery']
   const expectedPaths = [
+    '/services',
     '/services/category/landshaften-arhitekt',
     '/services/category/gardinar',
     '/services/category/polivni-sistemi',
     '/services/category/trevni-ploshti',
     '/services/dostavka-poliv',
   ]
-  for (const path of expectedPaths) assert.ok(header.includes(`path: '${path}'`), `service menu is missing ${path}`)
-  assert.match(header, /SERVICE_MENU_LINKS\.map\(/)
-  assert.match(header, /localizedHref\('\/services', language\)/)
+  for (const slug of expectedSlugs) assert.ok(header.includes(`slug: '${slug}'`), `service menu is missing ${slug}`)
+  for (const path of expectedPaths) assert.ok(header.includes(path), `service menu is missing ${path}`)
+  assert.match(header, /SERVICE_MENU_ITEMS\.map\(/)
+  assert.match(header, /localizedHref\(href, language\)/)
   assert.doesNotMatch(header, /getOrderedServiceEntries|services\.map/)
 })
 
@@ -74,9 +77,11 @@ test('Header no longer receives Sanity category or service arrays', async () => 
   const headerEnd = app.indexOf('/>', headerStart)
   assert.ok(headerStart >= 0 && headerEnd > headerStart)
   const invocation = app.slice(headerStart, headerEnd)
-  for (const field of ['services=', 'categories=', 'plantCategories=']) assert.ok(!invocation.includes(field), `App still passes ${field} to Header`)
+  for (const field of ['services=', 'categories=', 'plantCategories=', 'onNavigateService=']) assert.ok(!invocation.includes(field), `App still passes ${field} to Header`)
   assert.match(app, /const \[categories, setCategories\]/)
   assert.match(app, /const categoryQuery =/)
   assert.match(app, /const plantCategoryQuery =/)
+  assert.match(app, /const \[shellServices, setShellServices\]/)
+  assert.match(app, /services=\{shellServices\}/)
   assert.doesNotMatch(app, /headerCategoryQuery|headerPlantCategoryQuery|headerServiceQuery|setHeaderCategories|setHeaderPlantCategories|setHeaderServices/)
 })

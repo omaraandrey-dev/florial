@@ -35,7 +35,7 @@ test('Header SSR category payload also satisfies the full catalogue category sta
   assert.match(app, /initialHeaderSeed \? \[\.\.\.initialHeaderSeed\.equipmentCategories, \.\.\.initialHeaderSeed\.plantCategories\]/)
 })
 
-test('non-homepage header seed requests only fields consumed by the shell', async () => {
+test('non-homepage fallback loads page service cards separately from static navigation', async () => {
   const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
 
@@ -46,7 +46,7 @@ test('non-homepage header seed requests only fields consumed by the shell', asyn
   assert.match(ssrServices, /"imageUrl": coalesce\(image\.asset->url, mainImage\.asset->url, hero\.image\.asset->url\)/)
   assert.doesNotMatch(ssrServices, /imageAlt(?:En|Ru)?/)
 
-  const fallbackStart = app.indexOf('const headerServiceQuery = `')
+  const fallbackStart = app.indexOf('const shellServiceQuery = `')
   const fallbackEnd = app.indexOf('\n    `', fallbackStart)
   assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart, 'client fallback service query boundaries are present')
   const clientServices = app.slice(fallbackStart, fallbackEnd)
@@ -63,4 +63,35 @@ test('non-homepage header seed requests only fields consumed by the shell', asyn
   assert.ok(headerStart >= 0 && headerEnd > headerStart, 'shared Header component invocation is present')
   assert.doesNotMatch(app.slice(headerStart, headerEnd), /headerBlogPosts|initialBlogPosts/)
   assert.doesNotMatch(app, /headerBlogPosts/)
+})
+
+test('Header navigation uses fixed localized menu definitions rather than Sanity menu props', async () => {
+  const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8')
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
+
+  assert.match(header, /const PLANT_MENU_ITEMS: StaticMenuItem\[\] = \[/)
+  assert.match(header, /const IRRIGATION_MENU_ITEMS: StaticMenuItem\[\] = \[/)
+  assert.match(header, /const SERVICE_MENU_ITEMS: StaticMenuItem\[\] = \[/)
+  assert.match(header, /PLANT_MENU_ITEMS\.map\(/)
+  assert.match(header, /IRRIGATION_MENU_ITEMS\.map\(/)
+  assert.match(header, /SERVICE_MENU_ITEMS\.map\(/)
+  assert.doesNotMatch(header, /getOrderedServiceEntries|plantCategories|categories\.filter|services\.map/)
+  assert.doesNotMatch(header, /services: ServiceItem\[\]|categories: CategoryItem\[\]|plantCategories: CategoryItem\[\]/)
+
+  const headerStart = app.indexOf('<Header')
+  const headerEnd = app.indexOf('/>', headerStart)
+  assert.ok(headerStart >= 0 && headerEnd > headerStart)
+  assert.doesNotMatch(app.slice(headerStart, headerEnd), /services=|categories=|plantCategories=/)
+
+  for (const slug of [
+    'landshaften-arhitekt',
+    'gardinar',
+    'polivni-sistemi',
+    'trevni-ploshti',
+    'dostavka-poliv',
+    'palmi-yuki',
+    'maslini',
+    'controllers',
+    'sprinklers',
+  ]) assert.ok(header.includes(slug), 'static menu is missing route: ' + slug)
 })

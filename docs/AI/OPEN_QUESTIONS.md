@@ -1,9 +1,23 @@
-## 2026-12-01 — Static Header navigation
+## 2026-12-01 — Header static navigation release
 
-- **IMPLEMENTED ON DEVELOP — verification pending:** plants and irrigation equipment menus use fixed localized links preserving all 16 current plant category links (including nested subcategories) and all ten direct irrigation root categories; services menu uses the four existing specialist pages and the existing delivery page.
-- New categories added in Sanity will not appear in the Header automatically. They remain available through the catalogue root and category navigation.
-- App catalogue/service data loading and SSR seeds are retained; no Sanity writes or schema changes were made.
-- **OPEN — release gate:** complete exact-head validation and Preview/SSR regression; merge `develop → main` only if all checks pass; verify Production deployment against the merge SHA.
+- **RESOLVED:** fixed localized plants, irrigation equipment and services menus implemented and merged via PR #573.
+- **RESOLVED:** exact-head CI run `46621304565` passed (622/622 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run and Studio type-check/build).
+- **RESOLVED:** Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from merge commit `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- **OPEN — branch reconciliation:** `develop` and `main` have diverged from common ancestor `c4d32c0bf8ffb23cf129f8b54928ff37ce82f15a`. Develop contains an earlier overlapping static-menu draft; it was not force-reset or overwritten. Re-check the live GitHub compare before any synchronization, then reconcile through a reviewed merge that preserves both histories and resolves the overlapping Header/App/test changes.
+- **OPEN — interactive QA:** hydration and menu interaction checks across desktop/mobile were not performed. Browser Use credits were not used. The Production homepage HTML rendered; specialist route URLs are present in App routing and sitemap, but the web crawler could not independently open those pages.
+- No Sanity document/schema writes, D1 changes, Cloudflare settings/secrets, DNS or Resend actions were performed.
+
+---
+
+## 2026-12-01 — Header static navigation implementation
+
+- **IMPLEMENTED ON FEATURE BRANCH — pending CI/review:** fixed BG/RU/EN menu lists for plants, irrigation equipment and services.
+- Static plant list mirrors all currently published non-root plant categories; static equipment list mirrors the 10 current direct children of the all-irrigation category. New Sanity categories will not appear in Header automatically.
+- Service links target the existing specialist direction routes and the existing delivery page.
+- **Still required:** exact-head CI, PR review, merge to `main`, Production deployment verification and branch synchronization.
+- No Sanity data/schema, D1, Cloudflare settings/secrets, DNS or Resend changes are part of this work.
+
+---
 
 ## 2026-12-01 — release completed; remaining verification items
 

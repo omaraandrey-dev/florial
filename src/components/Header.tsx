@@ -8,6 +8,49 @@ import type {
   SiteSettings,
 } from '../types'
 
+type StaticMenuItem = { slug: string; title: Record<Language, string> }
+
+const PLANT_MENU_ITEMS: StaticMenuItem[] = [
+  { slug: 'palmi-yuki', title: { bg: 'Палми и юки', ru: 'Пальмы и юкки', en: 'Palms and Yuccas' } },
+  { slug: 'maslini', title: { bg: 'Маслини', ru: 'Оливы', en: 'Olive Trees' } },
+  { slug: 'tsitrusi', title: { bg: 'Цитруси', ru: 'Цитрусовые', en: 'Citrus Plants' } },
+  { slug: 'darveta-i-hrasti', title: { bg: 'Дървета и декоративни храсти', ru: 'Деревья и декоративные кустарники', en: 'Trees and Ornamental Shrubs' } },
+  { slug: 'tsvetya-i-rozi', title: { bg: 'Цветя и рози', ru: 'Цветы и розы', en: 'Flowers and Roses' } },
+  { slug: 'ekzotichni-rasteniya', title: { bg: 'Екзотични растения', ru: 'Экзотические растения', en: 'Exotic Plants' } },
+  { slug: 'soliteri-edrorazmerni', title: { bg: 'Солитери и едроразмерни растения', ru: 'Солитеры и крупномерные растения', en: 'Specimen and Large Plants' } },
+  { slug: 'igol_listni', title: { bg: 'Иглолистни дървета и храсти', ru: 'Хвойные деревья и кустарники', en: 'Coniferous Trees and Shrubs' } },
+  { slug: 'shirokolistni-darveta', title: { bg: 'Широколистни дървета', ru: 'Лиственные деревья', en: 'Broadleaf Trees' } },
+  { slug: 'rasteniya-zhiv-plet', title: { bg: 'Растения за жив плет', ru: 'Растения для живой изгороди', en: 'Hedge Plants' } },
+  { slug: 'tsaftyashti-hrasti', title: { bg: 'Цъфтящи декоративни храсти', ru: 'Цветущие декоративные кустарники', en: 'Flowering Ornamental Shrubs' } },
+  { slug: 'mnogogodishni-tsvetya', title: { bg: 'Многогодишни цветя', ru: 'Многолетние цветы', en: 'Perennial Flowers' } },
+  { slug: 'sezonni-tsvetya', title: { bg: 'Сезонни цветя', ru: 'Сезонные цветы', en: 'Seasonal Flowers' } },
+  { slug: 'pochvopokrivni', title: { bg: 'Почвопокривни растения', ru: 'Почвопокровные растения', en: 'Ground Cover Plants' } },
+  { slug: 'dekorativni-trevi', title: { bg: 'Декоративни треви и злаци', ru: 'Декоративные травы и злаки', en: 'Ornamental Grasses' } },
+  { slug: 'interiorni-rasteniya', title: { bg: 'Интериорни растения', ru: 'Комнатные растения', en: 'Indoor Plants' } },
+]
+
+const IRRIGATION_MENU_ITEMS: StaticMenuItem[] = [
+  { slug: 'controllers', title: { bg: 'Контролери', ru: 'Контроллеры полива', en: 'Irrigation Controllers' } },
+  { slug: 'sprinklers', title: { bg: 'Разпръсквачи', ru: 'Дождеватели', en: 'Sprinklers' } },
+  { slug: 'nozzles', title: { bg: 'Дюзи', ru: 'Форсунки', en: 'Nozzles' } },
+  { slug: 'shahti', title: { bg: 'Шахти', ru: 'Клапанные боксы', en: 'Valve Boxes' } },
+  { slug: 'klapani', title: { bg: 'Клапани', ru: 'Клапаны для полива', en: 'Irrigation Valves' } },
+  { slug: 'trabi-fitingi-aksesoari', title: { bg: 'Тръби, фитинги и аксесоари', ru: 'Трубы, фитинги и аксессуары', en: 'Pipes, Fittings & Accessories' } },
+  { slug: 'drugi-komponenti-za-polivane', title: { bg: 'Други компоненти за поливане', ru: 'Другие компоненты для полива', en: 'Other Irrigation Components' } },
+  { slug: 'gotovi-komplekti-za-polivane', title: { bg: 'Готови комплекти за автоматично поливане', ru: 'Готовые комплекты автоматического полива', en: 'Ready-made Automatic Irrigation Kits' } },
+  { slug: 'filtri-regulatori-nalyagane', title: { bg: 'Филтри и регулатори на налягане', ru: 'Фильтры и регуляторы давления', en: 'Filters & Pressure Regulators' } },
+  { slug: 'kapkovo-napoyavane', title: { bg: 'Капково напояване', ru: 'Капельный полив', en: 'Drip Irrigation' } },
+]
+
+const SERVICE_MENU_ITEMS: StaticMenuItem[] = [
+  { slug: 'all', title: { bg: 'Всички услуги', ru: 'Все услуги', en: 'All services' } },
+  { slug: 'landscape', title: { bg: 'Ландшафтен дизайн', ru: 'Ландшафтный дизайн', en: 'Landscape Design' } },
+  { slug: 'gardening', title: { bg: 'Озеленяване', ru: 'Озеленение', en: 'Gardening' } },
+  { slug: 'irrigation', title: { bg: 'Поливни системи', ru: 'Системы полива', en: 'Irrigation Systems' } },
+  { slug: 'lawn', title: { bg: 'Тревен чим', ru: 'Рулонный газон', en: 'Roll Turf' } },
+  { slug: 'delivery', title: { bg: 'Доставка на поливно оборудване за инженери', ru: 'Доставка оборудования для специалистов по поливу', en: 'Irrigation Equipment Delivery for Professionals' } },
+]
+
 const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = [
   { slug: 'podroben-landshaften-proekt-gradina', title: { bg: 'Подробен ландшафтен проект за градина', ru: 'Подробный ландшафтный проект сада', en: 'Detailed garden landscape project' } },
   { slug: 'cena-sistema-avtomatichno-napoyavane-burgas', title: { bg: 'Цена на автоматична поливна система в Несебър', ru: 'Стоимость системы автоматического полива в Несебре', en: 'Automatic irrigation system cost in Nessebar' } },
@@ -15,54 +58,10 @@ const PORTFOLIO_ARTICLES: { slug: string; title: Record<Language, string> }[] = 
   { slug: 'maslina-sredizemnomorie', title: { bg: 'Маслината в градината', ru: 'Олива в саду', en: 'Olive tree in the garden' } },
 ]
 
-type LocalizedMenuItem = {
-  slug: string
-  title: Record<Language, string>
-}
-
-const PLANT_MENU_LINKS: LocalizedMenuItem[] = [
-  { slug: 'palmi-yuki', title: { bg: 'Палми и юки', ru: 'Пальмы и юкки', en: 'Palms and yuccas' } },
-  { slug: 'maslini', title: { bg: 'Маслини', ru: 'Оливковые деревья', en: 'Olive trees' } },
-  { slug: 'tsitrusi', title: { bg: 'Цитруси', ru: 'Цитрусовые', en: 'Citrus trees' } },
-  { slug: 'darveta-i-hrasti', title: { bg: 'Дървета и декоративни храсти', ru: 'Деревья и декоративные кустарники', en: 'Trees and ornamental shrubs' } },
-  { slug: 'tsvetya-i-rozi', title: { bg: 'Цветя и рози', ru: 'Цветы и розы', en: 'Flowers and roses' } },
-  { slug: 'ekzotichni-rasteniya', title: { bg: 'Екзотични растения', ru: 'Экзотические растения', en: 'Exotic plants' } },
-  { slug: 'soliteri-edrorazmerni', title: { bg: 'Солитерни и едроразмерни растения', ru: 'Солитерные и крупномерные растения', en: 'Specimen and large plants' } },
-  { slug: 'igol_listni', title: { bg: 'Иглолистни дървета и храсти', ru: 'Хвойные деревья и кустарники', en: 'Conifer trees and shrubs' } },
-  { slug: 'shirokolistni-darveta', title: { bg: 'Широколистни дървета', ru: 'Лиственные деревья', en: 'Broadleaf trees' } },
-  { slug: 'rasteniya-zhiv-plet', title: { bg: 'Растения за жив плет', ru: 'Растения для живой изгороди', en: 'Hedge plants' } },
-  { slug: 'tsaftyashti-hrasti', title: { bg: 'Цъфтящи декоративни храсти', ru: 'Цветущие декоративные кустарники', en: 'Flowering ornamental shrubs' } },
-  { slug: 'mnogogodishni-tsvetya', title: { bg: 'Многогодишни цветя', ru: 'Многолетние цветы', en: 'Perennial flowers' } },
-  { slug: 'sezonni-tsvetya', title: { bg: 'Сезонни цветя', ru: 'Сезонные цветы', en: 'Seasonal flowers' } },
-  { slug: 'pochvopokrivni', title: { bg: 'Почвопокривни растения', ru: 'Почвопокровные растения', en: 'Ground cover plants' } },
-  { slug: 'dekorativni-trevi', title: { bg: 'Декоративни треви и злаци', ru: 'Декоративные травы и злаки', en: 'Ornamental grasses' } },
-  { slug: 'interiorni-rasteniya', title: { bg: 'Интериорни растения', ru: 'Комнатные растения', en: 'Indoor plants' } },
-]
-
-const IRRIGATION_MENU_LINKS: LocalizedMenuItem[] = [
-  { slug: 'controllers', title: { bg: 'Контролери', ru: 'Контроллеры', en: 'Controllers' } },
-  { slug: 'sprinklers', title: { bg: 'Разпръсквачи', ru: 'Дождеватели', en: 'Sprinklers' } },
-  { slug: 'nozzles', title: { bg: 'Дюзи', ru: 'Форсунки', en: 'Nozzles' } },
-  { slug: 'shahti', title: { bg: 'Шахти', ru: 'Клапанные боксы', en: 'Valve boxes' } },
-  { slug: 'klapani', title: { bg: 'Клапани', ru: 'Клапаны', en: 'Valves' } },
-  { slug: 'trabi-fitingi-aksesoari', title: { bg: 'Тръби, фитинги и аксесоари', ru: 'Трубы, фитинги и аксессуары', en: 'Pipes, fittings and accessories' } },
-  { slug: 'drugi-komponenti-za-polivane', title: { bg: 'Други компоненти за поливане', ru: 'Другие компоненты для полива', en: 'Other irrigation components' } },
-  { slug: 'gotovi-komplekti-za-polivane', title: { bg: 'Готови комплекти за автоматично поливане', ru: 'Готовые комплекты автоматического полива', en: 'Ready-made irrigation kits' } },
-  { slug: 'filtri-regulatori-nalyagane', title: { bg: 'Филтри и регулатори на налягане', ru: 'Фильтры и регуляторы давления', en: 'Filters and pressure regulators' } },
-  { slug: 'kapkovo-napoyavane', title: { bg: 'Капково напояване', ru: 'Капельный полив', en: 'Drip irrigation' } },
-]
-
-const SERVICE_MENU_LINKS: { path: string; title: Record<Language, string> }[] = [
-  { path: '/services/category/landshaften-arhitekt', title: { bg: 'Ландшафтен дизайн', ru: 'Ландшафтный дизайн', en: 'Landscape design' } },
-  { path: '/services/category/gardinar', title: { bg: 'Озеленяване', ru: 'Озеленение', en: 'Landscaping' } },
-  { path: '/services/category/polivni-sistemi', title: { bg: 'Поливни системи', ru: 'Системы полива', en: 'Irrigation systems' } },
-  { path: '/services/category/trevni-ploshti', title: { bg: 'Тревен чим', ru: 'Рулонный газон', en: 'Rolled turf' } },
-  { path: '/services/dostavka-poliv', title: { bg: 'Доставка на поливно оборудване за инженери', ru: 'Доставка оборудования для полива инженерам', en: 'Irrigation equipment delivery for engineers' } },
-]
-
 interface HeaderProps {
   cart: CartItem[]
   siteSettings?: SiteSettings | null
+  onNavigateHome: () => void
   onNavigateCategory: (slug?: string, id?: string) => void
   onNavigateContacts: () => void
   onNavigateCart: () => void
@@ -159,7 +158,6 @@ export function Header({
     setIsPlantsOpen(false)
     setIsServicesOpen(false)
   }
-
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm">
@@ -297,10 +295,10 @@ export function Header({
               </button>
               <div id="florial-menu-plants" hidden={!isPlantsOpen} className="mb-3 ml-4 space-y-1 border-l-2 border-emerald-200 pl-3">
                   <a href={localizedHref('/category/rastenia', language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory('rastenia') })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 no-underline">
-                    {language === 'ru' ? 'Все растения' : language === 'en' ? 'All plants' : 'Всички растения'}
+                    {t('Всички растения')}
                   </a>
-                  {PLANT_MENU_LINKS.map((item) => (
-                    <a key={item.slug} href={localizedHref('/category/' + encodeURIComponent(item.slug), language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(item.slug) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
+                  {PLANT_MENU_ITEMS.map((item) => (
+                    <a key={item.slug} href={localizedHref(`/category/${encodeURIComponent(item.slug)}`, language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(item.slug) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
                       {item.title[language]}
                     </a>
                   ))}
@@ -322,10 +320,10 @@ export function Header({
               </button>
               <div id="florial-menu-irrigation" hidden={!isCategoriesOpen} className="mb-3 ml-4 space-y-1 border-l-2 border-emerald-200 pl-3">
                   <a href={localizedHref('/category/vsichko-za-polivane', language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory('vsichko-za-polivane') })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 no-underline">
-                    {language === 'ru' ? 'Всё оборудование для полива' : language === 'en' ? 'All irrigation equipment' : 'Цялото оборудване за поливане'}
+                    {t('Цялото оборудване за поливане')}
                   </a>
-                  {IRRIGATION_MENU_LINKS.map((item) => (
-                    <a key={item.slug} href={localizedHref('/category/' + encodeURIComponent(item.slug), language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(item.slug) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
+                  {IRRIGATION_MENU_ITEMS.map((item) => (
+                    <a key={item.slug} href={localizedHref(`/category/${encodeURIComponent(item.slug)}`, language)} onClick={(event) => handleInternalLinkClick(event, () => { closeMenu(); onNavigateCategory(item.slug) })} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
                       {item.title[language]}
                     </a>
                   ))}
@@ -346,14 +344,24 @@ export function Header({
                 </svg>
               </button>
               <div id="florial-menu-services" hidden={!isServicesOpen} className="mb-3 ml-4 space-y-1 border-l-2 border-emerald-200 pl-3">
-                  <a href={localizedHref('/services', language)} onClick={closeMenu} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 no-underline">
-                    {language === 'ru' ? 'Все услуги' : language === 'en' ? 'All services' : 'Всички услуги'}
-                  </a>
-                  {SERVICE_MENU_LINKS.map((item) => (
-                    <a key={item.path} href={localizedHref(item.path, language)} onClick={closeMenu} className="block w-full rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 no-underline">
-                      {item.title[language]}
-                    </a>
-                  ))}
+                  {SERVICE_MENU_ITEMS.map((item) => {
+                    const href = item.slug === 'all'
+                      ? '/services'
+                      : item.slug === 'landscape'
+                        ? '/services/category/landshaften-arhitekt'
+                        : item.slug === 'gardening'
+                          ? '/services/category/gardinar'
+                          : item.slug === 'irrigation'
+                            ? '/services/category/polivni-sistemi'
+                            : item.slug === 'lawn'
+                              ? '/services/category/trevni-ploshti'
+                              : '/services/dostavka-poliv'
+                    return (
+                      <a key={item.slug} href={localizedHref(href, language)} onClick={closeMenu} className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm ${item.slug === 'all' ? 'font-semibold text-emerald-800' : 'text-slate-700'} transition hover:bg-emerald-50 hover:text-emerald-800 no-underline`}>
+                        {item.title[language]}
+                      </a>
+                    )
+                  })}
                 </div>
             </div>
 

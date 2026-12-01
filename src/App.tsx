@@ -552,6 +552,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const [initialProductRouteSeed] = useState(() => readProductRouteSeed(getRouteState().activeProductSlug, language))
   const initialProductRouteSeedUsed = useRef(false)
   const [products, setProducts] = useState<Product[]>([])
+  const [shellServices, setShellServices] = useState<ServiceItem[]>(() => homepageSeed?.services || initialHeaderSeed?.services || [])
   const [headerSiteSettings, setHeaderSiteSettings] = useState<SiteSettings | null>(() => homepageSeed?.headerSiteSettings || initialHeaderSeed?.siteSettings || null)
   const [homePlantCategories, setHomePlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || [])
   const [homeFeaturedPlants, setHomeFeaturedPlants] = useState<Product[]>(() => homepageSeed?.featuredPlants || [])
@@ -957,11 +958,21 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     setIrrigationProject(null)
   }
 
-  // Header has its own compact data requests. Neither page data nor route rendering waits for them.
+  // Fallback shell requests are limited to site identity and the About page's service cards.
+  // Navigation links are static in Header and never depend on Sanity category/service projections.
   useEffect(() => {
     let cancelled = false
     if (homepageSeed || initialHeaderSeed) return () => { cancelled = true }
 
+    const shellServiceQuery = `
+      *[_type == "service" && isActive != false] | order(sortOrder asc, name asc) {
+        _id, name, shortDescription,
+        translations { bg { name, shortDescription }, ru { name, shortDescription }, en { name, shortDescription } },
+        "slug": { "current": coalesce(slug.current, slug) },
+        sortOrder, serviceCategory, serviceLayout,
+        "imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)
+      }
+    `
     const headerSettingsQuery = `*[_type == "siteSettings"][0] { siteName }`
     const headerLogoQuery = `
       *[_type == "photo" && coalesce(slug.current, slug) == "oficialno-logo-florial-gradinski-centar"][0] {
@@ -974,7 +985,13 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
       }
     `
 
-    const headerRequests = [
+    const shellRequests = [
+      sanityClient.fetch(shellServiceQuery)
+        .then((data) => {
+          if (!Array.isArray(data)) throw new Error('Invalid shell service response')
+          if (!cancelled) setShellServices(data)
+        })
+        .catch((error) => { console.error('Shell: не удалось загрузить услуги:', error); throw error }),
       sanityClient.fetch(headerSettingsQuery)
         .then((data) => { if (!cancelled) setHeaderSiteSettings((previous) => ({ ...(previous || {}), ...(data || {}) })) })
         .catch((error) => { console.error('Header: не удалось загрузить название сайта:', error); throw error }),
@@ -998,7 +1015,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         })
         .catch((error) => { console.error('Header: не удалось загрузить логотип:', error); throw error }),
     ]
-    void Promise.allSettled(headerRequests).then((results) => {
+    void Promise.allSettled(shellRequests).then((results) => {
       if (!cancelled && results.every((result) => result.status === 'fulfilled')) {
         setHeaderDataReady(true)
       }
@@ -2022,6 +2039,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col">
       <Header
         cart={cart}
+        onNavigateHome={navigateToHome}
         onNavigateCategory={navigateToCategory}
         onNavigateContacts={navigateToContacts}
         onNavigateCart={navigateToCart}
@@ -2056,7 +2074,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
           <IrrigationAssistantPage onNavigateHome={navigateToHome} onNavigateCart={navigateToCart} onAddToCart={handleAddToCart} onSetIrrigationProject={setIrrigationProject} />
       ) : normalizedRoutePath === '/about' ? (
         <AboutPage
-          services={headerServices}
+          services={shellServices}
           categories={categories}
           initialRolePhotos={initialAboutSeed?.language === language ? initialAboutSeed.rolePhotos : undefined}
         />
@@ -2247,7 +2265,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         )
       ) : (
         <HomePage
-          services={headerServices}
+          services={shellServices}
           categories={visibleCategories.filter((category) => !category._id.startsWith('plants-'))}
           plantCategories={homePlantCategories}
           heroImageUrl={homeHeroImageUrl}

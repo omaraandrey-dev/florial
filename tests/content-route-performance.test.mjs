@@ -75,15 +75,15 @@ test('homepage features specimen plants instead of citrus in the six plant categ
   assert.ok(!home.includes("'plants-citrus'"))
 })
 
-test('compact Header service data preserves homepage service cards and About page service images', async () => {
+test('shared page service data preserves homepage service cards and About page service images', async () => {
   const app = await read('../src/App.tsx')
-  const headerQueryStart = app.indexOf('const headerServiceQuery')
+  const headerQueryStart = app.indexOf('const shellServiceQuery')
   const headerQueryEnd = app.indexOf('const headerSettingsQuery', headerQueryStart)
   const headerQuery = app.slice(headerQueryStart, headerQueryEnd)
   assert.ok(headerQuery.includes('"imageUrl": coalesce(image.asset->url, mainImage.asset->url, hero.image.asset->url)'))
   assert.ok(headerQuery.includes('sortOrder, serviceCategory, serviceLayout'))
-  assert.match(app, /<AboutPage\s+services=\{headerServices\}\s+categories=\{categories\}\s+initialRolePhotos=\{initialAboutSeed\?\.language === language \? initialAboutSeed\.rolePhotos : undefined\}\s*\/>/)
-  assert.ok(app.includes('services={headerServices}\n          categories={visibleCategories'))
+  assert.match(app, /<AboutPage\s+services=\{shellServices\}\s+categories=\{categories\}\s+initialRolePhotos=\{initialAboutSeed\?\.language === language \? initialAboutSeed\.rolePhotos : undefined\}\s*\/>/)
+  assert.ok(app.includes('services={shellServices}\n          categories={visibleCategories'))
 })
 
 

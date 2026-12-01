@@ -1,11 +1,25 @@
+## 2026-12-01 — Static Header navigation — Production release verified
+
+- PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- `Header.tsx` owns fixed localized menu definitions; it no longer accepts category/service arrays from Sanity. The static menu matches the current published category inventory: 16 non-root plant categories and 10 direct children of `vsichko-za-polivane`, plus each root catalogue link.
+- Services menu has six fixed destinations: `/services`, `/services/category/landshaften-arhitekt`, `/services/category/gardinar`, `/services/category/polivni-sistemi`, `/services/category/trevni-ploshti`, `/services/dostavka-poliv`.
+- `App.tsx` no longer passes dynamic menu arrays to Header; two client fallback category-list queries that existed only for Header menus were removed. Catalogue category SSR data remains in App state for catalogue routing. Page-level service data remains for About/Home page cards. Homepage featured/category content is unchanged.
+- Exact-head validation run `46621304565` passed all 622 tests, application/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` deployed exact merge SHA successfully; both build and deploy stages passed. Aliases: `florial-bg.com`, `www.florial-bg.com`.
+- No Sanity writes/schema changes, D1 changes, Cloudflare settings/secrets, DNS or Resend changes. Interactive browser/hydration QA remains separate and unverified.
+
+---
+
 ## 2026-12-01 — Static Header navigation
 
-- Header navigation for plants, irrigation equipment and services is now defined by fixed localized source-code arrays in `src/components/Header.tsx`, matching the established Portfolio menu approach.
-- Published Sanity read-only inventory confirmed all 16 current plant category links, including nested subcategories and ten direct irrigation-root child categories. The menu links to those explicit slugs plus each catalogue root.
-- Services links are fixed to `/services`, the four existing `/services/category/*` specialist pages and `/services/dostavka-poliv`.
-- Header no longer accepts dynamic Sanity categories/services. Existing App state, Sanity SSR seed, catalogue and service page data loading remain intact.
-- Audit and regression test: `docs/audits/2026-12-01-static-header-navigation.md`, `tests/header-static-navigation.test.mjs`.
-- Exact-head CI, Preview, merge and Production deployment status pending.
+- `Header.tsx` now owns fixed localized menu definitions for plants, irrigation equipment and services. Menu contents no longer depend on category/service arrays from Sanity.
+- Plants: fixed list matching all currently published plant categories (16 non-root categories) plus the all-plants route `/category/rastenia`.
+- Irrigation equipment: fixed list matching the 10 current direct children of `vsichko-za-polivane`, plus the root category.
+- Services: six fixed links — `/services`, `/services/category/landshaften-arhitekt`, `/services/category/gardinar`, `/services/category/polivni-sistemi`, `/services/category/trevni-ploshti`, `/services/dostavka-poliv`.
+- `App.tsx` no longer passes dynamic menu arrays into Header. Fallback client requests for equipment/plant category menu projections were removed. The shared SSR category seed remains because App uses its category tree for catalogue routing; the shared page-service projection remains because AboutPage/HomePage consume service records when a full page seed is unavailable. Homepage category/product/service content is unchanged.
+- Adding a Sanity category no longer changes Header automatically; new categories remain reachable through the all-category catalogue pages.
+
+---
 
 ## 2026-12-01 — PR #568 Production release verified
 

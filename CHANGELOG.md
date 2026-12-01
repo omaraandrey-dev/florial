@@ -1,11 +1,25 @@
-## 2026-12-01 — Static Header navigation implementation
+## 2026-12-01 — Static Header navigation released to Production
 
-- Replaced Sanity-generated Header menu entries for plants, irrigation equipment and services with fixed localized BG/RU/EN link lists, following the existing Portfolio menu pattern.
-- Plant menu: All plants plus all 16 current published plant categories (including nested subcategories, excluding the root). Irrigation menu: all equipment plus the ten current direct child categories of the published irrigation root.
-- Services menu: All services, landscape architect, gardener, irrigation systems engineer, rolled turf specialist and the existing irrigation-equipment delivery page.
-- Header no longer receives or maps Sanity category/service arrays. App catalogue/service state and SSR seed remain unchanged for their existing page and catalogue roles.
-- Added `tests/header-static-navigation.test.mjs` and audit `docs/audits/2026-12-01-static-header-navigation.md`.
-- Verification and release status will be appended after exact-head CI and Production checks.
+- PR [#573](https://github.com/omaraandrey-dev/florial/pull/573) merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- `src/components/Header.tsx` now owns fixed BG/RU/EN menu definitions for plants, irrigation equipment and services. The plants list preserves all 16 current non-root plant categories; the equipment list preserves all 10 current direct children of the all-irrigation category. Both root catalogue links remain first.
+- Services menu is a fixed six-link sequence: all services, landscape design → landscape architect, landscaping → gardener, irrigation systems → irrigation engineer, roll turf → lawn specialist, and engineer-focused irrigation equipment delivery.
+- Removed dynamic category/service arrays from Header props and removed the two client fallback category-list requests used only for Header menu population. The shared page-service projection remains for About/Home page cards; catalogue category SSR data and homepage content seeds remain unchanged.
+- Exact-head GitHub Actions run `46621304565` succeeded: 622/622 tests, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build.
+- Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from exact merge SHA `b74062ca371ac681297f52148016fa6391d3f7a6`; build and deploy stages passed at 2026-12-01 09:57:54 UTC. Production aliases: `https://florial-bg.com` and `https://www.florial-bg.com`.
+- The Production homepage was opened and its Bulgarian content rendered. Specialist routes were verified against the existing App route handling and sitemap; interactive browser/hydration QA was not performed, and the web crawler could not independently open those route URLs.
+- No Sanity documents/schemas, D1, Cloudflare settings/secrets, DNS, Resend, Footer or global Header layout were changed.
+
+---
+
+## 2026-12-01 — Header navigation switched to fixed menu definitions
+
+- Replaced Sanity-driven Header menu entries for plants, irrigation equipment and services with explicit localized BG/RU/EN definitions in `src/components/Header.tsx`.
+- Plant menu keeps the complete current 16 non-root category links plus “All Plants”; equipment menu keeps the 10 current direct child categories plus “All irrigation equipment”.
+- Services menu is now a fixed six-link sequence: all services, landscape design → landscape architect, landscaping → gardener, irrigation systems → irrigation engineer, roll turf → lawn specialist, and engineer-focused irrigation equipment delivery.
+- Removed dynamic category/service props from the Header and removed the client fallback category-list requests that existed only to populate those menu entries. The shared page-service projection remains for the service cards used by AboutPage/HomePage when a full page seed is unavailable; catalogue category data and homepage content seeds remain unchanged.
+- All category/service destinations use existing published slugs/routes. No Sanity documents/schemas, D1, Cloudflare settings/secrets, DNS, Resend, Footer or global Header layout were changed.
+
+---
 
 ## 2026-12-01 — PR #568 Production release and branch synchronization
 

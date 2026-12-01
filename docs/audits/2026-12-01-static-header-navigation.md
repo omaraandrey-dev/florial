@@ -55,17 +55,20 @@ The fixed menu contains `/services`, the four existing service-direction pages:
 - `/services/category/polivni-sistemi`
 - `/services/category/trevni-ploshti`
 
-and the existing delivery page `/services/dostavka-poliv`.
+and the existing delivery page `/services/dostavka-poliv`. The first item is the required “All services” link.
 
 ## Implementation
 
 - `src/components/Header.tsx` owns fixed BG/RU/EN menu entries for plants, irrigation equipment and services.
 - The Header no longer accepts Sanity category/service arrays or maps live Sanity data to produce navigation links.
 - `src/App.tsx` no longer passes those arrays or the now-unused Header navigation callbacks.
-- Existing application category/service state and SSR seed remain in place for catalogue and page functionality; this is not a removal of Sanity catalogue loading.
+- The full catalogue category tree remains in App state and the shared SSR seed for category routing. Page-level service records remain available for About/Home service cards. The Header no longer receives either dataset. Two client fallback category-list requests used only to populate Header menus were removed; normal catalogue/page data loading remains.
 - Existing Portfolio links, About, Contacts, search, cart, language controls and Header visual structure are preserved.
 - No Sanity writes, schema changes, Cloudflare settings, D1, Resend, DNS or secrets were changed.
 
 ## Verification
 
-- Pending exact-head GitHub Actions validation, Preview/SSR regression, PR review, Production merge and deployment verification.
+- PR #573 merged into `main` as `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- Exact-head CI run `46621304565` passed: 622/622 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from the exact merge SHA; build and deploy stages passed at 2026-12-01 09:57:54 UTC.
+- Production homepage HTML was opened and rendered. Specialist destinations are confirmed in App route handling and sitemap; interactive browser/hydration QA remains unverified.
