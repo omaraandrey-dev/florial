@@ -8,7 +8,7 @@ Replace Sanity-driven Header menu generation for plants, irrigation equipment an
 
 ### Plants
 
-Read-only Sanity Production query against project `bxvcy0qs`, dataset `plants`, perspective `published` returned the eight direct children of `plants-root`, in current `sortOrder`:
+Read-only Sanity Production query against project `bxvcy0qs`, dataset `plants`, perspective `published` returned 17 category documents in current `sortOrder` (including the `rastenia` root). The existing Header mapped every result except `rastenia`, so the static menu preserves all 16 remaining categories, including nested subcategories:
 
 1. `palmi-yuki`
 2. `maslini`
@@ -19,7 +19,7 @@ Read-only Sanity Production query against project `bxvcy0qs`, dataset `plants`, 
 7. `soliteri-edrorazmerni`
 8. `interiorni-rasteniya`
 
-The fixed menu also includes the root `/category/rastenia` link. Nested subcategories remain reachable through their parent category pages and are not promoted into this top-level menu.
+The fixed menu also includes the root `/category/rastenia` link first. The 16 category links preserve the current Header's complete flat list and ordering, including conifers, broadleaf trees, hedges, flowering shrubs, perennial/seasonal flowers, ground covers and ornamental grasses.
 
 ### Irrigation equipment
 
