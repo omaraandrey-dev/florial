@@ -1,3 +1,14 @@
+## 2026-12-01 — Header static navigation release
+
+- **RESOLVED:** fixed localized plants, irrigation equipment and services menus implemented and merged via PR #573.
+- **RESOLVED:** exact-head CI run `46621304565` passed (622/622 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run and Studio type-check/build).
+- **RESOLVED:** Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from merge commit `b74062ca371ac681297f52148016fa6391d3f7a6`.
+- **OPEN — branch reconciliation:** `develop` and `main` diverged from common ancestor `c4d32c0bf8ffb23cf129f8b54928ff37ce82f15a`. GitHub compare reports 24 commits on develop not in main and 16 commits on main not in develop. Develop contains an earlier overlapping static-menu draft; it was not force-reset or overwritten. Decide separately whether to merge main into develop and resolve the overlapping Header/App/test changes.
+- **OPEN — interactive QA:** hydration and menu interaction checks across desktop/mobile were not performed. Browser Use credits were not used. The Production homepage HTML rendered; specialist route URLs are present in App routing and sitemap, but the web crawler could not independently open those pages.
+- No Sanity document/schema writes, D1 changes, Cloudflare settings/secrets, DNS or Resend actions were performed.
+
+---
+
 ## 2026-12-01 — Header static navigation implementation
 
 - **IMPLEMENTED ON FEATURE BRANCH — pending CI/review:** fixed BG/RU/EN menu lists for plants, irrigation equipment and services.
