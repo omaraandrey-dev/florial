@@ -6,7 +6,7 @@
 - Dynamic menu props and the two client fallback category-list queries used only for Header navigation were removed. Catalogue SSR category data and page-level service data remain available for catalogue/About/Home content.
 - Exact-head CI `46621304565` passed: 622/622 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build.
 - Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from the exact merge commit. Interactive browser/hydration QA remains a separate open verification item.
-- **Separate branch issue:** `develop` has diverged from `main` and contains an earlier overlapping draft of this menu work. Do not force-reset it; reconcile with a reviewed merge if the owner wants the branches synchronized.
+- **RESOLVED — separate branch issue:** `develop` now contains Production `main` via two-parent merge `1ad090806b36aface4b61e118d5ea1e8d96273a4`; at sync compare was 25 ahead / 0 behind. Previous develop history and a recovery ref are preserved; no force-push/reset/rebase.
 
 ---
 
