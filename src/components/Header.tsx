@@ -28,6 +28,14 @@ const PLANT_MENU_LINKS: LocalizedMenuItem[] = [
   { slug: 'tsvetya-i-rozi', title: { bg: 'Цветя и рози', ru: 'Цветы и розы', en: 'Flowers and roses' } },
   { slug: 'ekzotichni-rasteniya', title: { bg: 'Екзотични растения', ru: 'Экзотические растения', en: 'Exotic plants' } },
   { slug: 'soliteri-edrorazmerni', title: { bg: 'Солитерни и едроразмерни растения', ru: 'Солитерные и крупномерные растения', en: 'Specimen and large plants' } },
+  { slug: 'igol_listni', title: { bg: 'Иглолистни дървета и храсти', ru: 'Хвойные деревья и кустарники', en: 'Conifer trees and shrubs' } },
+  { slug: 'shirokolistni-darveta', title: { bg: 'Широколистни дървета', ru: 'Лиственные деревья', en: 'Broadleaf trees' } },
+  { slug: 'rasteniya-zhiv-plet', title: { bg: 'Растения за жив плет', ru: 'Растения для живой изгороди', en: 'Hedge plants' } },
+  { slug: 'tsaftyashti-hrasti', title: { bg: 'Цъфтящи декоративни храсти', ru: 'Цветущие декоративные кустарники', en: 'Flowering ornamental shrubs' } },
+  { slug: 'mnogogodishni-tsvetya', title: { bg: 'Многогодишни цветя', ru: 'Многолетние цветы', en: 'Perennial flowers' } },
+  { slug: 'sezonni-tsvetya', title: { bg: 'Сезонни цветя', ru: 'Сезонные цветы', en: 'Seasonal flowers' } },
+  { slug: 'pochvopokrivni', title: { bg: 'Почвопокривни растения', ru: 'Почвопокровные растения', en: 'Ground cover plants' } },
+  { slug: 'dekorativni-trevi', title: { bg: 'Декоративни треви и злаци', ru: 'Декоративные травы и злаки', en: 'Ornamental grasses' } },
   { slug: 'interiorni-rasteniya', title: { bg: 'Интериорни растения', ru: 'Комнатные растения', en: 'Indoor plants' } },
 ]
 
