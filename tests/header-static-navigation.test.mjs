@@ -14,6 +14,14 @@ test('Header plant and irrigation menus are fixed localized link lists', async (
     'tsvetya-i-rozi',
     'ekzotichni-rasteniya',
     'soliteri-edrorazmerni',
+    'igol_listni',
+    'shirokolistni-darveta',
+    'rasteniya-zhiv-plet',
+    'tsaftyashti-hrasti',
+    'mnogogodishni-tsvetya',
+    'sezonni-tsvetya',
+    'pochvopokrivni',
+    'dekorativni-trevi',
     'interiorni-rasteniya',
   ]
   const expectedIrrigationSlugs = [
