@@ -14,16 +14,16 @@
 
 ## 2026-12-01 — Header brand and category-index separation on develop
 
-- PR #576 contains the Header optimization on develop: static Florial name/logo metadata, no Header siteSettings prop or Content Lake lookups, and category-index SSR data only on routes that consume it.
-- The logo asset remains hosted by Sanity CDN; only the Content Lake/API query for logo metadata was removed.
-- Category index seed is injected for /about, /category/*, /product/* and /products/*. Homepage uses the homepage seed; contacts, services and blog receive no category-index seed. About requires the data for its category imagery.
-- PR #576 is Ready for review and remains unmerged. Validated code/test head: 9ff7313a719075e1c9f24904090e274fe08a9c1b. Ten documentation-only commits followed the validated code/test head. GitHub compare 9ff7313a719075e1c9f24904090e274fe08a9c1b...97510d8c3bf5e34f144dc12496536833a4964b96 confirms exactly four changed files (CHANGELOG.md, docs/TECHNICAL_PASSPORT.md, docs/AI/CURRENT_STATE.md and docs/AI/OPEN_QUESTIONS.md), with no source or test changes. Checkpoint develop HEAD: 97510d8c3bf5e34f144dc12496536833a4964b96. Main: 77d1789da91887a7b6329692041d0f08fae6d1af and remains an ancestor of develop.
-- Exact PR integration validation [46643743016](https://github.com/omaraandrey-dev/florial/actions/runs/46643743016) passed 624/624 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
-- Current-head quick smoke [46633545205](https://github.com/omaraandrey-dev/florial/actions/runs/46633545205) and full SSR/SEO regression [46643742756](https://github.com/omaraandrey-dev/florial/actions/runs/46643742756) passed. Full Preview coverage included BG/RU/EN homepage, services, service details, blog, plants, equipment, contacts, About, robots, sitemap and noindex routes.
-- No Production merge/deployment was performed. Sanity request savings remain unmeasured until post-release usage attribution; interactive browser/hydration QA remains open.
-
----
-
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) is open, Ready for review, mergeable, base `main`, head `develop`. It is not merged; no Production deployment has occurred.
+- Final checked `develop` HEAD: `5ed3eeb1a4da40a35ccbff3b5351dbcb1227c644`. The PR diff is 16 files; `develop` is 73 commits ahead of `main`, 0 behind.
+- Exact-head validation run [46650699361](https://github.com/omaraandrey-dev/florial/actions/runs/46650699361) passed: 624/624 tests, app/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Exact-head full SSR/SEO regression [46650699410](https://github.com/omaraandrey-dev/florial/actions/runs/46650699410) passed against Preview `https://05ff1c9b.florial.pages.dev`. It covered BG/RU/EN homepage, services and 25 service details, blog index and 19 articles, 60 plants/17 plant categories, 54 equipment categories/275 products, contacts, About, robots, sitemap (1,384 unique URLs), noindex routes, and the expanded 21-request category-index route-boundary check.
+- The exact-head Ready-PR quick smoke [46650699331](https://github.com/omaraandrey-dev/florial/actions/runs/46650699331) was skipped as designed because quick smoke is Draft-only. The expanded focused smoke also passed on the earlier exact source revision [run 46649801042](https://github.com/omaraandrey-dev/florial/actions/runs/46649801042); the final full regression independently reran the same category-index route-boundary script.
+- Static Header identity removes the Content Lake lookups for site name and logo metadata. The logo image itself still loads from the Sanity CDN; this remains a CDN asset request, not a GROQ/Content Lake query.
+- Category-index SSR data is included only on `/about`, `/category/*`, `/product/*` and `/products/*`. Homepage keeps its own combined seed; services, blog and contacts do not receive the category-index seed. About intentionally needs category imagery. Homepage-only service fallback remains scoped to the homepage.
+- **Not yet measured:** actual Sanity API request reduction. After an approved Production release, measure with fresh Request Logs/usage attribution; do not infer savings from CI or payload size.
+- **Not yet performed:** interactive browser/hydration QA. Raw HTTP SSR checks do not prove post-hydration interactions.
+- No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production actions were performed.
 ## 2026-12-01 — develop/main reconciliation completed
 
 - Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
