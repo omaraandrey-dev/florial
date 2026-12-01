@@ -1,13 +1,17 @@
-## 2026-12-01 — Header identity and category-index separation: final release-gate verification
+## 2026-12-01 — PR #576 final release-gate checkpoint
 
-- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) remains open, Ready for review, and mergeable; no Production merge/deployment has been performed.
-- Final checked `develop` HEAD: `5ed3eeb1a4da40a35ccbff3b5351dbcb1227c644`. Exact-head Blog and Studio validation run [46650699361](https://github.com/omaraandrey-dev/florial/actions/runs/46650699361) passed: 624/624 tests, app/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
-- Exact-head full SSR/SEO regression run [46650699410](https://github.com/omaraandrey-dev/florial/actions/runs/46650699410) passed against Preview `https://05ff1c9b.florial.pages.dev`. It also passed the expanded category-index route-boundary smoke (21 HTTP requests, seven route classes in BG/RU/EN), all catalogue/content routes, 1,384 sitemap URLs and noindex routes.
-- The Ready-PR quick smoke run [46650699331](https://github.com/omaraandrey-dev/florial/actions/runs/46650699331) was skipped by the configured Draft-only condition; this is expected. The separate expanded smoke had already passed, and the full regression on the final runtime-bearing revision passed the category-index check again.
-- `develop` is 73 commits ahead of `main` and 0 behind; the PR changes 16 files. The current source/runtime changes are validated. Interactive browser/hydration QA remains unperformed. Sanity Request Logs/usage attribution has not yet been measured, so no numeric API savings are claimed.
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) is Ready for review, open, unmerged and reported mergeable. No Production merge/deployment has occurred.
+- Exact validation checkpoint HEAD: a00cf4e750a3370c9612313b542d4b3ef37e7928. Production main is 76 commits behind develop and is an ancestor (0 commits ahead of develop).
+- Exact-head validation [run 46651706550](https://github.com/omaraandrey-dev/florial/actions/runs/46651706550) passed: 624/624 tests, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build.
+- Exact-head full SSR/SEO regression [run 46651706276](https://github.com/omaraandrey-dev/florial/actions/runs/46651706276) passed against deployment-specific Preview https://05ff1c9b.florial.pages.dev, built from runtime-bearing revision 18a3246f8d5ffb68e538ec559278c97adaa3297a. It covered homepage, services and 25 service details, blog and 19 articles, 60 plants/17 plant categories, 54 equipment categories/275 products, contacts, About, robots, 1,384 sitemap URLs and noindex routes in BG/RU/EN.
+- The same full regression passed the focused category-index boundary smoke: 21 HTTP requests across seven route classes in BG/RU/EN. Category/product/About receive the category-index seed; homepage/services/blog/contacts do not.
+- Quick-smoke run [46651706192](https://github.com/omaraandrey-dev/florial/actions/runs/46651706192) was skipped because the PR is Ready rather than Draft; this is expected under the two-tier workflow.
+- The PR changes 16 files. Header brand name and localized logo metadata are static; the logo image itself remains on Sanity CDN. Header no longer queries Content Lake for site name/logo metadata. Category-index SSR data is route-scoped; page-specific catalogue and service data remain available where consumed.
 - No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS, Resend or Production changes were made.
+- Still open: interactive browser/hydration QA (do not spend Browser Use credits without owner approval); measured Sanity API savings (measure only after an approved Production release using Request Logs/usage attribution); explicit owner approval for develop → main merge and Production release. No merge or Production deployment is authorized by this checkpoint.
 
 ---
+
 
 ## 2026-12-01 — Header identity and category-index loading separated
 
