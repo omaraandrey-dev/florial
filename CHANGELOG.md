@@ -4,7 +4,7 @@
 
 - Extended `scripts/smoke-header-ssr-seed.mjs` to validate BG/RU/EN category, product and About routes receive the category-index seed, while homepage, services, blog and contacts do not. The test validates seed language, category arrays, productCount and excludes unrelated fields.
 - Added a manual `workflow_dispatch` path to `.github/workflows/ssr-quick-smoke.yml`; it requires an exact deployment-specific Cloudflare Pages Preview URL and does not fall back to Production.
-- The previous successful run 46633545205 covered the earlier, narrower check only. Exact-head validation of the expanded route matrix is pending.
+- The previous successful run 46633545205 covered the earlier, narrower check only. Expanded route matrix passed on exact PR HEAD `6ddca29082c754d8b76cc7b755ad7aa878c312e4` in [run 46649801042](https://github.com/omaraandrey-dev/florial/actions/runs/46649801042), against Preview `https://05ff1c9b.florial.pages.dev` (21 HTTP requests, seven route classes in BG/RU/EN).
 - No application runtime, Sanity data/schema, Cloudflare configuration, D1 data/schema, Resend, DNS or Production files were changed.
 
 ---

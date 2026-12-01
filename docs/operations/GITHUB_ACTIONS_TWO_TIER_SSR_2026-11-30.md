@@ -5,7 +5,7 @@
 - The workflow path filter includes its own workflow file so later workflow changes can trigger the Draft quick-smoke job.
 - The focused runner now checks category, product and About routes receive the category-index seed, while homepage, services, blog and contacts do not; all seven route classes are checked in BG/RU/EN. It validates the category payload locale, category arrays and absence of unrelated fields.
 - The quick-smoke workflow supports both Draft PR events and manual `workflow_dispatch`. Manual runs require the exact deployment-specific `https://<deployment>.florial.pages.dev` Preview URL; aliases and Production URLs are rejected.
-- The earlier run 46633545205 passed the previous, narrower category/contacts check. The expanded route matrix is awaiting its exact-head execution; do not treat the earlier run as validation of the expanded checks.
+- The expanded route matrix passed on exact PR HEAD `6ddca29082c754d8b76cc7b755ad7aa878c312e4` in [run 46649801042](https://github.com/omaraandrey-dev/florial/actions/runs/46649801042), against the deployment-specific Preview `https://05ff1c9b.florial.pages.dev`. All seven route classes passed in BG/RU/EN (21 HTTP requests). The earlier run 46633545205 covers only the previous, narrower check.
 
 ---
 
