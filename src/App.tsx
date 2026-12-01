@@ -581,7 +581,6 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const [routeRevision, setRouteRevision] = useState(0)
 
   const normalizedRoutePath = window.location.pathname.replace(/\/+$/, '') || '/'
-  const isBlogRoute = normalizedRoutePath === '/blog' || normalizedRoutePath.startsWith('/blog/')
   const isHomepageRoute = normalizedRoutePath === '/' || normalizedRoutePath === '/index.html'
 
   useEffect(() => {
