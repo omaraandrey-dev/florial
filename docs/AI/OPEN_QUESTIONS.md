@@ -1,9 +1,25 @@
+## 2026-12-01 — develop/main reconciliation completed
+
+- Reconciled Production `main` into the permanent `develop` branch with a two-parent merge commit: `1ad090806b36aface4b61e118d5ea1e8d96273a4`.
+- Merge parents: previous `develop` `63793bf90841cad525bcab9192f63caa6c1b7e0e`; Production `main` `77d1789da91887a7b6329692041d0f08fae6d1af`. GitHub compare after synchronization: `develop` ahead 25 / behind 0; `main` is an ancestor of `develop`.
+- Recovery ref preserved: `backup/develop-pre-reconciliation-2026-12-01` at the pre-sync develop SHA. No force-push, reset, rebase or history rewrite.
+- Conflict resolution: use the final Production `src/App.tsx` and `src/components/Header.tsx` as the authoritative implementation; this preserves `shellServices` for About/Home page cards while keeping the static Header independent of Sanity category/service menu arrays. The develop-only static-navigation regression test was retained and adapted to the final `*_MENU_ITEMS` implementation.
+- PR #575 closed as merged by the two-parent synchronization commit. Superseded Draft PR #572 closed without merging; its regression test remains in `develop`.
+- Exact reconciliation validation: GitHub Actions run [46627787867](https://github.com/omaraandrey-dev/florial/actions/runs/46627787867) succeeded — 625/625 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Preview deployment `8e16aa86-b085-47ad-b205-6471876cb35c` succeeded from exact develop merge SHA; URL: https://8e16aa86.florial.pages.dev. This confirms build/deploy, not interactive browser QA or full raw-HTTP SSR regression.
+- Cloudflare Pages project read-only configuration confirms Production branch `main` and Preview branch include `develop`. Production configuration was not changed.
+- GitHub branch-protection endpoint returned 403 for this integration; repository rulesets endpoint returned an empty list. Effective branch protection settings therefore remain **NOT CONFIRMED** and must be checked by an authorized repository administrator in GitHub Settings.
+- No Production `main` changes, Sanity writes, D1 changes, Cloudflare settings/secrets changes, DNS or Resend actions occurred.
+
+---
+
 ## 2026-12-01 — Header static navigation release
 
 - **RESOLVED:** fixed localized plants, irrigation equipment and services menus implemented and merged via PR #573.
 - **RESOLVED:** exact-head CI run `46621304565` passed (622/622 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run and Studio type-check/build).
 - **RESOLVED:** Cloudflare Pages Production deployment `b16498f9-ea2a-46ad-aea6-02ae659f80ab` succeeded from merge commit `b74062ca371ac681297f52148016fa6391d3f7a6`.
-- **OPEN — branch reconciliation:** `develop` and `main` have diverged from common ancestor `c4d32c0bf8ffb23cf129f8b54928ff37ce82f15a`. Develop contains an earlier overlapping static-menu draft; it was not force-reset or overwritten. Re-check the live GitHub compare before any synchronization, then reconcile through a reviewed merge that preserves both histories and resolves the overlapping Header/App/test changes.
+- **RESOLVED — branch reconciliation:** `develop` contains Production `main` through two-parent merge `1ad090806b36aface4b61e118d5ea1e8d96273a4`; compare at sync was 25 ahead / 0 behind. Previous develop history is preserved, Production Header/App implementation is authoritative, and the develop-only static-navigation test is retained/adapted. Recovery ref: `backup/develop-pre-reconciliation-2026-12-01`.
+- **OPEN — GitHub branch protection:** the integration could not read branch-protection settings (403); repository rulesets query returned an empty list. An authorized repository administrator must verify main/develop protection and required checks in GitHub Settings.
 - **OPEN — interactive QA:** hydration and menu interaction checks across desktop/mobile were not performed. Browser Use credits were not used. The Production homepage HTML rendered; specialist route URLs are present in App routing and sitemap, but the web crawler could not independently open those pages.
 - No Sanity document/schema writes, D1 changes, Cloudflare settings/secrets, DNS or Resend actions were performed.
 
