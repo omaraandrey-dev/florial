@@ -1,3 +1,5 @@
+import { resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
+
 const SITE_URL = 'https://florial-bg.com'
 const SANITY_IMAGE_PREFIX = '/images/bxvcy0qs/production/'
 
@@ -256,7 +258,7 @@ export function getBlogArticleMetadata(post, language) {
     description: content.seoDescription || content.shortDescription || content.title,
     canonical,
     alternates,
-    image: safeImageUrl(post?.cover?.asset?.url) || undefined,
+    image: resizeSanityImageUrl(safeImageUrl(post?.cover?.asset?.url) || '') || undefined,
   }
 }
 
@@ -266,7 +268,7 @@ export function buildBlogArticleStructuredData(post, language) {
   const articleUrl = SITE_URL + localizedHref('/blog/' + encodeURIComponent(slug), language)
   const homeLabel = language === 'ru' ? 'Главная' : language === 'en' ? 'Home' : 'Начало'
   const blogLabel = language === 'ru' ? 'Блог' : language === 'en' ? 'Blog' : 'Блог'
-  const image = safeImageUrl(post?.cover?.asset?.url)
+  const image = resizeSanityImageUrl(safeImageUrl(post?.cover?.asset?.url) || '')
   return [
     {
       id: 'blog-posting',
