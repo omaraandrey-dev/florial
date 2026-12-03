@@ -1,3 +1,11 @@
+## 2026-12-03 — owner-authorized narrow image-delivery correction (develop)
+
+- Although broad performance optimization remains paused, the owner explicitly authorized a limited correction for two already-identified original Sanity image requests in small UI placements.
+- Irrigation Assistant automation thumbnail: 160 px target width for a 64×64 CSS-pixel slot.
+- ValveServiceCrosslink: 640 px target width for a maximum 220 CSS-pixel slot; automatic format negotiation is retained.
+- This scoped exception does not reopen general Lighthouse, Core Web Vitals, layout, cache-policy, Header/Footer, or Cloudflare optimization work.
+- OG/logo fallback is excluded. Exact-head CI, Preview verification and post-release byte measurement remain pending.
+
 ## Актуальный статус — 29.11.2026
 
 Сверять приоритет этого самостоятельного потока с [единым реестром дорожных карт](roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md).

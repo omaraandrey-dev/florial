@@ -1,3 +1,12 @@
+## 2026-12-03 — targeted Sanity image resizing in small UI components (develop)
+
+- Owner-approved targeted follow-up to the existing image-delivery work; this does not resume the paused broad performance-optimization roadmap.
+- Irrigation Assistant automation-product thumbnails now pass Sanity image URLs through `resizeSanityImageForDisplay(..., 160)` instead of requesting the original asset.
+- ValveServiceCrosslink now requests its 1536×1024 Sanity image at a maximum display width of 640 px, retaining Sanity automatic format negotiation and the existing lazy-loading behavior.
+- Added regression assertions to `tests/sanity-seo-image-url.test.mjs` for both component call sites.
+- The Florial logo / default OG fallback in `index.html` and `src/lib/seo.ts` is intentionally unchanged.
+- Validation and integration status: pending exact-develop-head CI and Preview checks. No Production deployment or live network-byte reduction is claimed.
+
 ## 2026-12-03 — Sanity SEO image URL optimization (released to Production)
 
 - PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) was squash-merged into `develop` as `b65c32b6d175c399c05fe7fd904ff0b530cc9421`; the standard release PR [#580](https://github.com/omaraandrey-dev/florial/pull/580) was squash-merged into Production `main` as `5f47cc12c763469026112b44852353ac7c397c23`.
