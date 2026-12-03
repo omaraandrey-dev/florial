@@ -1,7 +1,7 @@
 ## 2026-12-03 — final branch reconciliation and CI-noise remediation (RESOLVED)
 
-- PR [#577](https://github.com/omaraandrey-dev/florial/pull/577) is merged into `main` as `2bc4342308b275d444e9b372978c95c56e63cb1b`; `develop` is synchronized at `d37b77c2785620b336a36de7a9ff30140ab4d602`.
-- Live compare reports `develop` 15 commits ahead / 0 behind with an empty file diff. The branches have identical content; the ahead count is retained commit history after the squash-merge/synchronization, not unmerged file changes.
+- PR [#577](https://github.com/omaraandrey-dev/florial/pull/577) is merged into `main` as `2bc4342308b275d444e9b372978c95c56e63cb1b`; the pre-closeout `develop` synchronization point was `d37b77c2785620b336a36de7a9ff30140ab4d602`. The documentation closeout that follows is a five-file, docs-only update on `develop` for the final integration PR.
+- At the pre-closeout live compare, `develop` was 15 commits ahead / 0 behind with an empty file diff. The ahead count was retained commit history after the squash-merge/synchronization, not unmerged source changes. The five-file documentation closeout below is the only intended diff for the final integration PR.
 - The commit-aware CI gate is implemented and accepted. Exact merge-SHA validation passed (Blog/Studio run 47073687988; full SSR/SEO run 47073687973). Dedicated docs-only synchronize checks passed (runs 47073392563 and 47073392631), with the heavy validation jobs correctly skipped.
 - Cloudflare Pages skipped the CI/docs-only merge commit by existing `path_config`; no Production build was required. The last successful Production deployment remains the PR #576 deployment from `235e935859b976478d4252f5228019021ef5fea6`.
 - No runtime code, Sanity data/schema, D1, Production configuration, secrets, DNS or Resend settings changed in PR #577. PRs #528 and #529 are old independent irrigation proposals and were not included or modified.
