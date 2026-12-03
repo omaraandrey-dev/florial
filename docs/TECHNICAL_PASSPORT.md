@@ -1,3 +1,13 @@
+## 2026-12-03 — product legacy URL redirect (develop; awaiting Production release)
+
+- `src/lib/productSlugRedirects.mjs` is the frozen allow-list for verified retired product slugs. Current confirmed mapping: `washingtonia` → `ventlieva-palyma-vashintoniya`.
+- `functions/_middleware.ts` checks this mapping before product lookup/not-found handling and returns HTTP 301. It changes only the pathname on a URL built from the original request, retaining all query parameters and locale.
+- Unknown slugs continue through normal lookup and 404/noindex handling; there is no blanket redirect. `/products/:slug` legacy path normalization lands on canonical `/product/:slug` only for a mapped slug.
+- Brahea armata and Buddha's hand are valid current index/follow pages and are not redirect entries. Their Search Console noindex/canonical records are based on older crawl snapshots and require recrawl after release. `maslina-3` remains unmapped because its historical product identity is not proven.
+- No Sanity documents/schema are changed. Audit and evidence: `docs/audits/2026-12-03-product-slug-redirect-audit.md`.
+
+---
+
 ## 2026-12-03 — targeted resizing for two small UI image placements (develop)
 
 - `IrrigationAssistantPage.tsx` automation-product thumbnails use `resizeSanityImageForDisplay(imageUrl, 160)`; the thumbnail container is 64×64 CSS px.
