@@ -66,9 +66,6 @@ jobs:
   changes:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false || github.event.action == 'ready_for_review'
     runs-on: ubuntu-latest
-    concurrency:
-      group: florial-ssr-regression-gate-${{ github.event.pull_request.number || github.ref }}
-      cancel-in-progress: true
     outputs:
       run_validation: ${{ steps.filter.outputs.run_validation }}
     steps:
