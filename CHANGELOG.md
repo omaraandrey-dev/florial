@@ -1,3 +1,10 @@
+## 2026-12-03 — GSC product URL follow-up audit (read-only)
+
+- Re-inspected historical noindex examples in `sc-domain:florial-bg.com` and checked current Production pages. The GSC noindex snapshots for `fitting-01311?lang=en`, `kavkazka-ela` (BG/RU/EN), `brahea-armata` and `rakat-na-buda` are stale relative to current HTTP 200 product pages with `index, follow`. `ispanska-ela`, `a44120`, `rain-bird-100-pga-9v` and `tsvetok-bordo` show indexed status in GSC.
+- The old Washingtonia GSC snapshot remains stale after the deployed redirect. `maslina-3` remains a genuine 404/noindex URL with no exact historical Sanity or repository mapping; no redirect was guessed.
+- The exact original third-party list of 11 URLs remains unavailable. Six examples from a wider historical 333-page GSC report and one separate Rain Bird example are documented, but must not be presented as the full 11.
+- Detailed evidence and all crawl dates/IDs: `docs/audits/2026-12-03-product-slug-redirect-audit.md`. Read-only only; no Sanity, code, Cloudflare or Production changes.
+
 ## 2026-12-03 — verified legacy Washingtonia product URL redirect (released to Production)
 
 - PR [#583](https://github.com/omaraandrey-dev/florial/pull/583) merged into `main` as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`; `develop` was fast-forward synchronized to the same commit. Final branch comparison: identical, 0 ahead / 0 behind.
