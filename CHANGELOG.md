@@ -1,11 +1,11 @@
 ## 2026-12-03 — reduce documentation and CI noise
 
 - Added a fail-closed commit-aware gate for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. Docs-only PR synchronize updates no longer cancel or repeat an existing validation for the latest relevant code commit; a new code commit or missing prior run still starts validation.
-- Split lightweight gate concurrency from expensive validation concurrency. Documentation updates cannot cancel in-progress code checks; superseded code checks are still cancelled when newer code arrives.
+- Lightweight gate jobs are not cancellation-concurrent; documentation events cannot cancel an earlier gate. Only expensive validation jobs use per-PR cancel-in-progress concurrency, so docs-only updates cannot cancel code checks and newer code updates still supersede old checks.
 - Blog/Studio now ignores docs/** and Markdown-only pushes. Full SSR/SEO watches its own workflow and the shared gate helper. Manual workflow dispatch remains available and always runs.
 - Cloudflare Pages live settings were checked read-only: Preview is limited to develop, build watch paths exclude docs/**, and a docs-only deployment was skipped with skip_reason=path_config. No Cloudflare setting was changed.
 - Documentation policy: batch related updates into one coherent commit; use Squash Merge for documentation-only integration PRs; do not rewrite historical branch commits.
-- Exact validation of the new workflow gate is pending the PR's first CI run. No app runtime, Sanity, D1, DNS, secrets or Production configuration changes are included.
+- Blog/Studio validation passed (run 47071442481); full SSR/SEO passed (run 47071202124). A later full-regression event successfully skipped the heavy job after the lightweight gate confirmed an existing passing run (47071442407). A documentation-only follow-up is being used to verify the complete skip behavior. No app runtime, Sanity, D1, DNS, secrets or Production configuration changes are included.
 
 ---
 

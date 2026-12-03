@@ -1,9 +1,9 @@
-## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED; exact-head CI pending)
+## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED; main CI suites passed; docs-only event check pending)
 
 - Cloudflare Pages Preview watch paths were checked live and already exclude docs/**; docs-only deployment records are skipped with skip_reason=path_config. No Cloudflare change is required.
 - GitHub Actions path filters evaluate the cumulative PR diff, so documentation-only synchronize events could rerun heavy workflows and cancel prior runs.
 - Commit-aware gate added for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. It checks the latest relevant code commit and same-PR prior run; API/git lookup errors fail closed and run CI.
-- Remaining acceptance: verify exact-head Blog/Studio validation and full SSR/SEO regression on this PR, confirm Cloudflare does not create a runtime Preview for the docs/workflow-only commit, and verify a subsequent docs-only update skips heavy jobs while a code-bearing update starts them.
+- Exact-head Blog/Studio validation passed on PR head 129e74a (run 47071442481); full SSR/SEO passed on c0a984a (run 47071202124). A later full-regression event ran the gate and skipped the heavy job (run 47071442407). Cloudflare skipped Preview for 129e74a with path_config. Remaining acceptance: verify a docs-only synchronize update skips Blog/Studio and SSR heavy jobs while code-bearing updates continue to trigger them.
 - Future documentation edits must be batched into one coherent commit per task/session. Historical commits are not rewritten.
 
 ---

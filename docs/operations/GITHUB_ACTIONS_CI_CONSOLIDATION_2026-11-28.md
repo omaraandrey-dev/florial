@@ -22,6 +22,15 @@
 - For a documentation-only integration PR, prefer Squash Merge so Production history contains one consolidated record. Do not rewrite or force-push existing branch history.
 - The lightweight gate may still appear in Actions for a PR whose cumulative diff contains code; the expensive build/regression job is skipped when the latest relevant code commit already has a run.
 
+## Validation evidence — 2026-12-03
+
+- Blog and Studio validation passed on PR head 129e74a584d9a7365e7a9aaf72f9000833445c48: run 47071442481 (all validation/build steps succeeded).
+- Full SSR/SEO regression passed on the runtime/configuration head c0a984a274d63fe3e4f27b8708aaafbe3d7f00ec: run 47071202124.
+- A later PR synchronize event produced run 47071442407: the lightweight gate succeeded and the full-regression job was skipped because the applicable prior full regression had passed. This confirms the full sweep is not repeated for an update that adds no new SSR-relevant change.
+- Draft quick smoke was skipped on run 47071442488 because the PR was Ready for review, as designed.
+- Cloudflare Pages Preview deployment for PR head 129e74a584d9a7365e7a9aaf72f9000833445c48 (deployment 74cbea52-dc5d-4dab-85ba-481c7fdfe933) was skipped with is_skipped=true and skip_reason=path_config.
+- The next documentation-only synchronize update is being used to verify that Blog/Studio and SSR heavy jobs are skipped while their lightweight gates remain successful.
+
 ## Acceptance and limitations
 
 - Code changes retain the same comprehensive tests/build and full SSR/SEO coverage; no tests or route coverage are removed.
