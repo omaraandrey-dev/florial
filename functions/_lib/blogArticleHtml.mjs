@@ -1,4 +1,4 @@
-import { resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 
 const SITE_URL = 'https://florial-bg.com'
 const SANITY_IMAGE_PREFIX = '/images/bxvcy0qs/production/'
@@ -83,7 +83,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
   } else {
-    src = resizeSanityImageUrl(sourceUrl, 960, 72)
+    src = resizeSanityImageForDisplay(sourceUrl, 960, 72)
   }
   return '<img src="' + escapeHtml(src) + '"' +
     (srcSet ? ' srcset="' + escapeHtml(srcSet) + '" sizes="' + escapeHtml(sizes || '100vw') + '"' : '') +
