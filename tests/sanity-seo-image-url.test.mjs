@@ -109,3 +109,13 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   const clientImages = await readFile(new URL('../src/lib/sanityImage.ts', import.meta.url), 'utf8')
   assert.match(clientImages, /if \(source\.search\) return fallback/)
 })
+
+
+test('small irrigation UI images use bounded Sanity display widths', async () => {
+  const [assistant, valve] = await Promise.all([
+    import('node:fs/promises').then(({ readFile }) => readFile(new URL('../src/pages/IrrigationAssistantPage.tsx', import.meta.url), 'utf8')),
+    import('node:fs/promises').then(({ readFile }) => readFile(new URL('../src/components/ValveServiceCrosslink.tsx', import.meta.url), 'utf8')),
+  ])
+  assert.match(assistant, /resizeSanityImageForDisplay\(line\.product\.imageUrl, 160\)/)
+  assert.match(valve, /resizeSanityImageForDisplay\('[^']+95a24bbe6e98e8205655e910dac6ab29dd293d96-1536x1024\.png', 640\)/)
+})

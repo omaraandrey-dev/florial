@@ -1,3 +1,10 @@
+## 2026-12-03 — targeted UI image resizing (implementation pending release verification)
+
+- The two identified UI call sites have been updated on `develop`: Irrigation Assistant thumbnail 160 px; ValveServiceCrosslink image 640 px. Regression assertions were added.
+- Still required after approved integration/release: verify the deployed HTML/DOM image URLs include the expected Sanity transforms and capture the actual response sizes/transfer bytes for ValveServiceCrosslink.
+- The previously observed 21 requests / approximately 6.1 MB is historical evidence only; it is not yet confirmed whether it came from the current deployment, cache state, or the exact original asset response.
+- Keep the static OG/logo fallback unchanged unless a separate measured issue justifies revisiting it. No Production deployment or measured savings are claimed by this develop change.
+
 ## 2026-12-03 — SEO image optimization (Production release complete; post-release checks open)
 
 - PR [#580](https://github.com/omaraandrey-dev/florial/pull/580) is merged into `main` as `5f47cc12c763469026112b44852353ac7c397c23`; Cloudflare Pages Production deployment `f6cf77e1-47da-4e75-996d-3547ae88bed3` succeeded from that exact commit.

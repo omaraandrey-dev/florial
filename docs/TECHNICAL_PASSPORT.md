@@ -1,3 +1,11 @@
+## 2026-12-03 — targeted resizing for two small UI image placements (develop)
+
+- `IrrigationAssistantPage.tsx` automation-product thumbnails use `resizeSanityImageForDisplay(imageUrl, 160)`; the thumbnail container is 64×64 CSS px.
+- `ValveServiceCrosslink.tsx` uses `resizeSanityImageForDisplay(IMAGE, 640)` for the 1536×1024 valve/box image; the visual slot is up to 220 CSS px wide. This keeps headroom for high-DPI displays while bounding the requested asset width.
+- The shared helper retains `auto=format`, `fit=max`, and quality 75 defaults; it does not force JPG and leaves non-Sanity or already-parameterized URLs unchanged.
+- This is a narrowly owner-authorized correction to identified oversized UI image requests, not a restart of the paused broad performance roadmap.
+- The default Florial OG/logo fallback (1547×581) remains unchanged. Production transfer savings and the previously observed ValveServiceCrosslink request/byte totals remain unverified until a new live capture after release.
+
 ## 2026-12-03 — SEO image URL delivery rules (released to Production)
 
 - A dedicated helper in `src/lib/sanityImageUrl.mjs` separates SEO/social image URLs from ordinary responsive page imagery.

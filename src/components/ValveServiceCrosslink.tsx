@@ -1,9 +1,10 @@
 import type { Product } from '../types'
 import { localizedHref } from '../lib/navigation'
+import { resizeSanityImageForDisplay } from '../lib/sanityImageUrl.mjs'
 
 const VALVE_CATEGORY_IDS = new Set(['category-valves-24v', 'category-valves-9v'])
 const VALVE_BOX_CATEGORY_IDS = new Set(['6d09232c-4c54-4ba2-b463-1cb61d7345b8'])
-const IMAGE = 'https://cdn.sanity.io/images/bxvcy0qs/production/95a24bbe6e98e8205655e910dac6ab29dd293d96-1536x1024.png'
+const IMAGE = resizeSanityImageForDisplay('https://cdn.sanity.io/images/bxvcy0qs/production/95a24bbe6e98e8205655e910dac6ab29dd293d96-1536x1024.png', 640)
 
 type Language = 'bg' | 'ru' | 'en'
 type Content = { title: string; description: string; linkLabel: string; href: string; imageAlt: string }

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '../lib/i18n'
 import { applyPageSeo } from '../lib/seo'
 import { localizedHref } from '../lib/navigation'
+import { resizeSanityImageForDisplay } from '../lib/sanityImageUrl.mjs'
 import { sanityClient } from '../lib/sanity'
 import type { Product } from '../types'
 import type { IrrigationProjectSnapshot } from '../services/orderService'
@@ -900,7 +901,7 @@ export function IrrigationAssistantPage({ onNavigateHome, onNavigateCart, onAddT
                             {option.products.map((line, index) => (
                               <div key={line.sku + '-' + index} className="flex items-center gap-3 rounded-lg bg-slate-50 p-2">
                                 <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
-                                  {line.product?.imageUrl ? <img src={line.product.imageUrl} alt={localizedProductName(line.product)} className="h-full w-full object-contain p-1" /> : <span className="text-[10px] text-slate-400">{language === 'ru' ? 'Нет фото' : language === 'en' ? 'No image' : 'Няма снимка'}</span>}
+                                  {line.product?.imageUrl ? <img src={resizeSanityImageForDisplay(line.product.imageUrl, 160)} alt={localizedProductName(line.product)} className="h-full w-full object-contain p-1" /> : <span className="text-[10px] text-slate-400">{language === 'ru' ? 'Нет фото' : language === 'en' ? 'No image' : 'Няма снимка'}</span>}
                                 </div>
                                 <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-slate-800">{line.product ? localizedProductName(line.product) : line.sku}</p><p className="text-xs text-slate-500">{line.quantity} × {line.product?.priceEUR != null ? formatEuro(line.product.priceEUR) : '—'}{line.capacity ? ' · ' + (language === 'ru' ? 'ёмкость ' : language === 'en' ? 'capacity ' : 'капацитет ') + line.capacity + (language === 'ru' ? ' зон' : language === 'en' ? ' zones' : ' зони') + ' · ' + (language === 'ru' ? 'зоны ' : language === 'en' ? 'zones ' : 'зони ') + line.zoneNumbers.join(', ') : ''}</p><p className="text-sm font-bold text-slate-900">{line.product?.priceEUR != null ? formatEuro(line.product.priceEUR * line.quantity) : '—'}</p></div>
                               </div>
