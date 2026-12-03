@@ -1,5 +1,5 @@
 import { buildProductOffer } from './productJsonLd.mjs'
-import { resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 
 const SITE_URL = 'https://florial-bg.com'
 const SANITY_IMAGE_PREFIX = '/images/bxvcy0qs/production/'
@@ -78,7 +78,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     sizeAttributes = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
   } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io') {
-    src = resizeSanityImageUrl(sourceUrl, 960, priority ? 68 : 75)
+    src = resizeSanityImageForDisplay(sourceUrl, 960, priority ? 68 : 75)
   }
   return '<img src="' + escapeHtml(src) + '"' +
     (srcSet ? ' srcset="' + escapeHtml(srcSet) + '" sizes="' + escapeHtml(sizes || '100vw') + '"' : '') +
