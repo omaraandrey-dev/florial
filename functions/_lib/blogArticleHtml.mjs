@@ -1,3 +1,5 @@
+import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const SITE_URL = 'https://florial-bg.com'
 const SANITY_IMAGE_PREFIX = '/images/bxvcy0qs/production/'
 
@@ -60,7 +62,9 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   let dimensions = ''
   const source = new URL(sourceUrl)
   const match = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-  if (match) {
+  if (source.search) {
+    src = sourceUrl
+  } else if (match) {
     const sourceWidth = Number(match[1])
     const sourceHeight = Number(match[2])
     const widths = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
@@ -78,6 +82,8 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
     src = build(Math.min(960, sourceWidth))
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
+  } else {
+    src = resizeSanityImageForDisplay(sourceUrl, 960, 72)
   }
   return '<img src="' + escapeHtml(src) + '"' +
     (srcSet ? ' srcset="' + escapeHtml(srcSet) + '" sizes="' + escapeHtml(sizes || '100vw') + '"' : '') +
@@ -256,7 +262,7 @@ export function getBlogArticleMetadata(post, language) {
     description: content.seoDescription || content.shortDescription || content.title,
     canonical,
     alternates,
-    image: safeImageUrl(post?.cover?.asset?.url) || undefined,
+    image: resizeSanityImageUrl(safeImageUrl(post?.cover?.asset?.url) || '') || undefined,
   }
 }
 
@@ -266,7 +272,7 @@ export function buildBlogArticleStructuredData(post, language) {
   const articleUrl = SITE_URL + localizedHref('/blog/' + encodeURIComponent(slug), language)
   const homeLabel = language === 'ru' ? 'Главная' : language === 'en' ? 'Home' : 'Начало'
   const blogLabel = language === 'ru' ? 'Блог' : language === 'en' ? 'Blog' : 'Блог'
-  const image = safeImageUrl(post?.cover?.asset?.url)
+  const image = resizeSanityImageUrl(safeImageUrl(post?.cover?.asset?.url) || '')
   return [
     {
       id: 'blog-posting',
@@ -332,7 +338,7 @@ export function renderBlogArticleHtml({ post, relatedPosts = [], language }) {
     '</main>'
   return {
     body: articleBody,
-    image: safeImageUrl(post?.cover?.asset?.url) || undefined,
+    image: resizeSanityImageUrl(safeImageUrl(post?.cover?.asset?.url) || '') || undefined,
     structuredData: buildBlogArticleStructuredData(post, language),
   }
 }

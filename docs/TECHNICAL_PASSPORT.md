@@ -1,3 +1,17 @@
+## 2026-12-03 — SEO image URL delivery rules (PR #579; pending validation)
+
+- A dedicated helper in `src/lib/sanityImageUrl.mjs` separates SEO/social image URLs from ordinary responsive page imagery.
+- SEO output: Sanity CDN only; fixed `w=1200` (capped at known source width), `fit=max`, `q=75`, `fm=jpg`. Existing query strings and non-Sanity URLs are preserved byte-for-byte.
+- OG/Twitter and Product, Service and BlogPosting JSON-LD use the SEO helper. Hydrated Product, Service and BlogPosting metadata/schema use the same helper to avoid reverting to source URLs after React hydration.
+- OG width/height are derived from source filename dimensions and explicit `w`/`h` transform parameters. Crop transforms without both explicit dimensions are treated as unknown; when dimensions cannot be derived safely, no values are invented. The static Florial logo fallback and 1547×581 metadata remain unchanged.
+- Ordinary SSR images use a separate `auto=format` helper for dimensionless fallback assets, preserving format negotiation and avoiding a blanket JPG conversion of transparent PNG page images. Existing responsive srcsets remain active where source dimensions are available.
+- Scope includes middleware metadata and category navigation, equipment/plant/service/blog renderers, and hydrated Product/Service/BlogPost pages. Sitemap and RSS do not emit image URLs and remain unchanged.
+- Isolated Node.js checks against the shared helper passed 6/6 focused cases; this is not a full repository test run. PR #579 is Draft and unmerged. Exact-head tests/typecheck/lint/build are pending; PR workflows currently target `main`, while this PR targets `develop`. No Production deployment or live social-preview/Google Rich Results verification is claimed.
+- JPG conversion for OG/JSON-LD may flatten alpha transparency; inspect representative PNG previews before release. Validate messenger previews and structured data after an appropriate Preview deployment.
+- Manager upload constraints remain unchanged.
+
+---
+
 ## 2026-12-03 — PR #577 merged; final branch and documentation reconciliation
 
 - PR [#577](https://github.com/omaraandrey-dev/florial/pull/577) is merged into Production `main`. Merge commit: `2bc4342308b275d444e9b372978c95c56e63cb1b`.

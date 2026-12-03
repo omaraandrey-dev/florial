@@ -114,6 +114,19 @@ test('renders complete localized plant detail content in the initial HTML', () =
   assert.match(html, /planting-service/)
 })
 
+test('dimensionless plant SSR images are resized without invented intrinsic dimensions', () => {
+  const dimensionless = {
+    ...plant,
+    mainImage: {
+      asset: { url: 'https://cdn.sanity.io/images/bxvcy0qs/plants/plant-no-dimensions.png' },
+      alt: 'Plant without dimensions',
+    },
+    gallery: [],
+  }
+  const html = renderPlantProductHtml(dimensionless, 'bg')
+assert.match(html, /plant-no-dimensions\.png\?w=1000&amp;fit=max&amp;auto=format&amp;q=78/)
+  assert.doesNotMatch(html, /width="\d+" height="\d+"/)
+})
 test('escapes Portable Text and does not expose preliminary AI suitability as verified status', () => {
   const html = renderPlantProductHtml(plant, 'bg')
   assert.match(html, /Описание &lt;опасно&gt;/)
@@ -127,6 +140,7 @@ test('builds Product and BreadcrumbList JSON-LD from actual plant offers', () =>
   assert.equal(productData['@type'], 'Product')
   assert.equal(productData.name, 'Example plant')
   assert.equal(productData.alternateName, 'Plantus exemplaris')
+  assert.deepEqual(productData.image, ['https://cdn.sanity.io/images/bxvcy0qs/plants/example-800x600.jpg?w=800&fit=max&q=75&fm=jpg'])
   assert.equal(productData.offers.lowPrice, '45.00')
   assert.equal(productData.offers.highPrice, '90.00')
   assert.equal(productData.offers.offerCount, 2)

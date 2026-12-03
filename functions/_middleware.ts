@@ -1,4 +1,5 @@
 import { resolveCategorySeo } from '../src/lib/categorySeo'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
 import { getBlogServiceRedirectPath } from '../src/lib/blogServiceRedirects.mjs'
 import { collectDescendantCategoryIds, buildPlantCategoryEntries, buildEquipmentCategoryEntries, renderPlantCategoryListing, renderEquipmentCategoryListing } from './_lib/plantCategoryHtml.mjs'
 import { renderEquipmentCategoryNavigation, renderEquipmentCategorySeoContent, renderEquipmentCategoryHelpBlock } from './_lib/equipmentCategoryPageHtml.mjs'
@@ -976,6 +977,7 @@ function setPageHead(
   },
 ): string {
   let html = sourceHtml
+  const seoImage = options.image ? resizeSanityImageUrl(options.image) : undefined
   if (options.pageType === 'product' || options.pageType === 'equipment-product' || options.pageType === 'blog' || options.pageType === 'article' || options.pageType === 'service' || options.pageType === 'about') {
     const resourceHints = options.pageType === 'blog' || options.pageType === 'article'
       ? [
@@ -1007,21 +1009,26 @@ function setPageHead(
   html = setMetaTag(html, 'property', 'og:type', options.pageType === 'service' || options.pageType === 'about' ? 'website' : options.pageType || 'website')
   html = setMetaTag(html, 'property', 'og:url', options.canonical)
   html = setMetaTag(html, 'property', 'og:locale', options.language === 'ru' ? 'ru_RU' : options.language === 'en' ? 'en_US' : 'bg_BG')
-  html = setMetaTag(html, 'property', 'og:image', options.image || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
+  html = setMetaTag(html, 'property', 'og:image', seoImage || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
   const defaultLogoAlt = options.language === 'ru'
     ? 'Официальный логотип Florial — садовый центр и магазин оборудования для автоматического полива'
     : options.language === 'en'
       ? 'Official Florial logo — garden centre and automatic irrigation store'
       : 'Официално лого на Florial — градински център и магазин за автоматично напояване'
   html = setMetaTag(html, 'property', 'og:image:alt', options.image ? options.title : defaultLogoAlt)
-  if (options.image) {
+  if (seoImage) {
     html = html.replace(/<meta\b[^>]*property=["']og:image:(width|height)["'][^>]*>/gi, '')
+    const dimensions = getSanitySeoImageDimensions(options.image || '')
+    if (dimensions?.width && dimensions?.height) {
+      html = setMetaTag(html, 'property', 'og:image:width', String(dimensions.width))
+      html = setMetaTag(html, 'property', 'og:image:height', String(dimensions.height))
+    }
   } else {
     html = setMetaTag(html, 'property', 'og:image:width', '1547')
     html = setMetaTag(html, 'property', 'og:image:height', '581')
   }
   html = setMetaTag(html, 'name', 'twitter:card', 'summary_large_image')
-  html = setMetaTag(html, 'name', 'twitter:image', options.image || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
+  html = setMetaTag(html, 'name', 'twitter:image', seoImage || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
   html = setMetaTag(html, 'name', 'twitter:title', options.title)
   html = setMetaTag(html, 'name', 'twitter:description', options.description)
   html = setCanonical(html, options.canonical)
@@ -1289,7 +1296,7 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
   try {
     const source = new URL(imageUrl)
     const imageDimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
+    if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname) && imageDimensions) {
       const sourceWidth = Number(imageDimensions[1])
       const sourceHeight = Number(imageDimensions[2])
@@ -1308,6 +1315,8 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
       src = buildUrl(1200)
       srcSet = candidates.map((width) => buildUrl(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
+    } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
+      src = resizeSanityImageForDisplay(imageUrl, 1200, 75)
     }
   } catch {
     // Keep a valid original image URL if it is not a standard Sanity CDN asset.
@@ -1325,7 +1334,7 @@ function renderResponsiveSanityImagePreload(imageUrl: string, sizes = '(min-widt
   try {
     const source = new URL(imageUrl)
     const dimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (source.protocol !== 'https:' || source.hostname !== 'cdn.sanity.io' ||
+    if (source.search || source.protocol !== 'https:' || source.hostname !== 'cdn.sanity.io' ||
       !/^\/images\/[^/]+\/[^/]+\//.test(source.pathname) || !dimensions) return ''
 
     const sourceWidth = Number(dimensions[1])
@@ -1360,7 +1369,7 @@ function renderPlantCategoryNavigation(categories: SeoCategoryNode[], currentId:
     const name = category.translations?.[language]?.name || category.name || category.slugValue || ''
     const alt = language === 'ru' ? category.imageAltRu : language === 'en' ? category.imageAltEn : category.imageAlt
     const image = category.imageUrl
-      ? '<img src="' + escapeHtml(category.imageUrl) + '" alt="' + escapeHtml(alt || name) + '" loading="lazy" decoding="async" style="width:100%;height:112px;object-fit:cover;border-radius:8px" />'
+      ? '<img src="' + escapeHtml(resizeSanityImageForDisplay(category.imageUrl, 480, 75)) + '" alt="' + escapeHtml(alt || name) + '" loading="lazy" decoding="async" style="width:100%;height:112px;object-fit:cover;border-radius:8px" />'
       : ''
     const url = SITE_URL + '/category/' + encodeURIComponent(category.slugValue!)
     return '<li><a href="' + escapeHtml(url) + '" style="display:block;border:1px solid #e5e7eb;border-radius:12px;padding:10px;text-decoration:none;color:inherit">' +
@@ -1439,7 +1448,7 @@ function makeProductJsonLd(doc: SeoDocument, name: string, description: string, 
     name,
     description,
     url,
-    ...(doc.imageUrl ? { image: [doc.imageUrl] } : {}),
+    ...(doc.imageUrl ? { image: [resizeSanityImageUrl(doc.imageUrl)] } : {}),
     ...(doc.sku ? { sku: doc.sku } : {}),
     ...(doc.brandName ? { brand: { '@type': 'Brand', name: doc.brandName } } : {}),
     ...(offer ? { offers: offer } : {}),
@@ -1464,7 +1473,7 @@ function makeServiceJsonLd(doc: Pick<SeoDocument, 'serviceCategory' | 'imageUrl'
       { '@type': 'City', name: 'Aheloy' },
       { '@type': 'City', name: 'Pomorie' },
     ],
-    ...(doc.imageUrl ? { image: [doc.imageUrl] } : {}),
+    ...(doc.imageUrl ? { image: [resizeSanityImageUrl(doc.imageUrl)] } : {}),
   }
 }
 
@@ -1478,7 +1487,7 @@ function makeBlogPostingJsonLd(doc: SeoDocument, name: string, description: stri
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     ...(doc.publishedAt ? { datePublished: doc.publishedAt } : {}),
     ...(doc._updatedAt ? { dateModified: doc._updatedAt } : {}),
-    ...(doc.coverUrl ? { image: [doc.coverUrl] } : {}),
+    ...(doc.coverUrl ? { image: [resizeSanityImageUrl(doc.coverUrl)] } : {}),
     author: { '@id': SITE_URL + '/#organization' },
     publisher: { '@id': SITE_URL + '/#organization' },
     inLanguage: language,

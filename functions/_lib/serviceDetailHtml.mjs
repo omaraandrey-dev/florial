@@ -1,3 +1,5 @@
+import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const SITE_URL = 'https://florial-bg.com'
 
 function escapeHtml(value) {
@@ -58,7 +60,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   try {
     const source = new URL(value)
     const match = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
+    if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname) && match) {
       const sourceWidth = Number(match[1])
       const sourceHeight = Number(match[2])
@@ -77,6 +79,8 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
       src = build(960)
       srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
+    } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
+      src = resizeSanityImageForDisplay(value, 960, 72)
     }
   } catch {
     return ''
@@ -516,7 +520,7 @@ export function buildServiceDetailStructuredData(service, language = 'bg') {
           { '@type': 'City', name: 'Aheloy' },
           { '@type': 'City', name: 'Pomorie' },
         ],
-        ...(meta.image ? { image: [meta.image] } : {}),
+        ...(meta.image ? { image: [resizeSanityImageUrl(meta.image)] } : {}),
       },
     },
     {

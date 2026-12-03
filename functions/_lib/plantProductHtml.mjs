@@ -1,3 +1,5 @@
+import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const PAGE_SIZE = 20
 
 function escapeHtml(value) {
@@ -239,7 +241,7 @@ function responsiveImage(url, alt, priority = false) {
   try {
     const parsed = new URL(url)
     const match = parsed.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && match) {
+    if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && match) {
       const width = Number(match[1])
       const height = Number(match[2])
       dimensions = ' width="' + width + '" height="' + height + '"'
@@ -255,6 +257,8 @@ function responsiveImage(url, alt, priority = false) {
       }
       src = build(Math.min(1000, width))
       srcset = ' srcset="' + escapeHtml(widths.map((item) => build(item) + ' ' + item + 'w').join(', ')) + '" sizes="(min-width: 900px) 48vw, 100vw"'
+    } else if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(parsed.pathname)) {
+      src = resizeSanityImageForDisplay(url, 1000, 78)
     }
   } catch {
     // Keep the source URL unchanged when it is not a standard Sanity image.
@@ -433,7 +437,7 @@ export function renderPlantProductHtml(product, language = 'bg', siteUrl = 'http
 export function buildPlantProductStructuredData(product, language = 'bg', canonicalUrl = 'https://florial-bg.com') {
   const name = localizedProductName(product, language) || product.slugValue || product._id
   const description = localizedValue(product, 'shortDescription', language)
-  const image = product.mainImage?.asset?.url
+  const image = resizeSanityImageUrl(product.mainImage?.asset?.url || '')
   const offers = (Array.isArray(product.saleVariants) ? product.saleVariants : [])
     .filter((variant) => typeof variant.priceEUR === 'number' && variant.priceEUR > 0)
   const prices = offers.map((variant) => variant.priceEUR)
@@ -610,7 +614,7 @@ export function renderEquipmentCategoryListing(products, language = 'bg', siteUr
     const status = equipmentAvailabilityLabel(product, language)
     const imageUrl = typeof product.imageUrl === 'string' ? product.imageUrl : ''
     const image = imageUrl
-      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(equipmentImageText(name, language, index, 'alt')) + '" title="' + escapeHtml(equipmentImageText(name, language, index, 'title')) + '" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
+      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(resizeSanityImageForDisplay(imageUrl, 480, 75)) + '" alt="' + escapeHtml(equipmentImageText(name, language, index, 'alt')) + '" title="' + escapeHtml(equipmentImageText(name, language, index, 'title')) + '" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
       : ''
     return '<li><article style="height:100%;border:1px solid #e5e7eb;border-radius:12px;padding:16px">' + image +
       '<h3><a href="' + escapeHtml(url) + '">' + escapeHtml(name) + '</a></h3>' +

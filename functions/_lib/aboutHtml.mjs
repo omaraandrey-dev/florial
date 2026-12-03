@@ -32,6 +32,9 @@ function imageProps(imageUrl, sizes, preferredWidth = 640, quality = 75) {
   try {
     const source = new URL(safe)
     const dimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
+    if (source.search) {
+      return { src: safe, srcSet: '', sizes, width: dimensions ? Number(dimensions[1]) : undefined, height: dimensions ? Number(dimensions[2]) : undefined }
+    }
     const sourceWidth = dimensions ? Number(dimensions[1]) : undefined
     const sourceHeight = dimensions ? Number(dimensions[2]) : undefined
     const buildUrl = (width) => {
@@ -65,8 +68,8 @@ function renderImage(imageUrl, alt, sizes, preferredWidth, quality, className, t
   const dimensions = props.width && props.height
     ? ' width="' + props.width + '" height="' + props.height + '"'
     : ''
-  return '<img src="' + escapeHtml(props.src) + '" srcset="' + escapeHtml(props.srcSet) +
-    '" sizes="' + escapeHtml(props.sizes) + '"' + dimensions +
+  return '<img src="' + escapeHtml(props.src) + '"' +
+    (props.srcSet ? ' srcset="' + escapeHtml(props.srcSet) + '" sizes="' + escapeHtml(props.sizes) + '"' : '') + dimensions +
     ' alt="' + escapeHtml(alt) + '"' + (title ? ' title="' + escapeHtml(title) + '"' : '') +
     ' loading="lazy" decoding="async" class="' + escapeHtml(className) + '" />'
 }
