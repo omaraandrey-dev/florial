@@ -1,10 +1,13 @@
-## 2026-12-03 — product legacy URL redirect (develop; awaiting Production release)
+## 2026-12-03 — product legacy URL redirect (Production released)
 
-- `src/lib/productSlugRedirects.mjs` is the frozen allow-list for verified retired product slugs. Current confirmed mapping: `washingtonia` → `ventlieva-palyma-vashintoniya`.
-- `functions/_middleware.ts` checks this mapping before product lookup/not-found handling and returns HTTP 301. It changes only the pathname on a URL built from the original request, retaining all query parameters and locale.
-- Unknown slugs continue through normal lookup and 404/noindex handling; there is no blanket redirect. `/products/:slug` legacy path normalization lands on canonical `/product/:slug` only for a mapped slug.
-- Brahea armata and Buddha's hand are valid current index/follow pages and are not redirect entries. Their Search Console noindex/canonical records are based on older crawl snapshots and require recrawl after release. `maslina-3` remains unmapped because its historical product identity is not proven.
-- No Sanity documents/schema are changed. Audit and evidence: `docs/audits/2026-12-03-product-slug-redirect-audit.md`.
+- `src/lib/productSlugRedirects.mjs` contains the frozen allow-list for verified retired product slugs. Confirmed mapping: `washingtonia` → `ventlieva-palyma-vashintoniya`.
+- `functions/_middleware.ts` checks this mapping before product lookup/not-found handling and returns HTTP 301. It changes only the pathname on a URL built from the original request, preserving query parameters and locale.
+- Unknown slugs continue through normal lookup and 404/noindex handling; there is no catch-all redirect. `/products/:slug` normalizes to the canonical singular `/product/:slug` only for mapped slugs.
+- PR #583 merged as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`. Cloudflare Pages Production deployment `ec30449b-be4d-4a86-a4e9-f4a350ea0737` succeeded; production aliases are attached. `develop` and `main` are identical at the merge commit.
+- Preview full SSR/SEO regression passed for BG/RU/EN, including 301 redirects, query preservation, current plant routes and unknown-product 404/noindex. Production final URLs, locale, query preservation, index/follow and self-canonical were checked after deployment.
+- Brahea armata and Buddha's hand are valid current pages and are not redirect entries. GSC's noindex/canonical results remain stale crawl snapshots (2026-11-24 and 2026-11-23); recrawl is still required. `maslina-3` remains unmapped because its historical product identity is not proven.
+- No Sanity documents/schema were changed. Audit: `docs/audits/2026-12-03-product-slug-redirect-audit.md`.
+
 
 ---
 
