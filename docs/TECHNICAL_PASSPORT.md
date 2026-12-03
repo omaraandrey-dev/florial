@@ -1,3 +1,18 @@
+## 2026-12-03 — PR #577 merged; final branch and documentation reconciliation
+
+- PR [#577](https://github.com/omaraandrey-dev/florial/pull/577) is merged into Production `main`. Merge commit: `2bc4342308b275d444e9b372978c95c56e63cb1b`.
+- Pre-closeout `develop` head was `d37b77c2785620b336a36de7a9ff30140ab4d602`; it contained the Production merge through the synchronization commit. The five-file documentation closeout described here was committed afterward on `develop`; no force-push, reset, rebase or history rewrite was used.
+- At the pre-closeout comparison, GitHub reported `develop` 15 commits ahead / 0 behind `main`, with **no changed files**. That 15-commit difference was retained branch history, not pending source changes. The subsequent five-file documentation closeout is the intentional diff for the final integration PR.
+- Before the documentation closeout, core documentation blob checks confirmed identical content on both branches for `AI_INSTRUCTIONS.md`, `docs/AI/START_HERE.md`, `docs/AI/OPEN_QUESTIONS.md`, `CHANGELOG.md`, `docs/operations/BRANCH_HYGIENE.md`, the roadmap index and the Sanity API stabilization roadmap. The five files listed in this closeout are the deliberate documentation updates to integrate.
+- Exact merge-SHA CI passed: Blog/Studio validation [run 47073687988](https://github.com/omaraandrey-dev/florial/actions/runs/47073687988) and full SSR/SEO regression [run 47073687973](https://github.com/omaraandrey-dev/florial/actions/runs/47073687973). The Draft-only quick smoke was skipped as intended for a Ready PR.
+- Dedicated docs-only synchronize acceptance passed: [Blog/Studio gate run 47073392563](https://github.com/omaraandrey-dev/florial/actions/runs/47073392563) and [SSR/SEO gate run 47073392631](https://github.com/omaraandrey-dev/florial/actions/runs/47073392631); both lightweight workflows succeeded and skipped their expensive validation jobs because the latest relevant code had already passed.
+- Cloudflare Pages skipped the docs/CI-only merge commit with `path_config`; no new Production build or deployment was expected or created. The latest successful Production deployment remains PR #576 deployment `d7f4feb3-abcb-462f-ac8b-292c64633a81`, from commit `235e935859b976478d4252f5228019021ef5fea6`.
+- No runtime application code, Sanity documents/schema, D1 schema/data, Cloudflare settings/secrets, DNS or Resend configuration changed in PR #577. No Production deployment is claimed for this documentation/CI-only release.
+- **Remaining roadmap work is separate:** obtain comparable full-UTC-day Sanity usage and request-level attribution for the 2–3 December measurement window; complete broad interactive browser QA when an approved browser session is available; verify repository branch-protection settings with an authorized administrator. Do not claim measured API savings from aggregate counters alone.
+- The old open irrigation PRs #528 and #529 are not part of this integration and were not merged or modified.
+
+---
+
 ## 2026-12-01 — PR #576 final source audit and validation after logo ALT correction
 
 - PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) remains Ready for review, open and mergeable; it has not been merged. Production release still requires explicit owner approval.
