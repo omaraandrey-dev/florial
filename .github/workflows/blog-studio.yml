@@ -46,6 +46,7 @@ jobs:
           CI_PATH_FILTERS: |
             .
             :(exclude)docs/**
+            :(exclude)*.md
             :(exclude)**/*.md
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/ci/should-run-workflow.mjs
