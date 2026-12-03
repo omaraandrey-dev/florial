@@ -1,10 +1,13 @@
-## 2026-12-03 — product legacy URL redirect (develop; release verification pending)
+## 2026-12-03 — product legacy URL redirect (Production released; GSC recrawl open)
 
-- Implemented a verified 301 mapping `/product/washingtonia` → `/product/ventlieva-palyma-vashintoniya`; the middleware preserves query parameters. Exact-head tests, Preview and Production release checks are still pending.
-- After deployment, verify the old URL returns 301 with a `Location` retaining `?lang=...`; verify the destination returns 200, index/follow and self-canonical. Reinspect the retired Washingtonia URL in GSC.
-- Request recrawl for current `/product/brahea-armata` and `/product/rakat-na-buda`: live HTML is now index/follow/self-canonical, while GSC's last recorded crawls (24 Nov / 23 Nov) still show historical noindex/canonical mismatch.
-- `maslina-3` is not mapped: the old GSC result is noindex and selects Washingtonia as canonical, but there is no exact active Sanity match and multiple olive products could be candidates. Keep 404/noindex until historical identity is established.
-- This does not assert all 11 third-party-reported GSC exclusions are resolved. URL-level review and recrawl remain required for any additional affected URLs.
+- PR #583 is merged into `main` as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`; `develop` is fast-forward synchronized and branch comparison is identical (0 ahead / 0 behind).
+- Cloudflare Pages Production deployment `ec30449b-be4d-4a86-a4e9-f4a350ea0737` succeeded from the exact merge commit.
+- Production HTTP/HTML checks confirm old Washingtonia URL resolves to the current slug for BG/RU/EN, preserving `lang` and additional query parameters; destination is index/follow with self-canonical. Unknown product remains 404/noindex.
+- GSC inspection still shows old crawl snapshots: Washingtonia last crawled 2026-11-26; Brahea 2026-11-24; Buddha's hand 2026-11-23. This inspection data did not refresh immediately after deployment. Request/monitor recrawl through Search Console; the current GSC connector exposes URL inspection but no request-indexing action.
+- `maslina-3` remains unresolved and unmapped: no exact active Sanity slug match was found, and several distinct olive products exist. Do not guess its target; seek historical GSC/sitemap/product records if it remains important.
+- The initial third-party report's full set of 11 exclusions has not been individually reconciled. The audit matched 241 GSC product URLs against 335 active published product slugs and identified only two unmatched paths (`maslina-3`, `tsvetok-bordo`); GSC inspection showed `tsvetok-bordo` indexed. Further work is needed only for any remaining specifically identified URLs.
+- Audit: `docs/audits/2026-12-03-product-slug-redirect-audit.md`.
+
 
 ---
 
