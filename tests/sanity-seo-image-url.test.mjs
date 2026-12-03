@@ -69,7 +69,7 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   assert.match(files[3], /resizeSanityImageUrl\(meta\.image\)/)
   assert.match(files[4], /resizeSanityImageUrl\(product\.imageUrl\)/)
   assert.match(files[5], /resizeSanityImageUrl\(post\.cover\.asset\.url\)/)
-  assert.match(files[6], /resizeSanityImageUrl\(service\.hero\?\.imageUrl/)
+  assert.match(files[6], /imageUrl: resizeSanityImageUrl\(service\.imageUrl \|\| service\.hero/)
   const clientImages = await readFile(new URL('../src/lib/sanityImage.ts', import.meta.url), 'utf8')
   assert.match(clientImages, /if \(source\.search\) return fallback/)
 })
