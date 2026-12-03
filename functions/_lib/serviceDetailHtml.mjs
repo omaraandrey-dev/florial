@@ -60,7 +60,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   try {
     const source = new URL(value)
     const match = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
+    if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname) && match) {
       const sourceWidth = Number(match[1])
       const sourceHeight = Number(match[2])
