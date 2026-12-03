@@ -1,3 +1,13 @@
+## 2026-12-03 — unified roadmap status refresh
+
+- Updated `docs/roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md` on `develop` as the current cross-workstream control register; its historical filename is retained to avoid breaking links.
+- Recorded live Sanity project `bxvcy0qs` usage snapshot on 03 Dec: month-to-date direct API 9 and API CDN 35,963; daily history: Dec 1 direct 0 / CDN 21,080; Dec 2 direct 1 / CDN 3,715; Dec 3 direct 8 / CDN 11,168. Dec 3 is partial and the counters are aggregate only; request-level attribution, blocked/failed split and measured causal savings remain unconfirmed.
+- Reconciled open work: broad browser QA, Sanity/Cloudflare full-day measurement, SEO image post-checks, GSC recrawl and unresolved `maslina-3`, Merchant Center/feed, Manager Android/Chrome Push acceptance, CWV baseline, targeted image-resize Production verification, and controller inventory reconciliation.
+- Confirmed PR #585 is documentation-only GSC follow-up awaiting owner review; old irrigation PRs #528/#529 remain superseded alternatives to released PR #551 and were not merged.
+- Documentation-only update on `develop`; no runtime code, Sanity content/schema, D1, Cloudflare configuration/secrets, DNS, Resend or Production deployment changed.
+
+---
+
 ## 2026-12-03 — drip irrigation for shrubs article published to Production
 
 - Owner approved publication. Sanity project `bxvcy0qs`, dataset `production`; published document ID: `043bf436-207e-4d0c-b1f1-492ab00ad3e5`; slug: `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`.
