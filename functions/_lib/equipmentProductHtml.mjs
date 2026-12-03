@@ -59,7 +59,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   let src = sourceUrl
   let srcSet = ''
   let sizeAttributes = ''
-  if (dimensions) {
+  if (dimensions && !source.search) {
     const sourceWidth = Number(dimensions[1])
     const sourceHeight = Number(dimensions[2])
     const widths = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
