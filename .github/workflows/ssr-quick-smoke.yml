@@ -32,10 +32,8 @@ permissions:
 
 jobs:
   changes:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == true
     runs-on: ubuntu-latest
-    concurrency:
-      group: florial-ssr-quick-gate-${{ github.event.pull_request.number || github.ref }}
-      cancel-in-progress: true
     outputs:
       run_validation: ${{ steps.filter.outputs.run_validation }}
     steps:
