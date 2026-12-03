@@ -50,3 +50,14 @@ This change repairs the one confirmed retired product URL; it does not claim all
 - `src/lib/productSlugRedirects.mjs`: frozen allow-list of confirmed legacy product slug mappings.
 - `functions/_middleware.ts`: execute the product redirect before product lookup/not-found handling; use a 301 and retain the original query string.
 - `tests/product-slug-redirects.test.mjs`: known mapping, canonical route normalization, unknown/malformed slug safety, middleware 301/query preservation.
+
+
+## Production release verification — 2026-12-03
+
+- PR #583 merged to `main` as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`.
+- Cloudflare Pages Production deployment `ec30449b-be4d-4a86-a4e9-f4a350ea0737` completed successfully from that exact commit.
+- Production requests for the old Washingtonia URL were checked in BG/RU/EN. The final URL is the current slug, all query parameters are retained, localized page metadata is correct, and the destination returns `index, follow` with self-canonical. Firecrawl reports the final response after following the redirect; exact 301 status and query preservation were asserted on Preview by the CI smoke using `redirect: 'manual'`.
+- Unknown product URLs remain 404 with `noindex, nofollow`.
+- GSC URL Inspection still returns its prior crawl records (Washingtonia 2026-11-26; Brahea 2026-11-24; Buddha's hand 2026-11-23). These are not evidence of a failed deployment; Google has not yet refreshed the crawl snapshots. Recrawl follow-up remains open.
+- The current GSC connector provides URL Inspection but does not expose a request-indexing action.
+- Branches `main` and `develop` were synchronized at the release merge commit before this documentation-only closeout.
