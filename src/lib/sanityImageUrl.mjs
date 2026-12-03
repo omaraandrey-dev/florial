@@ -77,9 +77,23 @@ export function getSanitySeoImageDimensions(imageUrl, targetWidth = 1200) {
     const sourceHeight = Number(match[2])
     if (!sourceWidth || !sourceHeight) return undefined
     const requestedWidth = Number(url.searchParams.get('w'))
-    const width = Number.isFinite(requestedWidth) && requestedWidth > 0
-      ? Math.min(Math.round(requestedWidth), sourceWidth)
-      : Math.min(Math.max(1, Math.round(Number(targetWidth) || 1200)), sourceWidth)
+    const requestedHeight = Number(url.searchParams.get('h'))
+    const hasWidth = Number.isFinite(requestedWidth) && requestedWidth > 0
+    const hasHeight = Number.isFinite(requestedHeight) && requestedHeight > 0
+    const fit = url.searchParams.get('fit')
+    if (url.searchParams.has('rect') || (fit === 'crop' && !(hasWidth && hasHeight))) return undefined
+    if (hasWidth && hasHeight) {
+      return { width: Math.round(requestedWidth), height: Math.round(requestedHeight) }
+    }
+    if (hasWidth) {
+      const width = Math.round(requestedWidth)
+      return { width, height: Math.max(1, Math.round(sourceHeight * width / sourceWidth)) }
+    }
+    if (hasHeight) {
+      const height = Math.round(requestedHeight)
+      return { width: Math.max(1, Math.round(sourceWidth * height / sourceHeight)), height }
+    }
+    const width = Math.min(Math.max(1, Math.round(Number(targetWidth) || 1200)), sourceWidth)
     return { width, height: Math.max(1, Math.round(sourceHeight * width / sourceWidth)) }
   } catch {
     return undefined
