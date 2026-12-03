@@ -40,6 +40,11 @@ function latestRelevantCommit() {
 }
 
 async function hasPriorRunForCommit(commitSha) {
+  const validationJob = process.env.CI_VALIDATION_JOB || "";
+  if (!validationJob) {
+    throw new Error("CI_VALIDATION_JOB is required to verify completed validation");
+  }
+
   const url =
     "https://api.github.com/repos/" +
     repository +
@@ -47,26 +52,54 @@ async function hasPriorRunForCommit(commitSha) {
     workflowFile +
     "/runs?event=pull_request&per_page=100";
 
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: "Bearer " + token,
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-  });
+  const headers = {
+    Accept: "application/vnd.github+json",
+    Authorization: "Bearer " + token,
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  const response = await fetch(url, { headers });
 
   if (!response.ok) {
     throw new Error("GitHub Actions run lookup failed: HTTP " + response.status);
   }
 
   const payload = await response.json();
-  return (payload.workflow_runs || []).some((run) => {
+  const matchingRuns = (payload.workflow_runs || []).filter((run) => {
     const belongsToThisPr = (run.pull_requests || []).some(
       (pullRequest) => String(pullRequest.number) === String(prNumber),
     );
-    const wasNotCancelled = !(run.status === "completed" && run.conclusion === "cancelled");
-    return run.head_sha === commitSha && belongsToThisPr && wasNotCancelled;
+    return run.head_sha === commitSha && belongsToThisPr;
   });
+
+  // A workflow run is reusable only when its actual expensive validation job
+  // succeeded or is still running. A failed, cancelled, timed-out or skipped
+  // job must never suppress a retry on a documentation-only synchronize event.
+  for (const run of matchingRuns) {
+    const jobsUrl =
+      "https://api.github.com/repos/" +
+      repository +
+      "/actions/runs/" +
+      run.id +
+      "/jobs?per_page=100";
+    const jobsResponse = await fetch(jobsUrl, { headers });
+    if (!jobsResponse.ok) {
+      throw new Error(
+        "GitHub Actions job lookup failed for run " + run.id + ": HTTP " + jobsResponse.status,
+      );
+    }
+
+    const jobsPayload = await jobsResponse.json();
+    const job = (jobsPayload.jobs || []).find((item) => item.name === validationJob);
+    if (
+      job &&
+      (job.status === "in_progress" ||
+        (job.status === "completed" && job.conclusion === "success"))
+    ) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 async function decide() {

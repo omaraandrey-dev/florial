@@ -1,4 +1,5 @@
 ## 2026-12-03 — reduce documentation and CI noise
+- Hardened the commit-aware gate to inspect the actual expensive validation job for the exact relevant commit and PR. Only a successful or currently running validation is reusable; failed, cancelled, timed-out or skipped jobs trigger a retry. GitHub API failures still fail closed and run validation.
 
 - Added a fail-closed commit-aware gate for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. Docs-only PR synchronize updates no longer cancel or repeat an existing validation for the latest relevant code commit; a new code commit or missing prior run still starts validation.
 - Lightweight gate jobs are not cancellation-concurrent; documentation events cannot cancel an earlier gate. Only expensive validation jobs use per-PR cancel-in-progress concurrency, so docs-only updates cannot cancel code checks and newer code updates still supersede old checks.

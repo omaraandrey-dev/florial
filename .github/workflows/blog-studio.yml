@@ -43,6 +43,7 @@ jobs:
           CI_BEFORE_SHA: ${{ github.event.before || '' }}
           CI_PR_NUMBER: ${{ github.event.pull_request.number || '' }}
           CI_WORKFLOW_FILE: blog-studio.yml
+          CI_VALIDATION_JOB: validate
           CI_PATH_FILTERS: |
             .
             :(exclude)docs/**

@@ -1,5 +1,11 @@
 # 2026-12-03 — commit-aware PR validation gate and documentation batching
 
+## Gate correctness refinement
+
+- Reuse checks the named expensive job in a prior run for the same PR and exact latest relevant commit: `validate`, `full-regression` or `quick-smoke`.
+- Only an in-progress or successful validation job is reusable. A workflow shell with a skipped job, or a failed/cancelled/timed-out validation, does not count as evidence; the gate starts validation again.
+- The GitHub Actions API must return the matching job state. API failures fail closed and run validation.
+
 ## Implemented policy
 
 - Added scripts/ci/should-run-workflow.mjs, a fail-closed change gate shared by Blog/Studio validation, full SSR/SEO regression and Draft quick smoke.

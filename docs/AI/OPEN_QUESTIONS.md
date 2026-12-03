@@ -1,4 +1,6 @@
-## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED; main CI suites passed; docs-only event check pending)
+## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED; docs-only event acceptance pending)
+
+- Gate hardening: reuse is now based on the actual validation job (`validate`, `full-regression` or `quick-smoke`), not merely the existence of a workflow run. Only successful or in-progress validation jobs suppress a repeat; failed/cancelled/skipped jobs cause validation to run again.
 
 - Cloudflare Pages Preview watch paths were checked live and already exclude docs/**; docs-only deployment records are skipped with skip_reason=path_config. No Cloudflare change is required.
 - GitHub Actions path filters evaluate the cumulative PR diff, so documentation-only synchronize events could rerun heavy workflows and cancel prior runs.
