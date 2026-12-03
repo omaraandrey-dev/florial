@@ -23,7 +23,8 @@ test('external URLs and Sanity URLs with existing query parameters remain byte-f
   const parameterized = original + '?w=640&auto=format'
   assert.equal(resizeSanityImageUrl(external), external)
   assert.equal(resizeSanityImageUrl(parameterized), parameterized)
-  assert.deepEqual(getSanitySeoImageDimensions(parameterized), { width: 1200, height: 800 })
+  assert.deepEqual(getSanitySeoImageDimensions(parameterized), { width: 640, height: 427 })
+  assert.deepEqual(getSanitySeoImageDimensions(original + '?auto=format'), { width: 1200, height: 800 })
 })
 
 test('ordinary SSR images use auto-format resizing without forcing JPG transparency loss', () => {
