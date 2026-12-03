@@ -1315,6 +1315,8 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
       src = buildUrl(1200)
       srcSet = candidates.map((width) => buildUrl(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
+    } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
+      src = resizeSanityImageUrl(imageUrl, 1200, 75)
     }
   } catch {
     // Keep a valid original image URL if it is not a standard Sanity CDN asset.
