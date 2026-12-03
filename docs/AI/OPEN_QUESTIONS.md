@@ -1,3 +1,12 @@
+## 2026-12-03 — GSC legacy product URL follow-up (read-only; unresolved source list)
+
+- A later GSC URL Inspection pass and live Production checks confirm that several old “Excluded by noindex” snapshots no longer describe the live pages: `fitting-01311?lang=en`, all checked `kavkazka-ela` locales, `brahea-armata` and `rakat-na-buda` currently return HTTP 200 product content with `index, follow`. Their GSC last-crawl dates remain in November 2026; recrawl is still needed. Do not redirect these valid products.
+- `ispanska-ela`, `a44120`, `rain-bird-100-pga-9v` and `tsvetok-bordo` currently show “Submitted and indexed” in GSC.
+- `washingtonia` still has the pre-release noindex crawl snapshot from 2026-11-26; Production now redirects it to the current Washingtonia slug. GSC recrawl remains open.
+- `maslina-3` is confirmed as a real 404/noindex URL. No exact slug exists in raw Sanity reads of either dataset or in repository search. Multiple different olive products exist; target identity is **NOT KNOWN — do not guess or redirect**.
+- The exact third-party list of 11 excluded URLs has not been recovered. Available historical context contains six example URLs from a broader 333-page GSC report plus the separate Rain Bird example; this is not a complete 11-URL list. The GSC connector cannot export the Page indexing issue URL set or request indexing. Obtain the original report/export or continue only with individually supplied URLs.
+- Detailed evidence: `docs/audits/2026-12-03-product-slug-redirect-audit.md`. This follow-up was read-only; no Sanity writes, code changes or Production changes.
+
 ## 2026-12-03 — product legacy URL redirect (Production released; GSC recrawl open)
 
 - PR #583 is merged into `main` as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`; `develop` is fast-forward synchronized and branch comparison is identical (0 ahead / 0 behind).
