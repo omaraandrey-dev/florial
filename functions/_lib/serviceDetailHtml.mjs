@@ -1,3 +1,5 @@
+import { resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
+
 const SITE_URL = 'https://florial-bg.com'
 
 function escapeHtml(value) {
@@ -469,7 +471,7 @@ export function getServiceDetailMetadata(service, language = 'bg') {
     description,
     canonical,
     noIndex,
-    image: service?.hero?.imageUrl || service?.imageUrl,
+    image: resizeSanityImageUrl(service?.hero?.imageUrl || service?.imageUrl || ''),
     alternates,
     shortDescription,
   }
