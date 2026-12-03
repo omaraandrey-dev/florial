@@ -1,14 +1,16 @@
-## 2026-12-03 — Sanity SEO image URL optimization (merged into develop; Production release pending)
+## 2026-12-03 — Sanity SEO image URL optimization (released to Production)
 
-- PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) is squash-merged into `develop` as `b65c32b6d175c399c05fe7fd904ff0b530cc9421`.
-- The shared fixed-JPG helper is used for OG/Twitter, Product, Service and BlogPosting structured data, including hydrated client updates. Ordinary SSR images remain responsive and dimensionless Sanity fallbacks use `auto=format`.
-- The exact source-head Blog/Studio validation [run 47087722806](https://github.com/omaraandrey-dev/florial/actions/runs/47087722806) passed: 635/635 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
-- The first CI pass identified a real blog OG URL mismatch and two stale SSR URL assertions; these were corrected. The final exact-head run passed.
-- Cloudflare Pages Preview for develop merge commit `b65c32b6...` (deployment `ce656ea5-1bfa-49f9-809d-333aa3f34608`) was building at last check. Full SSR/SEO raw-HTTP regression is still pending through the standard integration PR to `main`.
-- Sitemap/RSS, Manager upload limits, Sanity data/schema, D1, Cloudflare settings/secrets, DNS, Resend and Production resources remain unchanged.
-- Open acceptance: successful Preview deployment + exact Preview SSR/SEO regression; Facebook/Telegram/Viber/WhatsApp preview checks; transparent PNG visual inspection; Google Rich Results; post-release comparable Sanity request-log measurement. No traffic savings or Production release are claimed.
+- PR #579 was merged into `develop`; release PR [#580](https://github.com/omaraandrey-dev/florial/pull/580) was merged into `main` as `5f47cc12c763469026112b44852353ac7c397c23`.
+- Cloudflare Pages Production deployment `f6cf77e1-47da-4e75-996d-3547ae88bed3` succeeded from the exact main merge commit.
+- Exact merge-SHA Blog/Studio validation [run 47088631126](https://github.com/omaraandrey-dev/florial/actions/runs/47088631126) passed: 635/635 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Exact Production SSR/SEO regression [run 47088631173](https://github.com/omaraandrey-dev/florial/actions/runs/47088631173) and Preview regression [run 47088314012](https://github.com/omaraandrey-dev/florial/actions/runs/47088314012) passed across BG/RU/EN route groups.
+- Fixed JPG URLs are used for OG/Twitter and Product, Service and BlogPosting JSON-LD; normal SSR images remain responsive and dimensionless Sanity fallbacks use `auto=format`. Florial logo fallback and dimensions are unchanged.
+- `develop` was synchronized with Production `main` using merge commit `61a6c4bb868c384c7e868b2f4faf44098f1dd96f`; no force-push.
+- No Sanity data/schema, D1, Cloudflare settings/secrets, DNS, Resend or Manager upload settings changed.
+- Remaining post-release acceptance: social previews, transparent PNG inspection, Google Rich Results and comparable Sanity request-log measurement. No measured traffic savings are claimed.
 
 ---
+
 
 
 ## 2026-12-03 — PR #577 merged; final branch and documentation reconciliation
