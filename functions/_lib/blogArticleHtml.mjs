@@ -338,7 +338,7 @@ export function renderBlogArticleHtml({ post, relatedPosts = [], language }) {
     '</main>'
   return {
     body: articleBody,
-    image: safeImageUrl(post?.cover?.asset?.url) || undefined,
+    image: resizeSanityImageUrl(safeImageUrl(post?.cover?.asset?.url) || '') || undefined,
     structuredData: buildBlogArticleStructuredData(post, language),
   }
 }
