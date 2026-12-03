@@ -1,4 +1,7 @@
 ## 2026-12-03 — reduce documentation and CI noise
+- Exact-head CI after gate hardening passed on `623d9ed438e9878082866d44a2a9047ac93feed2`: Blog/Studio validation run [47072949032](https://github.com/omaraandrey-dev/florial/actions/runs/47072949032) passed all tests, type-checks, lint and both builds; full SSR/SEO run [47072949033](https://github.com/omaraandrey-dev/florial/actions/runs/47072949033) passed. Draft quick smoke was skipped because the PR is Ready for review.
+- Cloudflare Pages Preview record for `623d9ed438e9878082866d44a2a9047ac93feed2` was skipped (`is_skipped=true`, `skip_reason=path_config`); CI-only changes do not trigger a site build.
+- A final docs-only PR synchronize event is being used to verify that the lightweight gates succeed while Blog/Studio and full SSR/SEO jobs are skipped.
 - Hardened the commit-aware gate to inspect the actual expensive validation job for the exact relevant commit and PR. Only a successful or currently running validation is reusable; failed, cancelled, timed-out or skipped jobs trigger a retry. GitHub API failures still fail closed and run validation.
 
 - Added a fail-closed commit-aware gate for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. Docs-only PR synchronize updates no longer cancel or repeat an existing validation for the latest relevant code commit; a new code commit or missing prior run still starts validation.

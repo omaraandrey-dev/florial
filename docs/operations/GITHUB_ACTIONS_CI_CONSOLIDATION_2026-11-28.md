@@ -1,5 +1,14 @@
 # 2026-12-03 — commit-aware PR validation gate and documentation batching
 
+## Exact-head verification after gate hardening
+
+- Source/configuration head: `623d9ed438e9878082866d44a2a9047ac93feed2`.
+- Blog/Studio validation run [47072949032](https://github.com/omaraandrey-dev/florial/actions/runs/47072949032) succeeded: website tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check and Studio build all passed.
+- Full SSR/SEO regression run [47072949033](https://github.com/omaraandrey-dev/florial/actions/runs/47072949033) succeeded against the exact runtime-bearing Preview ancestor.
+- Quick smoke run [47072949021](https://github.com/omaraandrey-dev/florial/actions/runs/47072949021) was skipped because this PR is Ready for review; the workflow is Draft-only by design.
+- Pages deployment record `fa8c9cd3-f060-4075-81fe-2741eb22270a` for this CI-only commit is skipped with `path_config`; no Preview build ran.
+- Remaining final acceptance: a docs-only synchronize event must show successful lightweight gates and skipped expensive jobs; no new code validation should be needed for that docs-only head.
+
 ## Gate correctness refinement
 
 - Reuse checks the named expensive job in a prior run for the same PR and exact latest relevant commit: `validate`, `full-regression` or `quick-smoke`.
