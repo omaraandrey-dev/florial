@@ -6,7 +6,7 @@
 - OG width/height are derived from source filename dimensions and explicit `w`/`h` transform parameters. Crop transforms without both explicit dimensions are treated as unknown; when dimensions cannot be derived safely, no values are invented. The static Florial logo fallback and 1547×581 metadata remain unchanged.
 - Ordinary SSR images use a separate `auto=format` helper for dimensionless fallback assets, preserving format negotiation and avoiding a blanket JPG conversion of transparent PNG page images. Existing responsive srcsets remain active where source dimensions are available.
 - Scope includes middleware metadata and category navigation, equipment/plant/service/blog renderers, and hydrated Product/Service/BlogPost pages. Sitemap and RSS do not emit image URLs and remain unchanged.
-- PR #579 is Draft and unmerged. Exact-head tests/typecheck/lint/build are pending; PR workflows currently target `main`, while this PR targets `develop`. No Production deployment or live social-preview/Google Rich Results verification is claimed.
+- Isolated Node.js checks against the shared helper passed 6/6 focused cases; this is not a full repository test run. PR #579 is Draft and unmerged. Exact-head tests/typecheck/lint/build are pending; PR workflows currently target `main`, while this PR targets `develop`. No Production deployment or live social-preview/Google Rich Results verification is claimed.
 - JPG conversion for OG/JSON-LD may flatten alpha transparency; inspect representative PNG previews before release. Validate messenger previews and structured data after an appropriate Preview deployment.
 - Manager upload constraints remain unchanged.
 
