@@ -1,3 +1,10 @@
+## 2026-12-03 — Rain Bird brand article published in BG/RU/EN
+
+- Published the new Rain Bird brand/history article in Sanity Production: `blogPost` ID `4e042cc2-5eb8-4d33-8b7f-3e220c1c3cea`, slug `rain-bird-istoriya-na-markata`.
+- Set the blog visibility fields required by the live blog queries: `isPublished=true`, `publishedAt=2026-12-03T00:00:00.000Z`.
+- Live article verified HTTP 200 in Bulgarian, Russian and English; localized title/description metadata, `index, follow`, category imagery/links and service links were confirmed. The blog index also lists the new article (20 posts).
+- No application code, schema, Cloudflare configuration or Pages deployment was changed. Detailed evidence and the remaining service-record lookup discrepancy are in `docs/audits/2026-12-03-rain-bird-brand-article-draft.md`.
+
 ## 2026-12-03 — GSC product URL follow-up audit (read-only)
 
 - Re-inspected historical noindex examples in `sc-domain:florial-bg.com` and checked current Production pages. The GSC noindex snapshots for `fitting-01311?lang=en`, `kavkazka-ela` (BG/RU/EN), `brahea-armata` and `rakat-na-buda` are stale relative to current HTTP 200 product pages with `index, follow`. `ispanska-ela`, `a44120`, `rain-bird-100-pga-9v` and `tsvetok-bordo` show indexed status in GSC.
