@@ -7,6 +7,7 @@ import { buildPlantCategoryBreadcrumbs } from '../lib/productBreadcrumbs'
 import { handleInternalLinkClick, localizedHref } from '../lib/navigation'
 import { getProductImageText } from '../lib/productImageSeo'
 import { getSanityImageProps } from '../lib/sanityImage'
+import { resizeSanityImageUrl } from '../lib/sanityImageUrl.mjs'
 import { ValveServiceCrosslink } from '../components/ValveServiceCrosslink'
 import { RichText } from '../components/RichText'
 import { KitComponents } from '../components/KitComponents'
@@ -349,7 +350,7 @@ export function ProductPage({
       name: productName,
       description: productDescription,
       url: productUrl,
-      ...(product.imageUrl ? { image: [product.imageUrl] } : {}),
+      ...(product.imageUrl ? { image: [resizeSanityImageUrl(product.imageUrl)] } : {}),
       ...(product.sku ? { sku: product.sku } : {}),
       ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
       ...(offer ? { offers: offer } : {}),
