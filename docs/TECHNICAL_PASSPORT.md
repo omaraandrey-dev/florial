@@ -1,17 +1,16 @@
-## 2026-12-03 — SEO image URL delivery rules (merged into develop; release validation pending)
+## 2026-12-03 — SEO image URL delivery rules (released to Production)
 
 - A dedicated helper in `src/lib/sanityImageUrl.mjs` separates SEO/social image URLs from ordinary responsive page imagery.
 - SEO output: Sanity CDN only; fixed `w=1200` (capped at known source width), `fit=max`, `q=75`, `fm=jpg`. Existing query strings and non-Sanity URLs are preserved byte-for-byte.
 - OG/Twitter and Product, Service and BlogPosting JSON-LD use the SEO helper. Hydrated Product, Service and BlogPosting metadata/schema use the same helper to avoid reverting to source URLs after React hydration.
 - OG width/height are derived from source filename dimensions and explicit `w`/`h` transform parameters. Crop transforms without both explicit dimensions are treated as unknown; when dimensions cannot be derived safely, no values are invented. The static Florial logo fallback and 1547×581 metadata remain unchanged.
 - Ordinary SSR images use a separate `auto=format` helper for dimensionless fallback assets, preserving format negotiation and avoiding a blanket JPG conversion of transparent PNG page images. Existing responsive srcsets remain active where source dimensions are available.
-- Scope includes middleware metadata and category navigation, equipment/plant/service/blog renderers, and hydrated Product/Service/BlogPost pages. Sitemap and RSS do not emit image URLs and remain unchanged.
-- PR #579 is merged into `develop` as `b65c32b6d175c399c05fe7fd904ff0b530cc9421`. Exact-head Blog/Studio validation [run 47087722806](https://github.com/omaraandrey-dev/florial/actions/runs/47087722806) passed: type-check, lint, 635/635 tests, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
-- Preview deployment for the exact develop merge commit was created (ID `ce656ea5-1bfa-49f9-809d-333aa3f34608`) and was building at last check. Full raw-HTTP SSR/SEO regression and Preview smoke are pending through the standard `develop → main` integration PR. No Production release is claimed.
-- JPG conversion for OG/JSON-LD may flatten alpha transparency; inspect representative PNG previews before release. Validate messenger previews and structured data after an appropriate Preview deployment.
-- Manager upload constraints remain unchanged.
+- Production release: PR #580 merged to `main` as `5f47cc12c763469026112b44852353ac7c397c23`; Cloudflare Pages deployment `f6cf77e1-47da-4e75-996d-3547ae88bed3` succeeded from the exact merge SHA.
+- Exact merge-SHA validation [run 47088631126](https://github.com/omaraandrey-dev/florial/actions/runs/47088631126) passed (635/635 tests, app/Pages type-check, lint, website build, route manifest, read-only migration dry-run, Studio type-check/build). Exact Production full SSR/SEO regression [run 47088631173](https://github.com/omaraandrey-dev/florial/actions/runs/47088631173) passed; exact Preview regression [run 47088314012](https://github.com/omaraandrey-dev/florial/actions/runs/47088314012) passed.
+- Remaining post-release validation: social messenger previews, transparent PNG visual inspection and Google Rich Results. Manager upload constraints remain unchanged. Sanity request-volume reduction has not yet been measured.
 
 ---
+
 
 
 ## 2026-12-03 — PR #577 merged; final branch and documentation reconciliation
