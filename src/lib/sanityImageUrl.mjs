@@ -73,7 +73,7 @@ export function getSanitySeoImageDimensions(imageUrl, targetWidth = 1200) {
       url.search
     ) return undefined
     const match = url.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (!match) return { width: Math.max(1, Math.round(Number(targetWidth) || 1200)) }
+    if (!match) return undefined
     const sourceWidth = Number(match[1])
     const sourceHeight = Number(match[2])
     if (!sourceWidth || !sourceHeight) return undefined
