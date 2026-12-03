@@ -114,6 +114,20 @@ test('renders complete localized plant detail content in the initial HTML', () =
   assert.match(html, /planting-service/)
 })
 
+test('dimensionless plant SSR images are resized without invented intrinsic dimensions', () => {
+  const dimensionless = {
+    ...plant,
+    mainImage: {
+      asset: { url: 'https://cdn.sanity.io/images/bxvcy0qs/plants/plant-no-dimensions.png' },
+      alt: 'Plant without dimensions',
+    },
+    gallery: [],
+  }
+  const html = renderPlantProductHtml(dimensionless, 'bg')
+  assert.match(html, /plant-no-dimensions\\.png\\?w=1000&fit=max&auto=format&q=78/)
+  assert.doesNotMatch(html, /width="\\d+" height="\\d+"/)
+})
+
 test('escapes Portable Text and does not expose preliminary AI suitability as verified status', () => {
   const html = renderPlantProductHtml(plant, 'bg')
   assert.match(html, /Описание &lt;опасно&gt;/)
