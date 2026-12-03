@@ -471,7 +471,7 @@ export function getServiceDetailMetadata(service, language = 'bg') {
     description,
     canonical,
     noIndex,
-    image: resizeSanityImageUrl(service?.hero?.imageUrl || service?.imageUrl || ''),
+    image: service?.hero?.imageUrl || service?.imageUrl,
     alternates,
     shortDescription,
   }
@@ -518,7 +518,7 @@ export function buildServiceDetailStructuredData(service, language = 'bg') {
           { '@type': 'City', name: 'Aheloy' },
           { '@type': 'City', name: 'Pomorie' },
         ],
-        ...(meta.image ? { image: [meta.image] } : {}),
+        ...(meta.image ? { image: [resizeSanityImageUrl(meta.image)] } : {}),
       },
     },
     {
