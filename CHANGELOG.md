@@ -1,11 +1,14 @@
-## 2026-12-03 — verified legacy Washingtonia product URL redirect (develop; release pending)
+## 2026-12-03 — verified legacy Washingtonia product URL redirect (released to Production)
 
-- Added an allow-listed HTTP 301 from `/product/washingtonia` to the active published Washingtonia product `/product/ventlieva-palyma-vashintoniya`; `/products/washingtonia` is normalized to the canonical singular product route. Original query parameters, including `lang`, are preserved.
-- The mapping is grounded in read-only Sanity published data and live Production HTML: the new slug belongs to active plants document `a2f17ef5-bafd-4e41-ae5a-97126b640ad2`; the old live URL currently returns the 404/noindex response; the new URL returns index/follow with self-canonical.
-- GSC inspections for Brahea and Buddha's hand show old crawl snapshots (2026-11-24 / 2026-11-23) as noindex with Google-selected `/product/washingtonia`, but their current Production HTML is index/follow with self-canonical. They are intentionally not redirected; request recrawl after release.
-- `maslina-3` remains unresolved: GSC reports noindex and Google-selected Washingtonia, but no exact active Sanity target was found and several distinct olive products exist. No speculative redirect was added. `tsvetok-bordo` is indexed in GSC.
-- Added unit and middleware contract tests for the confirmed mapping, unknown/malformed paths, 301 handling and query-string preservation. Detailed evidence: `docs/audits/2026-12-03-product-slug-redirect-audit.md`.
-- No Sanity, D1, Cloudflare configuration/secrets, DNS, Resend or Production changes are included. Exact-head CI, Preview, merge and Production verification remain pending.
+- PR [#583](https://github.com/omaraandrey-dev/florial/pull/583) merged into `main` as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`; `develop` was fast-forward synchronized to the same commit. Final branch comparison: identical, 0 ahead / 0 behind.
+- Cloudflare Pages Production deployment `ec30449b-be4d-4a86-a4e9-f4a350ea0737` completed successfully from the exact merge commit; production aliases `https://florial-bg.com` and `https://www.florial-bg.com` are attached.
+- Exact-head CI for PR head `5f251bca9ab1ae1d209796e3786e1f7df7f267d3`: full SSR/SEO regression [run 47095652017](https://github.com/omaraandrey-dev/florial/actions/runs/47095652017) passed; Blog/Studio validation [run 47095651970](https://github.com/omaraandrey-dev/florial/actions/runs/47095651970) passed. The draft-only quick smoke was skipped by its configured condition.
+- Preview deployment `https://60abb3c6.florial.pages.dev` succeeded from runtime-bearing commit `1b0f320a7dcc1a8f02e77d9ac3def737776c5c15`. Full SSR/SEO regression used this exact Preview and verified 177 current plant routes, three locale-preserving legacy redirects, 51 category routes, 275 equipment products per locale, sitemap and all other route groups.
+- Production verification after deployment: requests to `/product/washingtonia` in BG/RU/EN resolve to `/product/ventlieva-palyma-vashintoniya`; query parameters are retained, destination HTML is localized, `index, follow` and self-canonical. Unknown product URL remains HTTP 404 with `noindex, nofollow`. Firecrawl followed the redirects and reported final HTTP 200; the exact HTTP 301 status and query preservation were separately asserted by the Preview smoke using manual redirect handling.
+- Published Sanity data was read-only. No Sanity documents/schema, D1, Cloudflare settings/secrets, DNS or Resend resources were changed.
+- GSC still returns the previous crawl snapshot for Washingtonia (last crawl 2026-11-26) and old snapshots for Brahea/Buddha's hand. Current Production HTML is verified, but Google has not yet refreshed those crawl records. Recrawl remains a post-release action. `maslina-3` remains unmapped pending proof of its historical product identity; no speculative redirect was added.
+- Detailed audit and scope: `docs/audits/2026-12-03-product-slug-redirect-audit.md`.
+
 
 ---
 
