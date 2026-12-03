@@ -1,4 +1,4 @@
-## 2026-12-03 — SEO image URL delivery rules (PR #579; pending validation)
+## 2026-12-03 — SEO image URL delivery rules (merged into develop; release validation pending)
 
 - A dedicated helper in `src/lib/sanityImageUrl.mjs` separates SEO/social image URLs from ordinary responsive page imagery.
 - SEO output: Sanity CDN only; fixed `w=1200` (capped at known source width), `fit=max`, `q=75`, `fm=jpg`. Existing query strings and non-Sanity URLs are preserved byte-for-byte.
@@ -6,11 +6,13 @@
 - OG width/height are derived from source filename dimensions and explicit `w`/`h` transform parameters. Crop transforms without both explicit dimensions are treated as unknown; when dimensions cannot be derived safely, no values are invented. The static Florial logo fallback and 1547×581 metadata remain unchanged.
 - Ordinary SSR images use a separate `auto=format` helper for dimensionless fallback assets, preserving format negotiation and avoiding a blanket JPG conversion of transparent PNG page images. Existing responsive srcsets remain active where source dimensions are available.
 - Scope includes middleware metadata and category navigation, equipment/plant/service/blog renderers, and hydrated Product/Service/BlogPost pages. Sitemap and RSS do not emit image URLs and remain unchanged.
-- Isolated Node.js checks against the shared helper passed 6/6 focused cases; this is not a full repository test run. PR #579 is Draft and unmerged. Exact-head tests/typecheck/lint/build are pending; PR workflows currently target `main`, while this PR targets `develop`. No Production deployment or live social-preview/Google Rich Results verification is claimed.
+- PR #579 is merged into `develop` as `b65c32b6d175c399c05fe7fd904ff0b530cc9421`. Exact-head Blog/Studio validation [run 47087722806](https://github.com/omaraandrey-dev/florial/actions/runs/47087722806) passed: type-check, lint, 635/635 tests, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Preview deployment for the exact develop merge commit was created (ID `ce656ea5-1bfa-49f9-809d-333aa3f34608`) and was building at last check. Full raw-HTTP SSR/SEO regression and Preview smoke are pending through the standard `develop → main` integration PR. No Production release is claimed.
 - JPG conversion for OG/JSON-LD may flatten alpha transparency; inspect representative PNG previews before release. Validate messenger previews and structured data after an appropriate Preview deployment.
 - Manager upload constraints remain unchanged.
 
 ---
+
 
 ## 2026-12-03 — PR #577 merged; final branch and documentation reconciliation
 
