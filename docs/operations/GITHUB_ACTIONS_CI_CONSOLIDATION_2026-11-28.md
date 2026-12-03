@@ -7,7 +7,8 @@
 - Full SSR/SEO regression run [47072949033](https://github.com/omaraandrey-dev/florial/actions/runs/47072949033) succeeded against the exact runtime-bearing Preview ancestor.
 - Quick smoke run [47072949021](https://github.com/omaraandrey-dev/florial/actions/runs/47072949021) was skipped because this PR is Ready for review; the workflow is Draft-only by design.
 - Pages deployment record `fa8c9cd3-f060-4075-81fe-2741eb22270a` for this CI-only commit is skipped with `path_config`; no Preview build ran.
-- Remaining final acceptance: a docs-only synchronize event must show successful lightweight gates and skipped expensive jobs; no new code validation should be needed for that docs-only head.
+- Dedicated docs-only synchronize acceptance passed on head `b3e9868e1116036a5afec4bd5dd91581c2265d55`: Blog/Studio gate [47073392563](https://github.com/omaraandrey-dev/florial/actions/runs/47073392563) succeeded while `validate` was skipped; full SSR/SEO gate [47073392631](https://github.com/omaraandrey-dev/florial/actions/runs/47073392631) succeeded while `full-regression` was skipped. Quick smoke [47073392586](https://github.com/omaraandrey-dev/florial/actions/runs/47073392586) was skipped because the PR was Ready for review.
+- Cloudflare Pages docs-only deployment `d8456354-01c0-4b5c-9024-9e25fb9f8831` is `is_skipped=true`, `skip_reason=path_config`. This completes the docs-only gate acceptance without running a Preview build.
 
 ## Gate correctness refinement
 

@@ -1,4 +1,4 @@
-## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED; docs-only event acceptance pending)
+## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED AND VERIFIED)
 - Exact-head verification after gate hardening: Blog/Studio passed run 47072949032; full SSR/SEO passed run 47072949033; Draft quick smoke was skipped as intended for a Ready PR. Pages skipped the CI-only commit with `path_config`.
 
 - Gate hardening: reuse is now based on the actual validation job (`validate`, `full-regression` or `quick-smoke`), not merely the existence of a workflow run. Only successful or in-progress validation jobs suppress a repeat; failed/cancelled/skipped jobs cause validation to run again.
