@@ -1,12 +1,15 @@
-## 2026-12-03 — Sanity SEO image URL optimization (PR #579; in review)
+## 2026-12-03 — Sanity SEO image URL optimization (merged into develop; Production release pending)
 
-- Draft PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) contains a shared fixed-JPG SEO image URL helper and corresponding OG/Twitter, JSON-LD and hydrated-client updates.
-- Normal SSR image delivery remains responsive; dimensionless Sanity fallbacks now use `auto=format`, including plant/category/related-equipment paths. Pre-parameterized and external image URLs are preserved.
-- Existing Florial logo fallback and 1547×581 dimensions are unchanged. Sitemap/RSS, Manager upload constraints, Sanity content/schema and Production configuration are untouched.
-- Isolated Node.js checks of the shared helper passed 6/6 focused cases; this does not verify the full application. PR remains unmerged. Exact-head CI is not available yet because current PR base is `develop`, but repository PR validation workflows target `main`; local test execution was blocked by unavailable GitHub network resolution. Tests have been added but are **not confirmed passing**.
-- Open acceptance: exact-head tests/typecheck/lint/build; social preview compatibility and transparent PNG visual inspection; Google Rich Results validation; post-release comparable Sanity request-log measurement. No traffic savings or Production release are claimed.
+- PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) is squash-merged into `develop` as `b65c32b6d175c399c05fe7fd904ff0b530cc9421`.
+- The shared fixed-JPG helper is used for OG/Twitter, Product, Service and BlogPosting structured data, including hydrated client updates. Ordinary SSR images remain responsive and dimensionless Sanity fallbacks use `auto=format`.
+- The exact source-head Blog/Studio validation [run 47087722806](https://github.com/omaraandrey-dev/florial/actions/runs/47087722806) passed: 635/635 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- The first CI pass identified a real blog OG URL mismatch and two stale SSR URL assertions; these were corrected. The final exact-head run passed.
+- Cloudflare Pages Preview for develop merge commit `b65c32b6...` (deployment `ce656ea5-1bfa-49f9-809d-333aa3f34608`) was building at last check. Full SSR/SEO raw-HTTP regression is still pending through the standard integration PR to `main`.
+- Sitemap/RSS, Manager upload limits, Sanity data/schema, D1, Cloudflare settings/secrets, DNS, Resend and Production resources remain unchanged.
+- Open acceptance: successful Preview deployment + exact Preview SSR/SEO regression; Facebook/Telegram/Viber/WhatsApp preview checks; transparent PNG visual inspection; Google Rich Results; post-release comparable Sanity request-log measurement. No traffic savings or Production release are claimed.
 
 ---
+
 
 ## 2026-12-03 — PR #577 merged; final branch and documentation reconciliation
 
