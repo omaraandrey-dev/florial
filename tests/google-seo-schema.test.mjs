@@ -83,6 +83,27 @@ test('server middleware emits Product, Service, BlogPosting and CollectionPage s
   assert.match(middleware, /type === 'product' \|\| type === 'service'/)
 })
 
+test('server metadata and hydrated SEO schemas use fixed Sanity image URLs', async () => {
+  const [middleware, product, service, blog, helper] = await Promise.all([
+    readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/ProductPage.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/ServicePage.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/BlogPostPage.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/lib/sanityImageUrl.mjs', import.meta.url), 'utf8'),
+  ])
+  assert.match(middleware, /const seoImage = options\.image \? resizeSanityImageUrl\(options\.image\)/)
+  assert.match(middleware, /getSanitySeoImageDimensions\(options\.image \|\| ''\)/)
+  assert.match(middleware, /resizeSanityImageUrl\(doc\.imageUrl\)/)
+  assert.match(middleware, /resizeSanityImageUrl\(doc\.coverUrl\)/)
+  assert.match(product, /imageUrl: resizeSanityImageUrl\(product\.imageUrl \|\| ''\)/)
+  assert.match(service, /imageUrl: resizeSanityImageUrl\(service\.hero\?\.imageUrl/)
+  assert.match(blog, /imageUrl: resizeSanityImageUrl\(post\.cover\?\.asset\?\.url/)
+  assert.match(helper, /url\.searchParams\.set\('fm', String\(format\)\)/)
+  assert.match(helper, /url\.searchParams\.set\('fit', 'max'\)/)
+  assert.match(helper, /url\.searchParams\.set\('q', String\(safeQuality\)\)/)
+  assert.match(helper, /if \(url\.search\) return imageUrl/)
+})
+
 test('client-side SEO preserves noIndex and restores page structured data after hydration', async () => {
   const [product, service, blog, category, blogIndex, servicesIndex, terms, middleware] = await Promise.all([
     readFile(new URL('../src/pages/ProductPage.tsx', import.meta.url), 'utf8'),
