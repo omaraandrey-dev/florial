@@ -1,3 +1,13 @@
+## 2026-12-03 — current content status
+
+- Published Rain Bird brand/history article in BG/RU/EN: slug `rain-bird-istoriya-na-markata`.
+- Localized closing cross-links to that article were appended and read-back verified for 85 active Rain Bird products: 26 nozzle products, 20 sprinklers, 22 controllers and 17 solenoid valves. This cross-link batch does not close the separate controller-description rewrite task.
+- Drip irrigation for shrubs/hedges/olives/palms article was published in BG/RU/EN; Production route and blog-index checks are recorded in CHANGELOG and its dated audit.
+- Category description completion remains: valves 17/17; valve boxes/hydrants/keys 7/7; nozzles 26/26; kits 12/12; sprinklers 20/20. Controller editorial rewrite remains NOT STARTED until the inventory discrepancy is reconciled (roadmap previously recorded 23 vs 24; the 22-controller cross-link scope is not a replacement inventory audit).
+- Plant-description pilot remains paused by owner decision.
+
+---
+
 # Florial — product description refresh roadmap
 
 **Status snapshot:** 29.11.2026  
