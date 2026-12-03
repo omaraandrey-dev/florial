@@ -1,13 +1,22 @@
-## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED AND VERIFIED)
-- Exact-head verification after gate hardening: Blog/Studio passed run 47072949032; full SSR/SEO passed run 47072949033; Draft quick smoke was skipped as intended for a Ready PR. Pages skipped the CI-only commit with `path_config`.
+## 2026-12-03 — final branch reconciliation and CI-noise remediation (RESOLVED)
 
-- Gate hardening: reuse is now based on the actual validation job (`validate`, `full-regression` or `quick-smoke`), not merely the existence of a workflow run. Only successful or in-progress validation jobs suppress a repeat; failed/cancelled/skipped jobs cause validation to run again.
+- PR [#577](https://github.com/omaraandrey-dev/florial/pull/577) is merged into `main` as `2bc4342308b275d444e9b372978c95c56e63cb1b`; `develop` is synchronized at `d37b77c2785620b336a36de7a9ff30140ab4d602`.
+- Live compare reports `develop` 15 commits ahead / 0 behind with an empty file diff. The branches have identical content; the ahead count is retained commit history after the squash-merge/synchronization, not unmerged file changes.
+- The commit-aware CI gate is implemented and accepted. Exact merge-SHA validation passed (Blog/Studio run 47073687988; full SSR/SEO run 47073687973). Dedicated docs-only synchronize checks passed (runs 47073392563 and 47073392631), with the heavy validation jobs correctly skipped.
+- Cloudflare Pages skipped the CI/docs-only merge commit by existing `path_config`; no Production build was required. The last successful Production deployment remains the PR #576 deployment from `235e935859b976478d4252f5228019021ef5fea6`.
+- No runtime code, Sanity data/schema, D1, Production configuration, secrets, DNS or Resend settings changed in PR #577. PRs #528 and #529 are old independent irrigation proposals and were not included or modified.
 
-- Cloudflare Pages Preview watch paths were checked live and already exclude docs/**; docs-only deployment records are skipped with skip_reason=path_config. No Cloudflare change is required.
-- GitHub Actions path filters evaluate the cumulative PR diff, so documentation-only synchronize events could rerun heavy workflows and cancel prior runs.
-- Commit-aware gate added for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. It checks the latest relevant code commit and same-PR prior run; API/git lookup errors fail closed and run CI.
-- Exact-head Blog/Studio validation passed on PR head 129e74a (run 47071442481); full SSR/SEO passed on c0a984a (run 47071202124). A later full-regression event ran the gate and skipped the heavy job (run 47071442407). Cloudflare skipped Preview for 129e74a with path_config. Remaining acceptance: verify a docs-only synchronize update skips Blog/Studio and SSR heavy jobs while code-bearing updates continue to trigger them.
-- Future documentation edits must be batched into one coherent commit per task/session. Historical commits are not rewritten.
+### Still open — Sanity measurement
+- Collect comparable complete UTC-day Sanity direct API and API CDN usage for the owner-selected 2–3 December window, plus request-level attribution if an export becomes available.
+- Distinguish successful, blocked and failed direct API requests. Aggregate counters alone do not prove request savings or causality.
+
+### Still open — interactive browser QA
+- Broad desktop/mobile interaction checks for catalogue, search, product details, cart and irrigation assistant remain incomplete. Raw HTTP SSR/SEO tests and the limited Preview smoke do not replace this coverage.
+- Do not spend unavailable Browser Use credits or request a top-up without owner approval.
+
+### Still open — repository governance
+- GitHub branch-protection/ruleset requirements remain unconfirmed because the connected integration could not read the settings. An authorized administrator must verify required protections and checks in GitHub Settings.
+
 
 ---
 
