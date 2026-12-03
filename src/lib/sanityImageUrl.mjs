@@ -69,8 +69,7 @@ export function getSanitySeoImageDimensions(imageUrl, targetWidth = 1200) {
     if (
       url.protocol !== 'https:' ||
       url.hostname !== 'cdn.sanity.io' ||
-      !/^\/images\/[^/]+\/[^/]+\//.test(url.pathname) ||
-      url.search
+      !/^\/images\/[^/]+\/[^/]+\//.test(url.pathname)
     ) return undefined
     const match = url.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
     if (!match) return undefined
