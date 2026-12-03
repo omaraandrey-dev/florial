@@ -32,7 +32,6 @@ permissions:
 
 jobs:
   changes:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == true
     runs-on: ubuntu-latest
     outputs:
       run_validation: ${{ steps.filter.outputs.run_validation }}
