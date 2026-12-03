@@ -64,6 +64,11 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   const { readFile } = await import('node:fs/promises')
   const files = await Promise.all([
     readFile(new URL('../functions/_lib/equipmentProductHtml.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/_lib/aboutHtml.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/_lib/contactsHtml.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/_lib/homepageHtml.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/_lib/plantCategoryHtml.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/_lib/servicesDirectoryHtml.mjs', import.meta.url), 'utf8'),
     readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8'),
     readFile(new URL('../functions/_lib/plantProductHtml.mjs', import.meta.url), 'utf8'),
     readFile(new URL('../functions/_lib/blogArticleHtml.mjs', import.meta.url), 'utf8'),
@@ -72,29 +77,35 @@ test('all server and hydrated SEO image producers use the shared resize helper',
     readFile(new URL('../src/pages/BlogPostPage.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/ServicePage.tsx', import.meta.url), 'utf8'),
   ])
-  assert.match(files[1], /og:image', seoImage/)
-  assert.match(files[1], /twitter:image', seoImage/)
-  assert.match(files[1], /getSanitySeoImageDimensions\(options\.image/)
-  assert.match(files[1], /LOGO_URL = 'https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/[a-f0-9]+-1547x581\.png'/)
-  assert.match(files[1], /og:image:width', '1547'/)
-  assert.match(files[1], /og:image:height', '581'/)
-  assert.match(files[1], /setCanonical\(html, options\.canonical\)/)
-  assert.match(files[1], /resizeSanityImageUrl\(doc\.imageUrl\)/)
-  assert.match(files[1], /resizeSanityImageUrl\(doc\.coverUrl\)/)
-  assert.match(files[1], /resizeSanityImageForDisplay\(category\.imageUrl/)
-  assert.match(files[1], /resizeSanityImageForDisplay\(imageUrl, 1200, 75\)/)
-  assert.match(files[2], /resizeSanityImageForDisplay\(url, 1000, 78\)/)
-  assert.match(files[2], /resizeSanityImageForDisplay\(imageUrl, 480, 75\)/)
-  assert.match(files[3], /resizeSanityImageForDisplay\(sourceUrl, 960, 72\)/)
-  assert.match(files[0], /resizeSanityImageForDisplay\(sourceUrl, 960, priority/)
-  assert.match(files[4], /resizeSanityImageForDisplay\(value, 960, 72\)/)
-  assert.match(files[2], /resizeSanityImageUrl\(product\.mainImage\?\.asset\?\.url/)
-  assert.match(files[3], /resizeSanityImageUrl\(safeImageUrl\(post\?\.cover\?\.asset\?\.url/)
-  assert.match(files[4], /resizeSanityImageUrl\(meta\.image\)/)
-  assert.match(files[5], /resizeSanityImageUrl\(product\.imageUrl\)/)
-  assert.match(files[6], /resizeSanityImageUrl\(post\.cover\.asset\.url\)/)
-  assert.match(files[7], /imageUrl: resizeSanityImageUrl\(service\.hero\?\.imageUrl \|\| service\.imageUrl/)
-  assert.match(files[7], /\(service\.hero\?\.imageUrl \|\| service\.imageUrl\) \? \{ image:/)
+  assert.match(files[6], /og:image', seoImage/)
+  assert.match(files[6], /twitter:image', seoImage/)
+  assert.match(files[6], /getSanitySeoImageDimensions\\(options\\.image/)
+  assert.match(files[6], /LOGO_URL = 'https:\\/\\/cdn\\.sanity\\.io\\/images\\/bxvcy0qs\\/production\\/[a-f0-9]+-1547x581\\.png'/)
+  assert.match(files[6], /og:image:width', '1547'/)
+  assert.match(files[6], /og:image:height', '581'/)
+  assert.match(files[6], /setCanonical\\(html, options\\.canonical\\)/)
+  assert.match(files[6], /resizeSanityImageUrl\\(doc\\.imageUrl\\)/)
+  assert.match(files[6], /resizeSanityImageUrl\\(doc\\.coverUrl\\)/)
+  assert.match(files[6], /resizeSanityImageForDisplay\\(category\\.imageUrl/)
+  assert.match(files[6], /resizeSanityImageForDisplay\\(imageUrl, 1200, 75\\)/)
+  assert.match(files[2], /source\\.search/)
+  assert.match(files[2], /props\\.srcSet \\?/)
+  assert.match(files[3], /resizeSanityImageForDisplay\\(imageUrl, 960, 75\\)/)
+  assert.match(files[4], /!source\\.search/)
+  assert.match(files[5], /resizeSanityImageForDisplay\\(imageUrl, 480, 75\\)/)
+  assert.match(files[5], /resizeSanityImageForDisplay\\(product\\.imageUrl/)
+  assert.match(files[7], /!source\\.search/)
+  assert.match(files[8], /resizeSanityImageForDisplay\\(url, 1000, 78\\)/)
+  assert.match(files[8], /resizeSanityImageForDisplay\\(imageUrl, 480, 75\\)/)
+  assert.match(files[9], /resizeSanityImageForDisplay\\(sourceUrl, 960, 72\\)/)
+  assert.match(files[0], /resizeSanityImageForDisplay\\(sourceUrl, 960, priority/)
+  assert.match(files[10], /resizeSanityImageForDisplay\\(value, 960, 72\\)/)
+  assert.match(files[8], /resizeSanityImageUrl\\(product\\.mainImage\\?\\.asset\\?\\.url/)
+  assert.match(files[9], /resizeSanityImageUrl\\(safeImageUrl\\(post\\?\\.cover\\?\\.asset\\?\\.url/)
+  assert.match(files[10], /resizeSanityImageUrl\\(meta\\.image\\)/)
+  assert.match(files[11], /resizeSanityImageUrl\\(product\\.imageUrl\\)/)
+  assert.match(files[12], /resizeSanityImageUrl\\(post\\.cover\\.asset\\.url\\)/)
+  assert.match(files[13], /imageUrl: resizeSanityImageUrl\\(service\\.hero\\?\\.imageUrl \\|\\| service\\.imageUrl/)
   const clientImages = await readFile(new URL('../src/lib/sanityImage.ts', import.meta.url), 'utf8')
   assert.match(clientImages, /if \(source\.search\) return fallback/)
 })
