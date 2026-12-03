@@ -14,6 +14,7 @@ on:
       - "scripts/smoke-header-ssr-seed.mjs"
       - ".github/workflows/ssr-quick-smoke.yml"
       - "scripts/lib/cloudflare-email.mjs"
+      - "scripts/ci/should-run-workflow.mjs"
       - "package.json"
       - "package-lock.json"
 
@@ -27,13 +28,53 @@ on:
 permissions:
   contents: read
   checks: read
-
-concurrency:
-  group: florial-ssr-quick-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  actions: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: florial-ssr-quick-gate-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    outputs:
+      run_validation: ${{ steps.filter.outputs.run_validation }}
+    steps:
+      - name: Checkout full history for commit-level change detection
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Decide whether this update needs validation
+        id: filter
+        env:
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_EVENT_ACTION: ${{ github.event.action || '' }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          CI_TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CI_BEFORE_SHA: ${{ github.event.before || '' }}
+          CI_PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          CI_WORKFLOW_FILE: ssr-quick-smoke.yml
+          CI_PATH_FILTERS: |
+            functions/_middleware.ts
+            functions/_lib/**
+            src/content/**
+            src/pages/**
+            scripts/smoke-quick-ssr.mjs
+            scripts/smoke-*-ssr.mjs
+            scripts/smoke-header-ssr-seed.mjs
+            scripts/lib/cloudflare-email.mjs
+            scripts/ci/should-run-workflow.mjs
+            .github/workflows/ssr-quick-smoke.yml
+            package.json
+            package-lock.json
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/should-run-workflow.mjs
   quick-smoke:
+    needs: changes
+    if: needs.changes.outputs.run_validation == 'true' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == true)
+    concurrency:
+      group: florial-ssr-quick-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == true
     runs-on: ubuntu-latest
     timeout-minutes: 15

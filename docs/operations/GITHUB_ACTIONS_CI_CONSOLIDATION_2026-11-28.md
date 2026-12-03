@@ -1,3 +1,35 @@
+# 2026-12-03 — commit-aware PR validation gate and documentation batching
+
+## Implemented policy
+
+- Added scripts/ci/should-run-workflow.mjs, a fail-closed change gate shared by Blog/Studio validation, full SSR/SEO regression and Draft quick smoke.
+- Newly opened/reopened PRs and PRs moved to Ready for review evaluate the complete PR diff. A code-bearing synchronize commit starts the applicable validation.
+- For docs-only synchronize updates, the gate finds the latest commit in that PR touching the workflow's relevant paths and checks whether that exact commit already has a run for the same PR. If so, the existing validation remains authoritative and no repeated build/sweep starts. If a batched push contains code followed by docs and no run exists for the latest relevant code commit, validation still runs.
+- The gate has its own lightweight concurrency group. Expensive validation jobs have separate concurrency groups, so a docs-only update cannot cancel an in-progress code validation. A later code-bearing update still cancels superseded PR validation.
+- GitHub API lookup or git inspection errors fail closed and run validation. Manual workflow_dispatch always runs. The gate uses contents: read and actions: read only.
+- Blog/Studio also ignores docs/** and Markdown-only pushes. Full SSR/SEO watches its own workflow and the shared gate script on PR and main push. Draft quick smoke uses the same gate.
+- D1 migration validation intentionally remains triggered by docs/migrations/** and migration test files; these are executable migration artefacts. Production Studio deployment remains limited to Studio source/workflow paths.
+
+## Cloudflare Pages Preview
+
+- Live florial Pages configuration was checked read-only on 2026-12-03. Preview branch include is develop; configured path includes are runtime/build inputs, not docs/**.
+- A documentation-only deployment record was confirmed skipped with is_skipped=true and skip_reason=path_config. No Cloudflare Pages setting was changed because existing watch paths already suppress docs-only Preview builds.
+- GitHub PR path filters evaluate the cumulative PR diff, so a docs-only head commit on a PR that already contains code can still create a workflow event. The commit-aware gate prevents that event from starting heavy jobs.
+
+## Documentation and commit hygiene
+
+- Update related Changelog, roadmap, Open Questions and operational entries in one editing pass and create one coherent documentation commit per completed task/session.
+- For a documentation-only integration PR, prefer Squash Merge so Production history contains one consolidated record. Do not rewrite or force-push existing branch history.
+- The lightweight gate may still appear in Actions for a PR whose cumulative diff contains code; the expensive build/regression job is skipped when the latest relevant code commit already has a run.
+
+## Acceptance and limitations
+
+- Code changes retain the same comprehensive tests/build and full SSR/SEO coverage; no tests or route coverage are removed.
+- Suppression requires evidence of a prior run for the exact latest relevant code commit and same PR. If evidence cannot be established, the gate runs validation.
+- Exact-head workflow evidence is pending the PR's first run on this configuration.
+
+---
+
 # Final CI correction and release evidence — 2026-11-29
 
 - The full SSR/SEO workflow previously timed out when the current PR head was documentation-only and Cloudflare correctly skipped a new Preview deployment.

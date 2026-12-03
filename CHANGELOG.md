@@ -1,3 +1,14 @@
+## 2026-12-03 — reduce documentation and CI noise
+
+- Added a fail-closed commit-aware gate for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. Docs-only PR synchronize updates no longer cancel or repeat an existing validation for the latest relevant code commit; a new code commit or missing prior run still starts validation.
+- Split lightweight gate concurrency from expensive validation concurrency. Documentation updates cannot cancel in-progress code checks; superseded code checks are still cancelled when newer code arrives.
+- Blog/Studio now ignores docs/** and Markdown-only pushes. Full SSR/SEO watches its own workflow and the shared gate helper. Manual workflow dispatch remains available and always runs.
+- Cloudflare Pages live settings were checked read-only: Preview is limited to develop, build watch paths exclude docs/**, and a docs-only deployment was skipped with skip_reason=path_config. No Cloudflare setting was changed.
+- Documentation policy: batch related updates into one coherent commit; use Squash Merge for documentation-only integration PRs; do not rewrite historical branch commits.
+- Exact validation of the new workflow gate is pending the PR's first CI run. No app runtime, Sanity, D1, DNS, secrets or Production configuration changes are included.
+
+---
+
 ## 2026-12-01 — PR #576 merged and released to Production; roadmap status supersedes earlier checkpoints
 
 - PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) was merged from `develop` to `main` with the owner's explicit approval.

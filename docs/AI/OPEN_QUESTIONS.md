@@ -1,3 +1,13 @@
+## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED; exact-head CI pending)
+
+- Cloudflare Pages Preview watch paths were checked live and already exclude docs/**; docs-only deployment records are skipped with skip_reason=path_config. No Cloudflare change is required.
+- GitHub Actions path filters evaluate the cumulative PR diff, so documentation-only synchronize events could rerun heavy workflows and cancel prior runs.
+- Commit-aware gate added for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. It checks the latest relevant code commit and same-PR prior run; API/git lookup errors fail closed and run CI.
+- Remaining acceptance: verify exact-head Blog/Studio validation and full SSR/SEO regression on this PR, confirm Cloudflare does not create a runtime Preview for the docs/workflow-only commit, and verify a subsequent docs-only update skips heavy jobs while a code-bearing update starts them.
+- Future documentation edits must be batched into one coherent commit per task/session. Historical commits are not rewritten.
+
+---
+
 ## 2026-12-01 — post-PR #576 release: remaining questions and acceptance gates
 
 ### Sanity API / Cloudflare measurement (OPEN; planned 2–3 December)
