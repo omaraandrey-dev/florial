@@ -332,7 +332,7 @@ export function ProductPage({
       fallbackTitle: `${productName} | Florial`,
       fallbackDescription: productDescription,
       pageType: 'product',
-      imageUrl: product.imageUrl,
+      imageUrl: resizeSanityImageUrl(product.imageUrl || ''),
       language,
       noIndex: localizedSeoSource?.noIndex === true,
       alternates,
