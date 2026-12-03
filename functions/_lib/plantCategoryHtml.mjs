@@ -1,3 +1,5 @@
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const PAGE_SIZE = 20
 
 function escapeHtml(value) {
@@ -188,7 +190,7 @@ export function renderPlantCategoryListing(products, language = 'bg', siteUrl = 
       }
     }
     const image = imageUrl
-      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(plantProductImageText(name, language, 'alt')) + '" title="' + escapeHtml(plantProductImageText(name, language, 'title')) + '" loading="' + (index < 2 ? 'eager' : 'lazy') + '" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
+      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(resizeSanityImageForDisplay(imageUrl, 480, 75)) + '" alt="' + escapeHtml(plantProductImageText(name, language, 'alt')) + '" title="' + escapeHtml(plantProductImageText(name, language, 'title')) + '" loading="' + (index < 2 ? 'eager' : 'lazy') + '" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
       : ''
     const size = [
       typeof variant?.saleHeightCm === 'number' && variant.saleHeightCm > 0 ? (language === 'en' ? 'Height ' : language === 'ru' ? 'Высота ' : 'Височина ') + variant.saleHeightCm + (language === 'en' ? ' cm' : ' см') : '',
@@ -360,7 +362,7 @@ export function renderEquipmentCategoryListing(products, language = 'bg', siteUr
     const status = equipmentAvailabilityLabel(product, language)
     const imageUrl = typeof product.imageUrl === 'string' ? product.imageUrl : ''
     const image = imageUrl
-      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(equipmentImageText(name, language, index, 'alt')) + '" title="' + escapeHtml(equipmentImageText(name, language, index, 'title')) + '" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
+      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(resizeSanityImageForDisplay(imageUrl, 480, 75)) + '" alt="' + escapeHtml(equipmentImageText(name, language, index, 'alt')) + '" title="' + escapeHtml(equipmentImageText(name, language, index, 'title')) + '" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
       : ''
     return '<li><article style="height:100%;border:1px solid #e5e7eb;border-radius:12px;padding:16px">' + image +
       '<h3><a href="' + escapeHtml(url) + '">' + escapeHtml(name) + '</a></h3>' +

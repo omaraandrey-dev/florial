@@ -1,4 +1,5 @@
 import { buildProductOffer } from './productJsonLd.mjs'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 
 const SITE_URL = 'https://florial-bg.com'
 const SANITY_IMAGE_PREFIX = '/images/bxvcy0qs/production/'
@@ -58,7 +59,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   let src = sourceUrl
   let srcSet = ''
   let sizeAttributes = ''
-  if (dimensions) {
+  if (dimensions && !source.search) {
     const sourceWidth = Number(dimensions[1])
     const sourceHeight = Number(dimensions[2])
     const widths = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
@@ -76,6 +77,8 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
     src = build(Math.min(960, sourceWidth))
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     sizeAttributes = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
+  } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io') {
+    src = resizeSanityImageForDisplay(sourceUrl, 960, priority ? 68 : 75)
   }
   return '<img src="' + escapeHtml(src) + '"' +
     (srcSet ? ' srcset="' + escapeHtml(srcSet) + '" sizes="' + escapeHtml(sizes || '100vw') + '"' : '') +
@@ -403,7 +406,8 @@ export function buildEquipmentProductStructuredData(product, categories, languag
     item: canonicalUrl,
   })
   const images = [product.imageUrl, ...(Array.isArray(product.galleryImages) ? product.galleryImages.map((item) => item?.url) : [])]
-    .filter((value, index, all) => safeImageUrl(value) && all.indexOf(value) === index)
+     .filter((value, index, all) => safeImageUrl(value) && all.indexOf(value) === index)
+    .map((value) => resizeSanityImageUrl(value))
   const offer = buildProductOffer({ ...product, _dataset: 'production' }, canonicalUrl)
   return [
     {

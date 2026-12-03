@@ -17,6 +17,8 @@ export function getSanityImageProps(imageUrl: string, sizes: string, preferredWi
       return fallback
     }
 
+    if (source.search) return fallback
+
     const dimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
     const sourceWidth = dimensions ? Number(dimensions[1]) : undefined
     const sourceHeight = dimensions ? Number(dimensions[2]) : undefined

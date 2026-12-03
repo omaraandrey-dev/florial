@@ -3,6 +3,7 @@ import {useI18n} from '../lib/i18n'
 import {applyPageSeo, setStructuredData} from '../lib/seo'
 import {localizedHref} from '../lib/navigation'
 import {getSanityImageProps} from '../lib/sanityImage'
+import {resizeSanityImageUrl} from '../lib/sanityImageUrl.mjs'
 import {BlogContent} from '../components/BlogContent'
 import {BlogArticleLoadingState} from '../components/BlogArticleLoadingState'
 import {blogImageAlt, blogSlug, blogTranslation, fetchBlogPost, fetchRelatedBlogPosts, formatBlogDate, type BlogPost, type BlogPostCard} from '../lib/blog'
@@ -83,7 +84,7 @@ export function BlogPostPage({slug}: {slug: string}) {
       fallbackTitle: content.seoTitle || (content.title + ' | Florial'),
       fallbackDescription: content.seoDescription || content.shortDescription || content.title,
       pageType: 'article',
-      imageUrl: post.cover?.asset?.url,
+      imageUrl: resizeSanityImageUrl(post.cover?.asset?.url || ''),
       noIndex: false,
       language,
       alternates: {bg:base,ru:base+'?lang=ru',en:base+'?lang=en','x-default':base},
@@ -97,7 +98,7 @@ export function BlogPostPage({slug}: {slug: string}) {
       url: articleUrl,
       mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
       ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
-      ...(post.cover?.asset?.url ? { image: [post.cover.asset.url] } : {}),
+      ...(post.cover?.asset?.url ? { image: [resizeSanityImageUrl(post.cover.asset.url)] } : {}),
       author: { '@id': 'https://florial-bg.com/#organization' },
       publisher: { '@id': 'https://florial-bg.com/#organization' },
       inLanguage: language,

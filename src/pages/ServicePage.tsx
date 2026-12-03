@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useI18n } from '../lib/i18n'
 import type { ServiceItem, ServiceContentBlock, ServiceGalleryImage } from '../types'
 import { applyPageSeo, setStructuredData } from '../lib/seo'
+import { resizeSanityImageUrl } from '../lib/sanityImageUrl.mjs'
 import { localizedHref } from '../lib/navigation'
 import { classifyRichTextHref } from '../lib/richTextUtils.mjs'
 import { getSanityImageProps } from '../lib/sanityImage'
@@ -493,7 +494,7 @@ export function ServicePage({ service }: ServicePageProps) {
         ? shortDescription
         : `${localizedName} — професионални услуги от Florial в България.`,
       language,
-      imageUrl: service.imageUrl || service.hero?.imageUrl,
+      imageUrl: resizeSanityImageUrl(service.hero?.imageUrl || service.imageUrl || ''),
       noIndex: localizedSeo?.noIndex === true,
       alternates: baseUrl ? alternates : undefined,
     })
@@ -518,7 +519,7 @@ export function ServicePage({ service }: ServicePageProps) {
           { '@type': 'City', name: 'Aheloy' },
           { '@type': 'City', name: 'Pomorie' },
         ],
-        ...(service.imageUrl ? { image: [service.imageUrl] } : {}),
+        ...((service.hero?.imageUrl || service.imageUrl) ? { image: [resizeSanityImageUrl(service.hero?.imageUrl || service.imageUrl || '')] } : {}),
       })
       setStructuredData('breadcrumbs', {
         '@context': 'https://schema.org',

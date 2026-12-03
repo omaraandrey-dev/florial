@@ -92,7 +92,7 @@ test('BG article renders full Portable Text content, headings, marks, links, ima
   assert.ok(!rendered.body.includes('<script>alert(1)</script>'))
   assert.ok(rendered.body.includes('&lt;script&gt;alert(1)&lt;/script&gt;'))
   assert.match(rendered.body, /srcset=/)
-  assert.equal(rendered.image, post.cover.asset.url)
+  assert.equal(rendered.image, post.cover.asset.url + '?w=1200&fit=max&q=75&fm=jpg')
 })
 
 test('RU and EN use localized title, body, cover/gallery ALT and internal language links', () => {
@@ -126,6 +126,8 @@ test('metadata and BlogPosting/BreadcrumbList match localized canonical article 
     assert.equal(article.data.inLanguage, language)
     assert.equal(article.data.datePublished, post.publishedAt)
     assert.equal(article.data.dateModified, post._updatedAt)
+    assert.deepEqual(article.data.image, [post.cover.asset.url + '?w=1200&fit=max&q=75&fm=jpg'])
+    assert.equal(metadata.image, post.cover.asset.url + '?w=1200&fit=max&q=75&fm=jpg')
     assert.equal(breadcrumb.data['@type'], 'BreadcrumbList')
     assert.equal(breadcrumb.data.itemListElement.length, 3)
   }

@@ -1,3 +1,5 @@
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const LOCATIONS = [
   {
     key: 'nesebr',
@@ -88,7 +90,7 @@ export function renderContactsHtml(language = 'bg', images = {}) {
   const cards = LOCATIONS.map((location) => {
     const imageUrl = safeImageUrl(images?.[location.key])
     const image = imageUrl
-      ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(location.names[lang]) + '" loading="lazy" decoding="async" class="w-full h-full object-cover" />'
+      ? '<img src="' + escapeHtml(resizeSanityImageForDisplay(imageUrl, 960, 75)) + '" alt="' + escapeHtml(location.names[lang]) + '" loading="lazy" decoding="async" class="w-full h-full object-cover" />'
       : '<span class="text-slate-400 text-sm font-medium">' + escapeHtml(copy.noImage) + '</span>'
     return '<article data-florial-contact-location="' + location.key + '" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">' +
       '<div><div class="h-52 bg-slate-100 relative overflow-hidden flex items-center justify-center">' + image + '</div>' +

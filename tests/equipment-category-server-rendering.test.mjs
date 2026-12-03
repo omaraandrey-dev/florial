@@ -72,7 +72,7 @@ test('equipment category HTML contains localized product links, image ALT/title,
   assert.match(html, /data-florial-server-catalogue="equipment"/)
   assert.match(html, /Показани продукти: 2/)
   assert.match(html, /href="https:\/\/florial-bg\.com\/product\/rain-bird-valve-b"/)
-  assert.match(html, /src="https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/valve-b-640x480\.jpg"/)
+assert.match(html, /src="https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/valve-b-640x480\.jpg\?w=480&amp;fit=max&amp;auto=format&amp;q=75"/)
   assert.match(html, /alt="Купете Клапан B в Равда"/)
   assert.match(html, /title="Продажба на Клапан B в Равда"/)
   assert.match(html, /42\.50 €/)
