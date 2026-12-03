@@ -1,4 +1,12 @@
-## 2026-12-03 — drip irrigation for shrubs article prepared in Sanity (draft only)
+## 2026-12-03 — drip irrigation for shrubs article published to Production
+
+- Owner approved publication. Sanity project `bxvcy0qs`, dataset `production`; published document ID: `043bf436-207e-4d0c-b1f1-492ab00ad3e5`; slug: `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`.
+- Published timestamp: `2026-12-03T00:00:00.000Z`; Sanity published-perspective readback confirms `isPublished=true` and the BG/RU/EN localized titles.
+- Live Production verification: the BG article route and RU/EN routes using `?lang=ru` / `?lang=en` all returned HTTP 200. All three expose `robots=index, follow`, localized metadata and localized article body.
+- The public blog index returned HTTP 200, reports 21 publications, and includes the new article card linking to the canonical BG route.
+- The original cover image and all prepared content, images and localized internal links were retained. No application code, schema, Cloudflare configuration, D1, Resend or DNS changes were made.
+- The Sanity validator returned `valid`, but `complete=false` because custom validation callbacks were not executed; built-in slug uniqueness validation ran and a separate pre-publication slug collision query found no match.
+- Detailed preparation and publication evidence: `docs/audits/2026-12-03-drip-irrigation-shrubs-article.md`.
 
 - Reworked the existing owner-created draft into full BG/RU/EN article versions: “Капково напояване за храсти, жив плет, маслини и палми” / “Капельный полив кустарников, живых изгородей, олив и пальм” / “Drip irrigation for shrubs, hedges, olives and palms”.
 - Sanity document: `drafts.043bf436-207e-4d0c-b1f1-492ab00ad3e5`; slug `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`. The original cover image was retained.
