@@ -1,5 +1,5 @@
 import { resolveCategorySeo } from '../src/lib/categorySeo'
-import { resizeSanityImageUrl, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
 import { getBlogServiceRedirectPath } from '../src/lib/blogServiceRedirects.mjs'
 import { collectDescendantCategoryIds, buildPlantCategoryEntries, buildEquipmentCategoryEntries, renderPlantCategoryListing, renderEquipmentCategoryListing } from './_lib/plantCategoryHtml.mjs'
 import { renderEquipmentCategoryNavigation, renderEquipmentCategorySeoContent, renderEquipmentCategoryHelpBlock } from './_lib/equipmentCategoryPageHtml.mjs'
@@ -1316,7 +1316,7 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
       srcSet = candidates.map((width) => buildUrl(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
     } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
-      src = resizeSanityImageUrl(imageUrl, 1200, 75)
+      src = resizeSanityImageForDisplay(imageUrl, 1200, 75)
     }
   } catch {
     // Keep a valid original image URL if it is not a standard Sanity CDN asset.
@@ -1369,7 +1369,7 @@ function renderPlantCategoryNavigation(categories: SeoCategoryNode[], currentId:
     const name = category.translations?.[language]?.name || category.name || category.slugValue || ''
     const alt = language === 'ru' ? category.imageAltRu : language === 'en' ? category.imageAltEn : category.imageAlt
     const image = category.imageUrl
-      ? '<img src="' + escapeHtml(category.imageUrl) + '" alt="' + escapeHtml(alt || name) + '" loading="lazy" decoding="async" style="width:100%;height:112px;object-fit:cover;border-radius:8px" />'
+      ? '<img src="' + escapeHtml(resizeSanityImageForDisplay(category.imageUrl, 480, 75)) + '" alt="' + escapeHtml(alt || name) + '" loading="lazy" decoding="async" style="width:100%;height:112px;object-fit:cover;border-radius:8px" />'
       : ''
     const url = SITE_URL + '/category/' + encodeURIComponent(category.slugValue!)
     return '<li><a href="' + escapeHtml(url) + '" style="display:block;border:1px solid #e5e7eb;border-radius:12px;padding:10px;text-decoration:none;color:inherit">' +
