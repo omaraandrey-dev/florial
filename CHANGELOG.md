@@ -1,6 +1,7 @@
 ## 2026-12-03 — Sanity SEO image URL optimization (PR #579; validation pending)
 
-- Draft PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) contains the SEO image URL optimization. It remains unmerged and is not deployed to Production.
+- PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) targets `main` for exact-HEAD validation; it remains Draft, unmerged and not deployed to Production. The live GitHub comparison confirmed `develop` and `main` have identical file trees at this checkpoint (26 commits of history ahead, zero file changes), and the PR diff against `main` remains limited to the same 24 audited files.
+- Retargeting to `main` is a validation/release step for this owner-approved task, not a claim that the full `develop` history is being released.
 - Added a shared helper for fixed-width Sanity SEO image URLs: maximum 1200 px (never upscale known smaller assets), `fit=max`, quality 75 and fixed JPG output. Existing query strings and non-Sanity URLs remain unchanged.
 - OG/Twitter metadata and Product, Service and BlogPosting JSON-LD use the resized SEO URL. Server and hydrated client metadata/JSON-LD use the same helper. OG dimensions are emitted only when source dimensions or explicit transform width/height are reliable; ambiguous crop transforms and dimensionless assets receive no invented dimensions.
 - Preserved the existing Florial logo fallback and its 1547×581 dimensions.
