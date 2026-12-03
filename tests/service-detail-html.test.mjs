@@ -134,6 +134,20 @@ test('service metadata exposes canonical and only SEO-complete localized alterna
   assert.equal(metadata.alternates.en, 'https://florial-bg.com/services/sample-landscape-service?lang=en')
 })
 
+test('Service JSON-LD prefers the hero image and emits its resized SEO URL', () => {
+  const heroUrl = 'https://cdn.sanity.io/images/bxvcy0qs/production/service-hero-2400x1600.png'
+  const heroService = {
+    ...service,
+    imageUrl: 'https://cdn.sanity.io/images/bxvcy0qs/production/service-fallback-800x600.jpg',
+    hero: { ...service.hero, imageUrl: heroUrl },
+  }
+  const structured = buildServiceDetailStructuredData(heroService, 'bg')
+  const serviceNode = structured.find((entry) => entry.id === 'service').data
+  assert.deepEqual(serviceNode.image, [
+    heroUrl + '?w=1200&fit=max&q=75&fm=jpg',
+  ])
+})
+
 test('Service and BreadcrumbList JSON-LD use localized URL, provider and confirmed service areas', () => {
   const structured = buildServiceDetailStructuredData(service, 'en')
   const serviceNode = structured.find((entry) => entry.id === 'service').data
