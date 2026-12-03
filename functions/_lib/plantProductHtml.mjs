@@ -1,4 +1,4 @@
-import { resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 
 const PAGE_SIZE = 20
 
@@ -258,7 +258,7 @@ function responsiveImage(url, alt, priority = false) {
       src = build(Math.min(1000, width))
       srcset = ' srcset="' + escapeHtml(widths.map((item) => build(item) + ' ' + item + 'w').join(', ')) + '" sizes="(min-width: 900px) 48vw, 100vw"'
     } else if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(parsed.pathname)) {
-      src = resizeSanityImageUrl(url, 1000, 78)
+      src = resizeSanityImageForDisplay(url, 1000, 78)
     }
   } catch {
     // Keep the source URL unchanged when it is not a standard Sanity image.
@@ -614,7 +614,7 @@ export function renderEquipmentCategoryListing(products, language = 'bg', siteUr
     const status = equipmentAvailabilityLabel(product, language)
     const imageUrl = typeof product.imageUrl === 'string' ? product.imageUrl : ''
     const image = imageUrl
-      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(equipmentImageText(name, language, index, 'alt')) + '" title="' + escapeHtml(equipmentImageText(name, language, index, 'title')) + '" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
+      ? '<div style="height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;border-radius:8px;margin-bottom:12px"><img src="' + escapeHtml(resizeSanityImageForDisplay(imageUrl, 480, 75)) + '" alt="' + escapeHtml(equipmentImageText(name, language, index, 'alt')) + '" title="' + escapeHtml(equipmentImageText(name, language, index, 'title')) + '" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain" /></div>'
       : ''
     return '<li><article style="height:100%;border:1px solid #e5e7eb;border-radius:12px;padding:16px">' + image +
       '<h3><a href="' + escapeHtml(url) + '">' + escapeHtml(name) + '</a></h3>' +
