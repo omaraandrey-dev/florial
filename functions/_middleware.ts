@@ -1471,7 +1471,7 @@ function makeServiceJsonLd(doc: Pick<SeoDocument, 'serviceCategory' | 'imageUrl'
       { '@type': 'City', name: 'Aheloy' },
       { '@type': 'City', name: 'Pomorie' },
     ],
-    ...(doc.imageUrl ? { image: [doc.imageUrl] } : {}),
+    ...(doc.imageUrl ? { image: [resizeSanityImageUrl(doc.imageUrl)] } : {}),
   }
 }
 
