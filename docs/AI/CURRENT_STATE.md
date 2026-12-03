@@ -3,7 +3,7 @@
 - Draft PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) contains a shared fixed-JPG SEO image URL helper and corresponding OG/Twitter, JSON-LD and hydrated-client updates.
 - Normal SSR image delivery remains responsive; dimensionless Sanity fallbacks now use `auto=format`, including plant/category/related-equipment paths. Pre-parameterized and external image URLs are preserved.
 - Existing Florial logo fallback and 1547×581 dimensions are unchanged. Sitemap/RSS, Manager upload constraints, Sanity content/schema and Production configuration are untouched.
-- PR remains unmerged. Exact-head CI is not available yet because current PR base is `develop`, but repository PR validation workflows target `main`; local test execution was blocked by unavailable GitHub network resolution. Tests have been added but are **not confirmed passing**.
+- Isolated Node.js checks of the shared helper passed 6/6 focused cases; this does not verify the full application. PR remains unmerged. Exact-head CI is not available yet because current PR base is `develop`, but repository PR validation workflows target `main`; local test execution was blocked by unavailable GitHub network resolution. Tests have been added but are **not confirmed passing**.
 - Open acceptance: exact-head tests/typecheck/lint/build; social preview compatibility and transparent PNG visual inspection; Google Rich Results validation; post-release comparable Sanity request-log measurement. No traffic savings or Production release are claimed.
 
 ---
