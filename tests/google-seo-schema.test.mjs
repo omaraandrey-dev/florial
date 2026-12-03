@@ -101,7 +101,7 @@ test('server metadata and hydrated SEO schemas use fixed Sanity image URLs', asy
   assert.match(helper, /url\.searchParams\.set\('fm', String\(format\)\)/)
   assert.match(helper, /url\.searchParams\.set\('fit', 'max'\)/)
   assert.match(helper, /url\.searchParams\.set\('q', String\(safeQuality\)\)/)
-  assert.match(helper, /if \(url\.search\) return imageUrl/)
+  assert.match(helper, /url\\.search\\s*\\n\\s*\\) return imageUrl/)
 })
 
 test('client-side SEO preserves noIndex and restores page structured data after hydration', async () => {
