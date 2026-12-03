@@ -494,7 +494,7 @@ export function ServicePage({ service }: ServicePageProps) {
         ? shortDescription
         : `${localizedName} — професионални услуги от Florial в България.`,
       language,
-      imageUrl: resizeSanityImageUrl(service.imageUrl || service.hero?.imageUrl || ''),
+      imageUrl: resizeSanityImageUrl(service.hero?.imageUrl || service.imageUrl || ''),
       noIndex: localizedSeo?.noIndex === true,
       alternates: baseUrl ? alternates : undefined,
     })
@@ -519,7 +519,7 @@ export function ServicePage({ service }: ServicePageProps) {
           { '@type': 'City', name: 'Aheloy' },
           { '@type': 'City', name: 'Pomorie' },
         ],
-        ...(service.imageUrl ? { image: [resizeSanityImageUrl(service.imageUrl)] } : {}),
+        ...((service.hero?.imageUrl || service.imageUrl) ? { image: [resizeSanityImageUrl(service.hero?.imageUrl || service.imageUrl || '')] } : {}),
       })
       setStructuredData('breadcrumbs', {
         '@context': 'https://schema.org',
