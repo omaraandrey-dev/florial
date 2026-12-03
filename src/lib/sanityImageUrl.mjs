@@ -13,7 +13,10 @@ export function resizeSanityImageUrl(imageUrl, width = 1200, quality = 75, forma
       url.search
     ) return imageUrl
 
-    const safeWidth = Math.max(1, Math.round(Number(width) || 1200))
+    const requestedWidth = Math.max(1, Math.round(Number(width) || 1200))
+    const dimensions = url.pathname.match(/-(\\d+)x(\\d+)\\.[a-z0-9]+$/i)
+    const sourceWidth = dimensions ? Number(dimensions[1]) : undefined
+    const safeWidth = sourceWidth ? Math.min(requestedWidth, sourceWidth) : requestedWidth
     const safeQuality = Math.min(100, Math.max(1, Math.round(Number(quality) || 75)))
     url.searchParams.set('w', String(safeWidth))
     url.searchParams.set('fit', 'max')
