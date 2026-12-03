@@ -127,6 +127,7 @@ test('builds Product and BreadcrumbList JSON-LD from actual plant offers', () =>
   assert.equal(productData['@type'], 'Product')
   assert.equal(productData.name, 'Example plant')
   assert.equal(productData.alternateName, 'Plantus exemplaris')
+  assert.deepEqual(productData.image, ['https://cdn.sanity.io/images/bxvcy0qs/plants/example-800x600.jpg?w=800&fit=max&q=75&fm=jpg'])
   assert.equal(productData.offers.lowPrice, '45.00')
   assert.equal(productData.offers.highPrice, '90.00')
   assert.equal(productData.offers.offerCount, 2)
