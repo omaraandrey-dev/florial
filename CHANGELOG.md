@@ -1,3 +1,14 @@
+## 2026-12-03 — Rain Bird brand-story cross-links added to product descriptions (Sanity Production)
+
+- Added one short, localized closing paragraph with an inline link to the Rain Bird brand/history article to the end of all three rich-description locales (BG/RU/EN) for 85 active Rain Bird products.
+- Scope: 26 nozzle products (spray and R-VAN), 20 sprinklers (static and rotor), 22 controllers and 17 solenoid valves. Other Rain Bird products and all unrelated brands were left unchanged.
+- Localized links preserve the visitor's language: BG `/blog/rain-bird-istoriya-na-markata`, RU `?lang=ru`, EN `?lang=en`. The anchor copy was edited in the Humanizer style and adapted naturally to each language.
+- The change was append-only: existing descriptions, technical claims, product names, specifications, prices, stock, SEO fields, images, references and schema were not rewritten.
+- All 85 published Sanity documents were read back and verified to contain the expected link at the end of each BG/RU/EN description. No drafts remained after publication.
+- Live Production pages returned HTTP 200 and rendered the link in sample pages for a nozzle, rotor sprinkler, controller and 9 V valve; RU and EN rendering was also checked on the nozzle page.
+- Rollback manifest: `docs/backups/sanity/2026-12-03-rain-bird-product-article-link-before-edit.json`. Because this was append-only, rollback consists of removing the three uniquely keyed appended Portable Text blocks per product; original content was not overwritten.
+- No application code, Sanity schema, Cloudflare configuration, D1, Resend or Pages deployment was changed.
+
 ## 2026-12-03 — Rain Bird brand article published in BG/RU/EN
 
 - Published the new Rain Bird brand/history article in Sanity Production: `blogPost` ID `4e042cc2-5eb8-4d33-8b7f-3e220c1c3cea`, slug `rain-bird-istoriya-na-markata`.
