@@ -1,3 +1,13 @@
+## 2026-12-03 — product legacy URL redirect (develop; release verification pending)
+
+- Implemented a verified 301 mapping `/product/washingtonia` → `/product/ventlieva-palyma-vashintoniya`; the middleware preserves query parameters. Exact-head tests, Preview and Production release checks are still pending.
+- After deployment, verify the old URL returns 301 with a `Location` retaining `?lang=...`; verify the destination returns 200, index/follow and self-canonical. Reinspect the retired Washingtonia URL in GSC.
+- Request recrawl for current `/product/brahea-armata` and `/product/rakat-na-buda`: live HTML is now index/follow/self-canonical, while GSC's last recorded crawls (24 Nov / 23 Nov) still show historical noindex/canonical mismatch.
+- `maslina-3` is not mapped: the old GSC result is noindex and selects Washingtonia as canonical, but there is no exact active Sanity match and multiple olive products could be candidates. Keep 404/noindex until historical identity is established.
+- This does not assert all 11 third-party-reported GSC exclusions are resolved. URL-level review and recrawl remain required for any additional affected URLs.
+
+---
+
 ## 2026-12-03 — targeted UI image resizing (implementation pending release verification)
 
 - The two identified UI call sites have been updated on `develop`: Irrigation Assistant thumbnail 160 px; ValveServiceCrosslink image 640 px. Regression assertions were added.
