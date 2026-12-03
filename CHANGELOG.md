@@ -2,7 +2,7 @@
 
 - Draft PR [#579](https://github.com/omaraandrey-dev/florial/pull/579) contains the SEO image URL optimization. It remains unmerged and is not deployed to Production.
 - Added a shared helper for fixed-width Sanity SEO image URLs: maximum 1200 px (never upscale known smaller assets), `fit=max`, quality 75 and fixed JPG output. Existing query strings and non-Sanity URLs remain unchanged.
-- OG/Twitter metadata and Product, Service and BlogPosting JSON-LD use the resized SEO URL. Server and hydrated client metadata/JSON-LD use the same helper. OG dimensions are emitted only when the original filename provides a reliable aspect ratio; dimensionless assets receive no invented dimensions.
+- OG/Twitter metadata and Product, Service and BlogPosting JSON-LD use the resized SEO URL. Server and hydrated client metadata/JSON-LD use the same helper. OG dimensions are emitted only when source dimensions or explicit transform width/height are reliable; ambiguous crop transforms and dimensionless assets receive no invented dimensions.
 - Preserved the existing Florial logo fallback and its 1547×581 dimensions.
 - Kept ordinary page images separate from social-preview JPG output: responsive SSR fallbacks use Sanity `auto=format` so transparent assets are not forcibly converted to JPG. Dimensionless plant, equipment, service and blog images, related equipment cards and plant category navigation now have resized fallbacks; existing image URLs with query parameters remain untouched.
 - Added URL helper and SSR regression coverage for fixed JPG output, small-source no-upscale behavior, external/pre-parameterized URLs, dimensionless assets, display auto-format behavior and plant SSR fallback.
