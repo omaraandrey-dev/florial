@@ -62,7 +62,9 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   let dimensions = ''
   const source = new URL(sourceUrl)
   const match = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-  if (match) {
+  if (source.search) {
+    src = sourceUrl
+  } else if (match) {
     const sourceWidth = Number(match[1])
     const sourceHeight = Number(match[2])
     const widths = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
