@@ -77,6 +77,8 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
     src = build(Math.min(960, sourceWidth))
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     sizeAttributes = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
+  } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io') {
+    src = resizeSanityImageUrl(sourceUrl, 960, priority ? 68 : 75)
   }
   return '<img src="' + escapeHtml(src) + '"' +
     (srcSet ? ' srcset="' + escapeHtml(srcSet) + '" sizes="' + escapeHtml(sizes || '100vw') + '"' : '') +
