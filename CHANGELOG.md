@@ -1,3 +1,14 @@
+## 2026-12-03 — drip irrigation for shrubs article prepared in Sanity (draft only)
+
+- Reworked the existing owner-created draft into full BG/RU/EN article versions: “Капково напояване за храсти, жив плет, маслини и палми” / “Капельный полив кустарников, живых изгородей, олив и пальм” / “Drip irrigation for shrubs, hedges, olives and palms”.
+- Sanity document: `drafts.043bf436-207e-4d0c-b1f1-492ab00ad3e5`; slug `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`. The original cover image was retained.
+- Each locale has 35 Portable Text blocks, four category images, localized SEO metadata and 17 link annotations. Links cover drip irrigation, Rain Bird dripline, fittings, filters/pressure regulators and Florial drip irrigation/design/installation services. RU/EN internal links preserve locale.
+- Technical statements were checked against Rain Bird's XFD/XFS product specifications and XF installation guide. Removed unsupported general claims about 50 m uniformity and 20–30-year service life; distinguished surface XFD from subsurface XFS; made filtration, pressure and winterization guidance model- and site-specific.
+- Sanity readback confirmed all three locale bodies, image blocks and links. Schema validator returned valid, with incomplete custom callback checks (including custom slug uniqueness); the built-in slug uniqueness check ran. The slug was separately checked for an existing collision and none was found.
+- **Not published:** `isPublished=false`, `publishedAt=null`. No live article URL or blog-index update is claimed. Awaiting owner approval to publish.
+- Pre-edit backup: `docs/backups/sanity/2026-12-03-drip-irrigation-shrubs-article-before-edit.json` (commit `488cd7258fcac91a7f5d5b8dea21665d40d967c5`). Full audit: `docs/audits/2026-12-03-drip-irrigation-shrubs-article.md`.
+- No application code, Sanity schema, Cloudflare, D1, Resend, DNS or Pages deployment changes.
+
 ## 2026-12-03 — Rain Bird brand-story cross-links added to product descriptions (Sanity Production)
 
 - Added one short, localized closing paragraph with an inline link to the Rain Bird brand/history article to the end of all three rich-description locales (BG/RU/EN) for 85 active Rain Bird products.
