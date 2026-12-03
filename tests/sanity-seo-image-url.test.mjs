@@ -58,6 +58,7 @@ test('equipment Product JSON-LD uses resized image URLs for the main image and g
 test('all server and hydrated SEO image producers use the shared resize helper', async () => {
   const { readFile } = await import('node:fs/promises')
   const files = await Promise.all([
+    readFile(new URL('../functions/_lib/equipmentProductHtml.mjs', import.meta.url), 'utf8'),
     readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8'),
     readFile(new URL('../functions/_lib/plantProductHtml.mjs', import.meta.url), 'utf8'),
     readFile(new URL('../functions/_lib/blogArticleHtml.mjs', import.meta.url), 'utf8'),
@@ -79,14 +80,15 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   assert.match(files[1], /resizeSanityImageForDisplay\(url, 1000, 78\)/)
   assert.match(files[1], /resizeSanityImageForDisplay\(imageUrl, 480, 75\)/)
   assert.match(files[2], /resizeSanityImageForDisplay\(sourceUrl, 960, 72\)/)
+  assert.match(files[0], /resizeSanityImageForDisplay\(imageUrl, 1200, 75\)/)
   assert.match(files[3], /resizeSanityImageForDisplay\(sourceUrl, 960, priority/)
-  assert.match(files[3], /resizeSanityImageForDisplay\(value, 960, 72\)/)
+  assert.match(files[4], /resizeSanityImageForDisplay\(value, 960, 72\)/)
   assert.match(files[1], /resizeSanityImageUrl\(product\.mainImage\?\.asset\?\.url/)
   assert.match(files[2], /resizeSanityImageUrl\(safeImageUrl\(post\?\.cover\?\.asset\?\.url/)
-  assert.match(files[3], /resizeSanityImageUrl\(meta\.image\)/)
-  assert.match(files[4], /resizeSanityImageUrl\(product\.imageUrl\)/)
-  assert.match(files[5], /resizeSanityImageUrl\(post\.cover\.asset\.url\)/)
-  assert.match(files[6], /imageUrl: resizeSanityImageUrl\(service\.imageUrl \|\| service\.hero/)
+  assert.match(files[4], /resizeSanityImageUrl\(meta\.image\)/)
+  assert.match(files[5], /resizeSanityImageUrl\(product\.imageUrl\)/)
+  assert.match(files[6], /resizeSanityImageUrl\(post\.cover\.asset\.url\)/)
+  assert.match(files[7], /imageUrl: resizeSanityImageUrl\(service\.imageUrl \|\| service\.hero/)
   const clientImages = await readFile(new URL('../src/lib/sanityImage.ts', import.meta.url), 'utf8')
   assert.match(clientImages, /if \(source\.search\) return fallback/)
 })
