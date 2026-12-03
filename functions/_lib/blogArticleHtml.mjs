@@ -82,6 +82,8 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
     src = build(Math.min(960, sourceWidth))
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
+  } else {
+    src = resizeSanityImageUrl(sourceUrl, 960, 72)
   }
   return '<img src="' + escapeHtml(src) + '"' +
     (srcSet ? ' srcset="' + escapeHtml(srcSet) + '" sizes="' + escapeHtml(sizes || '100vw') + '"' : '') +
