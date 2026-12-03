@@ -1,3 +1,16 @@
+## 2026-12-03 — unified roadmap checkpoint (supersedes older status summaries)
+
+- Current cross-workstream status and priority order: [unified roadmap index](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md).
+- Sanity project `bxvcy0qs` usage snapshot on 2026-12-03: month-to-date direct API 9; API CDN 35,963. Daily history: 2026-12-01 direct 0 / CDN 21,080; 2026-12-02 direct 1 / CDN 3,715; 2026-12-03 direct 8 / CDN 11,168. The 3 Dec bucket is partial and lastRecorded is 00:00Z. These aggregate counters do not expose request tags/routes or distinguish blocked/failed attempts; do not claim measured savings.
+- Still open: capture complete comparable UTC days for Sanity and Cloudflare Production Pages Functions, obtain Request Logs/tag attribution if available, and assess 24–48-hour run rate.
+- Still open: broad interactive desktop/mobile QA for mobile Header/menu, plant/equipment catalogue, search, product details, cart and irrigation assistant; record browser/device, console and network outcomes. The earlier limited Preview smoke is not exhaustive.
+- Still open: SEO image post-checks (social previews, transparent PNG review, Product/BlogPosting Rich Results); Washingtonia GSC recrawl; original third-party list of 11 excluded URLs remains unavailable. `maslina-3` remains an unmapped 404; do not guess a redirect.
+- Still open: Merchant Center account and feed setup; real Android/Chrome Web Push subscription/receipt/click/unsubscribe QA; CWV/Network baseline; targeted image resize Production verification; controller inventory 23/24 reconciliation.
+- GitHub open PR snapshot: #585 is documentation-only GSC follow-up awaiting owner review; #528/#529 are historical/superseded irrigation alternatives and must not be merged without a separate owner decision. Branch protection/ruleset status is not confirmed.
+- No Production configuration or application data was changed by this checkpoint.
+
+---
+
 ## 2026-12-03 — GSC legacy product URL follow-up (read-only; unresolved source list)
 
 - A later GSC URL Inspection pass and live Production checks confirm that several old “Excluded by noindex” snapshots no longer describe the live pages: `fitting-01311?lang=en`, all checked `kavkazka-ela` locales, `brahea-armata` and `rakat-na-buda` currently return HTTP 200 product content with `index, follow`. Their GSC last-crawl dates remain in November 2026; recrawl is still needed. Do not redirect these valid products.
