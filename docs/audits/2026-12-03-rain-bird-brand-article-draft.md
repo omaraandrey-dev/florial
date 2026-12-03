@@ -4,7 +4,7 @@ Date: 2026-12-03
 Sanity project/dataset: `bxvcy0qs` / `production`  
 Document: `drafts.4e042cc2-5eb8-4d33-8b7f-3e220c1c3cea`  
 Draft slug: `rain-bird-istoriya-na-markata`  
-Status: saved as draft; not published.
+Status: published to Production Sanity and verified live on florial-bg.com.
 
 ## Scope
 
@@ -56,5 +56,9 @@ Official sources:
 - Sanity writes used revision guards. The cover asset and document ID were preserved.
 - Final Sanity read-back confirms 32 blocks and four category images in each locale, localized image ALT fields, four category links and three active service links in each locale.
 - Sanity validation status: valid. The validator reports `complete=false` because custom slug `isUnique` callbacks are not executed by this validation tool; built-in validation and slug uniqueness checks ran.
-- Final publication state: `isPublished=false`, `publishedAt=null`. The article remains a draft for owner review.
-- No existing published article, category, service, product, schema, application code, Cloudflare configuration, D1 data, Resend configuration or Production deployment was changed.
+- Publication approved by the owner on 2026-12-03. The Sanity draft was published, then the required blog visibility fields were set to `isPublished=true` and `publishedAt=2026-12-03T00:00:00.000Z`, and the resulting revision was published with an optimistic revision guard.
+- Final Sanity published-perspective read-back confirms published document ID `4e042cc2-5eb8-4d33-8b7f-3e220c1c3cea`, `isPublished=true`, `publishedAt` set, and 32 text blocks + 4 category images in each BG/RU/EN locale. No draft remains.
+- Live Production verification (Firecrawl fresh fetch, `maxAge=0`): article route returned HTTP 200 in BG, RU (`?lang=ru`) and EN (`?lang=en`); language and localized title/description metadata matched each locale; `robots=index, follow`; the original cover and all four category images rendered; category links and three service links were present.
+- Live blog index returned HTTP 200 and listed the new article; it reports 20 publications after the addition.
+- The three service URLs all returned HTTP 200. Sanity's published lookup by the exact sprinkler-service slug returned only two matching documents, while the live sprinkler-service URL resolves with the expected title/content. Treat the Sanity lookup discrepancy as an unresolved data-query mismatch; do not claim that all three exact service IDs were confirmed published.
+- No application code, schema, Cloudflare configuration, D1 data, Resend configuration or Cloudflare Pages deployment was changed. The content became live through Sanity publication alone.
