@@ -1,3 +1,44 @@
+## 2026-12-03 — актуальный контрольный статус дорожных карт (этот раздел supersedes устаревшие статусы ниже)
+
+**Срез:** GitHub `main` / `develop`, профильные roadmap-файлы и CHANGELOG; живые счётчики Sanity прочитаны 03.12.2026. Этот файл сохраняет историческое имя, но является текущим единым реестром.
+
+### Подтверждено завершённым / опубликованным
+- **Sanity API remediation:** основные изменения публичных reads, CDN, SSR data reuse, single-flight, tags и route exclusions опубликованы. Это статус внедрения, а не доказательство измеренной экономии.
+- **SSR:** основные публичные страницы, каталоги и карточки оборудования/растений опубликованы; raw HTTP SSR/SEO regression ранее проходил для BG/RU/EN.
+- **SEO image optimization:** PR #580 опубликован; exact merge-SHA CI, Preview и Production SSR/SEO regression прошли.
+- **Legacy URL:** Washingtonia redirect опубликован PR #583; BG/RU/EN Production checks подтвердили redirect на текущий slug. GSC recrawl ещё не подтверждён.
+- **Контент:** статья Rain Bird опубликована BG/RU/EN; локализованные ссылки на неё добавлены в описания 85 активных Rain Bird товаров и проверены read-back/Production sample. Статья о капельном поливе кустарников/живых изгородей/маслин/пальм опубликована, BG/RU/EN routes проверены.
+- **Irrigation assistant:** whole-polygon sequential algorithm выпущен PR #551; поток приостановлен после завершения. Не возобновлять без новой задачи/обнаруженной ошибки.
+- **Каталог equipment:** SSR карточек оборудования опубликован PR #543; основные редакторские группы уже закрыты: клапаны 17/17, короба/гидранты/ключи 7/7, форсунки 26/26, комплекты 12/12, дождеватели 20/20.
+
+### Открыто — текущие рабочие пункты
+1. **P0 Sanity usage evidence:** live usage history проекта `bxvcy0qs` на 03.12: 01.12 — direct API 0 / CDN 21,080; 02.12 — direct API 1 / CDN 3,715; 03.12 — direct API 8 / CDN 11,168 (день неполный; `lastRecorded` 00:00Z). Month-to-date snapshot на 03.12: direct API 9, CDN 35,963. Это агрегированные metered counters; Request Logs/tag attribution, blocked/failed attempt split и причинная оценка экономии не подтверждены. Получить/сохранить полные UTC сутки 03.12 после их завершения; отдельно получить Cloudflare Production Pages Functions за те же полные сутки. Не трактовать ноль в metering как отсутствие заблокированных попыток.
+2. **P1 интерактивное QA:** ограниченный Preview smoke уже проверял hydration, навигацию меню→категория и переключение BG/RU/EN. Полный desktop/mobile QA для Header/mobile menu, каталога растений/оборудования, поиска, product detail, cart и irrigation assistant, включая console/network errors, остаётся открытым. Не расходовать Browser Use credits без разрешения владельца; доступная альтернатива — согласованный браузерный сеанс владельца или доступный Firecrawl browser.
+3. **P1 SEO post-release:** после PR #580 проверить OG/Twitter preview в Facebook/Telegram/Viber/WhatsApp; визуально проверить прозрачные PNG на JPG-конверсию; выполнить Google Rich Results / Schema Markup Validator для Product и BlogPosting. Технический release gate закрыт, эти постпроверки — нет.
+4. **P1 Google Shopping:** Merchant Center не создан (последнее подтверждение владельца); согласовать владельца аккаунта, домен, доставку/возвраты/коммерческие условия; затем проектировать и подключать feed. Автоматический feed и диагностика Merchant Center не начинались.
+5. **P1 GSC:** после Washingtonia redirect отслеживать recrawl; `maslina-3` остаётся 404 и не имеет доказанного соответствия активному товару — не перенаправлять наугад. Полный исходный список 11 URL стороннего аудита не восстановлен; запросить исходный export, не выдумывать оставшиеся URL.
+6. **P2 targeted image resizing:** на `develop` обновлены Irrigation Assistant thumbnail (160 px) и ValveServiceCrosslink (640 px), тесты добавлены; Production release/read-back и реальные response bytes ещё не подтверждены.
+7. **P2 Manager Web Push:** код, D1 migration 0017 и VAPID опубликованы; authenticated subscription lifecycle и реальное получение/нажатие Android/Chrome не проверены. Нет durable per-event Push delivery status в D1; решение о его добавлении отдельно не принято.
+8. **P2 Local SEO / Core Web Vitals:** локальные профили/контакты/география не приведены к финальному проверенному состоянию; CWV baseline mobile/desktop и Network waterfall после последних изменений не сняты. Широкую оптимизацию не возобновлять до измерений.
+9. **P2 controller descriptions:** не начинать редактуру до сверки актуального inventory (в дорожной карте сохраняется расхождение 23/24; более поздняя выборка cross-link упоминает 22 контроллера, но это другой scope и не закрывает reconciliation). Не продолжать plant-description pilot — он остановлен владельцем.
+
+### GitHub / release hygiene
+- На момент этого обновления `develop` опережает `main` на 15 commits / 0 behind; compare показывает документационные/audit/backup изменения, не следует трактовать ahead count как 15 runtime features.
+- Открытые PR, найденные в GitHub: #585 (документационный GSC follow-up, owner review pending), #528 и #529 (устаревшие альтернативные irrigation PR; superseded PR #551, не объединять без отдельного решения). Их открытый статус не означает активную разработку.
+- Branch protection / rulesets для `main` не подтверждены через интеграцию; проверить в GitHub Settings с авторизованным администратором.
+- **На develop, release verification pending:** PR #585 содержит read-only GSC follow-up документацию. Не считать её Production-релизом; не сливать без отдельного решения владельца.
+
+### Ближайший порядок
+1. Закончить сопоставимое измерение Sanity + Cloudflare за полные UTC дни 02–03.12; текущие цифры 03.12 частичные.
+2. Провести полное интерактивное QA и зафиксировать точные device/browser сценарии.
+3. Закрыть SEO image post-checks и GSC recrawl follow-up.
+4. Подготовить Merchant Center prerequisites и отдельный план feed.
+5. Проверить Android/Chrome Web Push.
+6. Снять CWV/Network baseline; только затем принимать решение о следующей оптимизации.
+7. После согласования inventory решить судьбу контроллеров и редакторского прохода.
+
+---
+
 ## 2026-12-03 — PR #577 merged; final branch and documentation reconciliation
 
 - PR [#577](https://github.com/omaraandrey-dev/florial/pull/577) is merged into Production `main`. Merge commit: `2bc4342308b275d444e9b372978c95c56e63cb1b`.
@@ -236,15 +277,10 @@
 - Product description refresh: форсунки 26/26, готовые комплекты 12/12 и дождеватели 20/20 опубликованы; контроллеры требуют устранения расхождения inventory 23 vs 24 до редакторской работы; описания растений остановлены владельцем.
 - Drop Wix — отдельный проект и не является архитектурой Florial.
 
-## 9. Рекомендуемая последовательность дальнейшей работы (обновлено 01.12.2026)
+## 9. Рекомендуемая последовательность дальнейшей работы (актуально на 03.12.2026)
 
-1. **2–3 декабря: post-release measurement.** Снять сопоставимые полные UTC-дни Sanity API Requests / API CDN Requests и Cloudflare Production Pages Functions; при доступности Request Logs — атрибутировать по tags/routes/status и отделить успешные, заблокированные и неуспешные обращения. Не сравнивать Preview с Production и не делать вывод о причинном эффекте только по агрегатам.
-2. **Закрыть browser QA:** дополнить уже выполненный ограниченный Preview smoke проверками Header/mobile menu, каталогов растений и оборудования, поиска, карточки товара, корзины и irrigation assistant. Отдельно зафиксировать устройство/браузер, ошибки консоли и реальные пользовательские сценарии.
-3. По результатам измерений решить, нужны ли дополнительные сокращения Sanity/API и Cloudflare Functions. До получения данных не проводить широкие оптимизации и не менять cache/freshness поведение.
-4. Затем перейти к коммерческому потоку Google Shopping: закрыть валидацию Product Schema, согласовать Merchant Center и бизнес-правила, затем проектировать feed.
-5. Local SEO remediation планировать отдельно, сохраняя два разных адреса — юридический и садового центра.
-6. Manager Push закрыть реальной Android/Chrome приёмкой.
-7. Core Web Vitals измерять отдельным baseline, не возобновляя широкие оптимизации без решения владельца.
+См. новый контрольный статус в начале файла. Очерёдность: (1) полные сутки Sanity + Cloudflare usage; (2) интерактивное QA; (3) SEO image post-checks и GSC recrawl; (4) Merchant Center prerequisites/feed plan; (5) Android/Chrome Push QA; (6) CWV baseline; (7) inventory reconciliation контроллеров. Не начинать новые широкие оптимизации до измерений и не менять Production без согласования владельца.
+
 
 ## 10. Правила актуализации реестра
 
