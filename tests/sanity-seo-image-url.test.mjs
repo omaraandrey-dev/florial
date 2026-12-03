@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { resizeSanityImageUrl, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
 import { buildEquipmentProductStructuredData } from '../functions/_lib/equipmentProductHtml.mjs'
 
 const original = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero-2400x1600.png'
@@ -23,6 +23,17 @@ test('external URLs and Sanity URLs with existing query parameters remain byte-f
   assert.equal(resizeSanityImageUrl(external), external)
   assert.equal(resizeSanityImageUrl(parameterized), parameterized)
   assert.equal(getSanitySeoImageDimensions(parameterized), undefined)
+})
+
+test('ordinary SSR images use auto-format resizing without forcing JPG transparency loss', () => {
+  const dimensionless = 'https://cdn.sanity.io/images/bxvcy0qs/production/transparent.png'
+  assert.equal(
+    resizeSanityImageForDisplay(dimensionless, 960, 72),
+    'https://cdn.sanity.io/images/bxvcy0qs/production/transparent.png?w=960&fit=max&auto=format&q=72',
+  )
+  const parameterized = dimensionless + '?w=640&auto=format'
+  assert.equal(resizeSanityImageForDisplay(parameterized, 960, 72), parameterized)
+  assert.equal(resizeSanityImageForDisplay('https://images.example.com/photo.png'), 'https://images.example.com/photo.png')
 })
 
 test('dimensionless Sanity assets receive resize parameters without fabricated height', () => {
