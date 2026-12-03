@@ -1,6 +1,7 @@
 import { resolveCategorySeo } from '../src/lib/categorySeo'
 import { resizeSanityImageUrl, resizeSanityImageForDisplay, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
 import { getBlogServiceRedirectPath } from '../src/lib/blogServiceRedirects.mjs'
+import { getProductSlugRedirectPath } from '../src/lib/productSlugRedirects.mjs'
 import { collectDescendantCategoryIds, buildPlantCategoryEntries, buildEquipmentCategoryEntries, renderPlantCategoryListing, renderEquipmentCategoryListing } from './_lib/plantCategoryHtml.mjs'
 import { renderEquipmentCategoryNavigation, renderEquipmentCategorySeoContent, renderEquipmentCategoryHelpBlock } from './_lib/equipmentCategoryPageHtml.mjs'
 import { buildProductOffer, getServerProductPrice } from './_lib/productJsonLd.mjs'
@@ -1527,6 +1528,20 @@ async function handleRequest(context: PagesContext): Promise<Response> {
   // Treat both forms as the canonical homepage so SSR is never bypassed.
   const path = rawPath === '/index.html' ? '/' : rawPath
   const languageParam = url.searchParams.get('lang')
+
+  // Permanently preserve retired product URLs and keep the original query string (including lang).
+  const productRedirectPath = getProductSlugRedirectPath(path)
+  if (productRedirectPath) {
+    const destination = new URL(context.request.url)
+    destination.pathname = productRedirectPath
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: destination.toString(),
+        'Cache-Control': 'public, max-age=3600',
+      },
+    })
+  }
 
   // Preserve old blog URLs and their query parameters while moving service content.
   const serviceRedirectPath = getBlogServiceRedirectPath(path)
