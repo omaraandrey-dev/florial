@@ -241,7 +241,7 @@ function responsiveImage(url, alt, priority = false) {
   try {
     const parsed = new URL(url)
     const match = parsed.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && match) {
+    if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && match) {
       const width = Number(match[1])
       const height = Number(match[2])
       dimensions = ' width="' + width + '" height="' + height + '"'
@@ -257,6 +257,8 @@ function responsiveImage(url, alt, priority = false) {
       }
       src = build(Math.min(1000, width))
       srcset = ' srcset="' + escapeHtml(widths.map((item) => build(item) + ' ' + item + 'w').join(', ')) + '" sizes="(min-width: 900px) 48vw, 100vw"'
+    } else if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && /^\\/images\\/[^/]+\\/[^/]+\\//.test(parsed.pathname)) {
+      src = resizeSanityImageUrl(url, 1000, 78)
     }
   } catch {
     // Keep the source URL unchanged when it is not a standard Sanity image.
