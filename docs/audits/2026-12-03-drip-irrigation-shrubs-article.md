@@ -1,8 +1,8 @@
-# Drip irrigation for shrubs and hedges — Sanity draft prepared (2026-12-03)
+# Drip irrigation for shrubs and hedges — published to Production (2026-12-03)
 
 ## Result
 
-Prepared the existing owner-created Sanity draft as a complete three-language Florial blog article. The document remains a draft and has **not** been published.
+Prepared the existing owner-created Sanity draft as a complete three-language Florial blog article, then published it after explicit owner approval. Production publication and public routes were verified.
 
 - Sanity project: `bxvcy0qs`
 - Dataset: `production`
@@ -11,7 +11,7 @@ Prepared the existing owner-created Sanity draft as a complete three-language Fl
 - BG title: `Капково напояване за храсти, жив плет, маслини и палми`
 - RU title: `Капельный полив кустарников, живых изгородей, олив и пальм`
 - EN title: `Drip irrigation for shrubs, hedges, olives and palms`
-- Draft status: `isPublished=false`, `publishedAt=null`
+- Published status: `isPublished=true`, `publishedAt=2026-12-03T00:00:00.000Z`
 
 ## Content and localization
 
@@ -45,7 +45,10 @@ Manufacturer sources:
 - All 17 link annotations per locale were read back; internal BG/RU/EN links point to the corresponding locale.
 - The new slug was checked for collision before editing; no matching document existed.
 - Sanity document validation returned `valid`. The validator reported `complete=false` because custom validation callbacks (including the custom slug uniqueness callback) were not executed. Its built-in slug uniqueness check did run.
-- The draft remains unpublished. No live article URL, blog-index listing or Production page publication is claimed.
+- Sanity published-perspective readback confirmed `isPublished=true`, the publication timestamp and all three localized titles.
+- Live Production BG/RU/EN article routes all returned HTTP 200 with localized content and `robots=index, follow`.
+- The public blog index returned HTTP 200, displayed 21 publications and included the new article card linking to the BG route.
+- The validator remains incomplete for custom callbacks; built-in slug uniqueness validation ran, and the slug was separately checked for collisions before publication.
 
 ## Backup and rollback
 
@@ -54,8 +57,24 @@ Pre-edit draft snapshot:
 
 Backup commit: `488cd7258fcac91a7f5d5b8dea21665d40d967c5`.
 
-The original cover asset was retained. The draft body/localization fields were rewritten; rollback can restore the pre-edit `title`, `slug`, `tags` and `translations.bg` values from the backup, and remove the newly created RU/EN translation objects. No published document was changed.
+The original cover asset was retained. The draft body/localization fields were rewritten; rollback can restore the pre-edit `title`, `slug`, `tags` and `translations.bg` values from the backup, and remove the newly created RU/EN translation objects. The edited draft was published as the same document ID without changing the original cover asset.
 
 ## Systems unchanged
 
-No application code, Sanity schema, Cloudflare Pages, Cloudflare D1, Resend, DNS or Production deployment was changed. No publication action was taken.
+No application code, Sanity schema, Cloudflare Pages, Cloudflare D1, Resend, DNS or Production deployment was changed. Publication was completed only after the owner's explicit approval.
+
+
+## Publication and Production verification (2026-12-03)
+
+- Owner explicitly authorized publication in the follow-up conversation.
+- Before publishing, the draft was re-read and its revision was guarded during the final metadata patch and publish operation. The final draft was set to `isPublished=true` and `publishedAt=2026-12-03T00:00:00.000Z`.
+- Sanity publish operation succeeded: draft ID `drafts.043bf436-207e-4d0c-b1f1-492ab00ad3e5` became published ID `043bf436-207e-4d0c-b1f1-492ab00ad3e5`.
+- Published-perspective readback confirms `isPublished=true`, the expected slug, timestamp and localized BG/RU/EN titles.
+- Live Production page fetches (fresh fetch, not cached) returned HTTP 200 for:
+  - BG: `https://florial-bg.com/blog/kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`
+  - RU: `https://florial-bg.com/blog/kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi?lang=ru`
+  - EN: `https://florial-bg.com/blog/kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi?lang=en`
+- Each locale returned its expected language, localized SEO/Open Graph metadata, article content and `robots=index, follow`.
+- The public `/blog` index returned HTTP 200, displayed 21 publications and included the new article card linking to the BG article route.
+- No code deployment was required: the article is Sanity-managed content. No Cloudflare Pages deployment, Sanity schema change, D1, Resend, DNS or configuration change was made.
+- The schema validator reported `valid` but `complete=false`; custom validation callbacks were skipped. Built-in slug uniqueness validation ran, and a separate slug collision query was completed before editing. This limitation is retained in the release record.
