@@ -1,4 +1,5 @@
 import { resolveCategorySeo } from '../src/lib/categorySeo'
+import { resizeSanityImageUrl, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
 import { getBlogServiceRedirectPath } from '../src/lib/blogServiceRedirects.mjs'
 import { collectDescendantCategoryIds, buildPlantCategoryEntries, buildEquipmentCategoryEntries, renderPlantCategoryListing, renderEquipmentCategoryListing } from './_lib/plantCategoryHtml.mjs'
 import { renderEquipmentCategoryNavigation, renderEquipmentCategorySeoContent, renderEquipmentCategoryHelpBlock } from './_lib/equipmentCategoryPageHtml.mjs'
@@ -976,6 +977,7 @@ function setPageHead(
   },
 ): string {
   let html = sourceHtml
+  const seoImage = options.image ? resizeSanityImageUrl(options.image) : undefined
   if (options.pageType === 'product' || options.pageType === 'equipment-product' || options.pageType === 'blog' || options.pageType === 'article' || options.pageType === 'service' || options.pageType === 'about') {
     const resourceHints = options.pageType === 'blog' || options.pageType === 'article'
       ? [
@@ -1007,21 +1009,26 @@ function setPageHead(
   html = setMetaTag(html, 'property', 'og:type', options.pageType === 'service' || options.pageType === 'about' ? 'website' : options.pageType || 'website')
   html = setMetaTag(html, 'property', 'og:url', options.canonical)
   html = setMetaTag(html, 'property', 'og:locale', options.language === 'ru' ? 'ru_RU' : options.language === 'en' ? 'en_US' : 'bg_BG')
-  html = setMetaTag(html, 'property', 'og:image', options.image || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
+  html = setMetaTag(html, 'property', 'og:image', seoImage || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
   const defaultLogoAlt = options.language === 'ru'
     ? 'Официальный логотип Florial — садовый центр и магазин оборудования для автоматического полива'
     : options.language === 'en'
       ? 'Official Florial logo — garden centre and automatic irrigation store'
       : 'Официално лого на Florial — градински център и магазин за автоматично напояване'
   html = setMetaTag(html, 'property', 'og:image:alt', options.image ? options.title : defaultLogoAlt)
-  if (options.image) {
+  if (seoImage) {
     html = html.replace(/<meta\b[^>]*property=["']og:image:(width|height)["'][^>]*>/gi, '')
+    const dimensions = getSanitySeoImageDimensions(options.image || '')
+    if (dimensions?.width && dimensions?.height) {
+      html = setMetaTag(html, 'property', 'og:image:width', String(dimensions.width))
+      html = setMetaTag(html, 'property', 'og:image:height', String(dimensions.height))
+    }
   } else {
     html = setMetaTag(html, 'property', 'og:image:width', '1547')
     html = setMetaTag(html, 'property', 'og:image:height', '581')
   }
   html = setMetaTag(html, 'name', 'twitter:card', 'summary_large_image')
-  html = setMetaTag(html, 'name', 'twitter:image', options.image || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
+  html = setMetaTag(html, 'name', 'twitter:image', seoImage || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
   html = setMetaTag(html, 'name', 'twitter:title', options.title)
   html = setMetaTag(html, 'name', 'twitter:description', options.description)
   html = setCanonical(html, options.canonical)
@@ -1439,7 +1446,7 @@ function makeProductJsonLd(doc: SeoDocument, name: string, description: string, 
     name,
     description,
     url,
-    ...(doc.imageUrl ? { image: [doc.imageUrl] } : {}),
+    ...(doc.imageUrl ? { image: [resizeSanityImageUrl(doc.imageUrl)] } : {}),
     ...(doc.sku ? { sku: doc.sku } : {}),
     ...(doc.brandName ? { brand: { '@type': 'Brand', name: doc.brandName } } : {}),
     ...(offer ? { offers: offer } : {}),
@@ -1478,7 +1485,7 @@ function makeBlogPostingJsonLd(doc: SeoDocument, name: string, description: stri
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     ...(doc.publishedAt ? { datePublished: doc.publishedAt } : {}),
     ...(doc._updatedAt ? { dateModified: doc._updatedAt } : {}),
-    ...(doc.coverUrl ? { image: [doc.coverUrl] } : {}),
+    ...(doc.coverUrl ? { image: [resizeSanityImageUrl(doc.coverUrl)] } : {}),
     author: { '@id': SITE_URL + '/#organization' },
     publisher: { '@id': SITE_URL + '/#organization' },
     inLanguage: language,
