@@ -1,4 +1,5 @@
 import { buildProductOffer } from './productJsonLd.mjs'
+import { resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
 
 const SITE_URL = 'https://florial-bg.com'
 const SANITY_IMAGE_PREFIX = '/images/bxvcy0qs/production/'
@@ -403,7 +404,8 @@ export function buildEquipmentProductStructuredData(product, categories, languag
     item: canonicalUrl,
   })
   const images = [product.imageUrl, ...(Array.isArray(product.galleryImages) ? product.galleryImages.map((item) => item?.url) : [])]
-    .filter((value, index, all) => safeImageUrl(value) && all.indexOf(value) === index)
+     .filter((value, index, all) => safeImageUrl(value) && all.indexOf(value) === index)
+    .map((value) => resizeSanityImageUrl(value))
   const offer = buildProductOffer({ ...product, _dataset: 'production' }, canonicalUrl)
   return [
     {
