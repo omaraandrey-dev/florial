@@ -1,3 +1,35 @@
+## 2026-12-03 — reduce documentation and CI noise
+- Dedicated documentation-only synchronize acceptance passed on head `b3e9868e1116036a5afec4bd5dd91581c2265d55`: Blog/Studio gate run [47073392563](https://github.com/omaraandrey-dev/florial/actions/runs/47073392563) succeeded and `validate` was skipped; full SSR/SEO gate run [47073392631](https://github.com/omaraandrey-dev/florial/actions/runs/47073392631) succeeded and `full-regression` was skipped. Draft quick smoke was skipped as intended for a Ready PR.
+- Cloudflare Pages record `d8456354-01c0-4b5c-9024-9e25fb9f8831` for the same docs-only head is skipped with `path_config`; no Preview build ran. The docs-only CI acceptance is complete.
+- Exact-head CI after gate hardening passed on `623d9ed438e9878082866d44a2a9047ac93feed2`: Blog/Studio validation run [47072949032](https://github.com/omaraandrey-dev/florial/actions/runs/47072949032) passed all tests, type-checks, lint and both builds; full SSR/SEO run [47072949033](https://github.com/omaraandrey-dev/florial/actions/runs/47072949033) passed. Draft quick smoke was skipped because the PR is Ready for review.
+- Cloudflare Pages Preview record for `623d9ed438e9878082866d44a2a9047ac93feed2` was skipped (`is_skipped=true`, `skip_reason=path_config`); CI-only changes do not trigger a site build.
+- A final docs-only PR synchronize event is being used to verify that the lightweight gates succeed while Blog/Studio and full SSR/SEO jobs are skipped.
+- Hardened the commit-aware gate to inspect the actual expensive validation job for the exact relevant commit and PR. Only a successful or currently running validation is reusable; failed, cancelled, timed-out or skipped jobs trigger a retry. GitHub API failures still fail closed and run validation.
+
+- Added a fail-closed commit-aware gate for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. Docs-only PR synchronize updates no longer cancel or repeat an existing validation for the latest relevant code commit; a new code commit or missing prior run still starts validation.
+- Lightweight gate jobs are not cancellation-concurrent; documentation events cannot cancel an earlier gate. Only expensive validation jobs use per-PR cancel-in-progress concurrency, so docs-only updates cannot cancel code checks and newer code updates still supersede old checks.
+- Blog/Studio now ignores docs/** and Markdown-only pushes. Full SSR/SEO watches its own workflow and the shared gate helper. Manual workflow dispatch remains available and always runs.
+- Cloudflare Pages live settings were checked read-only: Preview is limited to develop, build watch paths exclude docs/**, and a docs-only deployment was skipped with skip_reason=path_config. No Cloudflare setting was changed.
+- Documentation policy: batch related updates into one coherent commit; use Squash Merge for documentation-only integration PRs; do not rewrite historical branch commits.
+- Blog/Studio validation passed (run 47071442481); full SSR/SEO passed (run 47071202124). A later full-regression event successfully skipped the heavy job after the lightweight gate confirmed an existing passing run (47071442407). A documentation-only follow-up is being used to verify the complete skip behavior. No app runtime, Sanity, D1, DNS, secrets or Production configuration changes are included.
+
+---
+
+## 2026-12-01 — PR #576 merged and released to Production; roadmap status supersedes earlier checkpoints
+
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) was merged from `develop` to `main` with the owner's explicit approval.
+- Merge commit: `235e935859b976478d4252f5228019021ef5fea6`. Live GitHub comparison confirms `main` and `develop` are identical at this commit (0 ahead / 0 behind).
+- Cloudflare Pages Production deployment `d7f4feb3-abcb-462f-ac8b-292c64633a81` succeeded from that exact commit; production aliases include `florial-bg.com` and `www.florial-bg.com`.
+- PR #576 releases the static Header identity (site name and logo metadata no longer fetched from Sanity) and route-scoped category-index SSR data. It complements the earlier static Header menu conversion and public published-read/CDN work. No Sanity content/schema, D1, DNS, Production secrets or Cloudflare settings were changed by this release.
+- **Sanity API stabilization status:** Phase 0 baseline/attribution remains partial; Phase 1 inventory is complete; Phase 2 public published reads and Header/category request-scope changes are implemented and released; Phase 3 request tagging is implemented and CI-verified but actual tag attribution/automated monitoring remain open; Phase 4 automated regression and raw HTTP SSR/SEO checks passed, while broad browser QA and controlled volume measurement remain open; Phase 5 release is complete, with post-release verification pending; Phase 6 service/blog SSR seed reuse is released through PR #559.
+- Latest aggregate Sanity snapshot available for 2026-12-01: direct API requests 0, API CDN requests 9,839 (month-to-date). This is an aggregate counter only: it does not identify tags/routes, expose blocked attempts, or prove savings.
+- Comparable Cloudflare Production baseline for the complete UTC day 2026-11-30, before PR #576: 3,532 Pages Functions requests / 7,119 subrequests / 0 errors. The 2026-12-01 figures previously recorded were partial-day and must not be compared as full-day results.
+- Owner-selected measurement window remains **2026-12-02 to 2026-12-03**. Compare complete UTC days, Sanity direct API and CDN counters, request-level attribution if an export becomes available, and Cloudflare Production Pages Functions separately. Do not claim causal reduction from aggregate counters alone.
+- Interactive Preview smoke previously confirmed hydration, menu-to-category navigation and BG/RU/EN language switching for the tested category route. It was not exhaustive device/browser QA; mobile menu spot-check and catalogue/search/product/cart/irrigation-assistant functional coverage remain open. Console errors were not captured.
+- Older entries below that say PR #576 is open/unmerged or release approval is pending are historical checkpoints and are superseded by this release record.
+
+---
+
 ## 2026-12-01 — PR #576 interactive Preview smoke completed
 
 - A read-only interactive browser session was completed against Preview `https://71c192b7.florial.pages.dev` (not Production). The page hydrated and rendered its Header and main content; the irrigation controllers category rendered with its category navigation.

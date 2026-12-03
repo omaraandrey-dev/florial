@@ -1,3 +1,38 @@
+## 2026-12-03 — documentation/CI noise remediation (IMPLEMENTED AND VERIFIED)
+- Exact-head verification after gate hardening: Blog/Studio passed run 47072949032; full SSR/SEO passed run 47072949033; Draft quick smoke was skipped as intended for a Ready PR. Pages skipped the CI-only commit with `path_config`.
+
+- Gate hardening: reuse is now based on the actual validation job (`validate`, `full-regression` or `quick-smoke`), not merely the existence of a workflow run. Only successful or in-progress validation jobs suppress a repeat; failed/cancelled/skipped jobs cause validation to run again.
+
+- Cloudflare Pages Preview watch paths were checked live and already exclude docs/**; docs-only deployment records are skipped with skip_reason=path_config. No Cloudflare change is required.
+- GitHub Actions path filters evaluate the cumulative PR diff, so documentation-only synchronize events could rerun heavy workflows and cancel prior runs.
+- Commit-aware gate added for Blog/Studio validation, full SSR/SEO regression and Draft quick smoke. It checks the latest relevant code commit and same-PR prior run; API/git lookup errors fail closed and run CI.
+- Exact-head Blog/Studio validation passed on PR head 129e74a (run 47071442481); full SSR/SEO passed on c0a984a (run 47071202124). A later full-regression event ran the gate and skipped the heavy job (run 47071442407). Cloudflare skipped Preview for 129e74a with path_config. Remaining acceptance: verify a docs-only synchronize update skips Blog/Studio and SSR heavy jobs while code-bearing updates continue to trigger them.
+- Future documentation edits must be batched into one coherent commit per task/session. Historical commits are not rewritten.
+
+---
+
+## 2026-12-01 — post-PR #576 release: remaining questions and acceptance gates
+
+### Sanity API / Cloudflare measurement (OPEN; planned 2–3 December)
+- What are the comparable full-UTC-day Sanity direct API Requests and API CDN Requests after PR #576 Production deployment?
+- Can we obtain Sanity Request Logs through an available export/UI and confirm the deployed request tags, routes, datasets, status classes and blocked attempts? The currently connected Sanity tools expose aggregate usage counters only; tag attribution is **not verified**.
+- What is the Production Pages Functions requests/subrequests profile over the same complete UTC days, excluding Preview and test traffic?
+- Do not report percentage savings or causal attribution from aggregate totals alone. The 2026-12-01 snapshot (0 direct / 9,839 CDN) is a metered aggregate, not proof of zero attempted direct requests.
+- Existing comparable baseline: 2026-11-30 full UTC Production Pages Functions = 3,532 requests / 7,119 subrequests / 0 errors. This is pre-PR-#576 and not a before/after result.
+
+### Browser functional QA (OPEN)
+- Extend the limited Preview smoke (hydration, menu/category navigation and BG/RU/EN language switching) to mobile Header/menu, equipment and plant catalogues, search, product detail, cart and irrigation assistant.
+- Capture browser/device, console errors and observed interaction results. The previous smoke did not capture console errors and is not exhaustive QA.
+
+### Monitoring (OPEN)
+- Request-tag attribution has not been verified in Sanity Request Logs.
+- Automated monitoring/alerts and a monitoring owner/cadence/failure policy are not configured. Reassess only after measured request profile and review of existing Cloudflare capabilities; no Production bindings/settings changes without explicit approval.
+
+### Release status
+- PR #576 is merged; exact Production deployment from `235e935859b976478d4252f5228019021ef5fea6` succeeded. Older entries below that say merge approval/release is pending are historical and superseded by this status.
+
+---
+
 ## 2026-12-01 — PR #576 interactive Preview smoke completed
 
 - A read-only interactive browser session was completed against Preview `https://71c192b7.florial.pages.dev` (not Production). The page hydrated and rendered its Header and main content; the irrigation controllers category rendered with its category navigation.

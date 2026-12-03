@@ -23,6 +23,8 @@ on:
       - "scripts/smoke-services-directory-ssr.mjs"
       - "scripts/smoke-ssr-regression.mjs"
       - "scripts/lib/cloudflare-email.mjs"
+      - "scripts/ci/should-run-workflow.mjs"
+      - ".github/workflows/ssr-seo-regression.yml"
 
   push:
     branches: [main]
@@ -45,6 +47,8 @@ on:
       - "scripts/smoke-services-directory-ssr.mjs"
       - "scripts/smoke-ssr-regression.mjs"
       - "scripts/lib/cloudflare-email.mjs"
+      - "scripts/ci/should-run-workflow.mjs"
+      - ".github/workflows/ssr-seo-regression.yml"
   workflow_dispatch:
     inputs:
       base_url:
@@ -56,17 +60,60 @@ on:
 permissions:
   contents: read
   checks: read
-
-concurrency:
-  group: florial-ssr-regression-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  actions: read
 
 jobs:
+  changes:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false || github.event.action == 'ready_for_review'
+    runs-on: ubuntu-latest
+    outputs:
+      run_validation: ${{ steps.filter.outputs.run_validation }}
+    steps:
+      - name: Checkout full history for commit-level change detection
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Decide whether this update needs validation
+        id: filter
+        env:
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_EVENT_ACTION: ${{ github.event.action || '' }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          CI_TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CI_BEFORE_SHA: ${{ github.event.before || '' }}
+          CI_PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          CI_WORKFLOW_FILE: ssr-seo-regression.yml
+          CI_VALIDATION_JOB: full-regression
+          CI_PATH_FILTERS: |
+            functions/_middleware.ts
+            functions/_lib/**
+            src/content/**
+            src/pages/**
+            scripts/smoke-about-ssr.mjs
+            scripts/smoke-blog-articles-ssr.mjs
+            scripts/smoke-blog-index-ssr.mjs
+            scripts/smoke-contacts-ssr.mjs
+            scripts/smoke-equipment-catalog-ssr.mjs
+            scripts/smoke-equipment-product-ssr.mjs
+            scripts/smoke-header-ssr-seed.mjs
+            scripts/smoke-homepage-ssr.mjs
+            scripts/smoke-plant-ssr.mjs
+            scripts/smoke-seo-surface-ssr.mjs
+            scripts/smoke-service-details-ssr.mjs
+            scripts/smoke-services-directory-ssr.mjs
+            scripts/smoke-ssr-regression.mjs
+            scripts/lib/cloudflare-email.mjs
+            scripts/ci/should-run-workflow.mjs
+            .github/workflows/ssr-seo-regression.yml
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/should-run-workflow.mjs
   full-regression:
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.action == 'ready_for_review' ||
-      github.event.pull_request.draft == false
+    needs: changes
+    if: needs.changes.outputs.run_validation == 'true' && (github.event_name != 'pull_request' || github.event.action == 'ready_for_review' || github.event.pull_request.draft == false)
+    concurrency:
+      group: florial-ssr-regression-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

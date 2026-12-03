@@ -7,23 +7,56 @@ on:
       - feature/florial-blog
     paths-ignore:
       - '**/*.md'
+      - 'docs/**'
   pull_request:
     branches:
       - main
     types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
       - '**/*.md'
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: florial-blog-studio-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  actions: read
 
 jobs:
+  changes:
+    if: always()
+    runs-on: ubuntu-latest
+    outputs:
+      run_validation: ${{ steps.filter.outputs.run_validation }}
+    steps:
+      - name: Checkout full history for commit-level change detection
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Decide whether this update needs validation
+        id: filter
+        env:
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_EVENT_ACTION: ${{ github.event.action || '' }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          CI_TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CI_BEFORE_SHA: ${{ github.event.before || '' }}
+          CI_PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          CI_WORKFLOW_FILE: blog-studio.yml
+          CI_VALIDATION_JOB: validate
+          CI_PATH_FILTERS: |
+            .
+            :(exclude)docs/**
+            :(exclude)*.md
+            :(exclude)**/*.md
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/should-run-workflow.mjs
   validate:
+    needs: changes
+    if: needs.changes.outputs.run_validation == 'true'
+    concurrency:
+      group: florial-blog-studio-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

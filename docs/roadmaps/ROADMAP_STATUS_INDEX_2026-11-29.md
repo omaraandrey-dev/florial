@@ -1,3 +1,18 @@
+## 2026-12-01 — PR #576 merged and released to Production; roadmap status supersedes earlier checkpoints
+
+- PR [#576](https://github.com/omaraandrey-dev/florial/pull/576) was merged from `develop` to `main` with the owner's explicit approval.
+- Merge commit: `235e935859b976478d4252f5228019021ef5fea6`. Live GitHub comparison confirms `main` and `develop` are identical at this commit (0 ahead / 0 behind).
+- Cloudflare Pages Production deployment `d7f4feb3-abcb-462f-ac8b-292c64633a81` succeeded from that exact commit; production aliases include `florial-bg.com` and `www.florial-bg.com`.
+- PR #576 releases the static Header identity (site name and logo metadata no longer fetched from Sanity) and route-scoped category-index SSR data. It complements the earlier static Header menu conversion and public published-read/CDN work. No Sanity content/schema, D1, DNS, Production secrets or Cloudflare settings were changed by this release.
+- **Sanity API stabilization status:** Phase 0 baseline/attribution remains partial; Phase 1 inventory is complete; Phase 2 public published reads and Header/category request-scope changes are implemented and released; Phase 3 request tagging is implemented and CI-verified but actual tag attribution/automated monitoring remain open; Phase 4 automated regression and raw HTTP SSR/SEO checks passed, while broad browser QA and controlled volume measurement remain open; Phase 5 release is complete, with post-release verification pending; Phase 6 service/blog SSR seed reuse is released through PR #559.
+- Latest aggregate Sanity snapshot available for 2026-12-01: direct API requests 0, API CDN requests 9,839 (month-to-date). This is an aggregate counter only: it does not identify tags/routes, expose blocked attempts, or prove savings.
+- Comparable Cloudflare Production baseline for the complete UTC day 2026-11-30, before PR #576: 3,532 Pages Functions requests / 7,119 subrequests / 0 errors. The 2026-12-01 figures previously recorded were partial-day and must not be compared as full-day results.
+- Owner-selected measurement window remains **2026-12-02 to 2026-12-03**. Compare complete UTC days, Sanity direct API and CDN counters, request-level attribution if an export becomes available, and Cloudflare Production Pages Functions separately. Do not claim causal reduction from aggregate counters alone.
+- Interactive Preview smoke previously confirmed hydration, menu-to-category navigation and BG/RU/EN language switching for the tested category route. It was not exhaustive device/browser QA; mobile menu spot-check and catalogue/search/product/cart/irrigation-assistant functional coverage remain open. Console errors were not captured.
+- Older entries below that say PR #576 is open/unmerged or release approval is pending are historical checkpoints and are superseded by this release record.
+
+---
+
 ## 2026-12-01 — PR #576 interactive Preview smoke completed
 
 - A read-only interactive browser session was completed against Preview `https://71c192b7.florial.pages.dev` (not Production). The page hydrated and rendered its Header and main content; the irrigation controllers category rendered with its category navigation.
@@ -91,9 +106,9 @@
 
 # Florial — единый реестр дорожных карт и текущих приоритетов
 
-**Срез:** 29.11.2026  
+**Срез:** 01.12.2026  
 **Репозиторий:** `omaraandrey-dev/florial`  
-**HEAD до синхронизации документации:** `main` = `develop` = `8d777da4590a51db0cd0b43615114228e97ddbd7`.  
+**HEAD после Production-релиза PR #576:** `main` = `develop` = `235e935859b976478d4252f5228019021ef5fea6` (проверено live GitHub compare: identical).  
 **Production runtime release:** PR #559, commit `90bcdec0126f7d64d8594c1df848c9f567cafb3d`; Cloudflare Pages deployment `1918801c-fb73-4be3-9c41-25f33329ee90` — success. Более поздние коммиты до начала этой синхронизации содержали только документацию.  
 **Назначение:** единственная актуальная сводка всех самостоятельных дорожных карт. Подробные планы сохраняют технические детали и историю; при расхождении текущего статуса приоритет имеет этот реестр. Исторические индексы с датой 23.11 и более ранние не удаляются и не считаются актуальной точкой входа.
 
@@ -206,16 +221,15 @@
 - Product description refresh: форсунки 26/26, готовые комплекты 12/12 и дождеватели 20/20 опубликованы; контроллеры требуют устранения расхождения inventory 23 vs 24 до редакторской работы; описания растений остановлены владельцем.
 - Drop Wix — отдельный проект и не является архитектурой Florial.
 
-## 9. Рекомендуемая последовательность дальнейшей работы
+## 9. Рекомендуемая последовательность дальнейшей работы (обновлено 01.12.2026)
 
-1. Закрыть release gate PR #576: дождаться доступности интерактивной browser/hydration QA, повторно подтвердить exact-head CI/Preview и получить явное разрешение владельца на merge `develop → main` и Production release.
-2. После одобренного Production release получить Sanity Request Logs и определить фактическую динамику прямых API / CDN запросов по tags/routes; не делать выводов по одним агрегатам.
-3. Получить полный UTC-день Cloudflare Production Pages Functions metrics, не смешивая Preview и тестовые запуски.
-4. Выполнить и задокументировать browser hydration/interaction QA для Header, меню, языков, каталогов, поиска, карточки товара, корзины и irrigation assistant.
-5. Затем перейти к коммерческому потоку Google Shopping: закрыть валидацию Product Schema, согласовать Merchant Center и бизнес-правила, затем проектировать feed.
-6. Local SEO remediation планировать отдельно, сохраняя два разных адреса — юридический и садового центра.
-7. Manager Push закрыть реальной Android/Chrome приёмкой.
-8. Core Web Vitals измерять отдельным baseline, не возобновляя широкие оптимизации без решения владельца.
+1. **2–3 декабря: post-release measurement.** Снять сопоставимые полные UTC-дни Sanity API Requests / API CDN Requests и Cloudflare Production Pages Functions; при доступности Request Logs — атрибутировать по tags/routes/status и отделить успешные, заблокированные и неуспешные обращения. Не сравнивать Preview с Production и не делать вывод о причинном эффекте только по агрегатам.
+2. **Закрыть browser QA:** дополнить уже выполненный ограниченный Preview smoke проверками Header/mobile menu, каталогов растений и оборудования, поиска, карточки товара, корзины и irrigation assistant. Отдельно зафиксировать устройство/браузер, ошибки консоли и реальные пользовательские сценарии.
+3. По результатам измерений решить, нужны ли дополнительные сокращения Sanity/API и Cloudflare Functions. До получения данных не проводить широкие оптимизации и не менять cache/freshness поведение.
+4. Затем перейти к коммерческому потоку Google Shopping: закрыть валидацию Product Schema, согласовать Merchant Center и бизнес-правила, затем проектировать feed.
+5. Local SEO remediation планировать отдельно, сохраняя два разных адреса — юридический и садового центра.
+6. Manager Push закрыть реальной Android/Chrome приёмкой.
+7. Core Web Vitals измерять отдельным baseline, не возобновляя широкие оптимизации без решения владельца.
 
 ## 10. Правила актуализации реестра
 
