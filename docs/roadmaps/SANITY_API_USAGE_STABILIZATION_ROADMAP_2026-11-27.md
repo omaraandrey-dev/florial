@@ -1,3 +1,13 @@
+## 2026-12-03 — post-release metered usage checkpoint (aggregate; attribution open)
+
+- Live Sanity usage snapshot for project `bxvcy0qs`, month-to-date through 2026-12-03: direct API Requests 9; API CDN Requests 35,963.
+- Daily history: 2026-12-01 direct 0 / CDN 21,080; 2026-12-02 direct 1 / CDN 3,715; 2026-12-03 direct 8 / CDN 11,168. The Dec 3 bucket is incomplete at the time of retrieval; lastRecorded was 00:00Z.
+- This is metered aggregate usage only. It does not provide query-tag/route attribution or distinguish successful requests from blocked/failed attempts. Do not infer causal savings from these totals.
+- Next acceptance: capture full UTC day 2026-12-03 after completion; compare against the appropriate pre-release baseline and same-day Cloudflare Production Pages Functions metrics, keeping Preview separate. Obtain Request Logs/export for tag/status attribution if available.
+- Existing release status is unchanged: public read/CDN and SSR optimizations are released; measurement, attribution, automated monitoring and broad browser QA remain open. No Production settings or code were changed by this measurement.
+
+---
+
 ## 2026-12-01 — post-PR #576 release status (supersedes older checkpoints)
 
 - Production release: PR #576 merged as `235e935859b976478d4252f5228019021ef5fea6`; Cloudflare Pages deployment `d7f4feb3-abcb-462f-ac8b-292c64633a81` succeeded from the exact commit.
