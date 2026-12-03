@@ -9,6 +9,7 @@ const resized = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero-2400x1600
 test('SEO resize creates a fixed 1200px JPG URL with max fit and quality 75', () => {
   assert.equal(resizeSanityImageUrl(original), resized)
   assert.deepEqual(getSanitySeoImageDimensions(original), { width: 1200, height: 800 })
+  assert.deepEqual(getSanitySeoImageDimensions(resizeSanityImageUrl(original)), { width: 1200, height: 800 })
 })
 
 test('SEO resize never upscales smaller source images', () => {
@@ -22,7 +23,7 @@ test('external URLs and Sanity URLs with existing query parameters remain byte-f
   const parameterized = original + '?w=640&auto=format'
   assert.equal(resizeSanityImageUrl(external), external)
   assert.equal(resizeSanityImageUrl(parameterized), parameterized)
-  assert.equal(getSanitySeoImageDimensions(parameterized), undefined)
+  assert.deepEqual(getSanitySeoImageDimensions(parameterized), { width: 1200, height: 800 })
 })
 
 test('ordinary SSR images use auto-format resizing without forcing JPG transparency loss', () => {
