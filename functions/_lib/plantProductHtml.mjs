@@ -437,7 +437,7 @@ export function renderPlantProductHtml(product, language = 'bg', siteUrl = 'http
 export function buildPlantProductStructuredData(product, language = 'bg', canonicalUrl = 'https://florial-bg.com') {
   const name = localizedProductName(product, language) || product.slugValue || product._id
   const description = localizedValue(product, 'shortDescription', language)
-  const image = resizeSanityImageUrl(product.mainImage?.asset?.url || product.imageUrl || '')
+  const image = resizeSanityImageUrl(product.mainImage?.asset?.url || '')
   const offers = (Array.isArray(product.saleVariants) ? product.saleVariants : [])
     .filter((variant) => typeof variant.priceEUR === 'number' && variant.priceEUR > 0)
   const prices = offers.map((variant) => variant.priceEUR)
