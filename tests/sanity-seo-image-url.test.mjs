@@ -39,7 +39,7 @@ test('ordinary SSR images use auto-format resizing without forcing JPG transpare
 test('dimensionless Sanity assets receive resize parameters without fabricated height', () => {
   const image = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero.png'
   assert.equal(resizeSanityImageUrl(image), 'https://cdn.sanity.io/images/bxvcy0qs/production/hero.png?w=1200&fit=max&q=75&fm=jpg')
-  assert.deepEqual(getSanitySeoImageDimensions(image), { width: 1200 })
+  assert.equal(getSanitySeoImageDimensions(image), undefined)
 })
 
 test('equipment Product JSON-LD uses resized image URLs for the main image and gallery', () => {
