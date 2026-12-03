@@ -6,6 +6,10 @@ const API_VERSION = '2024-01-01'
 const SITE_URL = 'https://florial-bg.com'
 const LOCALES = ['bg', 'ru', 'en']
 
+const LEGACY_PRODUCT_REDIRECTS = Object.freeze({
+  washingtonia: 'ventlieva-palyma-vashintoniya',
+})
+
 async function sanityFetch(dataset, query) {
   const url = new URL('https://' + PROJECT + '.apicdn.sanity.io/v' + API_VERSION + '/data/query/' + dataset)
   url.searchParams.set('query', query)
@@ -31,6 +35,21 @@ async function fetchPage(path, label, expectedStatus = 200) {
     await new Promise((resolve) => setTimeout(resolve, 1000 * attempt))
   }
   throw lastError || new Error(label + ': no HTML response')
+}
+
+async function assertProductRedirect(path, label, destinationSlug) {
+  const url = new URL(path, BASE_URL)
+  const response = await fetch(url, {
+    headers: { accept: 'text/html' },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(25000),
+  })
+  assert.equal(response.status, 301, label + ': legacy product URL must return HTTP 301')
+  const location = response.headers.get('location')
+  assert.ok(location, label + ': 301 Location header missing')
+  const destination = new URL(location, BASE_URL)
+  assert.equal(destination.pathname, '/product/' + encodeURIComponent(destinationSlug), label + ': redirect destination mismatch')
+  assert.equal(destination.search, url.search, label + ': redirect must preserve query parameters')
 }
 
 function extractJsonLd(html, id, label) {
@@ -94,6 +113,12 @@ for (const language of LOCALES) {
   await mapLimit(products, 8, async (product) => {
     const path = '/product/' + encodeURIComponent(product.slug) + (language === 'bg' ? '?ssrSmoke=plant-v1' : '?lang=' + language + '&ssrSmoke=plant-v1')
     const label = language + ' /product/' + product.slug
+    const legacyDestination = LEGACY_PRODUCT_REDIRECTS[product.slug]
+    if (legacyDestination) {
+      assert.ok(products.some((candidate) => candidate.slug === legacyDestination), label + ': legacy redirect destination must be an active published product')
+      await assertProductRedirect(path, label, legacyDestination)
+      return
+    }
     const html = await fetchPage(path, label)
     assert.match(html, new RegExp('<html\\b[^>]*lang="' + language + '"', 'i'), label + ': html lang mismatch')
     assert.match(html, /data-florial-ssr="plant-product"/i, label + ': plant SSR marker missing')
@@ -126,7 +151,7 @@ for (const language of LOCALES) {
     assert.equal(breadcrumbs['@type'], 'BreadcrumbList', label + ': BreadcrumbList mismatch')
     assert.equal(breadcrumbs.itemListElement.at(-1).item, SITE_URL + '/product/' + encodeURIComponent(product.slug) + (language === 'bg' ? '' : '?lang=' + language), label + ': product breadcrumb URL mismatch')
   })
-  console.log('PASS ' + language + ': 60 plant detail routes')
+  console.log('PASS ' + language + ': ' + (products.length - Object.keys(LEGACY_PRODUCT_REDIRECTS).length) + ' current plant detail routes + legacy 301 redirects')
 
   await mapLimit(categories, 6, async (category) => {
     const path = '/category/' + encodeURIComponent(category.slug) + (language === 'bg' ? '?ssrSmoke=plant-v1' : '?lang=' + language + '&ssrSmoke=plant-v1')
@@ -151,4 +176,4 @@ for (const language of LOCALES) {
 const missing = await fetchPage('/product/florial-plant-ssr-missing-check-404?ssrSmoke=plant-v1', 'missing plant product', 404)
 assert.match(missing, /noindex/i, 'missing/unpublished plant product must be noindex')
 console.log('PASS missing plant product returns 404 noindex')
-console.log('PASS complete plant SSR smoke: 180 product routes + 51 category routes')
+console.log('PASS complete plant SSR smoke: 177 current product routes + 3 locale-preserving legacy redirects + 51 category routes')
