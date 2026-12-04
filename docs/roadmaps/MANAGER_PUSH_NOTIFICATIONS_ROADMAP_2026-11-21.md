@@ -1,3 +1,13 @@
+## 2026-12-03 — current acceptance status
+
+- Implementation, Production D1 migration 0017 and VAPID configuration remain released as documented below.
+- Real authenticated Android/Chrome acceptance is still open: subscription creation and persistence, actual push receipt, click-through navigation, unsubscribe and re-subscribe have not been confirmed by a device test.
+- Unauthenticated endpoint HTTP 401 is only evidence that the route is protected; it is not evidence of a successful authenticated subscription or delivery.
+- Durable per-event Push delivery status is not currently stored in D1; sender counts are not persisted by the dispatcher. Treat this as an observability gap, not as a confirmed delivery defect. Any schema/behavior change requires a separate scoped task and approval.
+- No real Production order/lead was created for testing in this checkpoint.
+
+---
+
 # Актуальный статус — 29.11.2026
 
 Сверять межпроектные приоритеты с [единым реестром дорожных карт](ROADMAP_STATUS_INDEX_2026-11-29.md).
