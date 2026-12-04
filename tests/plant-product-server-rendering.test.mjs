@@ -124,7 +124,7 @@ test('dimensionless plant SSR images are resized without invented intrinsic dime
     gallery: [],
   }
   const html = renderPlantProductHtml(dimensionless, 'bg')
-assert.match(html, /plant-no-dimensions\.png\?w=1000&amp;fit=max&amp;auto=format&amp;q=78/)
+assert.match(html, /plant-no-dimensions\.png\?w=1000&amp;fit=max&amp;auto=format&amp;q=75/)
   assert.doesNotMatch(html, /width="\d+" height="\d+"/)
 })
 test('escapes Portable Text and does not expose preliminary AI suitability as verified status', () => {
@@ -140,7 +140,7 @@ test('builds Product and BreadcrumbList JSON-LD from actual plant offers', () =>
   assert.equal(productData['@type'], 'Product')
   assert.equal(productData.name, 'Example plant')
   assert.equal(productData.alternateName, 'Plantus exemplaris')
-  assert.deepEqual(productData.image, ['https://cdn.sanity.io/images/bxvcy0qs/plants/example-800x600.jpg?w=800&fit=max&q=75&fm=jpg'])
+  assert.deepEqual(productData.image, ['https://cdn.sanity.io/images/bxvcy0qs/plants/example-800x600.jpg?w=800&fit=max&auto=format&q=75'])
   assert.equal(productData.offers.lowPrice, '45.00')
   assert.equal(productData.offers.highPrice, '90.00')
   assert.equal(productData.offers.offerCount, 2)

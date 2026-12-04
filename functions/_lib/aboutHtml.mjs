@@ -1,3 +1,5 @@
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const SECTION_CLASS = 'rounded-3xl border border-[#E2E7D9] bg-white p-6 shadow-sm md:p-9'
 
 function escapeHtml(value) {
@@ -32,19 +34,9 @@ function imageProps(imageUrl, sizes, preferredWidth = 640, quality = 75) {
   try {
     const source = new URL(safe)
     const dimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (source.search) {
-      return { src: safe, srcSet: '', sizes, width: dimensions ? Number(dimensions[1]) : undefined, height: dimensions ? Number(dimensions[2]) : undefined }
-    }
     const sourceWidth = dimensions ? Number(dimensions[1]) : undefined
     const sourceHeight = dimensions ? Number(dimensions[2]) : undefined
-    const buildUrl = (width) => {
-      const image = new URL(source)
-      image.searchParams.set('w', String(sourceWidth ? Math.min(width, sourceWidth) : width))
-      image.searchParams.set('fit', 'max')
-      image.searchParams.set('auto', 'format')
-      image.searchParams.set('q', String(Math.min(100, Math.max(1, Math.round(quality)))))
-      return image.toString()
-    }
+    const buildUrl = (width) => resizeSanityImageForDisplay(safe, width, quality)
     const candidates = [160, 240, 320, 480, 640, 720, 800, 960, 1200, 1600]
       .map((width) => sourceWidth ? Math.min(width, sourceWidth) : width)
       .filter((width, index, all) => width > 0 && all.indexOf(width) === index)

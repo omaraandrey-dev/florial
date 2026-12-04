@@ -1,3 +1,4 @@
+import { getSanityImageProps } from '../lib/sanityImage'
 type Props = {
   submission: { title: string; sku: string | null; payload: Record<string, unknown>; created_at: string } | null
   images: Array<{ name: string; url: string }>
@@ -38,7 +39,7 @@ export default function SubmissionDetails({ submission, images, loading }: Props
     <div className="border-t border-stone-100 pt-3"><strong>Снимки ({images.length})</strong>
       {loading && <p>Зареждане на снимките…</p>}
       {!loading && images.length === 0 && <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-900">Няма качени снимки към тази заявка.</p>}
-      <div className="mt-2 grid gap-2">{images.map((photo) => <a key={photo.url} href={photo.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-xl border border-stone-200"><img src={photo.url} alt={photo.name} className="h-36 w-full object-cover" /><span className="block truncate p-2 text-xs">{photo.name}</span></a>)}</div>
+      <div className="mt-2 grid gap-2">{images.map((photo) => <a key={photo.url} href={photo.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-xl border border-stone-200"><img {...getSanityImageProps(photo.url, '100vw', 480)} alt={photo.name} className="h-36 w-full object-cover" /><span className="block truncate p-2 text-xs">{photo.name}</span></a>)}</div>
     </div>
   </div>
 }

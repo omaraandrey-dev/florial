@@ -1,4 +1,5 @@
 import { getPlantPrice, selectFeaturedEquipment } from '../../src/lib/homepageFeatured.mjs'
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 
 const PLANT_CATEGORY_IDS = [
   'plants-root',
@@ -221,21 +222,13 @@ function responsiveImage(value, options = {}) {
     const source = new URL(imageUrl)
     const dimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
     if (
-      !source.search &&
       source.protocol === 'https:' &&
       source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)
     ) {
       intrinsicWidth = dimensions ? Number(dimensions[1]) : undefined
       intrinsicHeight = dimensions ? Number(dimensions[2]) : undefined
-      const buildUrl = (candidateWidth) => {
-        const image = new URL(source)
-        image.searchParams.set('w', String(intrinsicWidth ? Math.min(candidateWidth, intrinsicWidth) : candidateWidth))
-        image.searchParams.set('fit', 'max')
-        image.searchParams.set('auto', 'format')
-        image.searchParams.set('q', String(Math.min(100, Math.max(1, Math.round(quality)))))
-        return image.toString()
-      }
+      const buildUrl = (candidateWidth) => resizeSanityImageForDisplay(imageUrl, candidateWidth, quality)
       const candidates = [160, 240, 320, 480, 640, 720, 800, 960, 1200, 1600]
         .map((candidateWidth) => intrinsicWidth ? Math.min(candidateWidth, intrinsicWidth) : candidateWidth)
         .filter((candidateWidth, index, all) => candidateWidth > 0 && all.indexOf(candidateWidth) === index)

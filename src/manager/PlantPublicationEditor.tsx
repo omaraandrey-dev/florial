@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { managerApi } from '../lib/managerApi'
+import { getSanityImageProps } from '../lib/sanityImage'
 import type { PlantCategory } from './plantCategories'
 
 type IntakeImage = { path: string; url?: string; assetId?: string; name: string; size: number; type: string }
@@ -803,7 +804,7 @@ export default function PlantPublicationEditor({
             {images.map((image, index) => (
               <div key={image.url} className="min-w-0 rounded-xl border border-stone-200 bg-white p-2">
                 <div className="relative aspect-square overflow-hidden rounded-lg bg-stone-100">
-                  <img src={image.url} alt={image.name} className="h-full w-full object-cover" />
+                  <img {...getSanityImageProps(image.url, '100vw', 480)} alt={image.name} className="h-full w-full object-cover" />
                   <button type="button" title="Премахни снимката от картата" aria-label="Премахни снимката от картата" disabled={updatingImages || enriching || saving || publishing} onClick={() => void removeImage(index)} className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full bg-white/95 text-lg font-bold leading-none text-red-700 shadow disabled:opacity-50">×</button>
                 </div>
                 <div className="space-y-2 pt-2">

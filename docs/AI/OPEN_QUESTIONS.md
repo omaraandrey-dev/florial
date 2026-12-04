@@ -915,3 +915,14 @@ Implementation: [balanced zones and order PDF](../engineering/IRRIGATION_ASSISTA
 - **GUARDRAILS:** no Sanity writes; existing published service/blog/portfolio content is protected; no Header/menu/Footer/global shell/routing changes; no Cloudflare settings/secrets or D1 changes. Keep React UI and behavior intact.
 - **ACCEPTANCE:** raw first HTTP response (native fetch, no JS) in BG/RU/EN must include the homepage's substantive sections, key content links and metadata; compare selected content/order with the hydrated app; run exact-SHA tests/build/Preview and Production smoke only after the phase is approved for release.
 - Baseline at roadmap creation: main `f4e04913a2876bf863deef9fa1b7774b5c416a47`. Roadmap documentation is on branch `docs/ssr-content-v1-roadmap`; application implementation has not started.
+
+
+
+---
+
+## 2026-12-04 — Sanity CDN original-image remediation (PR #592)
+
+1. **P0 image URL remediation — implementation under review:** shared transform is applied across SSR/client/SEO/Manager/email image paths. PR #592 targets `main` and remains unmerged. Confirm final Blog/Studio validation, full SSR/SEO regression, build and Preview deployment before approving.
+2. **P0 Preview Network acceptance — open:** inspect 5–6 representative pages (R-VAN-24/R-VAN-14, ESP-TM2/ESP-BAT-BT, service pages, blog articles, equipment categories, plant pages). Every Sanity CDN image request must include `w`, `fit=max`, `auto=format`, and `q=75`. Record response bytes; 300 KB is an observed acceptance target, not a guarantee from query parameters.
+3. **P0 post-release log verification — open:** after an owner-approved Production merge, compare complete UTC-day Sanity CDN logs over the following days. Confirm the unparameterized request count approaches zero and investigate any remaining raw URL source. Do not use the 2026-12-03 logs as evidence of post-fix behavior.
+4. No Sanity asset/document edits or Production configuration changes are part of this work. Merge to `main` and Production deployment require explicit owner approval.

@@ -60,7 +60,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   try {
     const source = new URL(value)
     const match = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
+    if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname) && match) {
       const sourceWidth = Number(match[1])
       const sourceHeight = Number(match[2])
@@ -68,18 +68,11 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
         .map((width) => Math.min(width, sourceWidth))
         .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
         .sort((a, b) => a - b)
-      const build = (width) => {
-        const image = new URL(source)
-        image.searchParams.set('w', String(Math.min(width, sourceWidth)))
-        image.searchParams.set('fit', 'max')
-        image.searchParams.set('auto', 'format')
-        image.searchParams.set('q', '72')
-        return image.toString()
-      }
+      const build = (width) => resizeSanityImageForDisplay(value, width, 72)
       src = build(960)
       srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
-    } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
+    } else if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
       src = resizeSanityImageForDisplay(value, 960, 72)
     }
   } catch {

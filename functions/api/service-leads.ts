@@ -1,3 +1,4 @@
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 import type { ManagerEnv } from './manager/_lib'
 import { sendOrderEmail } from './_lib/order-documents'
 import { checkSameOriginPublicPost, enforcePublicRateLimit, readBoundedRequestBody } from './_lib/public-api-security'
@@ -83,7 +84,7 @@ const buildCustomerConfirmationHtml = (
   return '<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f3f7f4;font-family:Arial,Helvetica,sans-serif;color:#26352d;">' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e2ebe4;border-radius:16px;overflow:hidden;">' +
     '<tr><td align="center" style="padding:28px 24px 20px;background:#ffffff;border-bottom:1px solid #e8efe9;">' +
-    '<img src="https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png" width="190" alt="Florial — ' + safeCompanyName + '" style="display:block;width:190px;max-width:75%;height:auto;border:0;outline:none;text-decoration:none;">' +
+    '<img src="' + resizeSanityImageForDisplay('https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png', 1200, 75) + '" width="190" alt="Florial — ' + safeCompanyName + '" style="display:block;width:190px;max-width:75%;height:auto;border:0;outline:none;text-decoration:none;">' +
     '<div style="padding-top:12px;font-size:13px;letter-spacing:.3px;color:#557263;">' + safeCompanyName + '</div>' +
     '</td></tr>' +
     '<tr><td style="padding:30px 30px 18px;">' +

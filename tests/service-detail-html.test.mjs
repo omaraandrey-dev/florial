@@ -144,7 +144,7 @@ test('Service JSON-LD prefers the hero image and emits its resized SEO URL', () 
   const structured = buildServiceDetailStructuredData(heroService, 'bg')
   const serviceNode = structured.find((entry) => entry.id === 'service').data
   assert.deepEqual(serviceNode.image, [
-    heroUrl + '?w=1200&fit=max&q=75&fm=jpg',
+    heroUrl + '?w=1200&fit=max&auto=format&q=75',
   ])
 })
 
