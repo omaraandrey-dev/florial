@@ -1,3 +1,5 @@
+import { resizeSanityImageForDisplay, resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
+
 const SITE_URL = 'https://florial-bg.com'
 
 const COPY = {
@@ -133,14 +135,7 @@ function responsiveImage(value, options = {}) {
   const preferredWidth = Number(options.preferredWidth || 800)
   const quality = Number(options.quality || 68)
   const sizes = options.sizes || '100vw'
-  const buildUrl = (width) => {
-    const image = new URL(source)
-    image.searchParams.set('w', String(sourceWidth ? Math.min(width, sourceWidth) : width))
-    image.searchParams.set('fit', 'max')
-    image.searchParams.set('auto', 'format')
-    image.searchParams.set('q', String(quality))
-    return image.toString()
-  }
+  const buildUrl = (width) => resizeSanityImageForDisplay(source.toString(), width, quality)
   const widths = [240, 320, 480, 640, 800, 960, 1200, 1600]
     .map((width) => sourceWidth ? Math.min(width, sourceWidth) : width)
     .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
@@ -336,7 +331,7 @@ export function renderBlogIndexHtml({ posts = [], language = 'bg' } = {}) {
     '</main>'
   return {
     body,
-    image: list.length ? (safeImageUrl(list[0].cover?.asset?.url)?.toString() || undefined) : undefined,
+    image: list.length ? (resizeSanityImageUrl(safeImageUrl(list[0].cover?.asset?.url)?.toString() || '', 1200, 75) || undefined) : undefined,
     structuredData: [
       {
         id: 'breadcrumbs',
