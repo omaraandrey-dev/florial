@@ -88,9 +88,9 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   assert.match(files[6], /og:image', seoImage/)
   assert.match(files[6], /twitter:image', seoImage/)
   assert.match(files[6], /getSanitySeoImageDimensions\(options\.image/)
-  assert.match(files[6], /LOGO_URL = 'https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/[a-f0-9]+-1547x581\.png'/)
-  assert.match(files[6], /og:image:width', '1547'/)
-  assert.match(files[6], /og:image:height', '581'/)
+  assert.match(files[6], /LOGO_URL = resizeSanityImageUrl\('https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/[a-f0-9]+-1547x581\.png', 1200, 75\)/)
+  assert.match(files[6], /og:image:width', '1200'/)
+  assert.match(files[6], /og:image:height', '451'/)
   assert.match(files[6], /setCanonical\(html, options\.canonical\)/)
   assert.match(files[6], /resizeSanityImageUrl\(doc\.imageUrl\)/)
   assert.match(files[6], /resizeSanityImageUrl\(doc\.coverUrl\)/)
@@ -126,4 +126,39 @@ test('small irrigation UI images use bounded Sanity display widths', async () =>
   ])
   assert.match(assistant, /resizeSanityImageForDisplay\(line\.product\.imageUrl, 160\)/)
   assert.match(valve, /resizeSanityImageForDisplay\('[^']+95a24bbe6e98e8205655e910dac6ab29dd293d96-1536x1024\.png', 640\)/)
+})
+
+
+test('public and Manager image slots use the shared responsive URL builder', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const paths = [
+    '../src/pages/CartPage.tsx',
+    '../src/components/KitComponents.tsx',
+    '../src/pages/ContactsPage.tsx',
+    '../src/pages/IrrigationSupportPage.tsx',
+    '../src/manager/OrdersManager.tsx',
+    '../src/manager/OrderCatalogBrowser.tsx',
+    '../src/manager/PlantImageLibrary.tsx',
+    '../src/manager/PlantDuplicatePicker.tsx',
+    '../src/manager/PlantCatalogManager.tsx',
+    '../src/manager/PlantPublicationEditor.tsx',
+    '../src/manager/ManagerApp.tsx',
+    '../src/manager/SubmissionDetails.tsx',
+  ]
+  const contents = await Promise.all(paths.map((path) => readFile(new URL(path, import.meta.url), 'utf8')))
+  for (let index = 0; index < contents.length; index++) {
+    assert.match(contents[index], /getSanityImageProps/, paths[index] + ' must use the shared image builder')
+  }
+})
+
+test('blog index cards and JSON-LD use transformed image URLs', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const blogIndex = await readFile(new URL('../functions/_lib/blogIndexHtml.mjs', import.meta.url), 'utf8')
+  const middleware = await readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8')
+  const staticHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+  assert.match(blogIndex, /resizeSanityImageForDisplay\(source\.toString\(\), width, quality\)/)
+  assert.match(blogIndex, /resizeSanityImageUrl\(safeImageUrl\(list\[0\]\.cover\?\.asset\?\.url\)/)
+  assert.match(middleware, /const LOGO_URL = resizeSanityImageUrl/)
+  assert.match(middleware, /twitter:image', seoImage \|\| LOGO_URL/)
+  assert.match(staticHtml, /1547x581\.png\?w=1200&fit=max&auto=format&q=75/)
 })
