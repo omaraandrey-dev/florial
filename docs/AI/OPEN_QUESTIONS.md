@@ -1,3 +1,14 @@
+## 2026-12-04 — category SSR product seed (develop; Preview acceptance open)
+
+- PR #587 is merged into `develop` as `6f96516cdd239d89fa483d0d25b84ab321a8cd58`; duplicate PR #586 was closed unmerged. `main` is unchanged.
+- Exact-commit Cloudflare Pages Preview deployment succeeded: https://fa52049d.florial.pages.dev (deployment `fa52049d-baa1-416d-a160-182e24643657`). This is not a Production release.
+- PR-head Blog/Studio validation [run 47316738875](https://github.com/omaraandrey-dev/florial/actions/runs/47316738875) passed 646/646 tests plus type-check, lint, website build, route manifest, migration checks and Studio type-check/build.
+- The failed quick-smoke [run 47316738842](https://github.com/omaraandrey-dev/florial/actions/runs/47316738842) was for duplicate PR #586 targeting `main`; it timed out waiting for an exact Preview check and did not execute HTTP assertions. It is not a failed smoke for PR #587.
+- **Open acceptance:** run raw HTTP checks for plant/equipment categories in BG/RU/EN against the exact Preview; verify the seed payload, 20 rendered cards, initial browser request suppression, category-scope navigation, filtering/sorting, search and cart; capture HAR and HTML size. Browser Use was not invoked; this environment could not access the Preview URL directly.
+- No Production release, Sanity write, D1 change, Cloudflare configuration/secrets/DNS change or Resend change.
+
+---
+
 ## 2026-12-03 — unified roadmap checkpoint (supersedes older status summaries)
 
 - Current cross-workstream status and priority order: [unified roadmap index](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md).

@@ -1,4 +1,4 @@
-## 2026-12-03 — актуальный контрольный статус дорожных карт (этот раздел supersedes устаревшие статусы ниже)
+## 2026-12-04 — актуальный контрольный статус дорожных карт (этот раздел supersedes устаревшие статусы ниже)
 
 **Срез:** GitHub `main` / `develop`, профильные roadmap-файлы и CHANGELOG; живые счётчики Sanity прочитаны 03.12.2026. Этот файл сохраняет историческое имя, но является текущим единым реестром.
 
@@ -12,6 +12,8 @@
 - **Каталог equipment:** SSR карточек оборудования опубликован PR #543; основные редакторские группы уже закрыты: клапаны 17/17, короба/гидранты/ключи 7/7, форсунки 26/26, комплекты 12/12, дождеватели 20/20.
 
 ### Открыто — текущие рабочие пункты
+
+0. **P1 category SSR product seed — Preview acceptance:** PR #587 merged into develop (`6f96516cdd239d89fa483d0d25b84ab321a8cd58`); exact Pages Preview deployment succeeded (`fa52049d-baa1-416d-a160-182e24643657`). PR-head CI passed 646/646 tests and build checks. Raw BG/RU/EN HTTP, seed payload, 20-card rendering, interactive browser/Network/HAR checks remain open. No Production release or measured Sanity savings are claimed.
 1. **P0 Sanity usage evidence:** live usage history проекта `bxvcy0qs` на 03.12: 01.12 — direct API 0 / CDN 21,080; 02.12 — direct API 1 / CDN 3,715; 03.12 — direct API 8 / CDN 11,168 (день неполный; `lastRecorded` 00:00Z). Month-to-date snapshot на 03.12: direct API 9, CDN 35,963. Это агрегированные metered counters; Request Logs/tag attribution, blocked/failed attempt split и причинная оценка экономии не подтверждены. Получить/сохранить полные UTC сутки 03.12 после их завершения; отдельно получить Cloudflare Production Pages Functions за те же полные сутки. Не трактовать ноль в metering как отсутствие заблокированных попыток.
 2. **P1 интерактивное QA:** ограниченный Preview smoke уже проверял hydration, навигацию меню→категория и переключение BG/RU/EN. Полный desktop/mobile QA для Header/mobile menu, каталога растений/оборудования, поиска, product detail, cart и irrigation assistant, включая console/network errors, остаётся открытым. Не расходовать Browser Use credits без разрешения владельца; доступная альтернатива — согласованный браузерный сеанс владельца или доступный Firecrawl browser.
 3. **P1 SEO post-release:** после PR #580 проверить OG/Twitter preview в Facebook/Telegram/Viber/WhatsApp; визуально проверить прозрачные PNG на JPG-конверсию; выполнить Google Rich Results / Schema Markup Validator для Product и BlogPosting. Технический release gate закрыт, эти постпроверки — нет.
@@ -23,7 +25,7 @@
 9. **P2 controller descriptions:** не начинать редактуру до сверки актуального inventory (в дорожной карте сохраняется расхождение 23/24; более поздняя выборка cross-link упоминает 22 контроллера, но это другой scope и не закрывает reconciliation). Не продолжать plant-description pilot — он остановлен владельцем.
 
 ### GitHub / release hygiene
-- На момент этого обновления `develop` опережает `main` на 15 commits / 0 behind; compare показывает документационные/audit/backup изменения, не следует трактовать ahead count как 15 runtime features.
+- На момент этого обновления `develop` опережает `main` на 26 commits / 0 behind. Ahead count включает сохранённую историю и отдельные develop-задачи; не трактовать его как число изменений только этой задачи. Текущие HEAD: develop `d4594054f01696266af39a583a04367e6bbea6df`, main `0b777e2045fcc300e46526d01a7b31f1b4264058`.
 - Открытые PR, найденные в GitHub: #585 (документационный GSC follow-up, owner review pending), #528 и #529 (устаревшие альтернативные irrigation PR; superseded PR #551, не объединять без отдельного решения). Их открытый статус не означает активную разработку.
 - Branch protection / rulesets для `main` не подтверждены через интеграцию; проверить в GitHub Settings с авторизованным администратором.
 - **На develop, release verification pending:** PR #585 содержит read-only GSC follow-up документацию. Не считать её Production-релизом; не сливать без отдельного решения владельца.
