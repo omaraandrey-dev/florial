@@ -1,3 +1,14 @@
+## 2026-12-04 — project instruction and roadmap reconciliation
+
+- Reconciled contradictory branch guidance: `develop` is the sole normal development branch; temporary task branches require an explicit owner-approved exception. Corrected the general instruction that incorrectly said to work in a separate branch.
+- Removed PR #543 from transitional-exception wording; GitHub confirms it was merged on 2026-11-25 as `7465914b61f859768b073d1f678f9d22161e9ba6`.
+- Corrected stale PR #585/GSC status: #585 is the merged category SSR Production release. Its exact-main CI, raw HTTP/SSR checks and Cloudflare Pages deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726` from `89f940859338d9e65bcf7e570e9e07ecc6c37334` are verified.
+- Updated the current branch snapshot: `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `b95d3d7c37990828b3d69bfa7254314c31d07446`; 66 ahead / 0 behind. The ahead count is not a task/file count.
+- Clarified the irrigation solver documentation: pre-R-VAN rotor-only removal is distinct from the post-strip whole-layout optimizer and final global validation. Fixed the Sanity heading typo in WORK_PROTOCOL.
+- Documentation-only changes on `develop`; no runtime code, Sanity, D1, Cloudflare configuration/secrets, DNS, Resend or Production deployment changes. Branch protection was not changed.
+
+---
+
 ## 2026-12-04 — TTL live-verification boundary and latest usage checkpoint
 
 - Source/test status is unchanged: `functions/_middleware.ts` uses Cloudflare Cache API `caches.default` with key `/__edge-cache/sanity/{dataset}/category-products-v2/{categoryId}` and stores the response with `Cache-Control: public, max-age=300`. This is code verification, not an elapsed-time live expiry result.
@@ -5052,3 +5063,14 @@ Backups:
 - Added/updated regression coverage for pre-parameterized URLs, metadata dimensions, SSR output, and representative public/Manager image slots. First CI run exposed stale fixed-JPG expectations; those tests were updated to the new `auto=format` contract.
 - PR #592 targets `main` from `fix/sanity-image-cdn-transform-main-2026-12-04`; it is not merged. No Production deployment, Sanity document/asset mutation, Cloudflare binding/secret, DNS, or D1 change was made.
 - **Acceptance still pending:** final green CI, Preview validation, and browser Network inspection of 5–6 representative pages. The transform policy does not by itself prove every response is below 300 KB; measure actual response sizes and compare complete Sanity logs after several days.
+
+---
+
+## 2026-12-04 — Sanity CDN image URL normalization (PR #592; review pending)
+
+- Added one shared Sanity image URL builder in `src/lib/sanityImageUrl.mjs`. Sanity image URLs now normalize to `w` (maximum 1600px), `fit=max`, `auto=format`, and `q=75`; stale `fm` and `h` constraints are removed. Non-Sanity URLs remain unchanged.
+- Applied the shared builder to SSR product/plant/service/blog/category/homepage/about renderers, middleware image srcsets/preloads, Open Graph and Twitter metadata, Product/BlogPosting/Organization image data, static logo metadata, React public pages, Manager previews, order/service-lead email imagery, and the order-PDF logo fetch (PNG-preserving resize). GROQ `asset->url` projections remain unchanged.
+- Added/updated regression coverage for pre-parameterized URLs, metadata dimensions, SSR output, and representative public/Manager image slots. First CI run exposed stale fixed-JPG expectations; those tests were updated to the new `auto=format` contract.
+- PR #592 targets `main` from `fix/sanity-image-cdn-transform-main-2026-12-04`; it is not merged. No Production deployment, Sanity document/asset mutation, Cloudflare binding/secret, DNS, or D1 change was made.
+- **Acceptance still pending:** final green CI, Preview validation, and browser Network inspection of 5–6 representative pages. The transform policy does not by itself prove every response is below 300 KB; measure actual response sizes and compare complete Sanity logs after several days.
+
