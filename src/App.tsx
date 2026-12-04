@@ -219,6 +219,85 @@ function readCategoryIndexSeed(language: string): CategoryIndexSeed | null {
     return { language, equipmentCategories: payload.equipmentCategories as CategoryItem[], plantCategories: payload.plantCategories as CategoryItem[] }
   } catch { return null }
 }
+
+type CategoryProductsSeed = {
+  version: 1
+  language: string
+  dataset: 'production' | 'plants'
+  categoryId: string
+  categorySlug: string
+  categoryIds: string[]
+  products: Product[]
+}
+
+type LoadedCategoryScope = {
+  dataset: 'production' | 'plants'
+  categoryIds: string[]
+}
+
+function readCategoryProductsSeed(language: string): CategoryProductsSeed | null {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const match = path.match(/^\/category\/([^/]+)$/)
+  if (!match) return null
+
+  let routeSlug = ''
+  try {
+    routeSlug = decodeURIComponent(match[1])
+  } catch {
+    return null
+  }
+
+  const element = document.getElementById('florial-category-products-ssr-data')
+  if (!element?.textContent) return null
+
+  try {
+    const payload = JSON.parse(element.textContent) as Partial<CategoryProductsSeed>
+    if (
+      payload.version !== 1 ||
+      payload.language !== language ||
+      payload.categorySlug !== routeSlug ||
+      (payload.dataset !== 'production' && payload.dataset !== 'plants') ||
+      typeof payload.categoryId !== 'string' ||
+      !Array.isArray(payload.categoryIds) ||
+      !payload.categoryIds.includes(payload.categoryId) ||
+      !Array.isArray(payload.products)
+    ) return null
+
+    const products = payload.products as Product[]
+    if (!products.every((product) =>
+      product && typeof product._id === 'string' &&
+      typeof product.name === 'string' &&
+      typeof product.slug?.current === 'string'
+    )) return null
+
+    return {
+      version: 1,
+      language,
+      dataset: payload.dataset,
+      categoryId: payload.categoryId,
+      categorySlug: routeSlug,
+      categoryIds: payload.categoryIds.filter((id): id is string => typeof id === 'string'),
+      products,
+    }
+  } catch {
+    return null
+  }
+}
+
+function getCategoryScopeIds(rootId: string, categories: CategoryItem[]): string[] {
+  const ids = new Set<string>([rootId])
+  let expanded = true
+  while (expanded) {
+    expanded = false
+    categories.forEach((category) => {
+      if (category.parentId && ids.has(category.parentId) && !ids.has(category._id)) {
+        ids.add(category._id)
+        expanded = true
+      }
+    })
+  }
+  return [...ids]
+}
 type HomepageSeed = {
   language: string
   equipmentCategories: CategoryItem[]
@@ -520,13 +599,14 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
   const { t, language, localize } = useI18n()
   const [homepageSeed] = useState(() => readHomepageSeed(language))
   const [initialCategoryIndexSeed] = useState(() => readCategoryIndexSeed(language))
+  const [initialCategoryProductsSeed] = useState(() => readCategoryProductsSeed(language))
   const [initialServiceDirectorySeed] = useState(() => readServiceDirectorySeed(language))
   const [initialServiceDetailSeed] = useState(() => readServiceDetailSeed(getRouteState().activeServiceSlug, language))
   const [initialContactsSeed] = useState(() => readContactsSeed(language))
   const [initialAboutSeed] = useState(() => readAboutSeed(language))
   const [initialProductRouteSeed] = useState(() => readProductRouteSeed(getRouteState().activeProductSlug, language))
   const initialProductRouteSeedUsed = useRef(false)
-  const [products, setProducts] = useState<Product[]>([])
+  const [products, setProducts] = useState<Product[]>(() => initialCategoryProductsSeed?.products || [])
   const [shellServices, setShellServices] = useState<ServiceItem[]>(() => homepageSeed?.services || [])
   const [homePlantCategories, setHomePlantCategories] = useState<CategoryItem[]>(() => homepageSeed?.plantCategories || [])
   const [homeFeaturedPlants, setHomeFeaturedPlants] = useState<Product[]>(() => homepageSeed?.featuredPlants || [])
@@ -562,9 +642,13 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
 
   const [loadingProducts, setLoadingProducts] = useState(() => {
     const route = getRouteState()
-    return Boolean(route.activeCategorySlug)
+    return Boolean(route.activeCategorySlug && !initialCategoryProductsSeed)
   })
-  const [loadedCatalogueTypes, setLoadedCatalogueTypes] = useState<string[]>([])
+  const [loadedCategoryScopes, setLoadedCategoryScopes] = useState<LoadedCategoryScope[]>(() =>
+    initialCategoryProductsSeed
+      ? [{ dataset: initialCategoryProductsSeed.dataset, categoryIds: initialCategoryProductsSeed.categoryIds }]
+      : []
+  )
   const [currentProduct, setCurrentProduct] = useState<Product | null>(null)
   const [initialSaleVariantKey, setInitialSaleVariantKey] = useState<string | null>(null)
   const [loadingProductDetails, setLoadingProductDetails] = useState(() => Boolean(getRouteState().activeProductSlug))
@@ -1012,10 +1096,8 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
     return () => { cancelled = true }
   }, [normalizedRoutePath])
 
-  // Load only the catalogue required by the active category. Product detail routes
-  // still load both indexes because the URL does not identify the Sanity dataset.
-  // Each dataset is cached independently so switching catalogue roots fetches only
-  // the missing dataset, without downloading irrigation products on plant categories.
+  // Reuse the current category's SSR products and fetch only missing category scopes.
+  // A loaded parent scope also covers its descendant categories, avoiding duplicate reads.
   useEffect(() => {
     let cancelled = false
 
@@ -1034,84 +1116,56 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
           category.slug?.current === activeCategorySlug || category._id === activeCategorySlug
         )
       : null
-    const requestedCatalogueTypes = routeCategory
-      ? [routeCategory.isPlantCategory ? 'plants' : 'equipment']
-      : []
-    const catalogueTypesToLoad = requestedCatalogueTypes.filter(
-      (type) => !loadedCatalogueTypes.includes(type)
+
+    if (!routeCategory) {
+      setLoadingProducts(false)
+      return () => { cancelled = true }
+    }
+
+    const dataset: 'production' | 'plants' = routeCategory.isPlantCategory ? 'plants' : 'production'
+    const categoryIds = getCategoryScopeIds(routeCategory._id, categories)
+    const scopeAlreadyLoaded = loadedCategoryScopes.some((scope) =>
+      scope.dataset === dataset && categoryIds.every((id) => scope.categoryIds.includes(id))
     )
 
-    if (catalogueTypesToLoad.length === 0) {
+    if (scopeAlreadyLoaded) {
       setLoadingProducts(false)
       return () => { cancelled = true }
     }
 
     setLoadingProducts(true)
+    const plantFilter = dataset === 'plants'
+      ? 'productType in ["plant", "tree", "shrub", "flower", "perennial", "indoor", "citrus", "palm", "conifer", "fruit", "succulent", "climber", "ornamentalGrass", "groundcover", "bulb", "herb", "aquatic", "other"] &&'
+      : ''
+    const productTypeProjection = dataset === 'plants' ? 'productType' : '"equipment"'
+    const imageProjection = dataset === 'plants'
+      ? 'coalesce(mainImage.asset->url, image.asset->url, category->image.asset->url, category->externalImageUrl, category->parent->image.asset->url, category->parent->externalImageUrl)'
+      : 'coalesce(mainImage.asset->url, image.asset->url)'
     const productQuery = `
       *[
         _type == "product" &&
+        ${plantFilter}
         isActive != false &&
-        defined(slug)
-      ] {
+        defined(slug.current) &&
+        references($categoryIds)
+      ] | order(sortOrder asc) {
         _id,
         name,
+        "productType": ${productTypeProjection},
+        "slug": { "current": coalesce(slug.current, slug) },
         translations {
           bg { name, shortDescription },
-          ru { name, shortDescription },
-          en { name, shortDescription }
+          ru { name, shortDescription, seo { h1 } },
+          en { name, shortDescription, seo { h1 } }
         },
-        "productType": "equipment",
-        "slug": { "current": coalesce(slug.current, slug) },
-        sku,
-        "brand": brand->name,
-        priceEUR,
-        oldPriceEUR,
-        stockStatus,
-        stockQuantity,
-        weightKg,
-        "imageUrl": coalesce(mainImage.asset->url, image.asset->url),
-        "imageAlt": coalesce(mainImage.alt, translations.bg.name, name),
-        "imageAltEn": coalesce(mainImage.altEn, translations.en.name, name),
-        "imageAltRu": coalesce(mainImage.altRu, translations.ru.name, name),
-        shortDescription,
-        "category": category->name,
-        "categoryTranslations": category->translations { bg { name }, ru { name }, en { name } },
-        "categoryId": category->_id,
-        "categorySlug": coalesce(category->slug.current, category->slug),
-        "categoryParentId": category->parent->_id,
-        "categories": categories[]-> {
-          _id,
-          name,
-          translations { bg { name }, ru { name }, en { name } },
-          "slug": { "current": coalesce(slug.current, slug) },
-          "parentId": parent->_id
-        }
-      }
-    `
-
-    const plantProductQuery = `
-      *[_type == "product" && productType in ["plant", "tree", "shrub", "flower", "perennial", "indoor", "citrus", "palm", "conifer", "fruit", "succulent", "climber", "ornamentalGrass", "groundcover", "bulb", "herb", "aquatic", "other"] && isActive != false] | order(sortOrder asc) {
-        _id,
-        name,
-        translations {
-          bg { name, shortDescription },
-          ru { name, shortDescription },
-          en { name, shortDescription }
-        },
-        productType,
-        "slug": { "current": coalesce(slug.current, slug) },
+        seo { h1 },
         sku,
         priceEUR,
         oldPriceEUR,
         stockStatus,
         stockQuantity,
-        saleVariants[]{_key, name, nameEn, nameRu, sku, saleHeightCm, containerVolumeL, priceEUR, oldPriceEUR, stockStatus, stockQuantity},
         shortDescription,
-        scientificName,
-        plantCare { light, waterNeeds, minWinterTempC, blackSeaCoast },
-        "mainImageUrl": mainImage.asset->url,
-        "imageUrl": coalesce(mainImage.asset->url, image.asset->url, category->image.asset->url, category->externalImageUrl, category->parent->image.asset->url, category->parent->externalImageUrl),
-        "galleryImages": gallery[]{_key, "url": asset->url, alt, altEn, altRu},
+        "imageUrl": ${imageProjection},
         "imageAlt": coalesce(mainImage.alt, name, translations.bg.name),
         "imageAltEn": coalesce(mainImage.altEn, translations.en.name, name),
         "imageAltRu": coalesce(mainImage.altRu, translations.ru.name, name),
@@ -1126,49 +1180,52 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
           translations { bg { name }, ru { name }, en { name } },
           "slug": { "current": coalesce(slug.current, slug) },
           "parentId": parent->_id
-        }
+        },
+        ${dataset === 'plants' ? `
+          scientificName,
+          plantCare { light, waterNeeds, minWinterTempC, blackSeaCoast },
+          "mainImageUrl": mainImage.asset->url,
+          "galleryImages": gallery[]{_key, "url": asset->url, alt, altEn, altRu}
+        ` : `
+          "brand": brand->name,
+          weightKg
+        `},
+        saleVariants[]{_key, name, nameEn, nameRu, sku, saleHeightCm, containerVolumeL, priceEUR, oldPriceEUR, stockStatus, stockQuantity}
       }
     `
 
+    const request = dataset === 'plants'
+      ? publicPlantsClient.fetch(productQuery, { categoryIds }, { tag: 'browser.catalog.plants' })
+      : sanityClient.fetch(productQuery, { categoryIds }, { tag: 'browser.catalog.equipment' })
 
-
-    const catalogueRequests = catalogueTypesToLoad.map((type) =>
-      type === 'plants'
-        ? publicPlantsClient.fetch(plantProductQuery, {}, { tag: 'browser.catalog.plants' })
-        : sanityClient.fetch(productQuery, {}, { tag: 'browser.catalog.equipment' })
-    )
-
-    Promise.allSettled(catalogueRequests).then((results) => {
-      if (cancelled) return
-
-      results.forEach((result, index) => {
-        const catalogueType = catalogueTypesToLoad[index]
-        if (result.status === 'fulfilled' && Array.isArray(result.value)) {
-          const incomingProducts = result.value as Product[]
-          setProducts((previous) => {
-            const existingIds = new Set(previous.map((product) => product._id))
-            return [...previous, ...incomingProducts.filter((product) => !existingIds.has(product._id))]
-          })
-        } else if (result.status === 'rejected') {
-          console.error(
-            catalogueType === 'plants'
-              ? 'Sanity: не удалось загрузить растения:'
-              : 'Sanity: не удалось загрузить товары оборудования:',
-            result.reason
-          )
-        }
+    request.then((incomingProducts: Product[]) => {
+      if (cancelled || !Array.isArray(incomingProducts)) return
+      setProducts((previous) => {
+        const byId = new Map(previous.map((product) => [product._id, product]))
+        incomingProducts.forEach((product) => byId.set(product._id, product))
+        return [...byId.values()]
       })
-    }).finally(() => {
-      if (!cancelled) {
-        setLoadedCatalogueTypes((previous) =>
-          Array.from(new Set([...previous, ...catalogueTypesToLoad]))
+      setLoadedCategoryScopes((previous) => {
+        const alreadyPresent = previous.some((scope) =>
+          scope.dataset === dataset && categoryIds.every((id) => scope.categoryIds.includes(id))
         )
-        setLoadingProducts(false)
+        return alreadyPresent ? previous : [...previous, { dataset, categoryIds }]
+      })
+    }).catch((error) => {
+      if (!cancelled) {
+        console.error(
+          dataset === 'plants'
+            ? 'Sanity: не удалось загрузить растения категории:'
+            : 'Sanity: не удалось загрузить товары категории:',
+          error
+        )
       }
+    }).finally(() => {
+      if (!cancelled) setLoadingProducts(false)
     })
 
     return () => { cancelled = true }
-  }, [needsCatalogue, activeCategorySlug, categories, loadingCategories, loadedCatalogueTypes])
+  }, [needsCatalogue, activeCategorySlug, categories, loadingCategories, loadedCategoryScopes])
 
   // Page data is loaded independently from the static Header.
   // The complete category index is requested only by pages that consume it.
