@@ -654,6 +654,10 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
   const plantFilter = dataset === 'plants'
     ? 'productType in ["plant", "tree", "shrub", "flower", "perennial", "indoor", "citrus", "palm", "conifer", "fruit", "succulent", "climber", "ornamentalGrass", "groundcover", "bulb", "herb", "aquatic", "other"] &&'
     : ''
+  const productTypeProjection = dataset === 'plants' ? 'productType' : '"equipment"'
+  const imageProjection = dataset === 'plants'
+    ? 'coalesce(mainImage.asset->url, image.asset->url, category->image.asset->url, category->externalImageUrl, category->parent->image.asset->url, category->parent->externalImageUrl)'
+    : 'coalesce(mainImage.asset->url, image.asset->url)'
   const productQuery = `
     *[
       _type == "product" &&
@@ -664,18 +668,34 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
     ] | order(sortOrder asc) {
       _id,
       name,
+      "productType": ${productTypeProjection},
+      "slug": { "current": coalesce(slug.current, slug) },
+      "slugValue": coalesce(slug.current, slug),
       translations { bg { name, shortDescription }, ru { name, shortDescription, seo { h1 } }, en { name, shortDescription, seo { h1 } } },
       seo { h1 },
-      "slugValue": slug.current,
-      "categoryId": category->_id,
       "categoryIds": categories[]._ref,
       sku,
-      "imageUrl": mainImage.asset->url,
-      "galleryImageUrls": gallery[].asset->url,
-      plantCare { minWinterTempC },
       priceEUR,
+      oldPriceEUR,
       stockStatus,
-      saleVariants[] { _key, name, nameEn, nameRu, sku, priceEUR, oldPriceEUR, stockStatus, stockQuantity, saleHeightCm, containerVolumeL }
+      stockQuantity,
+      shortDescription,
+      "imageUrl": ${imageProjection},
+      "imageAlt": coalesce(mainImage.alt, name, translations.bg.name),
+      "imageAltEn": coalesce(mainImage.altEn, translations.en.name, name),
+      "imageAltRu": coalesce(mainImage.altRu, translations.ru.name, name),
+      "category": category->name,
+      "categoryTranslations": category->translations { bg { name }, ru { name }, en { name } },
+      "categoryId": category->_id,
+      "categories": categories[]->{ _id },
+      ${dataset === 'plants' ? `
+        scientificName,
+        plantCare { minWinterTempC },
+        "mainImageUrl": mainImage.asset->url,
+        "galleryImageUrls": gallery[].asset->url,
+        saleVariants[] { _key, name, nameEn, nameRu, sku, priceEUR, oldPriceEUR, stockStatus, stockQuantity, saleHeightCm, containerVolumeL }
+      ` : `
+      `}
     }
   `
   const products = await querySanityData<SeoPlantProduct[]>(
@@ -683,7 +703,7 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
     productQuery,
     { categoryIds },
     'sanity/' + dataset + '/category-products-v2/' + encodeURIComponent(categoryId),
-    30,
+    300,
   )
   if (!Array.isArray(products)) throw new Error('Sanity ' + dataset + ' category products is not an array')
   return products
@@ -2367,6 +2387,21 @@ async function handleRequest(context: PagesContext): Promise<Response> {
               dataset: doc._dataset,
               id: doc._id,
             }) + '</script>'
+          return headed.replace(/<\/head>/i, initialData + '\n</head>')
+        }
+        if (type === 'category' && categoryProducts !== null) {
+          const categoryTree = doc._dataset === 'plants' ? plantCategoryTree || [] : equipmentCategoryTree || []
+          const categorySeed = {
+            version: 1,
+            language,
+            dataset: doc._dataset === 'plants' ? 'plants' : 'production',
+            categoryId: doc._id,
+            categorySlug: doc.slugValue || slug,
+            categoryIds: collectDescendantCategoryIds(doc._id, categoryTree),
+            products: categoryProducts,
+          }
+          const initialData = '<script id="florial-category-products-ssr-data" type="application/json">' +
+            serializeInlineJson(categorySeed) + '</script>'
           return headed.replace(/<\/head>/i, initialData + '\n</head>')
         }
         return headed

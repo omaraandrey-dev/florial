@@ -1,3 +1,17 @@
+## 2026-12-04 — category SSR product seed and 300-second category cache (Draft PR #587)
+
+- Proposed implementation is isolated in Draft PR [#587](https://github.com/omaraandrey-dev/florial/pull/587), from `develop`, branch `feat/category-ssr-product-seed`. Not merged to `main`.
+- On successful SSR category resolution, middleware injects a versioned JSON seed into `<head>`: locale, Sanity dataset, category ID/slug, descendant category IDs and the category product result. Existing safe inline JSON serialization is reused.
+- The product projection includes the fields consumed by `CategoryPage` and the App-level category filter. Plant-specific gallery URLs are normalized client-side to the `galleryImages` shape expected by existing category components. Equipment and plants remain dataset-isolated.
+- React reads and validates the seed before initial state creation. A loaded scope records its dataset and descendant category IDs; a later category request is skipped only when its complete scope is already covered. Otherwise the browser queries only that dataset and category scope. Search and cart flows remain independent.
+- The existing category page size remains 20; no SEO pagination, canonical, sitemap or route changes are included. The current React mount remains `createRoot`, not `hydrateRoot`; the SSR root markup is replaced at mount, so visual continuity still requires Preview browser validation.
+- Server-side category product query cache TTL is 300 seconds (previously 30). The category HTML response cache policy remains separate and unchanged.
+- Order price validation in `functions/api/orders.ts` continues to make a separate direct request to the Sanity Live API for requested product IDs and selected plant variants, then compares the current price against the submitted expected price. It does not read the category product cache.
+- CI validation run [47315655283](https://github.com/omaraandrey-dev/florial/actions/runs/47315655283) passed 646/646 tests, App/Pages type-check, lint, website build, route manifest validation, migration checks, Studio type-check and build. Quick SSR smoke [47315655279](https://github.com/omaraandrey-dev/florial/actions/runs/47315655279) was awaiting a Cloudflare Pages Preview; live HTML size, actual CDN request count/bytes, and visual equivalence remain unverified.
+- Before release, capture HAR for `/category/controllers` and `/category/vsichko-za-polivane`; compare HTML compressed/uncompressed size and browser network calls; verify language variants, parent/child navigation, sorting/filtering, search and cart. Then compare Sanity Request Logs by `florial.browser.catalog.*` and `florial.ssr.catalogue.*`.
+- No Sanity data/schema, D1, Cloudflare settings/secrets, DNS or Production deployment changed.
+
+---
 ## 2026-12-03 — product legacy URL redirect (Production released)
 
 - `src/lib/productSlugRedirects.mjs` contains the frozen allow-list for verified retired product slugs. Confirmed mapping: `washingtonia` → `ventlieva-palyma-vashintoniya`.
