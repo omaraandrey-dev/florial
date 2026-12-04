@@ -250,7 +250,7 @@ function responsiveImage(url, alt, priority = false) {
       const build = (targetWidth) => resizeSanityImageForDisplay(url, targetWidth, 78)
       src = build(Math.min(1000, width))
       srcset = ' srcset="' + escapeHtml(widths.map((item) => build(item) + ' ' + item + 'w').join(', ')) + '" sizes="(min-width: 900px) 48vw, 100vw"'
-    } else if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(parsed.pathname)) {
+    } else if (parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(parsed.pathname)) {
       src = resizeSanityImageForDisplay(url, 1000, 78)
     }
   } catch {
