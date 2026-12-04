@@ -5,7 +5,7 @@
 
 ## Последний Production release (04.12.2026)
 
-PR #590 (документация) и затем PR #592 (нормализация URL изображений Sanity CDN) объединены в `main`. Последний merge SHA: `72d38419ea5f685392b69187dfb9e8df5dc0abf6`. Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` завершился `success` с точного SHA; Production aliases включают `https://florial-bg.com` и `https://www.florial-bg.com`. Exact-main Blog/Studio validation и full SSR/SEO regression прошли успешно (runs `47358575325` и `47358575408).
+PR #590 (документация) и затем PR #592 (нормализация URL изображений Sanity CDN) объединены в `main`. Последний merge SHA: `72d38419ea5f685392b69187dfb9e8df5dc0abf6`. Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` завершился `success` с точного SHA; Production aliases включают `https://florial-bg.com` и `https://www.florial-bg.com`. Exact-main Blog/Studio validation и full SSR/SEO regression прошли успешно (runs `47358575325` и `47358575408`).
 
 Sanity CDN image URLs теперь нормализуются общей функцией: `w` (до 1600 px), `fit=max`, `auto=format`, `q=75`; OG/JSON-LD используют 1200 px. GROQ-проекции `asset->url` сохранены, Sanity assets/documents не изменялись. **Остаётся обязательная приёмка:** браузерная Network-проверка 5–6 репрезентативных страниц с фиксацией фактических transfer bytes и сравнение полных UTC-дневных Sanity CDN logs после релиза. Нулевое число оригиналов и лимит 300 KB пока не подтверждены. Подробности — в верхних записях `CHANGELOG.md`, `CURRENT_STATE.md` и `OPEN_QUESTIONS.md`.
 
