@@ -124,7 +124,7 @@ test('dimensionless plant SSR images are resized without invented intrinsic dime
     gallery: [],
   }
   const html = renderPlantProductHtml(dimensionless, 'bg')
-assert.match(html, /plant-no-dimensions\.png\?w=1000&amp;fit=max&amp;auto=format&amp;q=78/)
+assert.match(html, /plant-no-dimensions\.png\?w=1000&amp;fit=max&amp;auto=format&amp;q=75/)
   assert.doesNotMatch(html, /width="\d+" height="\d+"/)
 })
 test('escapes Portable Text and does not expose preliminary AI suitability as verified status', () => {
