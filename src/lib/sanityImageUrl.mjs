@@ -4,7 +4,7 @@
  * so an earlier width/format parameter can never bypass the current policy.
  * The same builder is shared by client components, Pages Functions, email, and PDF outputs.
  */
-export function buildSanityImageUrl(imageUrl, width = 640, quality = 75) {
+export function buildSanityImageUrl(imageUrl, width = 640, _quality = 75) {
   if (typeof imageUrl !== 'string' || !imageUrl.trim()) return imageUrl || ''
   try {
     const url = new URL(imageUrl)
