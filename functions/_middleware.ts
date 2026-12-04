@@ -1039,7 +1039,7 @@ function setPageHead(
   html = setMetaTag(html, 'property', 'og:image:alt', options.image ? options.title : defaultLogoAlt)
   if (seoImage) {
     html = html.replace(/<meta\b[^>]*property=["']og:image:(width|height)["'][^>]*>/gi, '')
-    const dimensions = getSanitySeoImageDimensions(options.image || '')
+    const dimensions = getSanitySeoImageDimensions(seoImage || '')
     if (dimensions?.width && dimensions?.height) {
       html = setMetaTag(html, 'property', 'og:image:width', String(dimensions.width))
       html = setMetaTag(html, 'property', 'og:image:height', String(dimensions.height))
@@ -1317,19 +1317,11 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
   try {
     const source = new URL(imageUrl)
     const imageDimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if ( source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
+    if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname) && imageDimensions) {
       const sourceWidth = Number(imageDimensions[1])
       const sourceHeight = Number(imageDimensions[2])
-      const buildUrl = (width: number) => {
-        const image = new URL(source)
-        image.searchParams.set('w', String(Math.min(width, sourceWidth)))
-        image.searchParams.set('fit', 'max')
-        image.searchParams.set('auto', 'format')
-        image.searchParams.set('q', '75')
-        image.searchParams.delete('fm')
-        return image.toString()
-      }
+      const buildUrl = (width: number) => resizeSanityImageForDisplay(imageUrl, width, 75)
       const candidates = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
         .map((width) => Math.min(width, sourceWidth))
         .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
@@ -1360,15 +1352,7 @@ function renderResponsiveSanityImagePreload(imageUrl: string, sizes = '(min-widt
       !/^\/images\/[^/]+\/[^/]+\//.test(source.pathname) || !dimensions) return ''
 
     const sourceWidth = Number(dimensions[1])
-    const buildUrl = (width: number) => {
-      const image = new URL(source)
-      image.searchParams.set('w', String(Math.min(width, sourceWidth)))
-      image.searchParams.set('fit', 'max')
-      image.searchParams.set('auto', 'format')
-      image.searchParams.set('q', '68')
-      image.searchParams.delete('fm')
-      return image.toString()
-    }
+    const buildUrl = (width: number) => resizeSanityImageForDisplay(imageUrl, width, 68)
     const candidates = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
       .map((width) => Math.min(width, sourceWidth))
       .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
