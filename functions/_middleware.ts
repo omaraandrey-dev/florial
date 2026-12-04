@@ -690,9 +690,8 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
       "categories": categories[]->{ _id },
       ${dataset === 'plants' ? `
         scientificName,
-        plantCare { light, waterNeeds, minWinterTempC, blackSeaCoast },
+        plantCare { minWinterTempC },
         "mainImageUrl": mainImage.asset->url,
-        "galleryImages": gallery[]{_key, "url": asset->url, alt, altEn, altRu},
         "galleryImageUrls": gallery[].asset->url,
         saleVariants[] { _key, name, nameEn, nameRu, sku, priceEUR, oldPriceEUR, stockStatus, stockQuantity, saleHeightCm, containerVolumeL }
       ` : `
