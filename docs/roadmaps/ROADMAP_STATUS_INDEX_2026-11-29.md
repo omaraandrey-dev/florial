@@ -14,7 +14,7 @@
 - Exact Production merge-SHA CI completed successfully: Blog/Studio validation [run 47329861753](https://github.com/omaraandrey-dev/florial/actions/runs/47329861753) and full SSR/SEO regression [run 47329861563](https://github.com/omaraandrey-dev/florial/actions/runs/47329861563).
 - Read-only Firecrawl Production smoke: homepage `/` returned HTTP 200; plants category `/category/rastenia` returned HTTP 200; equipment overview `/category/vsichko-za-polivane` returned HTTP 200; controllers `/category/controllers` returned HTTP 200. The guessed path `/category/kontroleri` returned 404 and is not a valid route; it is not treated as a defect.
 - Production raw HTML contains one `florial-category-products-ssr-data` JSON script on both tested category pages. Parsed payloads: plants — version 1, locale bg, dataset plants, slug rastenia, 17 category IDs, 60 products; controllers — version 1, locale bg, dataset production, slug controllers, 5 category IDs, 24 products. The larger seed is the scoped source dataset; the UI page size remains 20.
-- This verifies the feature is present in the live Production HTML. The connected tools did not expose the Cloudflare Pages deployment record/ID, so the exact Pages deployment identifier and deployed-commit field remain **not independently confirmed**.
+- Cloudflare Pages Production deployment was independently verified through the Cloudflare API: deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726`, environment `production`, final stage `success`, exact source commit `89f940859338d9e65bcf7e570e9e07ecc6c37334`; this supersedes earlier uncertainty about deployment-record visibility.
 - No Production forms, cart writes, orders or emails were submitted. No Sanity/D1/configuration writes were made.
 
 ---
@@ -23,14 +23,14 @@
 
 - Production integration PR #585 squash-merged as `89f940859338d9e65bcf7e570e9e07ecc6c37334`; `develop` synchronized without force-push. Preview acceptance passed for seed reuse, 20-card pagination, equipment category scope, client-side filters/sort, independent search and cart display.
 - Category product cache TTL is 300 seconds by code/tests. Live expiry/refill over 300 seconds remains unmeasured.
-- Post-merge exact-main CI and Production Pages deployment verification were still pending at this documentation point; do not mark Production runtime deployment verified until the exact deployed SHA is confirmed.
+- Post-merge exact-main Blog/Studio validation (`47329861753`) and full SSR/SEO regression (`47329861563`) passed. Production Pages deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726` succeeded from the exact merge SHA. This later verification supersedes the pending status recorded at the time of the earlier entry.
 - Sanity savings remain unmeasured; full-day comparable counters and request-level attribution remain open.
 
 ---
 
 ## 2026-12-04 — актуальный контрольный статус дорожных карт (этот раздел supersedes устаревшие статусы ниже)
 
-**Срез:** GitHub `main` / `develop`, профильные roadmap-файлы и CHANGELOG; живые счётчики Sanity прочитаны 03.12.2026. Этот файл сохраняет историческое имя, но является текущим единым реестром.
+**Срез:** GitHub `main` / `develop`, профильные roadmap-файлы и CHANGELOG; live Sanity usage snapshot 04.12.2026. Этот файл сохраняет историческое имя, но является текущим единым реестром.
 
 ### Подтверждено завершённым / опубликованным
 - **Sanity API remediation:** основные изменения публичных reads, CDN, SSR data reuse, single-flight, tags и route exclusions опубликованы. Это статус внедрения, а не доказательство измеренной экономии.
@@ -55,10 +55,10 @@
 9. **P2 controller descriptions:** не начинать редактуру до сверки актуального inventory (в дорожной карте сохраняется расхождение 23/24; более поздняя выборка cross-link упоминает 22 контроллера, но это другой scope и не закрывает reconciliation). Не продолжать plant-description pilot — он остановлен владельцем.
 
 ### GitHub / release hygiene
-- На момент этого обновления `develop` опережает `main` на 26 commits / 0 behind. Ahead count включает сохранённую историю и отдельные develop-задачи; не трактовать его как число изменений только этой задачи. Текущие HEAD: develop `d4594054f01696266af39a583a04367e6bbea6df`, main `0b777e2045fcc300e46526d01a7b31f1b4264058`.
-- Открытые PR, найденные в GitHub: #585 (документационный GSC follow-up, owner review pending), #528 и #529 (устаревшие альтернативные irrigation PR; superseded PR #551, не объединять без отдельного решения). Их открытый статус не означает активную разработку.
+- Контрольный снимок после первой партии документационных исправлений (2026-12-04): `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `b95d3d7c37990828b3d69bfa7254314c31d07446`; GitHub compare — 66 commits ahead / 0 behind. Ahead count включает сохранённую историю и интеграционные коммиты; не трактовать его как число изменённых файлов или незавершённых задач. Следующий документальный closeout создаёт новые commits, поэтому перед релизом refs и compare нужно проверить повторно.
+- Открытые PR, найденные в GitHub 2026-12-04: #528 и #529 — исторические альтернативные irrigation PR, superseded PR #551; не объединять без отдельного решения. PR #585 закрыт после merge в Production и не является открытым follow-up.
 - Branch protection / rulesets для `main` не подтверждены через интеграцию; проверить в GitHub Settings с авторизованным администратором.
-- **На develop, release verification pending:** PR #585 содержит read-only GSC follow-up документацию. Не считать её Production-релизом; не сливать без отдельного решения владельца.
+- **PR #585 — завершённый Production release:** category SSR seed объединён в `main`; точный Pages deployment, merge-SHA CI и raw HTTP/SSR smoke подтверждены в актуальных записях выше. GSC recrawl и неразрешённые URL остаются отдельными открытыми задачами, а не статусом PR #585.
 
 ### Ближайший порядок
 1. Закончить сопоставимое измерение Sanity + Cloudflare за полные UTC дни 02–03.12; текущие цифры 03.12 частичные.
