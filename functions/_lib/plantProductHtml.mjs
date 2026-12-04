@@ -241,20 +241,13 @@ function responsiveImage(url, alt, priority = false) {
   try {
     const parsed = new URL(url)
     const match = parsed.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && match) {
+    if (parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && match) {
       const width = Number(match[1])
       const height = Number(match[2])
       dimensions = ' width="' + width + '" height="' + height + '"'
       const widths = [320, 480, 640, 800, 1000, 1200].map((item) => Math.min(item, width))
         .filter((item, index, values) => item > 0 && values.indexOf(item) === index)
-      const build = (targetWidth) => {
-        const image = new URL(url)
-        image.searchParams.set('w', String(targetWidth))
-        image.searchParams.set('fit', 'max')
-        image.searchParams.set('auto', 'format')
-        image.searchParams.set('q', '78')
-        return image.toString()
-      }
+      const build = (targetWidth) => resizeSanityImageForDisplay(url, targetWidth, 78)
       src = build(Math.min(1000, width))
       srcset = ' srcset="' + escapeHtml(widths.map((item) => build(item) + ' ' + item + 'w').join(', ')) + '" sizes="(min-width: 900px) 48vw, 100vw"'
     } else if (!parsed.search && parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(parsed.pathname)) {
