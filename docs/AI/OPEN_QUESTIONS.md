@@ -12,8 +12,8 @@
 
 - PR #585 is merged into Production `main` at `89f940859338d9e65bcf7e570e9e07ecc6c37334`; `develop` was synchronized without force-push (merge commit `2947aa03c4181e380e3dd251cc25534df33432c6`).
 - Preview acceptance for category SSR seed is complete for the tested plant/equipment catalogue, pagination, filters, sorting, category-scope navigation, independent search and empty-cart display. Evidence and limitations are recorded in CHANGELOG/CURRENT_STATE.
-- **Still pending:** exact-main-SHA Blog/Studio validation [run 47329861753] and full SSR/SEO regression [run 47329861563] were in progress at documentation time; confirm their final conclusions.
-- **Still pending:** verify the Cloudflare Pages Production deployment and that its deployed commit is exactly `89f940859338d9e65bcf7e570e9e07ecc6c37334`; then perform safe Production HTTP/SSR smoke.
+- Exact-main-SHA Blog/Studio validation [run 47329861753](https://github.com/omaraandrey-dev/florial/actions/runs/47329861753) and full SSR/SEO regression [run 47329861563](https://github.com/omaraandrey-dev/florial/actions/runs/47329861563) completed successfully.
+- Read-only Production HTTP/SSR smoke passed for homepage, plants category, equipment overview and controllers category; both category HTML responses contain a valid version-1 SSR seed. Exact Pages deployment ID/deployed-commit metadata remains unavailable through the connected tools, so deployment-record verification is still open.
 - **Still pending:** live cache expiry/refill measurement after 300 seconds. The 300-second TTL is verified in source/tests, not by a live elapsed-time experiment.
 - **Still pending:** comparable complete Production UTC-day Sanity API/CDN and Cloudflare Pages Functions measurements, request-tag attribution and any evidence of actual savings. Do not infer savings from the Preview test or aggregate counters.
 - Existing broad interactive desktop/mobile QA, SEO social/Rich Results checks, GSC recrawl, Merchant Center/feed, Android/Chrome Push acceptance, CWV baseline and other roadmap items remain open unless separately closed in the unified roadmap.
