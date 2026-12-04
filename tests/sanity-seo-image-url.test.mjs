@@ -45,9 +45,10 @@ test('ordinary SSR images use auto-format resizing without forcing JPG transpare
   assert.equal(normalized.searchParams.get('w'), '960')
   assert.equal(normalized.searchParams.get('auto'), 'format')
   assert.equal(normalized.searchParams.get('fit'), 'max')
-  assert.equal(normalized.searchParams.get('q'), '72')
+  assert.equal(normalized.searchParams.get('q'), '75')
   assert.equal(normalized.searchParams.has('h'), false)
   assert.equal(normalized.searchParams.has('fm'), false)
+  assert.equal(resizeSanityImageForDisplay(original, 2200, 90).includes('w=1600'), true)
   assert.equal(resizeSanityImageForDisplay('https://images.example.com/photo.png'), 'https://images.example.com/photo.png')
 })
 
