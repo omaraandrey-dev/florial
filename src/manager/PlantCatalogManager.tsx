@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { getSanityImageProps } from '../lib/sanityImage'
 import PlantImageLibrary, { type IntakeLibraryImage } from './PlantImageLibrary'
 import PlantDuplicatePicker from './PlantDuplicatePicker'
 
@@ -378,7 +379,7 @@ export default function PlantCatalogManager({role,permissions}:Props){
    {loading?<div className="py-12 text-center text-stone-500">Зареждане на растенията…</div>:items.length===0?<div className="rounded-2xl border border-stone-200 bg-white p-8 text-center text-stone-500">Няма намерени растения.</div>:
     <div className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white">
      {items.map(item=><button key={item._id} type="button" disabled={!canEdit} onClick={()=>canEdit&&void openExisting(item._id)} className={'flex w-full items-center gap-3 p-3 text-left transition sm:gap-4 sm:p-4 '+(canEdit?'hover:bg-lime-50':'cursor-default')}>
-      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-stone-100">{item.thumbnail?<img src={item.thumbnail} alt="" className="h-full w-full object-cover"/>:<div className="flex h-full items-center justify-center text-xs text-stone-400">Без снимка</div>}</div>
+      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-stone-100">{item.thumbnail?<img {...getSanityImageProps(item.thumbnail || '', '80px', 240)} alt="" className="h-full w-full object-cover"/>:<div className="flex h-full items-center justify-center text-xs text-stone-400">Без снимка</div>}</div>
       <div className="min-w-0 flex-1">
        <div className="line-clamp-2 font-semibold text-stone-900">{item.name}</div>
        {item.scientificName&&<div className="mt-0.5 truncate text-xs italic text-stone-500">{item.scientificName}</div>}
@@ -415,7 +416,7 @@ export default function PlantCatalogManager({role,permissions}:Props){
       </div></div>
      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
       {images.map((image,index)=><div key={image.assetId} className={'relative overflow-hidden rounded-xl border-2 '+(mainImageIndex===index?'border-lime-700':'border-stone-200')}>
-       <button type="button" className="block aspect-square w-full" onClick={()=>{setGeminiError('');setGeminiResult(null);setGeminiStreamText('');setGeminiStage('');setAiProof(null);setMainImageIndex(index)}}><img src={image.url} alt="" className="h-full w-full object-cover"/>{mainImageIndex===index&&<span className="absolute left-1 top-1 rounded-md bg-lime-800 px-2 py-1 text-[10px] font-bold text-white">Основна</span>}</button>
+       <button type="button" className="block aspect-square w-full" onClick={()=>{setGeminiError('');setGeminiResult(null);setGeminiStreamText('');setGeminiStage('');setAiProof(null);setMainImageIndex(index)}}><img {...getSanityImageProps(image.url, '100vw', 480)} alt="" className="h-full w-full object-cover"/>{mainImageIndex===index&&<span className="absolute left-1 top-1 rounded-md bg-lime-800 px-2 py-1 text-[10px] font-bold text-white">Основна</span>}</button>
        <button type="button" onClick={()=>{setGeminiError('');setGeminiResult(null);setGeminiStreamText('');setGeminiStage('');setAiProof(null);setImages(previous=>previous.filter((_,i)=>i!==index));setMainImageIndex(previous=>previous>index?previous-1:previous===index?0:previous)}} className="absolute right-1 top-1 rounded-full bg-white/95 px-2 py-1 text-xs text-red-700" aria-label="Премахни снимка">×</button>
       </div>)}
       {images.length===0&&<div className="col-span-3 rounded-xl border border-dashed border-stone-300 p-8 text-center text-sm text-stone-500">{role==='owner'?'Все още няма добавени снимки. Качете готов файл или изберете снимка от библиотеката.':'Все още няма добавени снимки. Качете готов файл.'}</div>}
