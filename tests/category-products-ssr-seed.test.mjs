@@ -40,7 +40,7 @@ test('valid SSR category seed prevents the initial browser catalogue request', a
   const scopesState = app.indexOf('const [loadedCategoryScopes, setLoadedCategoryScopes]')
   const effectStart = app.indexOf('// Reuse the current category\'s SSR products')
   const coverageCheck = app.indexOf('const scopeAlreadyLoaded', effectStart)
-  const browserFetch = app.indexOf("publicPlantsClient.fetch(productQuery", effectStart)
+  const browserFetch = app.indexOf("publicPlantsClient.fetch(plantProductQuery", effectStart)
   const equipmentFetch = app.indexOf("sanityClient.fetch(productQuery", effectStart)
 
   assert.ok(seedReader >= 0 && seedState > seedReader)
