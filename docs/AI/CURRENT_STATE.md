@@ -1,3 +1,11 @@
+## 2026-12-04 — Sanity CDN remediation Production release and branch sync
+
+- PR #590 merged to `main` first (`8acbdd13c3cb2e26cc0e1a5bc902e9eda42bac1f`); PR #592 merged second (`72d38419ea5f685392b69187dfb9e8df5dc0abf6`). Both are closed with `merged=true`.
+- Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` succeeded from exact `main` SHA `72d38419ea5f685392b69187dfb9e8df5dc0abf6`; aliases include `florial-bg.com` and `www.florial-bg.com`.
+- Exact-main Blog/Studio validation run `47358575325` and full SSR/SEO regression run `47358575408` completed successfully.
+- `develop` synchronized to Production `main` with merge commit `30100d822ec8b30dc4ee6ffdd1ad261b89ebb914`; parent list includes previous `develop` HEAD `e7c313960048f025279e6a7b26a62b321dbb6b0e` and Production `main` SHA `72d38419ea5f685392b69187dfb9e8df5dc0abf6`. Compare: 73 commits ahead / 0 behind, no changed files; retained commit history is not outstanding source diff.
+- Remaining image acceptance is not complete: inspect 5–6 live pages in browser Network, record actual Sanity CDN response bytes, then compare complete post-release UTC-day Sanity logs. No measured traffic savings are claimed.
+
 ## 2026-12-04 — documentation and branch-state reconciliation
 
 - Repository checkpoint immediately after the first reconciliation batch (2026-12-04): `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `b95d3d7c37990828b3d69bfa7254314c31d07446`.
