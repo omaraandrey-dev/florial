@@ -51,7 +51,7 @@
 - Still open: broad interactive desktop/mobile QA for mobile Header/menu, plant/equipment catalogue, search, product details, cart and irrigation assistant; record browser/device, console and network outcomes. The earlier limited Preview smoke is not exhaustive.
 - Still open: SEO image post-checks (social previews, transparent PNG review, Product/BlogPosting Rich Results); Washingtonia GSC recrawl; original third-party list of 11 excluded URLs remains unavailable. `maslina-3` remains an unmapped 404; do not guess a redirect.
 - Still open: Merchant Center account and feed setup; real Android/Chrome Web Push subscription/receipt/click/unsubscribe QA; CWV/Network baseline; targeted image resize Production verification; controller inventory 23/24 reconciliation.
-- GitHub open PR snapshot: #585 is documentation-only GSC follow-up awaiting owner review; #528/#529 are historical/superseded irrigation alternatives and must not be merged without a separate owner decision. Branch protection/ruleset status is not confirmed.
+- GitHub open PR snapshot checked 2026-12-04: #585 is merged and closed as the Production release for category SSR seed; it is not a GSC follow-up. The only open PRs returned by the current repository snapshot are #528 and #529, historical/superseded irrigation alternatives; do not merge them without a separate owner decision. Main-branch protection remains a separate governance follow-up and was not changed by this documentation task.
 - No Production configuration or application data was changed by this checkpoint.
 
 ---
@@ -926,3 +926,13 @@ Implementation: [balanced zones and order PDF](../engineering/IRRIGATION_ASSISTA
 2. **P0 Preview Network acceptance — open:** inspect 5–6 representative pages (R-VAN-24/R-VAN-14, ESP-TM2/ESP-BAT-BT, service pages, blog articles, equipment categories, plant pages). Every Sanity CDN image request must include `w`, `fit=max`, `auto=format`, and `q=75`. Record response bytes; 300 KB is an observed acceptance target, not a guarantee from query parameters.
 3. **P0 post-release log verification — open:** after an owner-approved Production merge, compare complete UTC-day Sanity CDN logs over the following days. Confirm the unparameterized request count approaches zero and investigate any remaining raw URL source. Do not use the 2026-12-03 logs as evidence of post-fix behavior.
 4. No Sanity asset/document edits or Production configuration changes are part of this work. Merge to `main` and Production deployment require explicit owner approval.
+
+---
+
+## 2026-12-04 — Sanity CDN original-image remediation (PR #592)
+
+1. **P0 image URL remediation — implementation under review:** shared transform is applied across SSR/client/SEO/Manager/email image paths. PR #592 targets `main` and remains unmerged. Confirm final Blog/Studio validation, full SSR/SEO regression, build and Preview deployment before approving.
+2. **P0 Preview Network acceptance — open:** inspect 5–6 representative pages (R-VAN-24/R-VAN-14, ESP-TM2/ESP-BAT-BT, service pages, blog articles, equipment categories, plant pages). Every Sanity CDN image request must include `w`, `fit=max`, `auto=format`, and `q=75`. Record response bytes; 300 KB is an observed acceptance target, not a guarantee from query parameters.
+3. **P0 post-release log verification — open:** after an owner-approved Production merge, compare complete UTC-day Sanity CDN logs over the following days. Confirm the unparameterized request count approaches zero and investigate any remaining raw URL source. Do not use the 2026-12-03 logs as evidence of post-fix behavior.
+4. No Sanity asset/document edits or Production configuration changes are part of this work. Merge to `main` and Production deployment require explicit owner approval.
+
