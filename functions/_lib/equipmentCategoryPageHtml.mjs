@@ -1,5 +1,7 @@
 import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const ROOT_CATEGORY_ORDER = [
   'gotovi-komplekti-za-polivane',
   'controllers',
