@@ -4758,7 +4758,7 @@ Read-only GROQ `references(blogPostId)` в Production обнаружил:
 
 - Shared URL builder: `src/lib/sanityImageUrl.mjs` (`buildSanityImageUrl`, `resizeSanityImageUrl`, `resizeSanityImageForDisplay`). It validates the Sanity CDN host/path, bounds requested width by the original asset width, sets `w`, `fit=max`, `auto=format`, `q`, and removes stale `fm` and `h` parameters. Non-Sanity URLs are passed through unchanged.
 - SEO image URL and dimension handling now uses the transformed URL, including existing query strings, to keep OG dimensions consistent with the delivered transform.
-- Middleware, SSR image renderers, blog index cards/JSON-LD, category thumbnails, public React image slots, Manager previews, and email image references use the shared builder.
+- Middleware, SSR image renderers, blog index cards/JSON-LD, category thumbnails, public React image slots, Manager previews, and email image references use the shared builder. The order-PDF logo fetch uses a bounded resize and explicitly requests PNG so `embedPng` remains valid.
 - GROQ asset URL projections are deliberately retained. No Sanity documents/assets were changed.
 
 ### Scope / verification boundary
