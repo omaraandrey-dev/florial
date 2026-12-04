@@ -49,7 +49,7 @@ test('nested category navigation includes only direct children, never sibling or
 
 test('category cards use localized image ALT text and responsive Sanity CDN image sizing', () => {
   const html = renderEquipmentCategoryNavigation(categories, 'root', 'en', undefined, { rootCatalog: true })
-  assert.match(html, /src="https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/controllers-800x800\.jpg\?w=160&amp;h=160&amp;fit=crop&amp;auto=format&amp;q=65"/)
+  assert.match(html, /src="https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/controllers-800x800\.jpg\?w=160&amp;fit=max&amp;auto=format&amp;q=65"/)
   assert.match(html, /alt="Irrigation controllers"/)
 })
 
