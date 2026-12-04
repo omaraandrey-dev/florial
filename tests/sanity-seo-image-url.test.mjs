@@ -89,7 +89,7 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   ])
   assert.match(files[6], /og:image', seoImage/)
   assert.match(files[6], /twitter:image', seoImage/)
-  assert.match(files[6], /getSanitySeoImageDimensions\(options\.image/)
+  assert.match(files[6], /getSanitySeoImageDimensions\(seoImage/)
   assert.match(files[6], /LOGO_URL = resizeSanityImageUrl\('https:\/\/cdn\.sanity\.io\/images\/bxvcy0qs\/production\/[a-f0-9]+-1547x581\.png', 1200, 75\)/)
   assert.match(files[6], /og:image:width', '1200'/)
   assert.match(files[6], /og:image:height', '451'/)
