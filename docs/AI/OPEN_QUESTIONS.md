@@ -1,3 +1,11 @@
+## 2026-12-04 — Sanity image optimization: remaining acceptance
+
+- Source audit and six-route Production browser spot-check are complete. No remaining public raw Sanity image URL was confirmed in the previously flagged public components. The Studio-only `KitComponentPreview.tsx` 44×44 image remains an intentional owner-approved exception and is not scheduled for modification.
+- **Still open:** obtain browser Network evidence with actual response bytes (the Firecrawl session was blocked by TAO for `transferSize` / `encodedBodySize`); compare complete post-release UTC-day Sanity Request Logs against a comparable baseline; verify whether original/unparameterized image requests persist across the complete site; assess actual CDN traffic change. Do not claim the 300 KB target or savings until measured.
+- No application code or live service settings were changed by this audit.
+
+---
+
 ## 2026-12-04 — TTL live-verification boundary and latest usage checkpoint
 
 - Source/test status is unchanged: `functions/_middleware.ts` uses Cloudflare Cache API `caches.default` with key `/__edge-cache/sanity/{dataset}/category-products-v2/{categoryId}` and stores the response with `Cache-Control: public, max-age=300`. This is code verification, not an elapsed-time live expiry result.
