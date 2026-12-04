@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { managerApi } from '../lib/managerApi'
+import { getSanityImageProps } from '../lib/sanityImage'
 
 export type IntakeLibraryImage = { path: string; url: string; assetId: string; name: string; size: number; type: string }
 
@@ -96,7 +97,7 @@ export default function PlantImageLibrary({ selectedAssetIds, usedAssetIds, maxS
             const cannotAdd = disabled || alreadyUsed || (!selected && selectedAssetIds.length >= maxSelectable)
             return (
               <button key={asset.assetId} type="button" disabled={cannotAdd} onClick={() => onToggle({ path: asset.url, url: asset.url, assetId: asset.assetId, name: asset.name, size: asset.size, type: asset.type })} className={'overflow-hidden rounded-xl border bg-white text-left transition ' + (selected ? 'border-lime-700 ring-2 ring-lime-100' : alreadyUsed ? 'border-stone-200 opacity-60' : 'border-stone-200 hover:border-lime-600') + (cannotAdd && !selected ? ' cursor-not-allowed' : '')}>
-                <img src={asset.url} alt={asset.name} loading="lazy" className="h-28 w-full bg-stone-100 object-cover" />
+                <img {...getSanityImageProps(asset.url, '112px', 240)} alt={asset.name} loading="lazy" className="h-28 w-full bg-stone-100 object-cover" />
                 <div className="p-2">
                   <div className="truncate text-xs font-semibold text-stone-700" title={asset.name}>{asset.name}</div>
                   <div className="mt-1 text-[11px] text-stone-500">{asset.width && asset.height ? asset.width + ' × ' + asset.height + ' px' : 'Изображение в Sanity'}</div>
