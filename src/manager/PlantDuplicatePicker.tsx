@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { getSanityImageProps } from '../lib/sanityImage'
 
 type DuplicateVariant = { _key?: string; name?: string; priceEUR?: number; saleHeightCm?: number | null; containerVolumeL?: number | null }
 type DuplicateProduct = {
@@ -152,7 +153,7 @@ export default function PlantDuplicatePicker({ plantName, scientificNames, proof
       <div className="space-y-2">
         {items.map(item => <button key={item._id} type="button" onClick={() => { setSelected(item); onSelectionStateChange(true); setSize(''); setPrice(''); setQuantity(''); setError(''); setPendingOperation(null) }} className={'flex w-full items-start gap-3 rounded-lg border bg-white p-2 text-left ' + (selected?._id === item._id ? 'border-lime-700 ring-1 ring-lime-700' : 'border-stone-200')}>
           <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-stone-100">
-            {item.thumbnail ? <img src={item.thumbnail} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-[10px] text-stone-400">Без снимка</div>}
+            {item.thumbnail ? <img {...getSanityImageProps(item.thumbnail || '', '64px', 160)} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-[10px] text-stone-400">Без снимка</div>}
           </div>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-semibold text-stone-900">{item.name}</span>
@@ -185,7 +186,7 @@ export default function PlantDuplicatePicker({ plantName, scientificNames, proof
             </label>
             {image && image.assetId === proofAssetId && proof
               ? <div className="flex items-center gap-2 rounded-lg bg-stone-50 p-2">
-                <img src={image.url} alt="" className="h-12 w-12 rounded-md object-cover" />
+                <img {...getSanityImageProps(image.url, '48px', 160)} alt="" className="h-12 w-12 rounded-md object-cover" />
                 <span className="text-xs text-stone-600">Текущата снимка ще бъде добавена в общата галерия на растението.</span>
               </div>
               : <p className="text-xs text-amber-800">За да добавите този вариант, първо трябва да има снимка, проверена от Google.</p>}
