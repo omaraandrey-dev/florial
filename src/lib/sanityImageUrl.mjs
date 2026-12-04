@@ -36,7 +36,7 @@ export function resizeSanityImageUrl(imageUrl, width = 1200, quality = 75) {
 }
 
 /** Page imagery: caller selects a width appropriate to its rendered slot. */
-export function resizeSanityImageForDisplay(imageUrl, width = 640, quality = 75) {
+export function resizeSanityImageForDisplay(imageUrl, width = 1200, quality = 75) {
   return buildSanityImageUrl(imageUrl, width, quality)
 }
 
