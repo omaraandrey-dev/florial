@@ -42,4 +42,10 @@ test('public SSR category and blog document lookups use the published API CDN an
   assert.match(documentLookup, /\(document\) => document \? 300 : 60/)
   assert.match(documentLookup, /category-document-v2/)
   assert.doesNotMatch(documentLookup, /\.api\.sanity\.io|new URL\(|fetch\(/)
+
+  const categoryFetchStart = source.indexOf('async function fetchCategoryProducts')
+  const categoryFetchEnd = source.indexOf('async function fetchPlantCategoryProducts', categoryFetchStart)
+  const categoryFetch = source.slice(categoryFetchStart, categoryFetchEnd)
+  assert.ok(categoryFetchStart >= 0 && categoryFetchEnd > categoryFetchStart)
+  assert.match(categoryFetch, /category-products-v2[\s\S]*?,\s*300,/)
 })

@@ -1,3 +1,36 @@
+## 2026-12-04 — category SSR product seed (develop; Preview acceptance open)
+
+- PR #587 is merged into `develop` as `6f96516cdd239d89fa483d0d25b84ab321a8cd58`; duplicate PR #586 was closed unmerged. `main` is unchanged.
+- Exact-commit Cloudflare Pages Preview deployment succeeded: https://fa52049d.florial.pages.dev (deployment `fa52049d-baa1-416d-a160-182e24643657`). This is not a Production release.
+- PR-head Blog/Studio validation [run 47316738875](https://github.com/omaraandrey-dev/florial/actions/runs/47316738875) passed 646/646 tests plus type-check, lint, website build, route manifest, migration checks and Studio type-check/build.
+- The failed quick-smoke [run 47316738842](https://github.com/omaraandrey-dev/florial/actions/runs/47316738842) was for duplicate PR #586 targeting `main`; it timed out waiting for an exact Preview check and did not execute HTTP assertions. It is not a failed smoke for PR #587.
+- **Open acceptance:** run raw HTTP checks for plant/equipment categories in BG/RU/EN against the exact Preview; verify the seed payload, 20 rendered cards, initial browser request suppression, category-scope navigation, filtering/sorting, search and cart; capture HAR and HTML size. Browser Use was not invoked; this environment could not access the Preview URL directly.
+- No Production release, Sanity write, D1 change, Cloudflare configuration/secrets/DNS change or Resend change.
+
+---
+
+## 2026-12-03 — unified roadmap checkpoint (supersedes older status summaries)
+
+- Current cross-workstream status and priority order: [unified roadmap index](../roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md).
+- Sanity project `bxvcy0qs` usage snapshot on 2026-12-03: month-to-date direct API 9; API CDN 35,963. Daily history: 2026-12-01 direct 0 / CDN 21,080; 2026-12-02 direct 1 / CDN 3,715; 2026-12-03 direct 8 / CDN 11,168. The 3 Dec bucket is partial and lastRecorded is 00:00Z. These aggregate counters do not expose request tags/routes or distinguish blocked/failed attempts; do not claim measured savings.
+- Still open: capture complete comparable UTC days for Sanity and Cloudflare Production Pages Functions, obtain Request Logs/tag attribution if available, and assess 24–48-hour run rate.
+- Still open: broad interactive desktop/mobile QA for mobile Header/menu, plant/equipment catalogue, search, product details, cart and irrigation assistant; record browser/device, console and network outcomes. The earlier limited Preview smoke is not exhaustive.
+- Still open: SEO image post-checks (social previews, transparent PNG review, Product/BlogPosting Rich Results); Washingtonia GSC recrawl; original third-party list of 11 excluded URLs remains unavailable. `maslina-3` remains an unmapped 404; do not guess a redirect.
+- Still open: Merchant Center account and feed setup; real Android/Chrome Web Push subscription/receipt/click/unsubscribe QA; CWV/Network baseline; targeted image resize Production verification; controller inventory 23/24 reconciliation.
+- GitHub open PR snapshot: #585 is documentation-only GSC follow-up awaiting owner review; #528/#529 are historical/superseded irrigation alternatives and must not be merged without a separate owner decision. Branch protection/ruleset status is not confirmed.
+- No Production configuration or application data was changed by this checkpoint.
+
+---
+
+## 2026-12-03 — GSC legacy product URL follow-up (read-only; unresolved source list)
+
+- A later GSC URL Inspection pass and live Production checks confirm that several old “Excluded by noindex” snapshots no longer describe the live pages: `fitting-01311?lang=en`, all checked `kavkazka-ela` locales, `brahea-armata` and `rakat-na-buda` currently return HTTP 200 product content with `index, follow`. Their GSC last-crawl dates remain in November 2026; recrawl is still needed. Do not redirect these valid products.
+- `ispanska-ela`, `a44120`, `rain-bird-100-pga-9v` and `tsvetok-bordo` currently show “Submitted and indexed” in GSC.
+- `washingtonia` still has the pre-release noindex crawl snapshot from 2026-11-26; Production now redirects it to the current Washingtonia slug. GSC recrawl remains open.
+- `maslina-3` is confirmed as a real 404/noindex URL. No exact slug exists in raw Sanity reads of either dataset or in repository search. Multiple different olive products exist; target identity is **NOT KNOWN — do not guess or redirect**.
+- The exact third-party list of 11 excluded URLs has not been recovered. Available historical context contains six example URLs from a broader 333-page GSC report plus the separate Rain Bird example; this is not a complete 11-URL list. The GSC connector cannot export the Page indexing issue URL set or request indexing. Obtain the original report/export or continue only with individually supplied URLs.
+- Detailed evidence: `docs/audits/2026-12-03-product-slug-redirect-audit.md`. This follow-up was read-only; no Sanity writes, code changes or Production changes.
+
 ## 2026-12-03 — product legacy URL redirect (Production released; GSC recrawl open)
 
 - PR #583 is merged into `main` as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`; `develop` is fast-forward synchronized and branch comparison is identical (0 ahead / 0 behind).

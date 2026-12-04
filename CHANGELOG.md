@@ -1,3 +1,69 @@
+## 2026-12-04 — category SSR product seed integrated into develop (Preview acceptance pending)
+
+- PR [#587](https://github.com/omaraandrey-dev/florial/pull/587) was merged into `develop` at `6f96516cdd239d89fa483d0d25b84ab321a8cd58` on 2026-12-04 10:39 UTC. Duplicate PR #586, which incorrectly targeted `main`, was closed without merge.
+- Cloudflare Pages Preview deployment `fa52049d-baa1-416d-a160-182e24643657` succeeded from that exact merge commit: https://fa52049d.florial.pages.dev. This is a Preview only; `main` and Production were not changed.
+- At documentation update, `develop` HEAD is `d4594054f01696266af39a583a04367e6bbea6df`; `main` remains `0b777e2045fcc300e46526d01a7b31f1b4264058`. GitHub compare: develop 26 commits ahead / 0 behind; the ahead count includes retained branch history and other develop work, not 26 commits from this task.
+- Blog and Studio validation for the PR head `07fa5908001d52dd931c5de5dd6f057593a46fe7`, run [47316738875](https://github.com/omaraandrey-dev/florial/actions/runs/47316738875), passed: 646/646 tests, application/Pages type-check, lint, website build, route manifest, migration checks, Studio type-check and build. This is PR-head CI evidence, not a merge-SHA CI claim.
+- The failed quick-smoke run [47316738842](https://github.com/omaraandrey-dev/florial/actions/runs/47316738842) belonged to duplicate PR #586 (base `main`), not merged PR #587. It timed out waiting for a Cloudflare Pages check on runtime-bearing commit `77f8f8f9006a4c38a9c8a338f0ab386a2bb8faab`; no HTTP smoke steps ran. PR #587 targeted `develop`, so the PR quick-smoke workflow (configured for PRs targeting `main`) did not run for it.
+- Implementation on `develop`: versioned locale/dataset/category-scoped `florial-category-products-ssr-data` seed; validated React initialization and loaded category-scope tracking; category-scoped fetches for uncovered scopes; Sanity category-product cache TTL 300 seconds; rendered category page size remains 20. Search, cart and order-time price validation remain independent.
+- **Still open before release acceptance:** raw HTTP checks against the exact Preview in BG/RU/EN; confirm seed payload and 20 rendered cards; interactive browser/Network verification that a valid seed suppresses the initial `browser.catalog.*` request and that out-of-scope navigation, filtering, sorting, search and cart still work; capture HAR/HTML size. No measured API savings or payload-size reduction is claimed.
+- No Production merge/deployment, Sanity document/schema writes, D1 changes, Cloudflare settings/secrets/DNS changes or Resend changes.
+
+---
+## 2026-12-03 — unified roadmap status refresh
+
+- Updated `docs/roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md` on `develop` as the current cross-workstream control register; its historical filename is retained to avoid breaking links.
+- Recorded live Sanity project `bxvcy0qs` usage snapshot on 03 Dec: month-to-date direct API 9 and API CDN 35,963; daily history: Dec 1 direct 0 / CDN 21,080; Dec 2 direct 1 / CDN 3,715; Dec 3 direct 8 / CDN 11,168. Dec 3 is partial and the counters are aggregate only; request-level attribution, blocked/failed split and measured causal savings remain unconfirmed.
+- Reconciled open work: broad browser QA, Sanity/Cloudflare full-day measurement, SEO image post-checks, GSC recrawl and unresolved `maslina-3`, Merchant Center/feed, Manager Android/Chrome Push acceptance, CWV baseline, targeted image-resize Production verification, and controller inventory reconciliation.
+- Confirmed PR #585 is documentation-only GSC follow-up awaiting owner review; old irrigation PRs #528/#529 remain superseded alternatives to released PR #551 and were not merged.
+- Documentation-only update on `develop`; no runtime code, Sanity content/schema, D1, Cloudflare configuration/secrets, DNS, Resend or Production deployment changed.
+
+---
+
+## 2026-12-03 — drip irrigation for shrubs article published to Production
+
+- Owner approved publication. Sanity project `bxvcy0qs`, dataset `production`; published document ID: `043bf436-207e-4d0c-b1f1-492ab00ad3e5`; slug: `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`.
+- Published timestamp: `2026-12-03T00:00:00.000Z`; Sanity published-perspective readback confirms `isPublished=true` and the BG/RU/EN localized titles.
+- Live Production verification: the BG article route and RU/EN routes using `?lang=ru` / `?lang=en` all returned HTTP 200. All three expose `robots=index, follow`, localized metadata and localized article body.
+- The public blog index returned HTTP 200, reports 21 publications, and includes the new article card linking to the canonical BG route.
+- The original cover image and all prepared content, images and localized internal links were retained. No application code, schema, Cloudflare configuration, D1, Resend or DNS changes were made.
+- The Sanity validator returned `valid`, but `complete=false` because custom validation callbacks were not executed; built-in slug uniqueness validation ran and a separate pre-publication slug collision query found no match.
+- Detailed preparation and publication evidence: `docs/audits/2026-12-03-drip-irrigation-shrubs-article.md`.
+
+- Reworked the existing owner-created draft into full BG/RU/EN article versions: “Капково напояване за храсти, жив плет, маслини и палми” / “Капельный полив кустарников, живых изгородей, олив и пальм” / “Drip irrigation for shrubs, hedges, olives and palms”.
+- Sanity document: `drafts.043bf436-207e-4d0c-b1f1-492ab00ad3e5`; slug `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`. The original cover image was retained.
+- Each locale has 35 Portable Text blocks, four category images, localized SEO metadata and 17 link annotations. Links cover drip irrigation, Rain Bird dripline, fittings, filters/pressure regulators and Florial drip irrigation/design/installation services. RU/EN internal links preserve locale.
+- Technical statements were checked against Rain Bird's XFD/XFS product specifications and XF installation guide. Removed unsupported general claims about 50 m uniformity and 20–30-year service life; distinguished surface XFD from subsurface XFS; made filtration, pressure and winterization guidance model- and site-specific.
+- Sanity readback confirmed all three locale bodies, image blocks and links. Schema validator returned valid, with incomplete custom callback checks (including custom slug uniqueness); the built-in slug uniqueness check ran. The slug was separately checked for an existing collision and none was found.
+- **Not published:** `isPublished=false`, `publishedAt=null`. No live article URL or blog-index update is claimed. Awaiting owner approval to publish.
+- Pre-edit backup: `docs/backups/sanity/2026-12-03-drip-irrigation-shrubs-article-before-edit.json` (commit `488cd7258fcac91a7f5d5b8dea21665d40d967c5`). Full audit: `docs/audits/2026-12-03-drip-irrigation-shrubs-article.md`.
+- No application code, Sanity schema, Cloudflare, D1, Resend, DNS or Pages deployment changes.
+
+## 2026-12-03 — Rain Bird brand-story cross-links added to product descriptions (Sanity Production)
+
+- Added one short, localized closing paragraph with an inline link to the Rain Bird brand/history article to the end of all three rich-description locales (BG/RU/EN) for 85 active Rain Bird products.
+- Scope: 26 nozzle products (spray and R-VAN), 20 sprinklers (static and rotor), 22 controllers and 17 solenoid valves. Other Rain Bird products and all unrelated brands were left unchanged.
+- Localized links preserve the visitor's language: BG `/blog/rain-bird-istoriya-na-markata`, RU `?lang=ru`, EN `?lang=en`. The anchor copy was edited in the Humanizer style and adapted naturally to each language.
+- The change was append-only: existing descriptions, technical claims, product names, specifications, prices, stock, SEO fields, images, references and schema were not rewritten.
+- All 85 published Sanity documents were read back and verified to contain the expected link at the end of each BG/RU/EN description. No drafts remained after publication.
+- Live Production pages returned HTTP 200 and rendered the link in sample pages for a nozzle, rotor sprinkler, controller and 9 V valve; RU and EN rendering was also checked on the nozzle page.
+- Rollback manifest: `docs/backups/sanity/2026-12-03-rain-bird-product-article-link-before-edit.json`. Because this was append-only, rollback consists of removing the three uniquely keyed appended Portable Text blocks per product; original content was not overwritten.
+- No application code, Sanity schema, Cloudflare configuration, D1, Resend or Pages deployment was changed.
+
+## 2026-12-03 — Rain Bird brand article published in BG/RU/EN
+
+- Published the new Rain Bird brand/history article in Sanity Production: `blogPost` ID `4e042cc2-5eb8-4d33-8b7f-3e220c1c3cea`, slug `rain-bird-istoriya-na-markata`.
+- Set the blog visibility fields required by the live blog queries: `isPublished=true`, `publishedAt=2026-12-03T00:00:00.000Z`.
+- Live article verified HTTP 200 in Bulgarian, Russian and English; localized title/description metadata, `index, follow`, category imagery/links and service links were confirmed. The blog index also lists the new article (20 posts).
+- No application code, schema, Cloudflare configuration or Pages deployment was changed. Detailed evidence and the remaining service-record lookup discrepancy are in `docs/audits/2026-12-03-rain-bird-brand-article-draft.md`.
+
+## 2026-12-03 — GSC product URL follow-up audit (read-only)
+
+- Re-inspected historical noindex examples in `sc-domain:florial-bg.com` and checked current Production pages. The GSC noindex snapshots for `fitting-01311?lang=en`, `kavkazka-ela` (BG/RU/EN), `brahea-armata` and `rakat-na-buda` are stale relative to current HTTP 200 product pages with `index, follow`. `ispanska-ela`, `a44120`, `rain-bird-100-pga-9v` and `tsvetok-bordo` show indexed status in GSC.
+- The old Washingtonia GSC snapshot remains stale after the deployed redirect. `maslina-3` remains a genuine 404/noindex URL with no exact historical Sanity or repository mapping; no redirect was guessed.
+- The exact original third-party list of 11 URLs remains unavailable. Six examples from a wider historical 333-page GSC report and one separate Rain Bird example are documented, but must not be presented as the full 11.
+- Detailed evidence and all crawl dates/IDs: `docs/audits/2026-12-03-product-slug-redirect-audit.md`. Read-only only; no Sanity, code, Cloudflare or Production changes.
+
 ## 2026-12-03 — verified legacy Washingtonia product URL redirect (released to Production)
 
 - PR [#583](https://github.com/omaraandrey-dev/florial/pull/583) merged into `main` as `2a6b309b0df1d2c095af9c8cd8bd900c29fe2797`; `develop` was fast-forward synchronized to the same commit. Final branch comparison: identical, 0 ahead / 0 behind.

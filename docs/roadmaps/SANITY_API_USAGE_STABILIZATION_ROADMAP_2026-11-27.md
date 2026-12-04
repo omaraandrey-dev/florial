@@ -1,3 +1,26 @@
+## 2026-12-04 — category SSR product seed merged into develop (Preview acceptance open)
+
+- PR #587 merged into `develop` as `6f96516cdd239d89fa483d0d25b84ab321a8cd58`; duplicate PR #586 (base `main`) closed without merge. Production `main` remains unchanged.
+- Cloudflare Pages Preview deployment `fa52049d-baa1-416d-a160-182e24643657` succeeded from the exact merge commit: https://fa52049d.florial.pages.dev.
+- PR-head Blog/Studio validation [run 47316738875](https://github.com/omaraandrey-dev/florial/actions/runs/47316738875) passed 646/646 tests, application/Pages type-check, lint, website build, route manifest, migration checks, Studio type-check and build.
+- Runtime behavior now embeds a versioned category product seed for successful SSR category resolutions, validates locale/dataset/slug/product identity in React, initializes the category catalogue from that seed, tracks loaded category scopes, and fetches only uncovered category scopes. Category product query cache TTL is 300 seconds; category HTML cache policy remains separate. Visible page size remains 20. Search, cart and order-time price validation remain separate.
+- The failed quick-smoke [run 47316738842](https://github.com/omaraandrey-dev/florial/actions/runs/47316738842) was triggered by duplicate PR #586 targeting `main`; it waited for a Preview check on an earlier runtime commit and timed out before HTTP assertions. PR #587 targeted `develop`; its quick-smoke workflow was not triggered by the current `branches: [main]` filter.
+- **Acceptance still open:** raw HTTP for `/category/rastenia` and `/category/vsichko-za-polivane` in BG/RU/EN against the exact Preview; inspect seed version/locale/dataset/category scope and payload size; verify no initial `browser.catalog.*` request on a valid seed; test navigation to an uncovered category, sorting/filtering, search and cart; capture HAR and HTML bytes. Browser/HTTP access to the Preview was unavailable from the current execution environment; do not mark these checks passed.
+- Do not infer measured Sanity API savings from implementation or CI. Compare Production request tags and full UTC-day usage only after the feature is released and a comparable measurement window is available.
+- No Sanity documents/schema, D1, Cloudflare settings/secrets/DNS, Resend or Production deployment changed.
+
+---
+
+## 2026-12-03 — post-release metered usage checkpoint (aggregate; attribution open)
+
+- Live Sanity usage snapshot for project `bxvcy0qs`, month-to-date through 2026-12-03: direct API Requests 9; API CDN Requests 35,963.
+- Daily history: 2026-12-01 direct 0 / CDN 21,080; 2026-12-02 direct 1 / CDN 3,715; 2026-12-03 direct 8 / CDN 11,168. The Dec 3 bucket is incomplete at the time of retrieval; lastRecorded was 00:00Z.
+- This is metered aggregate usage only. It does not provide query-tag/route attribution or distinguish successful requests from blocked/failed attempts. Do not infer causal savings from these totals.
+- Next acceptance: capture full UTC day 2026-12-03 after completion; compare against the appropriate pre-release baseline and same-day Cloudflare Production Pages Functions metrics, keeping Preview separate. Obtain Request Logs/export for tag/status attribution if available.
+- Existing release status is unchanged: public read/CDN and SSR optimizations are released; measurement, attribution, automated monitoring and broad browser QA remain open. No Production settings or code were changed by this measurement.
+
+---
+
 ## 2026-12-01 — post-PR #576 release status (supersedes older checkpoints)
 
 - Production release: PR #576 merged as `235e935859b976478d4252f5228019021ef5fea6`; Cloudflare Pages deployment `d7f4feb3-abcb-462f-ac8b-292c64633a81` succeeded from the exact commit.

@@ -1,3 +1,15 @@
+## 2026-12-04 — category SSR product seed integrated into develop (Preview acceptance pending)
+
+- PR [#587](https://github.com/omaraandrey-dev/florial/pull/587) was merged into `develop` at `6f96516cdd239d89fa483d0d25b84ab321a8cd58` on 2026-12-04 10:39 UTC. Duplicate PR #586, which incorrectly targeted `main`, was closed without merge.
+- Cloudflare Pages Preview deployment `fa52049d-baa1-416d-a160-182e24643657` succeeded from that exact merge commit: https://fa52049d.florial.pages.dev. This is a Preview only; `main` and Production were not changed.
+- At documentation update, `develop` HEAD is `d4594054f01696266af39a583a04367e6bbea6df`; `main` remains `0b777e2045fcc300e46526d01a7b31f1b4264058`. GitHub compare: develop 26 commits ahead / 0 behind; the ahead count includes retained branch history and other develop work, not 26 commits from this task.
+- Blog and Studio validation for the PR head `07fa5908001d52dd931c5de5dd6f057593a46fe7`, run [47316738875](https://github.com/omaraandrey-dev/florial/actions/runs/47316738875), passed: 646/646 tests, application/Pages type-check, lint, website build, route manifest, migration checks, Studio type-check and build. This is PR-head CI evidence, not a merge-SHA CI claim.
+- The failed quick-smoke run [47316738842](https://github.com/omaraandrey-dev/florial/actions/runs/47316738842) belonged to duplicate PR #586 (base `main`), not merged PR #587. It timed out waiting for a Cloudflare Pages check on runtime-bearing commit `77f8f8f9006a4c38a9c8a338f0ab386a2bb8faab`; no HTTP smoke steps ran. PR #587 targeted `develop`, so the PR quick-smoke workflow (configured for PRs targeting `main`) did not run for it.
+- Implementation on `develop`: versioned locale/dataset/category-scoped `florial-category-products-ssr-data` seed; validated React initialization and loaded category-scope tracking; category-scoped fetches for uncovered scopes; Sanity category-product cache TTL 300 seconds; rendered category page size remains 20. Search, cart and order-time price validation remain independent.
+- **Still open before release acceptance:** raw HTTP checks against the exact Preview in BG/RU/EN; confirm seed payload and 20 rendered cards; interactive browser/Network verification that a valid seed suppresses the initial `browser.catalog.*` request and that out-of-scope navigation, filtering, sorting, search and cart still work; capture HAR/HTML size. No measured API savings or payload-size reduction is claimed.
+- No Production merge/deployment, Sanity document/schema writes, D1 changes, Cloudflare settings/secrets/DNS changes or Resend changes.
+
+---
 ## 2026-12-03 — Sanity SEO image URL optimization (released to Production)
 
 - PR #579 was merged into `develop`; release PR [#580](https://github.com/omaraandrey-dev/florial/pull/580) was merged into `main` as `5f47cc12c763469026112b44852353ac7c397c23`.
