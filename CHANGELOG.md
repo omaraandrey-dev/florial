@@ -1,3 +1,16 @@
+## 2026-12-04 — category SSR product seed and 300-second category cache (Draft PR #587)
+
+- Draft PR [#587](https://github.com/omaraandrey-dev/florial/pull/587) targets `develop`; branch: `feat/category-ssr-product-seed`. No merge to `main` and no Production deployment.
+- `functions/_middleware.ts` adds a versioned, language- and dataset-scoped `florial-category-products-ssr-data` JSON seed to successful category HTML responses. It carries the resolved category identity, descendant category IDs and the already-fetched category product records. The seed is serialized with the existing inline-JSON escaping helper.
+- The category product GROQ projection now includes the fields needed by the interactive category list (product identity/slug, price and availability, category references/translations, localized descriptions and image metadata; plant-specific care/gallery/variant fields). Equipment and plant datasets remain separate.
+- The Sanity CDN result cache for category product queries changed from 30 to 300 seconds. The category HTML response cache policy was not changed.
+- `src/App.tsx` validates the seed against route slug, language, dataset and required product identity fields; initializes the catalogue from it; and tracks loaded category scopes. Navigation fetches only a category scope not already covered by a loaded parent scope. Search and cart data paths remain separate.
+- The existing 20-card SSR/client page size is unchanged. This does not add page query parameters or change canonical/sitemap behaviour.
+- Added `tests/category-products-ssr-seed.test.mjs`; extended `tests/sanity-public-endpoint-caching.test.mjs` to assert the 300-second TTL.
+- GitHub Actions Blog/Studio validation run [47315655283](https://github.com/omaraandrey-dev/florial/actions/runs/47315655283) passed: 646/646 tests, application/Pages TypeScript, lint, website build, Pages route manifest, migration script checks, Studio type-check and Studio build. Quick SSR smoke run [47315655279](https://github.com/omaraandrey-dev/florial/actions/runs/47315655279) was still waiting for the exact Cloudflare Pages Preview at documentation time; Preview/HTTP and HAR measurements are not yet confirmed.
+- No Sanity documents/schema, D1, Cloudflare settings/secrets, DNS, Resend or Production data were changed. No measured Sanity API or HTML-size savings are claimed.
+
+---
 ## 2026-12-03 — unified roadmap status refresh
 
 - Updated `docs/roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md` on `develop` as the current cross-workstream control register; its historical filename is retained to avoid breaking links.
