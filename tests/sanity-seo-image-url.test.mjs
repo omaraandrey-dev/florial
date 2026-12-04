@@ -4,9 +4,9 @@ import { resizeSanityImageUrl, resizeSanityImageForDisplay, getSanitySeoImageDim
 import { buildEquipmentProductStructuredData } from '../functions/_lib/equipmentProductHtml.mjs'
 
 const original = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero-2400x1600.png'
-const resized = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero-2400x1600.png?w=1200&fit=max&q=75&fm=jpg'
+const resized = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero-2400x1600.png?w=1200&fit=max&auto=format&q=75'
 
-test('SEO resize creates a fixed 1200px JPG URL with max fit and quality 75', () => {
+test('SEO resize creates a 1200px auto-format URL with max fit and quality 75', () => {
   assert.equal(resizeSanityImageUrl(original), resized)
   assert.deepEqual(getSanitySeoImageDimensions(original), { width: 1200, height: 800 })
   assert.deepEqual(getSanitySeoImageDimensions(resizeSanityImageUrl(original)), { width: 1200, height: 800 })
@@ -14,15 +14,19 @@ test('SEO resize creates a fixed 1200px JPG URL with max fit and quality 75', ()
 
 test('SEO resize never upscales smaller source images', () => {
   const image = 'https://cdn.sanity.io/images/bxvcy0qs/production/small-800x600.jpg'
-  assert.equal(resizeSanityImageUrl(image), 'https://cdn.sanity.io/images/bxvcy0qs/production/small-800x600.jpg?w=800&fit=max&q=75&fm=jpg')
+  assert.equal(resizeSanityImageUrl(image), 'https://cdn.sanity.io/images/bxvcy0qs/production/small-800x600.jpg?w=800&fit=max&auto=format&q=75')
   assert.deepEqual(getSanitySeoImageDimensions(image), { width: 800, height: 600 })
 })
 
-test('external URLs and Sanity URLs with existing query parameters remain byte-for-byte unchanged', () => {
+test('external URLs remain unchanged and existing Sanity transforms are normalized', () => {
   const external = 'https://images.example.com/photo.png'
   const parameterized = original + '?w=640&auto=format'
   assert.equal(resizeSanityImageUrl(external), external)
-  assert.equal(resizeSanityImageUrl(parameterized), parameterized)
+  const normalized = new URL(resizeSanityImageUrl(parameterized))
+  assert.equal(normalized.searchParams.get('w'), '1200')
+  assert.equal(normalized.searchParams.get('auto'), 'format')
+  assert.equal(normalized.searchParams.get('fit'), 'max')
+  assert.equal(normalized.searchParams.get('q'), '75')
   assert.deepEqual(getSanitySeoImageDimensions(parameterized), { width: 640, height: 427 })
   assert.deepEqual(getSanitySeoImageDimensions(original + '?auto=format'), { width: 1200, height: 800 })
   assert.deepEqual(getSanitySeoImageDimensions(original + '?w=640&h=640&fit=crop'), { width: 640, height: 640 })
@@ -37,13 +41,17 @@ test('ordinary SSR images use auto-format resizing without forcing JPG transpare
     'https://cdn.sanity.io/images/bxvcy0qs/production/transparent.png?w=960&fit=max&auto=format&q=72',
   )
   const parameterized = dimensionless + '?w=640&auto=format'
-  assert.equal(resizeSanityImageForDisplay(parameterized, 960, 72), parameterized)
+  const normalized = new URL(resizeSanityImageForDisplay(parameterized, 960, 72))
+  assert.equal(normalized.searchParams.get('w'), '960')
+  assert.equal(normalized.searchParams.get('auto'), 'format')
+  assert.equal(normalized.searchParams.get('fit'), 'max')
+  assert.equal(normalized.searchParams.get('q'), '72')
   assert.equal(resizeSanityImageForDisplay('https://images.example.com/photo.png'), 'https://images.example.com/photo.png')
 })
 
 test('dimensionless Sanity assets receive resize parameters without fabricated height', () => {
   const image = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero.png'
-  assert.equal(resizeSanityImageUrl(image), 'https://cdn.sanity.io/images/bxvcy0qs/production/hero.png?w=1200&fit=max&q=75&fm=jpg')
+  assert.equal(resizeSanityImageUrl(image), 'https://cdn.sanity.io/images/bxvcy0qs/production/hero.png?w=1200&fit=max&auto=format&q=75')
   assert.equal(getSanitySeoImageDimensions(image), undefined)
 })
 
@@ -56,7 +64,7 @@ test('equipment Product JSON-LD uses resized image URLs for the main image and g
   }, [], 'bg', 'https://florial-bg.com/product/test')
   assert.deepEqual(product.image, [
     resized,
-    'https://cdn.sanity.io/images/bxvcy0qs/production/gallery-800x600.jpg?w=800&fit=max&q=75&fm=jpg',
+    'https://cdn.sanity.io/images/bxvcy0qs/production/gallery-800x600.jpg?w=800&fit=max&auto=format&q=75',
   ])
 })
 
@@ -88,17 +96,17 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   assert.match(files[6], /resizeSanityImageUrl\(doc\.coverUrl\)/)
   assert.match(files[6], /resizeSanityImageForDisplay\(category\.imageUrl/)
   assert.match(files[6], /resizeSanityImageForDisplay\(imageUrl, 1200, 75\)/)
-  assert.match(files[1], /source\.search/)
+  assert.match(files[1], /resizeSanityImageForDisplay/)
   assert.match(files[1], /props\.srcSet \?/)
   assert.match(files[2], /resizeSanityImageForDisplay\(imageUrl, 960, 75\)/)
-  assert.match(files[3], /!source\.search/)
+  assert.match(files[3], /resizeSanityImageForDisplay/)
   assert.match(files[4], /resizeSanityImageForDisplay\(imageUrl, 480, 75\)/)
-  assert.match(files[5], /!source\.search/)
-  assert.match(files[7], /resizeSanityImageForDisplay\(url, 1000, 78\)/)
+  assert.match(files[5], /resizeSanityImageForDisplay/)
+  assert.match(files[7], /resizeSanityImageForDisplay\(url, targetWidth, 78\)/)
   assert.match(files[7], /resizeSanityImageForDisplay\(imageUrl, 480, 75\)/)
-  assert.match(files[8], /resizeSanityImageForDisplay\(sourceUrl, 960, 72\)/)
-  assert.match(files[0], /resizeSanityImageForDisplay\(sourceUrl, 960, priority/)
-  assert.match(files[9], /resizeSanityImageForDisplay\(value, 960, 72\)/)
+  assert.match(files[8], /resizeSanityImageForDisplay\(sourceUrl, width, 72\)/)
+  assert.match(files[0], /resizeSanityImageForDisplay\(sourceUrl, width, priority/)
+  assert.match(files[9], /resizeSanityImageForDisplay\(value, width, 72\)/)
   assert.match(files[7], /resizeSanityImageUrl\(product\.mainImage\?\.asset\?\.url/)
   assert.match(files[8], /resizeSanityImageUrl\(safeImageUrl\(post\?\.cover\?\.asset\?\.url/)
   assert.match(files[9], /resizeSanityImageUrl\(meta\.image\)/)
@@ -107,7 +115,7 @@ test('all server and hydrated SEO image producers use the shared resize helper',
   assert.match(files[12], /imageUrl: resizeSanityImageUrl\(service\.hero\?\.imageUrl \|\| service\.imageUrl/)
   assert.match(files[12], /image: \[resizeSanityImageUrl\(service\.hero\?\.imageUrl \|\| service\.imageUrl/)
   const clientImages = await readFile(new URL('../src/lib/sanityImage.ts', import.meta.url), 'utf8')
-  assert.match(clientImages, /if \(source\.search\) return fallback/)
+  assert.match(clientImages, /resizeSanityImageForDisplay\(imageUrl, width, quality\)/)
 })
 
 
