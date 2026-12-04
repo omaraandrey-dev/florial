@@ -35,7 +35,7 @@ test('remaining direct Sanity SDK client callsites are operational and explicitl
   }
 
   const publicCatalogueFiles = [
-    ['App.tsx', ['sanityClient.fetch(productQuery', 'publicPlantsClient.fetch(plantProductQuery']],
+    ['App.tsx', ['sanityClient.fetch(productQuery', 'publicPlantsClient.fetch(productQuery']],
     ['lib/routeData/productDetails.ts', ['sanityClient.fetch(productBySlugQuery', '(isPlant ? publicPlantsClient : sanityClient).fetch']],
     ['lib/routeData/search.ts', ['sanityClient.fetch(equipmentSearchQuery', 'publicPlantsClient.fetch(plantSearchQuery']],
     ['pages/IrrigationAssistantPage.tsx', ['sanityClient.fetch<Product[]>(']],
