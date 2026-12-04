@@ -20,6 +20,7 @@ test('category seed carries the client card projection without changing the 20-c
   const middleware = await read('../functions/_middleware.ts')
   const helper = await read('../functions/_lib/plantCategoryHtml.mjs')
   const app = await read('../src/App.tsx')
+  const categoryPage = await read('../src/pages/CategoryPage.tsx')
   assert.match(middleware, /"productType": \$\{productTypeProjection\}/)
   assert.match(middleware, /"categoryId": category->_id/)
   assert.match(middleware, /"categories": categories\[\]->\{ _id \}/)
@@ -28,7 +29,7 @@ test('category seed carries the client card projection without changing the 20-c
   assert.match(middleware, /"galleryImageUrls": gallery\[\]\.asset->url/)
   assert.match(app, /galleryImages: Array\.isArray\(product\.galleryImageUrls\)/)
   assert.match(helper, /const PAGE_SIZE = 20/)
-  assert.match(app, /pageSize = 20/)
+  assert.match(categoryPage, /const pageSize = 20/)
 })
 
 test('valid SSR category seed prevents the initial browser catalogue request', async () => {
@@ -66,9 +67,10 @@ test('category navigation fetches only uncovered category scopes and keeps catal
 
 test('category seed does not replace independent search or cart data paths', async () => {
   const app = await read('../src/App.tsx')
+  const search = await read('../src/lib/routeData/search.ts')
   assert.match(app, /const \[searchProducts, setSearchProducts\]/)
-  assert.match(app, /browser\.search\.equipment/)
-  assert.match(app, /browser\.search\.plants/)
+  assert.match(search, /browser\.search\.equipment/)
+  assert.match(search, /browser\.search\.plants/)
   assert.match(app, /loadCart\(\)/)
   assert.match(app, /browser\.cart\.weight/)
 })
