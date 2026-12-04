@@ -1049,7 +1049,7 @@ function setPageHead(
     html = setMetaTag(html, 'property', 'og:image:height', '451')
   }
   html = setMetaTag(html, 'name', 'twitter:card', 'summary_large_image')
-  html = setMetaTag(html, 'name', 'twitter:image', seoImage || '${LOGO_URL}')
+  html = setMetaTag(html, 'name', 'twitter:image', seoImage || LOGO_URL)
   html = setMetaTag(html, 'name', 'twitter:title', options.title)
   html = setMetaTag(html, 'name', 'twitter:description', options.description)
   html = setCanonical(html, options.canonical)
