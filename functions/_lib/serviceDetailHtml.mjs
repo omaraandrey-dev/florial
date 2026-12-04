@@ -72,7 +72,7 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
       src = build(960)
       srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
-    } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
+    } else if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
       src = resizeSanityImageForDisplay(value, 960, 72)
     }
   } catch {
