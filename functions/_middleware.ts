@@ -284,7 +284,7 @@ function notFoundResponse(language: string | null): Response {
     '<meta name="description" content="' + escapeHtml(copy.body) + '">' +
     '<meta property="og:title" content="' + copy.title + ' | ' + SITE_NAME + '">' +
     '<meta property="og:description" content="' + escapeHtml(copy.body) + '">' +
-    '<meta property="og:image" content="${LOGO_URL}">' +
+    '<meta property="og:image" content="' + LOGO_URL + '">' +
     '<meta name="twitter:card" content="summary_large_image">' +
     '</head><body style="margin:0;font-family:Arial,sans-serif;background:#f7f8f1;color:#263323">' +
     '<main style="min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center">' +
@@ -2076,8 +2076,8 @@ async function handleRequest(context: PagesContext): Promise<Response> {
             logo: {
               '@type': 'ImageObject',
               url: LOGO_URL,
-              width: 1547,
-              height: 581,
+              width: 1200,
+              height: 451,
             },
             areaServed: { '@type': 'Country', name: 'Bulgaria' },
             hasMerchantReturnPolicy: {
