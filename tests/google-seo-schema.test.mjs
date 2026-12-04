@@ -83,7 +83,7 @@ test('server middleware emits Product, Service, BlogPosting and CollectionPage s
   assert.match(middleware, /type === 'product' \|\| type === 'service'/)
 })
 
-test('server metadata and hydrated SEO schemas use fixed Sanity image URLs', async () => {
+test('server metadata and hydrated SEO schemas use normalized Sanity image URLs', async () => {
   const [middleware, product, service, blog, helper] = await Promise.all([
     readFile(new URL('../functions/_middleware.ts', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/ProductPage.tsx', import.meta.url), 'utf8'),
