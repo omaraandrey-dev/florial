@@ -3,7 +3,7 @@
 
 Единая точка входа для ChatGPT, Claude, Gemini и разработчиков. Актуальность кода и документации определяется GitHub: `develop` — единая ветка развития, `main` — Production; фактическое состояние сервисов проверяется отдельно.
 
-## Порядок чтения
+## Последний Production release (04.12.2026)\n\nPR #585 с SSR seed каталога объединён в `main` (`89f940859338d9e65bcf7e570e9e07ecc6c37334`); Preview acceptance основных сценариев пройдена. Exact-main CI и подтверждение Pages Production deployment ещё выполняются/ожидают проверки — см. верхние записи `CHANGELOG.md`, `CURRENT_STATE.md` и `OPEN_QUESTIONS.md`.\n\n## Порядок чтения
 1. [AI_INSTRUCTIONS.md](../../AI_INSTRUCTIONS.md)
 2. [WORK_PROTOCOL.md](WORK_PROTOCOL.md)
 3. [MASTER_SPEC.md](MASTER_SPEC.md)
