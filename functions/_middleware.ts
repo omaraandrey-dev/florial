@@ -670,8 +670,10 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
       name,
       "productType": ${productTypeProjection},
       "slug": { "current": coalesce(slug.current, slug) },
+      "slugValue": coalesce(slug.current, slug),
       translations { bg { name, shortDescription }, ru { name, shortDescription, seo { h1 } }, en { name, shortDescription, seo { h1 } } },
       seo { h1 },
+      "categoryIds": categories[]._ref,
       sku,
       priceEUR,
       oldPriceEUR,
@@ -685,15 +687,7 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
       "category": category->name,
       "categoryTranslations": category->translations { bg { name }, ru { name }, en { name } },
       "categoryId": category->_id,
-      "categorySlug": coalesce(category->slug.current, category->slug),
-      "categoryParentId": category->parent->_id,
-      "categories": categories[]-> {
-        _id,
-        name,
-        translations { bg { name }, ru { name }, en { name } },
-        "slug": { "current": coalesce(slug.current, slug) },
-        "parentId": parent->_id
-      },
+      "categories": categories[]->{ _id },
       ${dataset === 'plants' ? `
         scientificName,
         plantCare { light, waterNeeds, minWinterTempC, blackSeaCoast },
@@ -702,8 +696,6 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
         "galleryImageUrls": gallery[].asset->url,
         saleVariants[] { _key, name, nameEn, nameRu, sku, priceEUR, oldPriceEUR, stockStatus, stockQuantity, saleHeightCm, containerVolumeL }
       ` : `
-        "brand": brand->name,
-        weightKg
       `}
     }
   `
