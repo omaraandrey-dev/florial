@@ -5047,7 +5047,7 @@ Backups:
 
 ## 2026-12-04 — Sanity CDN image URL normalization (PR #592; review pending)
 
-- Added one shared Sanity image URL builder in `src/lib/sanityImageUrl.mjs`. Sanity image URLs now normalize to `w`, `fit=max`, `auto=format`, and `q`; stale `fm` and height-only constraints are removed. Non-Sanity URLs remain unchanged.
+- Added one shared Sanity image URL builder in `src/lib/sanityImageUrl.mjs`. Sanity image URLs now normalize to `w` (maximum 1600px), `fit=max`, `auto=format`, and `q=75`; stale `fm` and `h` constraints are removed. Non-Sanity URLs remain unchanged.
 - Applied the shared builder to SSR product/plant/service/blog/category/homepage/about renderers, middleware image srcsets/preloads, Open Graph and Twitter metadata, Product/BlogPosting/Organization image data, static logo metadata, React public pages, Manager previews, order/service-lead email imagery, and the order-PDF logo fetch (PNG-preserving resize). GROQ `asset->url` projections remain unchanged.
 - Added/updated regression coverage for pre-parameterized URLs, metadata dimensions, SSR output, and representative public/Manager image slots. First CI run exposed stale fixed-JPG expectations; those tests were updated to the new `auto=format` contract.
 - PR #592 targets `main` from `fix/sanity-image-cdn-transform-main-2026-12-04`; it is not merged. No Production deployment, Sanity document/asset mutation, Cloudflare binding/secret, DNS, or D1 change was made.
