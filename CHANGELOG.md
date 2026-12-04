@@ -3,7 +3,7 @@
 - Reconciled contradictory branch guidance: `develop` is the sole normal development branch; temporary task branches require an explicit owner-approved exception. Corrected the general instruction that incorrectly said to work in a separate branch.
 - Removed PR #543 from transitional-exception wording; GitHub confirms it was merged on 2026-11-25 as `7465914b61f859768b073d1f678f9d22161e9ba6`.
 - Corrected stale PR #585/GSC status: #585 is the merged category SSR Production release. Its exact-main CI, raw HTTP/SSR checks and Cloudflare Pages deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726` from `89f940859338d9e65bcf7e570e9e07ecc6c37334` are verified.
-- Updated the current branch snapshot: `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `8ede4e8f6e363899fbe616a37ebcea3dc773f3ff`; 58 ahead / 0 behind. The ahead count is not a task/file count.
+- Updated the current branch snapshot: `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `b95d3d7c37990828b3d69bfa7254314c31d07446`; 66 ahead / 0 behind. The ahead count is not a task/file count.
 - Clarified the irrigation solver documentation: pre-R-VAN rotor-only removal is distinct from the post-strip whole-layout optimizer and final global validation. Fixed the Sanity heading typo in WORK_PROTOCOL.
 - Documentation-only changes on `develop`; no runtime code, Sanity, D1, Cloudflare configuration/secrets, DNS, Resend or Production deployment changes. Branch protection was not changed.
 
