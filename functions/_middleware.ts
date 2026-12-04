@@ -1329,7 +1329,7 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
       src = buildUrl(1200)
       srcSet = candidates.map((width) => buildUrl(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
-    } else if ( source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
+    } else if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
       src = resizeSanityImageForDisplay(imageUrl, 1200, 75)
     }
   } catch {
