@@ -920,9 +920,10 @@ Implementation: [balanced zones and order PDF](../engineering/IRRIGATION_ASSISTA
 
 ---
 
-## 2026-12-04 — Sanity CDN original-image remediation (PR #592)
+## 2026-12-04 — Sanity CDN original-image remediation (PR #592 released)
 
-1. **P0 image URL remediation — implementation under review:** shared transform is applied across SSR/client/SEO/Manager/email image paths. PR #592 targets `main` and remains unmerged. Confirm final Blog/Studio validation, full SSR/SEO regression, build and Preview deployment before approving.
-2. **P0 Preview Network acceptance — open:** inspect 5–6 representative pages (R-VAN-24/R-VAN-14, ESP-TM2/ESP-BAT-BT, service pages, blog articles, equipment categories, plant pages). Every Sanity CDN image request must include `w`, `fit=max`, `auto=format`, and `q=75`. Record response bytes; 300 KB is an observed acceptance target, not a guarantee from query parameters.
-3. **P0 post-release log verification — open:** after an owner-approved Production merge, compare complete UTC-day Sanity CDN logs over the following days. Confirm the unparameterized request count approaches zero and investigate any remaining raw URL source. Do not use the 2026-12-03 logs as evidence of post-fix behavior.
-4. No Sanity asset/document edits or Production configuration changes are part of this work. Merge to `main` and Production deployment require explicit owner approval.
+1. **P0 image URL remediation — merged and deployed:** PR [#592](https://github.com/omaraandrey-dev/florial/pull/592) was merged into `main` at `72d38419ea5f685392b69187dfb9e8df5dc0abf6`. Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` completed successfully from that exact SHA; aliases include `https://florial-bg.com`.
+2. **Exact-main CI — passed:** Blog and Studio validation [run 47358575325](https://github.com/omaraandrey-dev/florial/actions/runs/47358575325) and full SSR/SEO regression [run 47358575408](https://github.com/omaraandrey-dev/florial/actions/runs/47358575408) both completed successfully for the merge SHA.
+3. **P0 browser Network acceptance — open:** inspect 5–6 representative pages (R-VAN-24/R-VAN-14, ESP-TM2/ESP-BAT-BT, service pages, blog articles, equipment categories, plant pages). Every Sanity CDN image request must include `w`, `fit=max`, `auto=format`, and `q=75`. Record response bytes; 300 KB is an observed acceptance target, not a guarantee from query parameters. This has not yet been measured in a browser.
+4. **P0 post-release log verification — open:** compare complete UTC-day Sanity CDN logs after the deployment. Confirm the unparameterized request count approaches zero and investigate any remaining raw URL source. The 2026-12-03 logs are pre-release evidence and must not be treated as post-fix results.
+5. No Sanity asset/document edits or Production configuration changes were made. Do not claim traffic savings or a zero-original result until browser Network captures and comparable post-release Sanity logs support it.
