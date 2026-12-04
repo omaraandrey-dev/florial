@@ -1,3 +1,13 @@
+## 2026-12-04 — category SSR seed released; Preview acceptance recorded
+
+- PR #585 squash-merged into Production `main` at `89f940859338d9e65bcf7e570e9e07ecc6c37334`.
+- The category-products SSR seed path is now in the Production source tree. Preview acceptance confirmed seed hydration reuse and no duplicate full product-list fetch in tested category flows; detailed measurements are in the 2026-12-04 CHANGELOG entry.
+- Category data cache TTL: 300 seconds by source and tests. Live elapsed-time expiry/refill is still unverified.
+- Exact-main-SHA CI runs 47329861753 and 47329861563 were in progress at this checkpoint. Production Pages deployment and exact deployed SHA remain to be verified.
+- No causal Sanity API savings are claimed. Continue full-UTC-day Production measurement and request-tag attribution separately from Preview.
+
+---
+
 ## 2026-12-04 — category SSR product seed merged into develop (Preview acceptance open)
 
 - PR #587 merged into `develop` as `6f96516cdd239d89fa483d0d25b84ab321a8cd58`; duplicate PR #586 (base `main`) closed without merge. Production `main` remains unchanged.
