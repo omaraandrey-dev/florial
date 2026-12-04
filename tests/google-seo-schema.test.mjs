@@ -92,7 +92,7 @@ test('server metadata and hydrated SEO schemas use normalized Sanity image URLs'
     readFile(new URL('../src/lib/sanityImageUrl.mjs', import.meta.url), 'utf8'),
   ])
   assert.match(middleware, /const seoImage = options\.image \? resizeSanityImageUrl\(options\.image\)/)
-  assert.match(middleware, /getSanitySeoImageDimensions\\(seoImage \\|\\| ''\\)/)
+  assert.match(middleware, /getSanitySeoImageDimensions\(seoImage \|\| ''\)/)
   assert.match(middleware, /resizeSanityImageUrl\(doc\.imageUrl\)/)
   assert.match(middleware, /resizeSanityImageUrl\(doc\.coverUrl\)/)
   assert.match(product, /imageUrl: resizeSanityImageUrl\(product\.imageUrl \|\| ''\)/)
