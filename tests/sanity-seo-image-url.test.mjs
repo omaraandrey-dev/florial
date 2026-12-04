@@ -164,3 +164,19 @@ test('blog index cards and JSON-LD use transformed image URLs', async () => {
   assert.match(middleware, /twitter:image', seoImage \|\| LOGO_URL/)
   assert.match(staticHtml, /1547x581\.png\?w=1200&fit=max&auto=format&q=75/)
 })
+
+
+test('email and PDF image fetches request bounded Sanity transforms', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const [orders, serviceLeads, orderDocuments, categoryNavigation] = await Promise.all([
+    readFile(new URL('../functions/api/orders.ts', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/api/service-leads.ts', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/api/_lib/order-documents.ts', import.meta.url), 'utf8'),
+    readFile(new URL('../functions/_lib/equipmentCategoryPageHtml.mjs', import.meta.url), 'utf8'),
+  ])
+  assert.match(orders, /resizeSanityImageForDisplay\(item\.imageUrl, 160, 75\)/)
+  assert.match(serviceLeads, /resizeSanityImageForDisplay\('[^']+1547x581\.png', 1200, 75\)/)
+  assert.match(orderDocuments, /resizeSanityImageForDisplay\('[^']+841x289\.png', 600, 75\)/)
+  assert.match(orderDocuments, /Accept: 'image\/png'/)
+  assert.match(categoryNavigation, /resizeSanityImageForDisplay\(value, 160, 65\)/)
+})
