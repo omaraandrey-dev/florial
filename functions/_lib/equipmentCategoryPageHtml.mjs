@@ -1,3 +1,5 @@
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const ROOT_CATEGORY_ORDER = [
   'gotovi-komplekti-za-polivane',
   'controllers',
@@ -39,20 +41,7 @@ function localizedRoute(path, language, siteUrl) {
 }
 
 function resizedCategoryImage(value) {
-  if (typeof value !== 'string' || !value.trim()) return ''
-  try {
-    const url = new URL(value)
-    if (url.protocol === 'https:' && url.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(url.pathname)) {
-      url.searchParams.set('w', '160')
-      url.searchParams.set('h', '160')
-      url.searchParams.set('fit', 'crop')
-      url.searchParams.set('auto', 'format')
-      url.searchParams.set('q', '65')
-    }
-    return url.toString()
-  } catch {
-    return ''
-  }
+  return resizeSanityImageForDisplay(value, 160, 65)
 }
 
 function localizedCategoryImageText(category, language, kind) {
