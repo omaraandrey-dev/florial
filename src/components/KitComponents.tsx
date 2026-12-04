@@ -1,4 +1,5 @@
 import { handleInternalLinkClick, localizedHref } from '../lib/navigation'
+import { getSanityImageProps } from '../lib/sanityImage'
 import { formatKitQuantity, getKitComponentDisplayRows, hasKitComponents, isKitComponentLinkable } from '../lib/richTextUtils.mjs'
 
 interface KitComponentProduct {
@@ -69,7 +70,7 @@ export function KitComponents({ items, language, title, onNavigateProduct }: Kit
             <>
               {image ? (
                 <img
-                  src={image}
+                  {...getSanityImageProps(image, '48px', 160)}
                   alt={name}
                   loading="lazy"
                   decoding="async"
