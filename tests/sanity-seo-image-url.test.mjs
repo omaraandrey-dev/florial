@@ -164,6 +164,7 @@ test('blog index cards and JSON-LD use transformed image URLs', async () => {
   assert.match(middleware, /const LOGO_URL = resizeSanityImageUrl/)
   assert.match(middleware, /twitter:image', seoImage \|\| LOGO_URL/)
   assert.match(staticHtml, /1547x581\.png\?w=1200&fit=max&auto=format&q=75/)
+  assert.match(staticHtml, /"width": 1200,\s*"height": 451/)
 })
 
 
