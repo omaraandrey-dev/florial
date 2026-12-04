@@ -1,3 +1,5 @@
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+
 const SITE_URL = 'https://florial-bg.com'
 
 const COPY = {
@@ -85,18 +87,11 @@ function responsiveImage(value, alt, sizes, className = '', options = {}) {
   try {
     const source = new URL(imageUrl)
     const match = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
+    if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
       const sourceWidth = match ? Number(match[1]) : undefined
       const sourceHeight = match ? Number(match[2]) : undefined
-      const buildUrl = (width) => {
-        const image = new URL(source)
-        image.searchParams.set('w', String(sourceWidth ? Math.min(width, sourceWidth) : width))
-        image.searchParams.set('fit', 'max')
-        image.searchParams.set('auto', 'format')
-        image.searchParams.set('q', String(Math.min(100, Math.max(1, Math.round(quality)))))
-        return image.toString()
-      }
+      const buildUrl = (width) => resizeSanityImageForDisplay(imageUrl, width, quality)
       const candidates = [160, 240, 320, 480, 640, 720, 800, 960, 1200, 1600]
         .map((width) => sourceWidth ? Math.min(width, sourceWidth) : width)
         .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
