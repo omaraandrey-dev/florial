@@ -1321,7 +1321,7 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname) && imageDimensions) {
       const sourceWidth = Number(imageDimensions[1])
       const sourceHeight = Number(imageDimensions[2])
-      // Normalize every srcset candidate and preload: q=75, max width 1600, including pre-parameterized URLs.
+      // Normalize every srcset candidate and preload through the shared q75/1600px builder, including pre-parameterized URLs.
       const buildUrl = (width: number) => resizeSanityImageForDisplay(imageUrl, width, 75)
       const candidates = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
         .map((width) => Math.min(width, sourceWidth))
