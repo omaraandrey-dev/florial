@@ -1,7 +1,7 @@
 ## 2026-12-04 — documentation and branch-state reconciliation
 
-- Current GitHub refs checked before this documentation update: `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `8ede4e8f6e363899fbe616a37ebcea3dc773f3ff`.
-- GitHub compare `main...develop`: 58 commits ahead / 0 behind. This is an ancestry/commit count, not a count of outstanding files or tasks; the repository has retained historical and integration commits. Do not infer release scope from the ahead count alone.
+- Repository checkpoint immediately after the first reconciliation batch (2026-12-04): `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `b95d3d7c37990828b3d69bfa7254314c31d07446`.
+- GitHub compare at that checkpoint: 66 commits ahead / 0 behind. This is an ancestry/commit count, not a count of outstanding files or tasks; the repository has retained historical and integration commits. Later documentation closeout commits advance `develop`; always resolve the live HEAD before a new task or release.
 - PR #543 is merged and closed (merge commit `7465914b61f859768b073d1f678f9d22161e9ba6`); it is not an active transitional PR. PR #585 is merged and its Production deployment, exact-main CI and raw HTTP/SSR checks are verified in the entries below.
 - Documentation corrections in this reconciliation do not change application runtime, Sanity content/schema, D1, Cloudflare configuration/secrets, DNS or Resend.
 - Branch protection is a separate repository-governance control. No branch-protection/ruleset settings were changed in this task; verify the exact required checks before enabling enforcement so the Production release flow is not accidentally blocked.
