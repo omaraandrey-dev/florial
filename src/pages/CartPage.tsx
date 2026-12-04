@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useI18n } from '../lib/i18n'
 import type { CartItem } from '../types'
+import { getSanityImageProps } from '../lib/sanityImage'
 import { createOrder, type IrrigationProjectSnapshot } from '../services/orderService'
 import { trackGA4Event, trackGA4Purchase, trackPostHogEvent } from '../services/trackingService'
 
@@ -222,7 +223,7 @@ export function CartPage({
                   <div className="w-20 h-20 bg-slate-50 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center border border-slate-100">
                     {product.imageUrl ? (
                       <img
-                        src={product.imageUrl}
+                        {...getSanityImageProps(product.imageUrl, '80px', 160)}
                         alt={language === 'ru' ? (product.imageAltRu || `${localize(product, 'name')} — купить оборудование для полива в Несебре, Равде и Солнечном Берегу`) : language === 'en' ? (product.imageAltEn || `${localize(product, 'name')} — irrigation equipment for sale in Nessebar, Ravda and Sunny Beach`) : (product.imageAlt || `${localize(product, 'name')} — купете от Florial в Несебър, Равда и Слънчев бряг`)}
                         className="w-full h-full object-contain p-1"
                       />
