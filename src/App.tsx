@@ -1183,7 +1183,7 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
           scientificName,
           plantCare { minWinterTempC },
           "mainImageUrl": mainImage.asset->url,
-          "galleryImages": gallery[].asset->url
+          "galleryImages": gallery[].asset->url,
         ` : ''}
         saleVariants[]{_key, name, nameEn, nameRu, sku, saleHeightCm, containerVolumeL, priceEUR, oldPriceEUR, stockStatus, stockQuantity}
       }
