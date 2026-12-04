@@ -263,12 +263,18 @@ function readCategoryProductsSeed(language: string): CategoryProductsSeed | null
       !Array.isArray(payload.products)
     ) return null
 
-    const products = payload.products as Product[]
-    if (!products.every((product) =>
+    const rawProducts = payload.products as Array<Product & { galleryImageUrls?: string[] }>
+    if (!rawProducts.every((product) =>
       product && typeof product._id === 'string' &&
       typeof product.name === 'string' &&
       typeof product.slug?.current === 'string'
     )) return null
+    const products = rawProducts.map((product) => ({
+      ...product,
+      ...(payload.dataset === 'plants' && !Array.isArray(product.galleryImages)
+        ? { galleryImages: Array.isArray(product.galleryImageUrls) ? product.galleryImageUrls : [] }
+        : {}),
+    }))
 
     return {
       version: 1,
@@ -1172,24 +1178,13 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
         "category": category->name,
         "categoryTranslations": category->translations { bg { name }, ru { name }, en { name } },
         "categoryId": category->_id,
-        "categorySlug": coalesce(category->slug.current, category->slug),
-        "categoryParentId": category->parent->_id,
-        "categories": categories[]-> {
-          _id,
-          name,
-          translations { bg { name }, ru { name }, en { name } },
-          "slug": { "current": coalesce(slug.current, slug) },
-          "parentId": parent->_id
-        },
+        "categories": categories[]->{ _id },
         ${dataset === 'plants' ? `
           scientificName,
-          plantCare { light, waterNeeds, minWinterTempC, blackSeaCoast },
+          plantCare { minWinterTempC },
           "mainImageUrl": mainImage.asset->url,
-          "galleryImages": gallery[]{_key, "url": asset->url, alt, altEn, altRu}
-        ` : `
-          "brand": brand->name,
-          weightKg
-        `},
+          "galleryImages": gallery[].asset->url
+        ` : ''}
         saleVariants[]{_key, name, nameEn, nameRu, sku, saleHeightCm, containerVolumeL, priceEUR, oldPriceEUR, stockStatus, stockQuantity}
       }
     `
