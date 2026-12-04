@@ -1,3 +1,13 @@
+## 2026-12-04 — category SSR product seed and 300-second cache (Draft PR #587)
+
+- Draft PR [#587](https://github.com/omaraandrey-dev/florial/pull/587) is open against `develop`; branch `feat/category-ssr-product-seed`. `main` is unchanged.
+- Implemented in the branch: category SSR JSON seed, validated client initialization from seed, per-category loaded-scope tracking, 300-second category product CDN cache TTL, unchanged 20-card page size, and tests for seed/scoped fetch/search/cart separation/TTL.
+- CI Blog/Studio validation [run 47315655283](https://github.com/omaraandrey-dev/florial/actions/runs/47315655283) passed 646/646 tests, App/Pages type-check, lint, website build, Pages route manifest, migration checks, Studio type-check and build.
+- Quick SSR smoke [run 47315655279](https://github.com/omaraandrey-dev/florial/actions/runs/47315655279) was still waiting for the exact Cloudflare Pages Preview. Do not claim preview, live service or HAR verification until that run completes and the pages are checked.
+- No Production merge/deployment. No Sanity data/schema, D1, Cloudflare settings/secrets, DNS or Resend changes.
+- Open acceptance: verify preview response HTML size and `florial-category-products-ssr-data` payload; check BG/RU/EN; verify no initial `florial.browser.catalog.*` call when seed is valid; verify missing-scope navigation, sorting/filtering, search/cart; measure category SSR/browser request bytes and compare `florial.ssr.catalogue.*` and `florial.browser.catalog.*` logs.
+
+---
 ## 2026-12-03 — Sanity SEO image URL optimization (released to Production)
 
 - PR #579 was merged into `develop`; release PR [#580](https://github.com/omaraandrey-dev/florial/pull/580) was merged into `main` as `5f47cc12c763469026112b44852353ac7c397c23`.
