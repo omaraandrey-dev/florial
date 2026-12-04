@@ -1,3 +1,12 @@
+## 2026-12-04 — PR #590 and PR #592 merged; Sanity CDN remediation deployed
+
+- PR [#590](https://github.com/omaraandrey-dev/florial/pull/590) merged first into `main` as `8acbdd13c3cb2e26cc0e1a5bc902e9eda42bac1f`; it reconciles the project instructions and roadmap documentation (8 documentation files).
+- PR [#592](https://github.com/omaraandrey-dev/florial/pull/592) merged next into `main` as `72d38419ea5f685392b69187dfb9e8df5dc0abf6`; it applies the shared Sanity CDN URL builder across SSR, client, SEO/JSON-LD, Manager, email and PDF image paths, with fixed `q=75`, `fit=max`, `auto=format`, and a maximum width of 1600 px. OG/JSON-LD use 1200 px. GROQ `asset->url` projections and Sanity assets/documents were not changed.
+- Exact merge-SHA GitHub Actions: Blog and Studio validation [run 47358575325](https://github.com/omaraandrey-dev/florial/actions/runs/47358575325) passed; full SSR/SEO regression [run 47358575408](https://github.com/omaraandrey-dev/florial/actions/runs/47358575408) passed. GitHub combined status API returned no separate status records; the two workflow runs themselves completed with conclusion `success`.
+- Cloudflare Pages Production deployment [1de47423-83e5-48b4-b2a6-c17e313f67bd](https://dash.cloudflare.com/) completed successfully from exact `main` SHA `72d38419ea5f685392b69187dfb9e8df5dc0abf6`; Production aliases include `https://florial-bg.com` and `https://www.florial-bg.com`.
+- `develop` was synchronized with Production `main` by merge commit `30100d822ec8b30dc4ee6ffdd1ad261b89ebb914`, with `main` as its second parent. GitHub compare reports `develop` 73 commits ahead / 0 behind and no changed files relative to `main`; the ahead count is retained commit history, not unmerged file changes.
+- Remaining acceptance: browser Network checks on representative product/service/blog/category/plant pages, recording actual image response bytes, then compare complete post-release UTC-day Sanity CDN logs. The 300 KB per-image target and near-zero raw-original request count are not yet proven. No Sanity writes, D1 changes, Cloudflare settings/secrets, DNS or Resend changes were made.
+
 ## 2026-12-04 — project instruction and roadmap reconciliation
 
 - Reconciled contradictory branch guidance: `develop` is the sole normal development branch; temporary task branches require an explicit owner-approved exception. Corrected the general instruction that incorrectly said to work in a separate branch.
