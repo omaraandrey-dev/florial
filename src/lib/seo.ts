@@ -1,3 +1,5 @@
+import { resizeSanityImageUrl } from './sanityImageUrl.mjs'
+
 type SeoFields = {
   metaTitle?: string
   metaDescription?: string
@@ -8,7 +10,7 @@ type SeoFields = {
 type AlternateLanguageUrls = Partial<Record<'bg' | 'ru' | 'en' | 'x-default', string>>
 
 const SITE_URL = 'https://florial-bg.com'
-const DEFAULT_OG_IMAGE = 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png'
+const DEFAULT_OG_IMAGE = resizeSanityImageUrl('https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png', 1200, 75)
 
 export function setStructuredData(id: string, data: Record<string, unknown>) {
   const existing = document.head.querySelector<HTMLScriptElement>(`script[data-florial-jsonld="${id}"]`)
@@ -107,7 +109,8 @@ export function applyPageSeo(options: {
   setMeta('og:type', pageType, 'property')
   setMeta('og:url', canonicalUrl, 'property')
   setMeta('og:locale', language === 'ru' ? 'ru_RU' : language === 'en' ? 'en_US' : 'bg_BG', 'property')
-  setMeta('og:image', imageUrl || DEFAULT_OG_IMAGE, 'property')
+  const seoImage = resizeSanityImageUrl(imageUrl || DEFAULT_OG_IMAGE, 1200, 75)
+  setMeta('og:image', seoImage, 'property')
   setMeta('og:image:alt', title, 'property')
   if (imageUrl) {
     document.head.querySelectorAll('meta[property="og:image:width"], meta[property="og:image:height"]').forEach((element) => element.remove())
@@ -116,7 +119,7 @@ export function applyPageSeo(options: {
     setMeta('og:image:height', '581', 'property')
   }
   setMeta('twitter:card', 'summary_large_image')
-  setMeta('twitter:image', imageUrl || DEFAULT_OG_IMAGE)
+  setMeta('twitter:image', seoImage)
   setMeta('twitter:title', title)
   setMeta('twitter:description', description)
   setAlternateLanguages(alternates)
