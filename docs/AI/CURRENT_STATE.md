@@ -1,3 +1,13 @@
+## 2026-12-04 — documentation and branch-state reconciliation
+
+- Current GitHub refs checked before this documentation update: `main` `02042eef27d579c2793059baac2bcbae03a4ea2e`; `develop` `8ede4e8f6e363899fbe616a37ebcea3dc773f3ff`.
+- GitHub compare `main...develop`: 58 commits ahead / 0 behind. This is an ancestry/commit count, not a count of outstanding files or tasks; the repository has retained historical and integration commits. Do not infer release scope from the ahead count alone.
+- PR #543 is merged and closed (merge commit `7465914b61f859768b073d1f678f9d22161e9ba6`); it is not an active transitional PR. PR #585 is merged and its Production deployment, exact-main CI and raw HTTP/SSR checks are verified in the entries below.
+- Documentation corrections in this reconciliation do not change application runtime, Sanity content/schema, D1, Cloudflare configuration/secrets, DNS or Resend.
+- Branch protection is a separate repository-governance control. No branch-protection/ruleset settings were changed in this task; verify the exact required checks before enabling enforcement so the Production release flow is not accidentally blocked.
+
+---
+
 ## 2026-12-04 — TTL live-verification boundary and latest usage checkpoint
 
 - Source/test status is unchanged: `functions/_middleware.ts` uses Cloudflare Cache API `caches.default` with key `/__edge-cache/sanity/{dataset}/category-products-v2/{categoryId}` and stores the response with `Cache-Control: public, max-age=300`. This is code verification, not an elapsed-time live expiry result.
