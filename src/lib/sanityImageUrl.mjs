@@ -2,6 +2,7 @@
  * Single URL builder for every Sanity image rendered by the Florial website.
  * Keeps non-Sanity URLs unchanged, but normalizes existing Sanity query strings
  * so an earlier width/format parameter can never bypass the current policy.
+ * The same builder is shared by client components, Pages Functions, email, and PDF outputs.
  */
 export function buildSanityImageUrl(imageUrl, width = 640, quality = 75) {
   if (typeof imageUrl !== 'string' || !imageUrl.trim()) return imageUrl || ''
