@@ -1,3 +1,5 @@
+## 2026-12-04 — Post-PR #594 documentation checkpoint and Sanity image audit
+
 ## 2026-12-04 — PR #590 and PR #592 merged; Sanity CDN remediation deployed
 
 - PR [#590](https://github.com/omaraandrey-dev/florial/pull/590) merged first into `main` as `8acbdd13c3cb2e26cc0e1a5bc902e9eda42bac1f`; it reconciles the project instructions and roadmap documentation (8 documentation files).

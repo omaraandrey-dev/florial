@@ -1,3 +1,14 @@
+## 2026-12-04 — Post-PR #594 and image audit checkpoint
+
+- Current repository baseline: `main` = `develop` = `48fa8a4ddde7e0245de6c67b5eed523c3fa27781` before this documentation-only update.
+- Latest main merge commit: `48fa8a4ddde7e0245de6c67b5eed523c3fa27781` (PR #594). Cloudflare Pages Production deployment `713d23eb-293d-4d7e-b866-08d644af8580` was verified successful for that commit. Runtime image URL implementation was introduced by PR #592 at `72d38419ea5f685392b69187dfb9e8df5dc0abf6`.
+- Code audit: previously identified public raw-image paths are corrected in current main; the irrigation assistant uses 160 px transforms, ValveServiceCrosslink uses 640 px, and fallback logo/SEO images use bounded 1200 px transforms. The shared helpers cover client/SSR/Manager and auxiliary email/PDF paths as asserted by `tests/sanity-seo-image-url.test.mjs`.
+- Production browser audit (read-only, six routes): HTTP 200 on all six; 101 Sanity CDN image resources observed, all transformed; all inspected image elements loaded. Actual transfer bytes were unavailable due to TAO restrictions. The 300 KB per-image target, zero raw-original count across the whole site, and causal CDN savings are not proven.
+- Owner decision: leave the 44×44 Studio-only image preview in `studio/components/KitComponentPreview.tsx` unchanged. No test is added to require a change the owner explicitly declined.
+- No runtime or live-service mutations were made.
+
+---
+
 ## 2026-12-04 — Sanity CDN remediation Production release and branch sync
 
 - PR #590 merged to `main` first (`8acbdd13c3cb2e26cc0e1a5bc902e9eda42bac1f`); PR #592 merged second (`72d38419ea5f685392b69187dfb9e8df5dc0abf6`). Both are closed with `merged=true`.

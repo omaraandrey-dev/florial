@@ -3,11 +3,13 @@
 
 Единая точка входа для ChatGPT, Claude, Gemini и разработчиков. Актуальность кода и документации определяется GitHub: `develop` — единая ветка развития, `main` — Production; фактическое состояние сервисов проверяется отдельно.
 
-## Последний Production release (04.12.2026)
+## Последний Production release и состояние репозитория (04.12.2026)
 
-PR #590 (документация) и затем PR #592 (нормализация URL изображений Sanity CDN) объединены в `main`. Последний merge SHA: `72d38419ea5f685392b69187dfb9e8df5dc0abf6`. Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` завершился `success` с точного SHA; Production aliases включают `https://florial-bg.com` и `https://www.florial-bg.com`. Exact-main Blog/Studio validation и full SSR/SEO regression прошли успешно (runs `47358575325` и `47358575408`).
+Последний runtime-релиз оптимизации изображений Sanity — PR [#592](https://github.com/omaraandrey-dev/florial/pull/592), commit `72d38419ea5f685392b69187dfb9e8df5dc0abf6`. Следующий PR [#594](https://github.com/omaraandrey-dev/florial/pull/594) зафиксировал документацию релиза и был объединён в `main` commit `48fa8a4ddde7e0245de6c67b5eed523c3fa27781`. Cloudflare Pages Production deployment `713d23eb-293d-4d7e-b866-08d644af8580` успешно завершился с этого последнего main commit. Перед текущим documentation-only обновлением `main` и `develop` совпадали на SHA `48fa8a4ddde7e0245de6c67b5eed523c3fa27781`.
 
-Sanity CDN image URLs теперь нормализуются общей функцией: `w` (до 1600 px), `fit=max`, `auto=format`, `q=75`; OG/JSON-LD используют 1200 px. GROQ-проекции `asset->url` сохранены, Sanity assets/documents не изменялись. **Остаётся обязательная приёмка:** браузерная Network-проверка 5–6 репрезентативных страниц с фиксацией фактических transfer bytes и сравнение полных UTC-дневных Sanity CDN logs после релиза. Нулевое число оригиналов и лимит 300 KB пока не подтверждены. Подробности — в верхних записях `CHANGELOG.md`, `CURRENT_STATE.md` и `OPEN_QUESTIONS.md`.
+Sanity CDN image URLs нормализуются общей функцией: `w` (до 1600 px), `fit=max`, `auto=format`, `q=75`; OG/JSON-LD используют 1200 px. Read-only Production spot-check шести страниц подтвердил HTTP 200 и трансформированные URL для всех 101 наблюдавшихся Sanity CDN image resources. Все проверенные изображения загрузились. Из-за TAO браузер не предоставил фактические `transferSize` / `encodedBodySize`; целевой вес 300 KB, нулевые оригиналы по всему сайту и фактическая экономия CDN остаются **не подтверждены**. Следующий этап — получить сопоставимые полные UTC-дневные Sanity Request Logs и Network response bytes.
+
+По решению владельца миниатюра 44×44 px в `studio/components/KitComponentPreview.tsx` остаётся без изменений; это ограничено Studio и не входит в публичную оптимизацию.
 
 ## Порядок чтения
 1. [AI_INSTRUCTIONS.md](../../AI_INSTRUCTIONS.md)
