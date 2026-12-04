@@ -1,3 +1,11 @@
+## 2026-12-04 — Sanity CDN original-image remediation released
+
+- PR #592 merge commit: `72d38419ea5f685392b69187dfb9e8df5dc0abf6`; Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` succeeded from this exact SHA.
+- `src/lib/sanityImageUrl.mjs` is the shared URL builder used at rendering/metadata boundaries. Sanity CDN URLs are normalized to `w` (maximum 1600 px), `fit=max`, `auto=format`, and fixed `q=75`; stale `h` and `fm` parameters are removed. OG/Twitter and JSON-LD use 1200 px; page image callers select bounded display widths. The builder preserves non-Sanity URLs.
+- GROQ `asset->url` projections remain intact; transformations occur after data retrieval. No Sanity documents/assets, schema, D1, Cloudflare bindings/settings/secrets, DNS, or Resend resources were changed.
+- Exact merge-SHA Blog/Studio validation [run 47358575325](https://github.com/omaraandrey-dev/florial/actions/runs/47358575325) and full SSR/SEO regression [run 47358575408](https://github.com/omaraandrey-dev/florial/actions/runs/47358575408) passed.
+- Not yet verified: browser Network coverage of 5–6 representative routes, actual transfer bytes (including the 300 KB target), and post-release Sanity log reduction. These remain explicit acceptance gates; no measured traffic savings are claimed.
+
 ## 2026-12-04 — TTL live-verification boundary and latest usage checkpoint
 
 - Source/test status is unchanged: `functions/_middleware.ts` uses Cloudflare Cache API `caches.default` with key `/__edge-cache/sanity/{dataset}/category-products-v2/{categoryId}` and stores the response with `Cache-Control: public, max-age=300`. This is code verification, not an elapsed-time live expiry result.
