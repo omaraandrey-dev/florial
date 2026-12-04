@@ -19,7 +19,7 @@ import { ABOUT_PAGE_CONTENT, ABOUT_PAGE_CENTRES, ABOUT_PAGE_TEAM } from '../src/
 
 const SITE_NAME = 'Florial'
 const SITE_URL = 'https://florial-bg.com'
-const LOGO_URL = 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png'
+const LOGO_URL = resizeSanityImageUrl('https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png', 1200, 75)
 const SANITY_PROJECT_ID = 'bxvcy0qs'
 const SANITY_API_VERSION = '2024-01-01'
 
@@ -284,7 +284,7 @@ function notFoundResponse(language: string | null): Response {
     '<meta name="description" content="' + escapeHtml(copy.body) + '">' +
     '<meta property="og:title" content="' + copy.title + ' | ' + SITE_NAME + '">' +
     '<meta property="og:description" content="' + escapeHtml(copy.body) + '">' +
-    '<meta property="og:image" content="https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png">' +
+    '<meta property="og:image" content="' + LOGO_URL + '">' +
     '<meta name="twitter:card" content="summary_large_image">' +
     '</head><body style="margin:0;font-family:Arial,sans-serif;background:#f7f8f1;color:#263323">' +
     '<main style="min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center">' +
@@ -1030,7 +1030,7 @@ function setPageHead(
   html = setMetaTag(html, 'property', 'og:type', options.pageType === 'service' || options.pageType === 'about' ? 'website' : options.pageType || 'website')
   html = setMetaTag(html, 'property', 'og:url', options.canonical)
   html = setMetaTag(html, 'property', 'og:locale', options.language === 'ru' ? 'ru_RU' : options.language === 'en' ? 'en_US' : 'bg_BG')
-  html = setMetaTag(html, 'property', 'og:image', seoImage || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
+  html = setMetaTag(html, 'property', 'og:image', seoImage || LOGO_URL)
   const defaultLogoAlt = options.language === 'ru'
     ? 'Официальный логотип Florial — садовый центр и магазин оборудования для автоматического полива'
     : options.language === 'en'
@@ -1045,11 +1045,11 @@ function setPageHead(
       html = setMetaTag(html, 'property', 'og:image:height', String(dimensions.height))
     }
   } else {
-    html = setMetaTag(html, 'property', 'og:image:width', '1547')
-    html = setMetaTag(html, 'property', 'og:image:height', '581')
+    html = setMetaTag(html, 'property', 'og:image:width', '1200')
+    html = setMetaTag(html, 'property', 'og:image:height', '451')
   }
   html = setMetaTag(html, 'name', 'twitter:card', 'summary_large_image')
-  html = setMetaTag(html, 'name', 'twitter:image', seoImage || 'https://cdn.sanity.io/images/bxvcy0qs/production/4d6d94ce99f3e210ba0b649dda236ee7e0ce522c-1547x581.png')
+  html = setMetaTag(html, 'name', 'twitter:image', seoImage || LOGO_URL)
   html = setMetaTag(html, 'name', 'twitter:title', options.title)
   html = setMetaTag(html, 'name', 'twitter:description', options.description)
   html = setCanonical(html, options.canonical)
@@ -1069,8 +1069,8 @@ function setPageHead(
     logo: {
       '@type': 'ImageObject',
       url: LOGO_URL,
-      width: 1547,
-      height: 581,
+      width: 1200,
+      height: 451,
     },
     areaServed: { '@type': 'Country', name: 'Bulgaria' },
     hasMerchantReturnPolicy: {
@@ -1317,7 +1317,7 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
   try {
     const source = new URL(imageUrl)
     const imageDimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
+    if ( source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' &&
       /^\/images\/[^/]+\/[^/]+\//.test(source.pathname) && imageDimensions) {
       const sourceWidth = Number(imageDimensions[1])
       const sourceHeight = Number(imageDimensions[2])
@@ -1327,6 +1327,7 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
         image.searchParams.set('fit', 'max')
         image.searchParams.set('auto', 'format')
         image.searchParams.set('q', '75')
+        image.searchParams.delete('fm')
         return image.toString()
       }
       const candidates = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
@@ -1336,7 +1337,7 @@ function renderResponsiveProductImage(imageUrl: string, alt: string): string {
       src = buildUrl(1200)
       srcSet = candidates.map((width) => buildUrl(width) + ' ' + width + 'w').join(', ')
       dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
-    } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
+    } else if ( source.protocol === 'https:' && source.hostname === 'cdn.sanity.io' && /^\/images\/[^/]+\/[^/]+\//.test(source.pathname)) {
       src = resizeSanityImageForDisplay(imageUrl, 1200, 75)
     }
   } catch {
@@ -1355,7 +1356,7 @@ function renderResponsiveSanityImagePreload(imageUrl: string, sizes = '(min-widt
   try {
     const source = new URL(imageUrl)
     const dimensions = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-    if (source.search || source.protocol !== 'https:' || source.hostname !== 'cdn.sanity.io' ||
+    if (source.protocol !== 'https:' || source.hostname !== 'cdn.sanity.io' ||
       !/^\/images\/[^/]+\/[^/]+\//.test(source.pathname) || !dimensions) return ''
 
     const sourceWidth = Number(dimensions[1])
@@ -1365,6 +1366,7 @@ function renderResponsiveSanityImagePreload(imageUrl: string, sizes = '(min-widt
       image.searchParams.set('fit', 'max')
       image.searchParams.set('auto', 'format')
       image.searchParams.set('q', '68')
+      image.searchParams.delete('fm')
       return image.toString()
     }
     const candidates = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
@@ -2074,8 +2076,8 @@ async function handleRequest(context: PagesContext): Promise<Response> {
             logo: {
               '@type': 'ImageObject',
               url: LOGO_URL,
-              width: 1547,
-              height: 581,
+              width: 1200,
+              height: 451,
             },
             areaServed: { '@type': 'Country', name: 'Bulgaria' },
             hasMerchantReturnPolicy: {
