@@ -1,3 +1,14 @@
+## 2026-12-04 — TTL live-verification boundary and latest usage checkpoint
+
+- Source/test status is unchanged: `functions/_middleware.ts` uses Cloudflare Cache API `caches.default` with key `/__edge-cache/sanity/{dataset}/category-products-v2/{categoryId}` and stores the response with `Cache-Control: public, max-age=300`. This is code verification, not an elapsed-time live expiry result.
+- Cloudflare Workers Observability read-only queries were run for the previous 30 days against `events.workersSubrequests`, `events.workersCacheRequests`, `events.workersInvocations`, `logs.workersLogs` and `logs.traces`. All returned zero event rows for the queried period. Therefore there is currently no usable per-request subrequest/cache hit/miss trace for this Pages project through the connected telemetry surface.
+- Sanity project `bxvcy0qs` usage snapshot dated 2026-12-04: month-to-date API CDN Requests 39,477; direct API Requests 14. Daily history for 2026-12-04 currently reports CDN 2,372 / direct API 4. The current UTC day is partial; the counters are aggregate and not attributable to the category seed or a specific route.
+- **Conclusion:** a read-only 300-second wait-and-refill experiment cannot be called proven without observing the cache hit/miss or the corresponding Sanity subrequest. No causal API savings are claimed.
+- To prove the TTL safely, the next technical step is temporary, Preview-only diagnostic instrumentation (no Production route/configuration change), then remove it after the test. This requires an explicitly scoped code change; it has not been added.
+- Production deployment for runtime PR #585 remains independently verified: Pages deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726`, success, exact `main` SHA `89f940859338d9e65bcf7e570e9e07ecc6c37334`.
+
+---
+
 ## 2026-12-04 — post-merge CI and Production HTTP/SSR spot-check
 
 - Exact Production merge-SHA CI completed successfully: Blog/Studio validation [run 47329861753](https://github.com/omaraandrey-dev/florial/actions/runs/47329861753) and full SSR/SEO regression [run 47329861563](https://github.com/omaraandrey-dev/florial/actions/runs/47329861563).
@@ -26,7 +37,7 @@
 - Runtime behavior now embeds a versioned category product seed for successful SSR category resolutions, validates locale/dataset/slug/product identity in React, initializes the category catalogue from that seed, tracks loaded category scopes, and fetches only uncovered category scopes. Category product query cache TTL is 300 seconds; category HTML cache policy remains separate. Visible page size remains 20. Search, cart and order-time price validation remain separate.
 - The failed quick-smoke [run 47316738842](https://github.com/omaraandrey-dev/florial/actions/runs/47316738842) was triggered by duplicate PR #586 targeting `main`; it waited for a Preview check on an earlier runtime commit and timed out before HTTP assertions. PR #587 targeted `develop`; its quick-smoke workflow was not triggered by the current `branches: [main]` filter.
 - **Preview and Production acceptance completed:** PR #585 is merged into `main` as `89f940859338d9e65bcf7e570e9e07ecc6c37334`; Cloudflare Pages Production deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726` succeeded from the exact SHA. Preview acceptance verified the category seed reuse, 20-card rendering/pagination, category-scope navigation, filters/sorting, independent search and cart display. Production HTTP smoke and raw HTML seed parsing passed for plants and controllers. See the 2026-12-04 release entries above for exact run IDs and seed payload details.
-- **Still open:** live Cache API TTL expiry/refill after 300 seconds. Source and tests establish the TTL, but no per-request Sanity tag logs or Worker Cache API hit/miss telemetry are available through current read-only connectors; do not claim live expiry proof.
+- **Still open:** live Cache API TTL expiry/refill after 300 seconds. Source and tests establish the TTL, but Cloudflare Observability returned no event rows for subrequests/cache requests/invocations/logs/traces over the queried 30-day period; no live hit/miss or origin-refill observation can be claimed. A temporary Preview-only diagnostic instrumentation change is the next safe test option and has not yet been implemented.
 - **Still open:** comparable complete Production UTC-day Sanity API/CDN and Cloudflare Pages Functions measurements, request-level attribution and causal savings. Do not infer savings from implementation, CI or Preview tests.
 - No Sanity documents/schema, D1, Cloudflare settings/secrets/DNS or Resend changes were made by this release acceptance.
 
