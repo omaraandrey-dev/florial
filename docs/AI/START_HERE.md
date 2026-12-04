@@ -5,7 +5,9 @@
 
 ## Последний Production release (04.12.2026)
 
-PR #585 с SSR seed каталога объединён в `main` (`89f940859338d9e65bcf7e570e9e07ecc6c37334`). Exact-main CI прошёл; Cloudflare Pages Production deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726` успешно опубликован с точного commit SHA `89f940859338d9e65bcf7e570e9e07ecc6c37334`. Read-only Production smoke подтвердил HTTP 200 и SSR seed в категориях растений и контроллеров. Подробности и открытые измерения — в верхних записях `CHANGELOG.md`, `CURRENT_STATE.md` и `OPEN_QUESTIONS.md`.
+PR #590 (документация) и затем PR #592 (нормализация URL изображений Sanity CDN) объединены в `main`. Последний merge SHA: `72d38419ea5f685392b69187dfb9e8df5dc0abf6`. Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` завершился `success` с точного SHA; Production aliases включают `https://florial-bg.com` и `https://www.florial-bg.com`. Exact-main Blog/Studio validation и full SSR/SEO regression прошли успешно (runs `47358575325` и `47358575408).
+
+Sanity CDN image URLs теперь нормализуются общей функцией: `w` (до 1600 px), `fit=max`, `auto=format`, `q=75`; OG/JSON-LD используют 1200 px. GROQ-проекции `asset->url` сохранены, Sanity assets/documents не изменялись. **Остаётся обязательная приёмка:** браузерная Network-проверка 5–6 репрезентативных страниц с фиксацией фактических transfer bytes и сравнение полных UTC-дневных Sanity CDN logs после релиза. Нулевое число оригиналов и лимит 300 KB пока не подтверждены. Подробности — в верхних записях `CHANGELOG.md`, `CURRENT_STATE.md` и `OPEN_QUESTIONS.md`.
 
 ## Порядок чтения
 1. [AI_INSTRUCTIONS.md](../../AI_INSTRUCTIONS.md)
