@@ -1189,8 +1189,9 @@ export default function App({ onHomepageReady }: { onHomepageReady?: () => void 
       }
     `
 
+    const plantProductQuery = productQuery
     const request = dataset === 'plants'
-      ? publicPlantsClient.fetch(productQuery, { categoryIds }, { tag: 'browser.catalog.plants' })
+      ? publicPlantsClient.fetch(plantProductQuery, { categoryIds }, { tag: 'browser.catalog.plants' })
       : sanityClient.fetch(productQuery, { categoryIds }, { tag: 'browser.catalog.equipment' })
 
     request.then((incomingProducts: Product[]) => {
