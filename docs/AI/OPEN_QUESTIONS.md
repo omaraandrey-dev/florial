@@ -51,7 +51,7 @@
 - Still open: broad interactive desktop/mobile QA for mobile Header/menu, plant/equipment catalogue, search, product details, cart and irrigation assistant; record browser/device, console and network outcomes. The earlier limited Preview smoke is not exhaustive.
 - Still open: SEO image post-checks (social previews, transparent PNG review, Product/BlogPosting Rich Results); Washingtonia GSC recrawl; original third-party list of 11 excluded URLs remains unavailable. `maslina-3` remains an unmapped 404; do not guess a redirect.
 - Still open: Merchant Center account and feed setup; real Android/Chrome Web Push subscription/receipt/click/unsubscribe QA; CWV/Network baseline; targeted image resize Production verification; controller inventory 23/24 reconciliation.
-- GitHub open PR snapshot: #585 is documentation-only GSC follow-up awaiting owner review; #528/#529 are historical/superseded irrigation alternatives and must not be merged without a separate owner decision. Branch protection/ruleset status is not confirmed.
+- GitHub open PR snapshot checked 2026-12-04: #585 is merged and closed as the Production release for category SSR seed; it is not a GSC follow-up. The only open PRs returned by the current repository snapshot are #528 and #529, historical/superseded irrigation alternatives; do not merge them without a separate owner decision. Main-branch protection remains a separate governance follow-up and was not changed by this documentation task.
 - No Production configuration or application data was changed by this checkpoint.
 
 ---
