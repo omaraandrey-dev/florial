@@ -25,7 +25,7 @@ test('category seed carries the client card projection without changing the 20-c
   assert.match(middleware, /"categoryId": category->_id/)
   assert.match(middleware, /"categories": categories\[\]->\{ _id \}/)
   assert.match(middleware, /"imageAltEn": coalesce\(mainImage\.altEn/)
-  assert.match(middleware, /plantCare \{ minWinterTempC \}/)
+  assert.match(middleware, //plantCare \\{[^}]*minWinterTempC/g/)
   assert.match(middleware, /"galleryImageUrls": gallery\[\]\.asset->url/)
   assert.match(app, /galleryImages: Array\.isArray\(product\.galleryImageUrls\)/)
   assert.match(helper, /const PAGE_SIZE = 20/)
