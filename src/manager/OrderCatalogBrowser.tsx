@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { getSanityImageProps } from '../lib/sanityImage'
 
 export type CatalogProduct = {
   catalog: 'production' | 'plants'
@@ -204,7 +205,7 @@ export default function OrderCatalogBrowser({ catalog, onCatalogChange, onAdd }:
               className="flex items-center gap-3 rounded-xl border border-stone-200 p-3 text-left transition hover:border-lime-700 hover:bg-lime-50"
             >
               {category.imageUrl
-                ? <img src={category.imageUrl} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                ? <img {...getSanityImageProps(category.imageUrl, '48px', 160)} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                 : <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-xl">📁</span>}
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-stone-800">{category.name}</span>
@@ -229,7 +230,7 @@ export default function OrderCatalogBrowser({ catalog, onCatalogChange, onAdd }:
             return (
               <div key={key} className="flex items-center gap-3 border-t border-stone-100 py-2">
                 {product.imageUrl
-                  ? <img src={product.imageUrl} alt="" className="h-12 w-12 shrink-0 rounded-lg bg-stone-50 object-contain p-1" />
+                  ? <img {...getSanityImageProps(product.imageUrl, '48px', 160)} alt="" className="h-12 w-12 shrink-0 rounded-lg bg-stone-50 object-contain p-1" />
                   : <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-stone-100">🌿</span>}
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-stone-800">{product.name}</span>

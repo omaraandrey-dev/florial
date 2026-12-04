@@ -4747,3 +4747,24 @@ Read-only GROQ `references(blogPostId)` в Production обнаружил:
 - Exact code-bearing PR revision passed 483/483 tests, app/Pages Functions type-check, lint, website build, read-only migration dry-run, Studio type-check/build and D1 validation.
 - The main-branch workflow `.github/workflows/equipment-ssr-preview-smoke.yml` now performs the same raw first-response check against Production on main pushes and Preview on feature-branch pushes.
 - React remains responsible for interactive filters/pagination; existing plant SSR remains unchanged. No Sanity writes, D1 schema/data changes, Cloudflare settings/secrets or irrigation-assistant changes.
+
+
+
+---
+
+## 2026-12-04 — Sanity CDN image URL normalization (PR #592)
+
+### Implemented in the review branch
+
+- Shared URL builder: `src/lib/sanityImageUrl.mjs` (`buildSanityImageUrl`, `resizeSanityImageUrl`, `resizeSanityImageForDisplay`). It validates the Sanity CDN host/path, bounds requested width by the original asset width and a 1600px maximum, sets `w`, `fit=max`, `auto=format`, `q=75`, and removes stale `fm` and `h` parameters. Non-Sanity URLs are passed through unchanged.
+- SEO image URL and dimension handling now uses the transformed URL, including existing query strings, to keep OG dimensions consistent with the delivered transform.
+- Middleware, SSR image renderers, blog index cards/JSON-LD, category thumbnails, public React image slots, Manager previews, and email image references use the shared builder. The order-PDF logo fetch uses a bounded resize and explicitly requests PNG so `embedPng` remains valid.
+- GROQ asset URL projections are deliberately retained. No Sanity documents/assets were changed.
+
+### Scope / verification boundary
+
+- PR #592: `fix/sanity-image-cdn-transform-main-2026-12-04` → `main`. Open, not merged. Production remains on the existing deployed `main` SHA.
+- Type-check and lint passed in the first validation run. The first test run found six stale fixed-JPG assertions; the affected expectations were updated to `auto=format`. Final test/build/SSR run status must be checked before approval.
+- Preview and browser Network verification remain pending. Inspect at least 5–6 pages covering R-VAN products, controllers, services, blog, equipment categories, and plants. Confirm every Sanity image request has `w`, `fit=max`, `auto=format`, and `q`; record actual response sizes. Do not assert a universal 300 KB ceiling from code alone.
+- Compare full UTC Sanity CDN logs over several days after the eventual Production release; the target is near-zero unparameterized image requests. Logs dated 2026-12-03 may include requests from the pre-fix deployment and must not be treated as post-fix evidence.
+- No Production merge/deployment is authorized by this PR. No Sanity, Cloudflare bindings/secrets, DNS, D1, or Resend configuration changes were made.

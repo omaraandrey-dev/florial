@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useI18n } from '../lib/i18n'
 import { sanityClient } from '../lib/sanity'
 import { applyPageSeo } from '../lib/seo'
+import { getSanityImageProps } from '../lib/sanityImage'
 import { trackEvent } from '../services/trackingService'
 
 interface ContactsPageProps {
@@ -133,7 +134,7 @@ export function ContactsPage({ onNavigateHome, initialImages }: ContactsPageProp
                 <div className="h-52 bg-slate-100 relative overflow-hidden flex items-center justify-center">
                   {imageUrl ? (
                     <img 
-                      src={imageUrl} 
+                      {...getSanityImageProps(imageUrl, '(min-width: 768px) 50vw, 100vw', 640)} 
                       alt={center.name} 
                       className="w-full h-full object-cover hover:scale-105 transition duration-500"
                     />

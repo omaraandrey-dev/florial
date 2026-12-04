@@ -1,3 +1,4 @@
+import { resizeSanityImageForDisplay } from '../../../src/lib/sanityImageUrl.mjs'
 import { PDFDocument, rgb, type PDFPage } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 
@@ -119,8 +120,8 @@ export const createProformaPdf = async (order: ProformaOrder, fontUrl?: string):
   const pdf = await PDFDocument.create()
   pdf.registerFontkit(fontkit)
   const font = await pdf.embedFont(await fontResponse.arrayBuffer(), { subset: false })
-  const logoUrl = 'https://cdn.sanity.io/images/bxvcy0qs/production/70904998847fbf96afd2f2994203b4ddc45a75f2-841x289.png'
-  const logoResponse = await fetch(logoUrl)
+  const logoUrl = resizeSanityImageForDisplay('https://cdn.sanity.io/images/bxvcy0qs/production/70904998847fbf96afd2f2994203b4ddc45a75f2-841x289.png', 600, 75)
+  const logoResponse = await fetch(logoUrl, { headers: { Accept: 'image/png' } })
   if (!logoResponse.ok) throw new Error('Unable to load official Florial logo for PDF')
   const logo = await pdf.embedPng(await logoResponse.arrayBuffer())
   const pageSize: [number, number] = [595.28, 841.89]

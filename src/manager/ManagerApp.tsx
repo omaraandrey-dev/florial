@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { managerApi } from '../lib/managerApi'
+import { getSanityImageProps } from '../lib/sanityImage'
 import { getPlantCategories, type PlantCategory } from './plantCategories'
 import SubmissionDetails from './SubmissionDetails'
 import PlantPublicationEditor from './PlantPublicationEditor'
@@ -964,17 +965,17 @@ export default function ManagerApp() {
                     const url = image.url || previewImages[index]?.url || ''
                     return <div key={'saved-' + imageKey} className="min-w-0">
                       <div className="relative aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
-                        {url ? <img src={url} alt={image.name || 'Снимка'} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-xs text-stone-500">Снимка</div>}
+                        {url ? <img {...getSanityImageProps(url, '100vw', 480)} alt={image.name || 'Снимка'} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-xs text-stone-500">Снимка</div>}
                         <button type="button" title="Премахни снимката" aria-label="Премахни снимката" disabled={saving} onClick={() => setRemovedSavedImageIds((current) => [...current, imageKey])} className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full bg-white/95 text-lg font-bold leading-none text-red-700 shadow">×</button>
                       </div><p className="mt-1 truncate text-center text-[11px] text-stone-500">В черновата</p>
                     </div>
                   })}
                   {pendingLibraryImages.map((image) => <div key={'library-' + image.assetId} className="min-w-0">
-                    <div className="relative aspect-square overflow-hidden rounded-xl border border-lime-200 bg-stone-100"><img src={image.url} alt={image.name} className="h-full w-full object-cover" /><button type="button" title="Премахни снимката" aria-label="Премахни снимката" disabled={saving} onClick={() => setSelectedLibraryImages((current) => current.filter((item) => item.assetId !== image.assetId))} className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full bg-white/95 text-lg font-bold leading-none text-red-700 shadow">×</button></div>
+                    <div className="relative aspect-square overflow-hidden rounded-xl border border-lime-200 bg-stone-100"><img {...getSanityImageProps(image.url, '100vw', 480)} alt={image.name} className="h-full w-full object-cover" /><button type="button" title="Премахни снимката" aria-label="Премахни снимката" disabled={saving} onClick={() => setSelectedLibraryImages((current) => current.filter((item) => item.assetId !== image.assetId))} className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full bg-white/95 text-lg font-bold leading-none text-red-700 shadow">×</button></div>
                     <p className="mt-1 truncate text-center text-[11px] text-stone-500">Галерея Florial</p>
                   </div>)}
                   {filePreviews.map((preview, index) => <div key={'device-' + preview.file.name + '-' + index} className="min-w-0">
-                    <div className="relative aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100"><img src={preview.url} alt={preview.file.name} className="h-full w-full object-cover" /><button type="button" title="Премахни снимката" aria-label="Премахни снимката" disabled={saving} onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full bg-white/95 text-lg font-bold leading-none text-red-700 shadow">×</button></div>
+                    <div className="relative aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100"><img {...getSanityImageProps(preview.url, '100vw', 480)} alt={preview.file.name} className="h-full w-full object-cover" /><button type="button" title="Премахни снимката" aria-label="Премахни снимката" disabled={saving} onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full bg-white/95 text-lg font-bold leading-none text-red-700 shadow">×</button></div>
                     <p className="mt-1 truncate text-center text-[11px] text-stone-500" title={preview.file.name}>От устройството</p>
                   </div>)}
                 </div>

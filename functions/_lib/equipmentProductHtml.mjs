@@ -59,25 +59,18 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   let src = sourceUrl
   let srcSet = ''
   let sizeAttributes = ''
-  if (dimensions && !source.search) {
+  if (dimensions) {
     const sourceWidth = Number(dimensions[1])
     const sourceHeight = Number(dimensions[2])
     const widths = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
       .map((width) => Math.min(width, sourceWidth))
       .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
       .sort((a, b) => a - b)
-    const build = (width) => {
-      const image = new URL(sourceUrl)
-      image.searchParams.set('w', String(Math.min(width, sourceWidth)))
-      image.searchParams.set('fit', 'max')
-      image.searchParams.set('auto', 'format')
-      image.searchParams.set('q', priority ? '68' : '75')
-      return image.toString()
-    }
+    const build = (width) => resizeSanityImageForDisplay(sourceUrl, width, priority ? 68 : 75)
     src = build(Math.min(960, sourceWidth))
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     sizeAttributes = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
-  } else if (!source.search && source.protocol === 'https:' && source.hostname === 'cdn.sanity.io') {
+  } else if (source.protocol === 'https:' && source.hostname === 'cdn.sanity.io') {
     src = resizeSanityImageForDisplay(sourceUrl, 960, priority ? 68 : 75)
   }
   return '<img src="' + escapeHtml(src) + '"' +

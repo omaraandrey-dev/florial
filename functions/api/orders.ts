@@ -1,3 +1,4 @@
+import { resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
 import type { ManagerEnv } from './manager/_lib'
 import { createProformaPdf, sendOrderEmail, toBase64 } from './_lib/order-documents'
 import { createIrrigationProjectPdf } from './_lib/irrigation-project-pdf'
@@ -355,7 +356,7 @@ const handleOrderPost = async ({
   if (env.RESEND_API_KEY && env.EMAIL_FROM) {
     const itemsHtml = orderItems.map((item) => {
       const imageCell = item.imageUrl
-        ? '<td style="width:76px;padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:middle"><img src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.name) + '" width="64" style="display:block;width:64px;height:64px;object-fit:contain;border:0;border-radius:6px" /></td>'
+        ? '<td style="width:76px;padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:middle"><img src="' + escapeHtml(resizeSanityImageForDisplay(item.imageUrl, 160, 75)) + '" alt="' + escapeHtml(item.name) + '" width="64" style="display:block;width:64px;height:64px;object-fit:contain;border:0;border-radius:6px" /></td>'
         : '<td style="width:76px;padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:middle;color:#9ca3af;font-size:11px">Няма снимка</td>'
       return '<tr>' + imageCell + '<td style="padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:middle">' +
         escapeHtml(item.name) + (item.sku ? '<br><small>SKU: ' + escapeHtml(item.sku) + '</small>' : '') +

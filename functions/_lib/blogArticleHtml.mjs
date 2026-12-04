@@ -62,23 +62,14 @@ function responsiveImage(value, alt, sizes, className, loading = 'lazy', priorit
   let dimensions = ''
   const source = new URL(sourceUrl)
   const match = source.pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i)
-  if (source.search) {
-    src = sourceUrl
-  } else if (match) {
+  if (match) {
     const sourceWidth = Number(match[1])
     const sourceHeight = Number(match[2])
     const widths = [160, 240, 320, 480, 640, 800, 960, 1200, 1600]
       .map((width) => Math.min(width, sourceWidth))
       .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
       .sort((a, b) => a - b)
-    const build = (width) => {
-      const image = new URL(sourceUrl)
-      image.searchParams.set('w', String(Math.min(width, sourceWidth)))
-      image.searchParams.set('fit', 'max')
-      image.searchParams.set('auto', 'format')
-      image.searchParams.set('q', '72')
-      return image.toString()
-    }
+    const build = (width) => resizeSanityImageForDisplay(sourceUrl, width, 72)
     src = build(Math.min(960, sourceWidth))
     srcSet = widths.map((width) => build(width) + ' ' + width + 'w').join(', ')
     dimensions = ' width="' + sourceWidth + '" height="' + sourceHeight + '"'
