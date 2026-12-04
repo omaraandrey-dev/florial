@@ -24,6 +24,7 @@ export function buildSanityImageUrl(imageUrl, width = 640, quality = 75) {
     url.searchParams.set('auto', 'format')
     url.searchParams.set('q', String(safeQuality))
     url.searchParams.delete('fm')
+    url.searchParams.delete('h')
     return url.toString()
   } catch {
     return imageUrl
