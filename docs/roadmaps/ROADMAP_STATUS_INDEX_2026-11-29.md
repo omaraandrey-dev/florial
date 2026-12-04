@@ -1,3 +1,12 @@
+## 2026-12-04 — PR #585 released; category SSR seed Preview acceptance complete
+
+- Production integration PR #585 squash-merged as `89f940859338d9e65bcf7e570e9e07ecc6c37334`; `develop` synchronized without force-push. Preview acceptance passed for seed reuse, 20-card pagination, equipment category scope, client-side filters/sort, independent search and cart display.
+- Category product cache TTL is 300 seconds by code/tests. Live expiry/refill over 300 seconds remains unmeasured.
+- Post-merge exact-main CI and Production Pages deployment verification were still pending at this documentation point; do not mark Production runtime deployment verified until the exact deployed SHA is confirmed.
+- Sanity savings remain unmeasured; full-day comparable counters and request-level attribution remain open.
+
+---
+
 ## 2026-12-04 — актуальный контрольный статус дорожных карт (этот раздел supersedes устаревшие статусы ниже)
 
 **Срез:** GitHub `main` / `develop`, профильные roadmap-файлы и CHANGELOG; живые счётчики Sanity прочитаны 03.12.2026. Этот файл сохраняет историческое имя, но является текущим единым реестром.
