@@ -41,11 +41,13 @@ test('ordinary SSR images use auto-format resizing without forcing JPG transpare
     'https://cdn.sanity.io/images/bxvcy0qs/production/transparent.png?w=960&fit=max&auto=format&q=72',
   )
   const parameterized = dimensionless + '?w=640&auto=format'
-  const normalized = new URL(resizeSanityImageForDisplay(parameterized, 960, 72))
+  const normalized = new URL(resizeSanityImageForDisplay(parameterized + '&h=300&fm=jpg', 960, 72))
   assert.equal(normalized.searchParams.get('w'), '960')
   assert.equal(normalized.searchParams.get('auto'), 'format')
   assert.equal(normalized.searchParams.get('fit'), 'max')
   assert.equal(normalized.searchParams.get('q'), '72')
+  assert.equal(normalized.searchParams.has('h'), false)
+  assert.equal(normalized.searchParams.has('fm'), false)
   assert.equal(resizeSanityImageForDisplay('https://images.example.com/photo.png'), 'https://images.example.com/photo.png')
 })
 
