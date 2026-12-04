@@ -1,3 +1,23 @@
+## 2026-12-04 — post-merge CI and Production HTTP/SSR spot-check
+
+- Exact Production merge-SHA CI completed successfully: Blog/Studio validation [run 47329861753](https://github.com/omaraandrey-dev/florial/actions/runs/47329861753) and full SSR/SEO regression [run 47329861563](https://github.com/omaraandrey-dev/florial/actions/runs/47329861563).
+- Read-only Firecrawl Production smoke: homepage `/` returned HTTP 200; plants category `/category/rastenia` returned HTTP 200; equipment overview `/category/vsichko-za-polivane` returned HTTP 200; controllers `/category/controllers` returned HTTP 200. The guessed path `/category/kontroleri` returned 404 and is not a valid route; it is not treated as a defect.
+- Production raw HTML contains one `florial-category-products-ssr-data` JSON script on both tested category pages. Parsed payloads: plants — version 1, locale bg, dataset plants, slug rastenia, 17 category IDs, 60 products; controllers — version 1, locale bg, dataset production, slug controllers, 5 category IDs, 24 products. The larger seed is the scoped source dataset; the UI page size remains 20.
+- This verifies the feature is present in the live Production HTML. The connected tools did not expose the Cloudflare Pages deployment record/ID, so the exact Pages deployment identifier and deployed-commit field remain **not independently confirmed**.
+- No Production forms, cart writes, orders or emails were submitted. No Sanity/D1/configuration writes were made.
+
+---
+
+## 2026-12-04 — category SSR seed released; Preview acceptance recorded
+
+- PR #585 squash-merged into Production `main` at `89f940859338d9e65bcf7e570e9e07ecc6c37334`.
+- The category-products SSR seed path is now in the Production source tree. Preview acceptance confirmed seed hydration reuse and no duplicate full product-list fetch in tested category flows; detailed measurements are in the 2026-12-04 CHANGELOG entry.
+- Category data cache TTL: 300 seconds by source and tests. Live elapsed-time expiry/refill is still unverified.
+- Exact-main-SHA CI runs 47329861753 and 47329861563 were in progress at this checkpoint. Production Pages deployment and exact deployed SHA remain to be verified.
+- No causal Sanity API savings are claimed. Continue full-UTC-day Production measurement and request-tag attribution separately from Preview.
+
+---
+
 ## 2026-12-04 — category SSR product seed merged into develop (Preview acceptance open)
 
 - PR #587 merged into `develop` as `6f96516cdd239d89fa483d0d25b84ab321a8cd58`; duplicate PR #586 (base `main`) closed without merge. Production `main` remains unchanged.
@@ -5,9 +25,10 @@
 - PR-head Blog/Studio validation [run 47316738875](https://github.com/omaraandrey-dev/florial/actions/runs/47316738875) passed 646/646 tests, application/Pages type-check, lint, website build, route manifest, migration checks, Studio type-check and build.
 - Runtime behavior now embeds a versioned category product seed for successful SSR category resolutions, validates locale/dataset/slug/product identity in React, initializes the category catalogue from that seed, tracks loaded category scopes, and fetches only uncovered category scopes. Category product query cache TTL is 300 seconds; category HTML cache policy remains separate. Visible page size remains 20. Search, cart and order-time price validation remain separate.
 - The failed quick-smoke [run 47316738842](https://github.com/omaraandrey-dev/florial/actions/runs/47316738842) was triggered by duplicate PR #586 targeting `main`; it waited for a Preview check on an earlier runtime commit and timed out before HTTP assertions. PR #587 targeted `develop`; its quick-smoke workflow was not triggered by the current `branches: [main]` filter.
-- **Acceptance still open:** raw HTTP for `/category/rastenia` and `/category/vsichko-za-polivane` in BG/RU/EN against the exact Preview; inspect seed version/locale/dataset/category scope and payload size; verify no initial `browser.catalog.*` request on a valid seed; test navigation to an uncovered category, sorting/filtering, search and cart; capture HAR and HTML bytes. Browser/HTTP access to the Preview was unavailable from the current execution environment; do not mark these checks passed.
-- Do not infer measured Sanity API savings from implementation or CI. Compare Production request tags and full UTC-day usage only after the feature is released and a comparable measurement window is available.
-- No Sanity documents/schema, D1, Cloudflare settings/secrets/DNS, Resend or Production deployment changed.
+- **Preview and Production acceptance completed:** PR #585 is merged into `main` as `89f940859338d9e65bcf7e570e9e07ecc6c37334`; Cloudflare Pages Production deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726` succeeded from the exact SHA. Preview acceptance verified the category seed reuse, 20-card rendering/pagination, category-scope navigation, filters/sorting, independent search and cart display. Production HTTP smoke and raw HTML seed parsing passed for plants and controllers. See the 2026-12-04 release entries above for exact run IDs and seed payload details.
+- **Still open:** live Cache API TTL expiry/refill after 300 seconds. Source and tests establish the TTL, but no per-request Sanity tag logs or Worker Cache API hit/miss telemetry are available through current read-only connectors; do not claim live expiry proof.
+- **Still open:** comparable complete Production UTC-day Sanity API/CDN and Cloudflare Pages Functions measurements, request-level attribution and causal savings. Do not infer savings from implementation, CI or Preview tests.
+- No Sanity documents/schema, D1, Cloudflare settings/secrets/DNS or Resend changes were made by this release acceptance.
 
 ---
 

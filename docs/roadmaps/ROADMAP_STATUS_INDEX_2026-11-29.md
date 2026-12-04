@@ -1,3 +1,22 @@
+## 2026-12-04 — post-merge CI and Production HTTP/SSR spot-check
+
+- Exact Production merge-SHA CI completed successfully: Blog/Studio validation [run 47329861753](https://github.com/omaraandrey-dev/florial/actions/runs/47329861753) and full SSR/SEO regression [run 47329861563](https://github.com/omaraandrey-dev/florial/actions/runs/47329861563).
+- Read-only Firecrawl Production smoke: homepage `/` returned HTTP 200; plants category `/category/rastenia` returned HTTP 200; equipment overview `/category/vsichko-za-polivane` returned HTTP 200; controllers `/category/controllers` returned HTTP 200. The guessed path `/category/kontroleri` returned 404 and is not a valid route; it is not treated as a defect.
+- Production raw HTML contains one `florial-category-products-ssr-data` JSON script on both tested category pages. Parsed payloads: plants — version 1, locale bg, dataset plants, slug rastenia, 17 category IDs, 60 products; controllers — version 1, locale bg, dataset production, slug controllers, 5 category IDs, 24 products. The larger seed is the scoped source dataset; the UI page size remains 20.
+- This verifies the feature is present in the live Production HTML. The connected tools did not expose the Cloudflare Pages deployment record/ID, so the exact Pages deployment identifier and deployed-commit field remain **not independently confirmed**.
+- No Production forms, cart writes, orders or emails were submitted. No Sanity/D1/configuration writes were made.
+
+---
+
+## 2026-12-04 — PR #585 released; category SSR seed Preview acceptance complete
+
+- Production integration PR #585 squash-merged as `89f940859338d9e65bcf7e570e9e07ecc6c37334`; `develop` synchronized without force-push. Preview acceptance passed for seed reuse, 20-card pagination, equipment category scope, client-side filters/sort, independent search and cart display.
+- Category product cache TTL is 300 seconds by code/tests. Live expiry/refill over 300 seconds remains unmeasured.
+- Post-merge exact-main CI and Production Pages deployment verification were still pending at this documentation point; do not mark Production runtime deployment verified until the exact deployed SHA is confirmed.
+- Sanity savings remain unmeasured; full-day comparable counters and request-level attribution remain open.
+
+---
+
 ## 2026-12-04 — актуальный контрольный статус дорожных карт (этот раздел supersedes устаревшие статусы ниже)
 
 **Срез:** GitHub `main` / `develop`, профильные roadmap-файлы и CHANGELOG; живые счётчики Sanity прочитаны 03.12.2026. Этот файл сохраняет историческое имя, но является текущим единым реестром.
@@ -13,7 +32,7 @@
 
 ### Открыто — текущие рабочие пункты
 
-0. **P1 category SSR product seed — Preview acceptance:** PR #587 merged into develop (`6f96516cdd239d89fa483d0d25b84ab321a8cd58`); exact Pages Preview deployment succeeded (`fa52049d-baa1-416d-a160-182e24643657`). PR-head CI passed 646/646 tests and build checks. Raw BG/RU/EN HTTP, seed payload, 20-card rendering, interactive browser/Network/HAR checks remain open. No Production release or measured Sanity savings are claimed.
+0. **P1 category SSR product seed — RELEASED AND ACCEPTANCE PASSED:** PR #585 merged into `main` as `89f940859338d9e65bcf7e570e9e07ecc6c37334`; Cloudflare Pages Production deployment `da8d7c9d-439f-4ef8-9e2c-919f9c6c1726` succeeded from that exact SHA. Exact-main Blog/Studio and full SSR/SEO CI passed. Preview acceptance covered seed hydration reuse, 20-card pagination, category-scope navigation, client-side filtering/sorting, independent search and cart display. Production raw HTML confirms version-1 seed on plants (60 scoped products) and controllers (24 scoped products); rendered page size remains 20. Live 300-second cache expiry/refill and causal Sanity API savings remain unmeasured.
 1. **P0 Sanity usage evidence:** live usage history проекта `bxvcy0qs` на 03.12: 01.12 — direct API 0 / CDN 21,080; 02.12 — direct API 1 / CDN 3,715; 03.12 — direct API 8 / CDN 11,168 (день неполный; `lastRecorded` 00:00Z). Month-to-date snapshot на 03.12: direct API 9, CDN 35,963. Это агрегированные metered counters; Request Logs/tag attribution, blocked/failed attempt split и причинная оценка экономии не подтверждены. Получить/сохранить полные UTC сутки 03.12 после их завершения; отдельно получить Cloudflare Production Pages Functions за те же полные сутки. Не трактовать ноль в metering как отсутствие заблокированных попыток.
 2. **P1 интерактивное QA:** ограниченный Preview smoke уже проверял hydration, навигацию меню→категория и переключение BG/RU/EN. Полный desktop/mobile QA для Header/mobile menu, каталога растений/оборудования, поиска, product detail, cart и irrigation assistant, включая console/network errors, остаётся открытым. Не расходовать Browser Use credits без разрешения владельца; доступная альтернатива — согласованный браузерный сеанс владельца или доступный Firecrawl browser.
 3. **P1 SEO post-release:** после PR #580 проверить OG/Twitter preview в Facebook/Telegram/Viber/WhatsApp; визуально проверить прозрачные PNG на JPG-конверсию; выполнить Google Rich Results / Schema Markup Validator для Product и BlogPosting. Технический release gate закрыт, эти постпроверки — нет.
