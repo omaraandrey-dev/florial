@@ -1,3 +1,19 @@
+## 2026-12-04 — PR #585 released to Production; category SSR seed acceptance recorded
+
+- Owner explicitly approved the release. PR [#585](https://github.com/omaraandrey-dev/florial/pull/585) was squash-merged from `develop` to `main`; Production merge commit: `89f940859338d9e65bcf7e570e9e07ecc6c37334`.
+- The merged scope includes the versioned SSR category-products JSON seed, locale/dataset/category validation and client reuse, missing-category-scope fetches, `category-products-v2` cache TTL **300 seconds**, 20-card page size, and the related targeted image-resize fixes and documentation already present in the integration PR.
+- Exact pre-merge PR-head CI on `b4f1809d4949e752b3ddc45cb2c225de03626e7f`: Blog/Studio validation [run 47319522436](https://github.com/omaraandrey-dev/florial/actions/runs/47319522436) passed; full SSR/SEO regression [run 47319522264](https://github.com/omaraandrey-dev/florial/actions/runs/47319522264) passed; quick smoke [run 47319522411](https://github.com/omaraandrey-dev/florial/actions/runs/47319522411) was skipped by its configured condition (not failed).
+- Exact Preview acceptance against `https://fa52049d.florial.pages.dev`: plant category rendered 20 cards from the versioned SSR seed; pagination showed cards 21–40 (2/4); equipment controllers rendered 20 cards and category-scope navigation to “Autonomous controllers” rendered 10. No duplicate full product-list fetch was observed on initial hydration or that scope transition.
+- Client-side filtering and price sorting worked without additional Sanity CDN query requests; the “Palms” filter returned 18 items. Search returned 131 Rain Bird matches and made its separate expected production/plants CDN requests. Empty cart state rendered correctly; no order was placed.
+- Preview navigation measurement: decoded HTML body 173,716 bytes; encoded body 23,219 bytes; transferSize 23,519 bytes. Treat these as a sampled Preview navigation measurement, not Production traffic savings.
+- **Cache evidence boundary:** code and regression tests confirm the category-products cache TTL is 300 seconds, with fallback and in-flight deduplication. A live wait-and-expiry/refill test across the full 300-second interval was not performed. HTML response cache `s-maxage=30, stale-while-revalidate=60` is a separate layer.
+- No measured Sanity API savings are claimed. Request-level tag attribution, comparable complete Production UTC-day counters and causal savings remain open. Search/cart/order-time validation remain independent.
+- Post-merge exact-main-SHA CI is running: Blog/Studio [run 47329861753](https://github.com/omaraandrey-dev/florial/actions/runs/47329861753) and full SSR/SEO [run 47329861563](https://github.com/omaraandrey-dev/florial/actions/runs/47329861563). Their final conclusions and the Cloudflare Pages Production deployment must be recorded only after they complete and the deployed commit is verified.
+- After squash merge, `develop` was synchronized to `main` without force-push via merge commit `2947aa03c4181e380e3dd251cc25534df33432c6`; its tree matched the Production tree before documentation closeout.
+- No Sanity documents/schema, D1 data/schema, Cloudflare settings/secrets, DNS or Resend configuration were changed as part of this release or acceptance.
+
+---
+
 ## 2026-12-04 — category SSR product seed integrated into develop (Preview acceptance pending)
 
 - PR [#587](https://github.com/omaraandrey-dev/florial/pull/587) was merged into `develop` at `6f96516cdd239d89fa483d0d25b84ab321a8cd58` on 2026-12-04 10:39 UTC. Duplicate PR #586, which incorrectly targeted `main`, was closed without merge.
