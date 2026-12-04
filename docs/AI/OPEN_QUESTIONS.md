@@ -1,3 +1,13 @@
+## 2026-12-04 — post-merge CI and Production HTTP/SSR spot-check
+
+- Exact Production merge-SHA CI completed successfully: Blog/Studio validation [run 47329861753](https://github.com/omaraandrey-dev/florial/actions/runs/47329861753) and full SSR/SEO regression [run 47329861563](https://github.com/omaraandrey-dev/florial/actions/runs/47329861563).
+- Read-only Firecrawl Production smoke: homepage `/` returned HTTP 200; plants category `/category/rastenia` returned HTTP 200; equipment overview `/category/vsichko-za-polivane` returned HTTP 200; controllers `/category/controllers` returned HTTP 200. The guessed path `/category/kontroleri` returned 404 and is not a valid route; it is not treated as a defect.
+- Production raw HTML contains one `florial-category-products-ssr-data` JSON script on both tested category pages. Parsed payloads: plants — version 1, locale bg, dataset plants, slug rastenia, 17 category IDs, 60 products; controllers — version 1, locale bg, dataset production, slug controllers, 5 category IDs, 24 products. The larger seed is the scoped source dataset; the UI page size remains 20.
+- This verifies the feature is present in the live Production HTML. The connected tools did not expose the Cloudflare Pages deployment record/ID, so the exact Pages deployment identifier and deployed-commit field remain **not independently confirmed**.
+- No Production forms, cart writes, orders or emails were submitted. No Sanity/D1/configuration writes were made.
+
+---
+
 ## 2026-12-04 — post-merge verification and remaining acceptance
 
 - PR #585 is merged into Production `main` at `89f940859338d9e65bcf7e570e9e07ecc6c37334`; `develop` was synchronized without force-push (merge commit `2947aa03c4181e380e3dd251cc25534df33432c6`).
