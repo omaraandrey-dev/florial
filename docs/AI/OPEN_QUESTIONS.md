@@ -1,3 +1,14 @@
+## 2026-12-05 — Sanity image delivery: HTML check complete, byte/log acceptance open
+
+- **Verified:** 7 live Production routes returned HTTP 200. The HTML/DOM snapshots contained 140 Sanity CDN image URL references after deduplication within each page (duplicates across pages remain); every inspected URL included `w`, `fit=max`, `auto=format`, and `q=75`. No nonconforming URL was found in this sample.
+- **Not verified:** actual image response bytes, the 300 KB per-image target, whole-site zero-original coverage, or causal CDN savings. HTML URL inspection is not a browser Network capture.
+- Sanity usage snapshot 2026-12-05: MTD CDN 44,623; direct API 14. Daily CDN/direct: Dec 1 21,080/0; Dec 2 3,715/1; Dec 3 12,310/9; Dec 4 6,296/4; Dec 5 1,222/0 (partial; last recorded 00:00 UTC). Dec 4 spans both before and after the 2026-12-04 14:52 UTC image deployment. Aggregate usage cannot attribute requests to image URLs or routes.
+- **Next required evidence:** upload a fresh Sanity Request Logs `.ndjson.gz` export from Manage → Usage → Request logs. The self-serve export covers up to 7 days ending the day before download (maximum 1 GB; one export per 24 hours). Analyze `body.responseSize`, `body.url`, `body.status`, `attributes.sanity.domain`, and tags to quantify image bytes, transformed/original URL counts and before/after request profile.
+- The connected Sanity integration provides aggregate usage only; it does not expose Request Logs download. No runtime code change is justified until the fresh request-level evidence is analyzed.
+- No runtime or live-service settings were changed during this read-only check.
+
+---
+
 ## 2026-12-04 — Sanity image optimization: remaining acceptance
 
 - Source audit and six-route Production browser spot-check are complete. No remaining public raw Sanity image URL was confirmed in the previously flagged public components. The Studio-only `KitComponentPreview.tsx` 44×44 image remains an intentional owner-approved exception and is not scheduled for modification.

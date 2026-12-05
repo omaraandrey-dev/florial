@@ -1,3 +1,14 @@
+## 2026-12-05 — Sanity image delivery live HTML spot-check and measurement boundary
+
+- Production PR #592 image URL normalization is deployed. Exact runtime commit `72d38419ea5f685392b69187dfb9e8df5dc0abf6` passed Blog/Studio validation run 47358575325 and full SSR/SEO regression run 47358575408; Pages deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` succeeded. The latest successful canonical Production deployment is `713d23eb-293d-4d7e-b866-08d644af8580` from `48fa8a4ddde7e0245de6c67b5eed523c3fa27781`.
+- Live HTML/DOM spot-check on 2026-12-05: seven routes (homepage, equipment category, plant category, equipment product, plant product, service detail, blog article) all returned HTTP 200. Across these page snapshots, 140 Sanity CDN image URL references were counted after per-page deduplication; cross-page duplicates were not removed. Every inspected URL contained `w`, `fit=max`, `auto=format`, and `q=75`. No nonconforming URL was found in this sample.
+- This does not prove Network response sizes or whole-site behavior. Actual `body.responseSize` for image requests, the 300 KB target, zero unparameterized originals across the full site, and measured CDN savings remain open.
+- Sanity usage snapshot on 2026-12-05: month-to-date API CDN Requests 44,623 and direct API Requests 14. Daily CDN/direct totals: Dec 1 21,080/0; Dec 2 3,715/1; Dec 3 12,310/9; Dec 4 6,296/4; Dec 5 1,222/0 (partial, last recorded at 00:00 UTC). Dec 4 includes traffic before and after the image deployment at 14:52 UTC. These are aggregate counters, not request attribution.
+- Request Logs are downloadable on self-serve plans in Sanity Manage → Usage → Request logs; the documented export covers up to seven days ending the day before download, is capped at 1 GB, and can be requested once per 24 hours. The connected Sanity tools expose aggregate usage only, not the log export. Analyze the fresh NDJSON.GZ export for `body.responseSize`, `body.url`, `body.status`, `attributes.sanity.domain` and tags before claiming image-byte reduction.
+- No runtime code, Sanity content/schema, D1, Cloudflare configuration/secrets, DNS, Resend or Production resources changed during this read-only follow-up.
+
+---
+
 ## 2026-12-04 — Sanity CDN original-image remediation released
 
 - PR #592 merge commit: `72d38419ea5f685392b69187dfb9e8df5dc0abf6`; Cloudflare Pages Production deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` succeeded from this exact SHA.
