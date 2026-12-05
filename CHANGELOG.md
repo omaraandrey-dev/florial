@@ -1,3 +1,13 @@
+## 2026-12-05 — rule for reconciling code, requirements and documentation
+
+- Added a canonical conflict-resolution policy to `docs/AI/WORK_PROTOCOL.md`: expected behavior is governed by the latest explicit owner decision and `MASTER_SPEC.md`; actual implementation is verified against the exact code commit (`main` for Production, `develop` for active development); live state is verified in the relevant service.
+- Clarified that code is evidence of what is implemented, not automatic proof that the implementation is correct. Documentation/code discrepancies must be reported with exact sources, actual behavior, expected requirement and a status classification; changes require an established expected behavior and appropriate owner authorization.
+- Added short mandatory references in `AI_INSTRUCTIONS.md` and `docs/AI/START_HERE.md`; clarified the role of `docs/AI/MASTER_SPEC.md`.
+- Historical records remain historical; any old pending/review checkpoint for PR #592 is explicitly marked as superseded by the later merged/deployed release record.
+- Documentation-only change on `develop`, based on the verified synchronized starting point `e7f07574ef287b8298561e5b4094fc4838ef056f`. No runtime code, Sanity, D1, Cloudflare configuration/secrets, DNS, Resend or Production deployment changes.
+
+---
+
 ## 2026-12-04 — Post-PR #594 documentation checkpoint and Sanity image audit
 
 ## 2026-12-04 — PR #590 and PR #592 merged; Sanity CDN remediation deployed
@@ -5067,7 +5077,9 @@ Backups:
 
 ---
 
-## 2026-12-04 — Sanity CDN image URL normalization (PR #592; review pending)
+## 2026-12-04 — Sanity CDN image URL normalization — initial pre-merge checkpoint (superseded)
+
+> Historical checkpoint only: the pending-review status below was accurate when this entry was written and was superseded by the later PR #592 merge and Production deployment record near the top of this changelog. Do not use this entry as the current release status.
 
 - Added one shared Sanity image URL builder in `src/lib/sanityImageUrl.mjs`. Sanity image URLs now normalize to `w` (maximum 1600px), `fit=max`, `auto=format`, and `q=75`; stale `fm` and `h` constraints are removed. Non-Sanity URLs remain unchanged.
 - Applied the shared builder to SSR product/plant/service/blog/category/homepage/about renderers, middleware image srcsets/preloads, Open Graph and Twitter metadata, Product/BlogPosting/Organization image data, static logo metadata, React public pages, Manager previews, order/service-lead email imagery, and the order-PDF logo fetch (PNG-preserving resize). GROQ `asset->url` projections remain unchanged.
