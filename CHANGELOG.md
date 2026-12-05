@@ -1,3 +1,14 @@
+## 2026-12-05 — Sanity image delivery follow-up (read-only verification)
+
+- Verified the current GitHub state: `main` `930cc2d3827d79a249b7088d970acd990a3553b6`; `develop` `0d00f53e6187125a34c4925fe90ceb77f846b085`; 6 commits ahead / 0 behind / no file differences.
+- Confirmed PR #592 runtime image URL normalization is deployed and its exact-main Blog/Studio and full SSR/SEO workflows passed. Cloudflare Pages deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` succeeded from runtime SHA `72d38419ea5f685392b69187dfb9e8df5dc0abf6`; latest canonical Production deployment remains `713d23eb-293d-4d7e-b866-08d644af8580` from `48fa8a4ddde7e0245de6c67b5eed523c3fa27781`.
+- Read-only live HTML/DOM check: seven routes returned HTTP 200; 140 Sanity CDN image URL references were counted after per-page deduplication. All inspected URLs included `w`, `fit=max`, `auto=format`, and `q=75`; no nonconforming URL was found in this sample.
+- Sanity usage snapshot 2026-12-05: MTD CDN 44,623; direct API 14. Daily CDN/direct: Dec 1 21,080/0; Dec 2 3,715/1; Dec 3 12,310/9; Dec 4 6,296/4; Dec 5 1,222/0 (partial; last recorded 00:00 UTC). Aggregate totals do not establish image-byte savings; Dec 4 spans both pre- and post-deployment traffic.
+- Actual image response bytes, the 300 KB target, whole-site raw-original request count and causal CDN savings remain open pending a fresh Sanity Request Logs export. The connected Sanity tools expose usage aggregates but not the log export; the self-serve export is in Manage → Usage → Request logs.
+- No runtime code or live service configuration/data was changed.
+
+---
+
 ## 2026-12-05 — rule for reconciling code, requirements and documentation
 
 - Added a canonical conflict-resolution policy to `docs/AI/WORK_PROTOCOL.md`: expected behavior is governed by the latest explicit owner decision and `MASTER_SPEC.md`; actual implementation is verified against the exact code commit (`main` for Production, `develop` for active development); live state is verified in the relevant service.
