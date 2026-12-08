@@ -1,3 +1,13 @@
+## 2026-12-08 — Sanity data efficiency and image delivery roadmap
+
+- Added the portable technical specification and cross-chat roadmap: [SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md](docs/roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md).
+- Recalculated the supplied Sanity Request Logs archive for the owner-selected 2026-12-04–2026-12-07 UTC window only (2026-12-01–2026-12-03 excluded from root-cause analysis): 4,559 image requests / 791.46 MB; 116 requests without w/h / 102.00 MB; 360 transformed responses over 300 KB / 480.18 MB; 174 transformed responses over 1 MB.
+- The 2026-12-04 daily bucket contains both pre- and post-PR #592 traffic; the deployment boundary is 14:52 UTC. Do not use it as a clean post-release day.
+- Reconciled the chat's earlier apparent untransformed plants-category SSR seed finding with the 2026-12-05 seven-route Production HTML audit (140 inspected image URL references, all containing w, fit=max, auto=format and q=75). The earlier discrepancy remains unconfirmed and must be reproduced before any runtime change.
+- This is a documentation-only roadmap creation on develop. No runtime code/tests, Sanity data/schema, Cloudflare settings/secrets, D1, DNS, Resend or Production resources were changed. No implementation or Production release is authorized by this record.
+
+---
+
 ## 2026-12-05 — Sanity image delivery follow-up (read-only verification)
 
 - At the start of the read-only follow-up, GitHub reported `main` `930cc2d3827d79a249b7088d970acd990a3553b6` and `develop` `0d00f53e6187125a34c4925fe90ceb77f846b085` (6 commits ahead / 0 behind / no file differences). The five documentation-only audit records were then committed on `develop`; no runtime, test or configuration files were changed.
