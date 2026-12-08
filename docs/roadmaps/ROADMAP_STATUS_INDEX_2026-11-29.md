@@ -1,3 +1,12 @@
+## 2026-12-08 — Sanity data efficiency and image delivery roadmap opened
+
+- New P1 workstream: [Sanity data efficiency and image delivery roadmap](SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md). This is separate from the broader Sanity API usage stabilization roadmap and focuses on image CDN bytes, responsive image selection, SSR/GROQ payload efficiency and repeated reads.
+- Initial Request Logs baseline for 2026-12-04–2026-12-07 UTC: 4,559 image requests / 791.46 MB; 116 requests without w/h / 102.00 MB; 360 transformed responses over 300 KB / 480.18 MB; 174 transformed responses over 1 MB. 2026-12-01–2026-12-03 are excluded from root-cause attribution by owner instruction.
+- 2026-12-04 contains pre- and post-PR #592 deployment traffic (14:52 UTC) and must be split. The 2026-12-05 seven-route HTML check found all 140 inspected Sanity image URL references transformed; the separate ad-hoc plants-seed observation remains an unresolved discrepancy, not a confirmed defect.
+- Current status: Phase 0 partially complete; Phases 1–6 analysis/proposal open; implementation and Production release blocked on separate owner approval. Documentation only; no runtime or live-service changes.
+
+---
+
 ## 2026-12-04 — TTL live-verification boundary and latest usage checkpoint
 
 - Source/test status is unchanged: `functions/_middleware.ts` uses Cloudflare Cache API `caches.default` with key `/__edge-cache/sanity/{dataset}/category-products-v2/{categoryId}` and stores the response with `Cache-Control: public, max-age=300`. This is code verification, not an elapsed-time live expiry result.
