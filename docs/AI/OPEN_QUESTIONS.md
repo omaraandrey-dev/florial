@@ -1,3 +1,15 @@
+## 2026-12-08 — Sanity data efficiency and image delivery (new roadmap)
+
+- Portable task specification and cross-chat handoff: [SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md](../roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md).
+- Owner-selected log analysis window: 2026-12-04–2026-12-07 UTC. 2026-12-01–2026-12-03 are excluded from root-cause attribution because of active project work during those dates.
+- Recalculated image baseline: 4,559 requests / 791.46 MB; 116 requests without w/h / 102.00 MB; 360 transformed responses >300 KB / 480.18 MB; 174 transformed responses >1 MB.
+- 2026-12-04 contains both pre- and post-PR #592 Production traffic; deployment boundary is 14:52 UTC. It must be split for comparisons.
+- **Open:** map all no-size image requests to assets/routes/callers; explain large transformed responses with actual Content-Type/Accept and Network bytes; audit srcset/sizes/preload; inventory GROQ payloads and consumers; detect repeated reads; obtain comparable full UTC-day post-release logs.
+- **Evidence discrepancy:** 2026-12-05 documented Production check found 140 Sanity image URL references across seven routes, all transformed. A separate ad-hoc chat scrape appeared to show raw URLs in the plants category SSR seed. No defect is confirmed until the exact same response and parser reproduce the discrepancy.
+- No runtime changes are authorized by this roadmap. Each implementation batch and Production release requires separate owner approval. No Sanity/Cloudflare writes were performed.
+
+---
+
 ## 2026-12-05 — Sanity image delivery: HTML check complete, byte/log acceptance open
 
 - **Verified:** 7 live Production routes returned HTTP 200. The HTML/DOM snapshots contained 140 Sanity CDN image URL references after deduplication within each page (duplicates across pages remain); every inspected URL included `w`, `fit=max`, `auto=format`, and `q=75`. No nonconforming URL was found in this sample.
