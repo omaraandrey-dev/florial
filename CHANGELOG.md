@@ -1,3 +1,13 @@
+## 2026-12-10 — Sanity SSR image seed and responsive delivery remediation (develop; Preview/CI validation in progress)
+
+- Owner approved a develop-only runtime change. Runtime commit: [3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b](https://github.com/omaraandrey-dev/florial/commit/3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b).
+- `functions/_middleware.ts` now transforms category-index seed image URLs and category-product seed `imageUrl`, `mainImageUrl`, and `galleryImageUrls` to Sanity CDN display URLs at 640px before JSON serialization. All product records and gallery choices are retained; non-Sanity URLs remain unchanged by the shared builder.
+- `src/lib/sanityImage.ts` now builds responsive candidates up to 2× the slot's preferred width, bounded by the source width and 1600px ceiling. This preserves high-density display variants while preventing tiny slots from advertising 1600px candidates.
+- Added regression tests for candidate-width bounds and transformed category hydration-seed image fields.
+- Cloudflare Pages Preview check for the runtime commit completed successfully: deployment `9628da45-3d00-4429-8690-d612f68c92b5` (deployment-specific URL: https://9628da45.florial.pages.dev).
+- Blog/Studio validation and full SSR/SEO regression were still running when this status was recorded; exact results must be checked against commit `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`.
+- No changes to `main`, Production, Sanity documents/schema, Cloudflare settings/secrets, D1, DNS or Resend. Production release remains a separate approval gate.
+
 ## 2026-12-10 — Sanity SSR raw-image exposure and category query overlap mapped (read-only)
 
 - Mapped all 75 no-w image requests in the 6–7 December control window to 73 unique published Sanity imageAsset documents (42 plants / 31 production); 72 have document references and one is the hardcoded Florial logo.

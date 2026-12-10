@@ -1,3 +1,15 @@
+## 2026-12-10 — Sanity image remediation started (develop)
+
+- **Owner approval received** for the first develop-only runtime batch: SSR seed image URL normalization and responsive `srcSet` candidate bounds. No approval for Production release.
+- Runtime commit: `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`.
+- Confirmed changes: category-index seed category `imageUrl` and category-product seed `imageUrl`, `mainImageUrl`, `galleryImageUrls` are transformed to width 640 before serialization; no product/gallery records are removed. Responsive candidates now cap at 2× preferred slot width, source width and 1600px.
+- Cloudflare Pages Preview check succeeded: `9628da45-3d00-4429-8690-d612f68c92b5` / https://9628da45.florial.pages.dev.
+- **Validation pending:** Blog/Studio workflow and full SSR/SEO regression were running at the time of this record. Check exact SHA workflow results before claiming acceptance.
+- **Still open:** Preview raw HTML/JSON inspection and browser Network/HAR verification in BG/RU/EN; verify no untransformed Sanity URLs remain in category hydration seeds and compare bytes. Measure actual response sizes and CDN savings only with new request logs.
+- **Not included in this batch:** category query consolidation, smaller category product projections, cache HIT/MISS instrumentation, large transformed image format/byte investigation, Washingtonia redirect. Production release remains blocked pending separate owner approval.
+
+---
+
 ## 2026-12-10 — Sanity data efficiency: read-only source audit and next work
 
 - Owner-selected Request Logs control window: **2026-12-06–2026-12-07 UTC only**. Archive SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.

@@ -1,3 +1,14 @@
+## 2026-12-10 — Sanity category hydration image URL normalization (develop; Preview pending)
+
+- Runtime implementation on `develop`: commit `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`.
+- Before writing the `florial-category-index-ssr-data` script, category image URLs are transformed through `resizeSanityImageForDisplay(..., 640, 75)`.
+- Before writing `florial-category-products-ssr-data`, product `imageUrl`, plant `mainImageUrl`, and all `galleryImageUrls` are transformed to 640px. Product records, sale variants and gallery choices are preserved. The shared builder leaves non-Sanity URLs unchanged.
+- `getSanityImageProps` now uses responsive candidates up to 2× `preferredWidth`, bounded by original asset width and the existing 1600px limit. Examples: preferred 160px → candidates no wider than 320px; preferred 640px → no wider than 1280px; preferred 1200px → no wider than 1600px.
+- Regression tests cover these bounds and the seed transformation code. Cloudflare Pages Preview check succeeded for the runtime commit (deployment `9628da45-3d00-4429-8690-d612f68c92b5`); GitHub validation workflows were still in progress at this record.
+- This is develop/Preview work only. No Sanity documents/assets/schema, Production, Cloudflare configuration/secrets, D1, DNS or Resend were changed. Do not infer measured CDN savings until browser Network and fresh Request Logs evidence is available.
+
+---
+
 ## 2026-12-10 — Sanity Request Logs baseline and raw SSR seed source mapped
 
 - Owner-selected clean control window: **2026-12-06–2026-12-07 UTC only**. Exclude 2026-12-01–2026-12-05 from root-cause attribution. Archive SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.

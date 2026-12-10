@@ -1,3 +1,15 @@
+## 2026-12-10 — Sanity image remediation in develop; validation pending
+
+- Current `main`: `930cc2d3827d79a249b7088d970acd990a3553b6`; current runtime commit on `develop`: `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`. PR #597 remains open and unmerged.
+- Owner approved a develop-only change to normalize category-index and category-product SSR hydration image URLs to `w=640` before serialization. The product seed retains every product and the plant main/gallery image choices.
+- Responsive `srcSet` candidate widths are now limited to up to 2× the preferred slot width, source dimensions and 1600px maximum.
+- Regression tests added for candidate-width policy and transformed category seed image fields.
+- Cloudflare Pages Preview check succeeded for the runtime commit: `9628da45-3d00-4429-8690-d612f68c92b5` / https://9628da45.florial.pages.dev.
+- Blog/Studio validation and full SSR/SEO regression are in progress; do not claim tests passed until exact-SHA run results are complete.
+- No `main`/Production, Sanity content/schema, Cloudflare settings/secrets, D1, DNS or Resend changes. Washingtonia routing, category query consolidation, Preview cache HIT/MISS instrumentation and GROQ projection reduction remain separate tasks.
+
+---
+
 ## 2026-12-10 — Sanity image/data efficiency: read-only audit handoff
 
 - Verified branch starting point: main 930cc2d3827d79a249b7088d970acd990a3553b6; develop 8349413fb1bb468e1bc5b6fe4f39fc297bc52065. Fetch live refs again after documentation commits. PR #597 is open and unmerged.
