@@ -1,4 +1,16 @@
-## 2026-12-08 — Sanity data efficiency and image delivery (new roadmap)
+## 2026-12-10 — Sanity data efficiency: corrected control window and current open work
+
+- Owner-selected control window: **2026-12-06–2026-12-07 UTC only**. No Florial site work or testing was performed on these dates. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The initial 4–7 December baseline recorded below on 08.12 is superseded.
+- Source archive: `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`, SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`.
+- Recalculated baseline: 9,878 log records / 659.91 MB total response bytes; 2,330 image requests / 603.32 MB; 75 images without `w` / 70.68 MB; 337 responses >300 KB / 456.91 MB; 160 >1 MB / 357.54 MB. 7,511 `apicdn/query` calls / 55.29 MB.
+- The 75 no-`w` image requests are crawler-attributed by User-Agent (GPTBot 35, Googlebot 27, Reflectionbot 13). Route/referrer attribution and the reason for unparameterized requests remain open.
+- Leading query-template counts for 6–7 Dec: product lookup 1,252 (336 distinct slugs); equipment categories 1,036; plant categories 1,035; content lookup 659; equipment category tree 648; category selection with product counts 374. Do not interpret template counts as one document repeatedly fetched or as proof that caching is absent.
+- **Open:** map no-`w` assets to Sanity asset/document and route/caller; inspect 337 large transformed responses (prioritize 160 >1 MB); map high-volume GROQ IDs to exact code callers and field consumers; measure real response Content-Type/bytes; establish cache hit/miss evidence in Preview.
+- The 2026-12-05 seven-route Production HTML check is independent supporting evidence only; it is not part of the 6–7 Dec Request Logs window. PR #597 remains documentation-only and open; no runtime changes or Production release are authorized by this documentation correction.
+
+---
+
+## 2026-12-08 — Sanity data efficiency and image delivery (historical baseline; superseded 2026-12-10)
 
 - Portable task specification and cross-chat handoff: [SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md](../roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md).
 - Owner-selected log analysis window: 2026-12-04–2026-12-07 UTC. 2026-12-01–2026-12-03 are excluded from root-cause attribution because of active project work during those dates.
