@@ -11,7 +11,7 @@ test('category SSR embeds the exact successful product query result as a locale-
   assert.match(middleware, /categoryId: doc\._id/)
   assert.match(middleware, /categorySlug: doc\.slugValue \|\| slug/)
   assert.match(middleware, /categoryIds: collectDescendantCategoryIds\(doc\._id, categoryTree\)/)
-  assert.match(middleware, /products: categoryProducts/)
+  assert.match(middleware, /products: resizeCategoryProductImages\(categoryProducts\)/)
   assert.match(middleware, /serializeInlineJson\(categorySeed\)/)
   assert.match(middleware, /serializeInlineJson[\s\S]*replace\(\/</)
 })

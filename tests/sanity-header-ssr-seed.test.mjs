@@ -28,8 +28,8 @@ test('category-index SSR payload contains only category data', async () => {
  assert.ok(seed.includes('"productCount": count('))
  assert.ok(seed.includes('"isPlantCategory": true'))
  assert.doesNotMatch(seed, /_type == "service"|siteSettings|"logo"|logoUrl/)
- assert.ok(seed.includes('equipmentCategories: production.equipmentCategories'))
- assert.ok(seed.includes('plantCategories: plants'))
+ assert.ok(seed.includes('equipmentCategories: resizeCategoryImages(production.equipmentCategories)'))
+ assert.ok(seed.includes('plantCategories: resizeCategoryImages(plants)'))
  assert.doesNotMatch(seed, /services:|siteSettings:/)
 })
 

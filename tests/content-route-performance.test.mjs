@@ -287,8 +287,10 @@ test('blog article reserves viewport space before Sanity content and prioritizes
 test('blog body images use the actual article content width and an intermediate responsive candidate', async () => {
   const content = await read('../src/components/BlogContent.tsx')
   const images = await read('../src/lib/sanityImage.ts')
+  const candidates = await read('../src/lib/sanityImageUrl.mjs')
   assert.match(content, /864px, calc\(100vw - 2rem\)', 960, 68/)
-  assert.match(images, /640, 720, 800/)
+  assert.match(images, /getSanityImageCandidateWidths\(sourceWidth, preferredWidth\)/)
+  assert.match(candidates, /640, 720, 800, 960, 1200, 1280, 1600/)
 })
 
 test('published SSR middleware queries use Sanity API CDN instead of the billable live API', async () => {
