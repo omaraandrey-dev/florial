@@ -1,3 +1,15 @@
+## 2026-12-10 — Sanity Request Logs control baseline corrected to 6–7 December
+
+- Owner selected **2026-12-06 and 2026-12-07 UTC only** as the clean control window because no Florial site work or testing was performed on those days. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The initial 4–7 December calculation in the 2026-12-08 roadmap creation record is historical and superseded.
+- Source archive: `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`; SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`.
+- Control-window totals: 9,878 log records; 659,907,006 total response bytes; 2,330 image CDN requests / 603,321,065 bytes; 75 images without `w` / 70,680,744 bytes; 337 transformed image responses >300 KB / 456,910,172 bytes; 160 >1 MB / 357,541,068 bytes.
+- 7,511 `apicdn/query` requests returned 55,288,761 bytes. Most frequent query identifiers: product lookup 1,252 (336 distinct slugs), equipment category list 1,036, plant category list 1,035, content lookup 659, equipment category tree 648, category selection with product counts 374.
+- All 75 image requests without `w` have crawler User-Agent classifications: GPTBot 35, Googlebot 27, Reflectionbot 13. This is log attribution only; it does not establish route/referrer or why the original URL was requested.
+- The 2026-12-05 seven-route Production HTML URL check remains a separate read-only check, not part of the Request Logs control period.
+- No runtime code, Sanity documents/schema, D1, Cloudflare settings/secrets, DNS, Resend or Production resources changed during this documentation correction.
+
+---
+
 ## 2026-12-05 — Sanity image delivery live HTML spot-check and measurement boundary
 
 - Production PR #592 image URL normalization is deployed. Exact runtime commit `72d38419ea5f685392b69187dfb9e8df5dc0abf6` passed Blog/Studio validation run 47358575325 and full SSR/SEO regression run 47358575408; Pages deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` succeeded. The latest successful canonical Production deployment is `713d23eb-293d-4d7e-b866-08d644af8580` from `48fa8a4ddde7e0245de6c67b5eed523c3fa27781`.
