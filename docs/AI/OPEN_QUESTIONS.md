@@ -1,14 +1,18 @@
-## 2026-12-10 — Sanity data efficiency: corrected control window and current open work
+## 2026-12-10 — Sanity data efficiency: read-only source audit and next work
 
-- Owner-selected control window: **2026-12-06–2026-12-07 UTC only**. No Florial site work or testing was performed on these dates. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The initial 4–7 December baseline recorded below on 08.12 is superseded.
-- Source archive: `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`, SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`.
-- Recalculated baseline: 9,878 log records / 659.91 MB total response bytes; 2,330 image requests / 603.32 MB; 75 images without `w` / 70.68 MB; 337 responses >300 KB / 456.91 MB; 160 >1 MB / 357.54 MB. 7,511 `apicdn/query` calls / 55.29 MB.
-- The 75 no-`w` image requests are crawler-attributed by User-Agent (GPTBot 35, Googlebot 27, Reflectionbot 13). Route/referrer attribution and the reason for unparameterized requests remain open.
-- Leading query-template counts for 6–7 Dec: product lookup 1,252 (336 distinct slugs); equipment categories 1,036; plant categories 1,035; content lookup 659; equipment category tree 648; category selection with product counts 374. Do not interpret template counts as one document repeatedly fetched or as proof that caching is absent.
-- **Open:** map no-`w` assets to Sanity asset/document and route/caller; inspect 337 large transformed responses (prioritize 160 >1 MB); map high-volume GROQ IDs to exact code callers and field consumers; measure real response Content-Type/bytes; establish cache hit/miss evidence in Preview.
-- The 2026-12-05 seven-route Production HTML check is independent supporting evidence only; it is not part of the 6–7 Dec Request Logs window. PR #597 remains documentation-only and open; no runtime changes or Production release are authorized by this documentation correction.
+- Owner-selected Request Logs control window: **2026-12-06–2026-12-07 UTC only**. Archive SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.
+- Baseline: 9,878 records / 659.91 MB total response bytes; 2,330 image requests / 603.32 MB; 7,511 apicdn/query calls / 55.29 MB.
+- Classification correction: 337 image responses >300 KB are **not all transformed** — 286 transformed / 390.09 MB and 51 untransformed / 66.82 MB. Of 160 responses >1 MB, 142 are transformed and 18 are untransformed.
+- The 75 no-w requests total 70.68 MB, are all crawler-attributed (GPTBot 35, Googlebot 27, Reflectionbot 13), and represent 73 unique asset URLs: 42 plants / 31 production. All 73 map to published Sanity imageAsset documents; 72 have document references and one is the hardcoded Florial logo.
+- **Confirmed code issue:** functions/_middleware.ts serializes raw Sanity image URLs into florial-category-index-ssr-data and florial-category-products-ssr-data. Live HTML confirms 7/7 largest sampled plant raw assets in the plants category seed and 2/2 sampled equipment assets in the equipment category seed. Exact request-to-route attribution remains unproven because logs lack usable referers.
+- Bot UA families account for 1,414 image requests / 547.83 MB (**90.8%** of image bytes). Do not block crawlers as a substitute for image URL/data fixes.
+- Live category seed measurements: plants category 60 products / 130,235 chars / 161 image refs; equipment root 275 products / 504,618 chars / 273 image refs. The full product set supports client filters/sorting/pagination; do not remove records without tests. The category-index seed is 66,580 chars and carries 70 category image references.
+- Category query overlap: category-tree-v5 2,071 calls total; product-category-tree-v1 648; category-tree-v4 374; **3,093 category-tree/index calls** in the control window. Consolidation is a candidate, not yet implemented.
+- Equipment product detail query: 1,252 calls across 336 distinct slugs (max 11 per slug; median 3), not one product repeatedly fetched. Browser product-detail reads add 283 calls / 5.68 MB.
+- Cache code uses Cloudflare Cache API match/put and in-flight deduplication. Actual HIT/MISS ratio remains unknown. 141 same-asset/same-transform parameter-order variants across 317 requests are a possible cache-key issue, not a proven saving.
+- **Open:** implement/test seed URL normalization; design smaller route-specific category seed and client product projection; prove category-tree query equivalence; capture actual Content-Type/Accept for large PNG responses; measure Preview cache HIT/MISS. No runtime changes or Production release are authorized by this read-only audit; each implementation batch needs explicit scope approval.
+- PR #597 remains open and unmerged; this work is documentation-only so far.
 
----
 
 ## 2026-12-08 — Sanity data efficiency and image delivery (historical baseline; superseded 2026-12-10)
 
