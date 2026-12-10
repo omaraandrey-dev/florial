@@ -140,7 +140,7 @@ test('middleware requests category SEO/help fields and emits all equipment categ
   assert.match(middleware, /renderEquipmentCategorySeoContent/)
   assert.match(middleware, /renderEquipmentCategoryHelpBlock/)
   assert.match(middleware, /seoContent,helpBlock,translations/)
-  assert.match(middleware, /category-tree-v4/)
+  assert.match(middleware, /categoryIndexSeed\.equipmentCategories/)\n  assert.doesNotMatch(middleware, /category-tree-v4|product-category-tree-v1/)
   assert.ok(middleware.includes('"imageAlt":image.alt'))
   assert.ok(middleware.includes('"imageTitle":image.title'))
   assert.match(middleware, /\"productCount\":count\(\*\[_type == \"product\"/)

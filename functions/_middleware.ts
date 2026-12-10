@@ -454,8 +454,8 @@ async function fetchCategoryIndexSeed(language: 'bg' | 'ru' | 'en'): Promise<Cat
     }
   `
   const [production, plants] = await Promise.all([
-    querySanityData<CategoryIndexProductionSeed>('production', productionQuery, {}, 'sanity/production/category-tree-v5', 300),
-    querySanityData<any[]>('plants', plantQuery, {}, 'sanity/plants/category-tree-v5', 300),
+    querySanityData<CategoryIndexProductionSeed>('production', productionQuery, {}, 'sanity/production/category-tree-v6', 300),
+    querySanityData<any[]>('plants', plantQuery, {}, 'sanity/plants/category-tree-v6', 300),
   ])
   if (!production || !Array.isArray(production.equipmentCategories) || !Array.isArray(plants)) throw new Error('Sanity category index seed is incomplete')
   return {

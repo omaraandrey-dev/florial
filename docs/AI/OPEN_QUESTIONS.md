@@ -3,7 +3,7 @@
 - **Owner approval received** for a develop-only implementation; Production release is not authorized by this approval.
 - `functions/_middleware.ts` now uses a request-scoped `WeakMap<Request, Promise<CategoryIndexSeed>>` so SSR and the later category-index JSON injection share the same v5 query result for a single request.
 - Category SSR now receives the v5 plants/equipment category array; equipment product breadcrumbs receive the v5 production category array. Both legacy v4 and product-category-tree v1 query paths were removed from middleware. The category-products query remains separate and unchanged.
-- Added `slugValue` to v5 category projections for the existing SSR category/breadcrumb consumers.
+- Added `slugValue` to v5 category projections for the existing SSR category/breadcrumb consumers. The Cache API namespace is `category-tree-v6`, ensuring cached v5 objects from before this field existed are not reused.
 - Regression assertions were added for request-scoped reuse, both dataset paths, equipment breadcrumbs, seed injection and removal of the legacy query paths.
 - **Validation pending:** exact-head CI, Preview deployment, raw BG/RU/EN SSR checks for plant/equipment categories and equipment product breadcrumbs, plus interactive catalogue/filter/sort/pagination checks.
 - **Measurement pending:** compare fresh Sanity Request Logs after a sufficiently long observation window. The 1,022 requests / 5.852 MB from 6–7 Dec are only the potential baseline reduction, not measured savings.

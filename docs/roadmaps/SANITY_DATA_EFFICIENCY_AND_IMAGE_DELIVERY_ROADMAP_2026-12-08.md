@@ -627,7 +627,7 @@ No GROQ runtime query was changed in this audit. No Sanity documents or schema w
 - Added request-scoped `CategoryIndexSeed` promise reuse with `WeakMap<Request, Promise<CategoryIndexSeed>>`. The SSR handler and final `onRequest` injection now request the same promise for the same `Request` object.
 - Replaced the category-tree v4 read in `fetchCategoryProducts()` with the matching `plantCategories` or `equipmentCategories` array from Category Index v5.
 - Replaced the equipment product-category-tree v1 read with the production category array from the same shared seed.
-- Added `slugValue` to both v5 projections so the existing category SSR and equipment breadcrumb consumers retain their expected field.
+- Added `slugValue` to both v5 projections so the existing category SSR and equipment breadcrumb consumers retain their expected field. Bumped the Cache API namespace from v5 to v6 so a pre-existing cached v5 response cannot omit the new field.
 - Preserved the separate category-product GROQ query and its projection. Product/category records, filtering, ordering, variants, SEO, category detail queries and browser catalogue fetch paths were not intentionally changed.
 - Added regression assertions for request-scoped reuse, plant/equipment category selection, equipment product breadcrumb data, later JSON seed injection and removal of both legacy query paths.
 
