@@ -5,7 +5,11 @@
 - `src/lib/sanityImage.ts` now builds responsive candidates up to 2× the slot's preferred width, bounded by the source width and 1600px ceiling. This preserves high-density display variants while preventing tiny slots from advertising 1600px candidates.
 - Added regression tests for candidate-width bounds and transformed category hydration-seed image fields.
 - Cloudflare Pages Preview check for the runtime commit completed successfully: deployment `9628da45-3d00-4429-8690-d612f68c92b5` (deployment-specific URL: https://9628da45.florial.pages.dev).
-- Blog/Studio validation and full SSR/SEO regression were still running when this status was recorded; exact results must be checked against commit `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`.
+- Exact runtime-commit full SSR/SEO regression passed: run [48522252580](https://github.com/omaraandrey-dev/florial/actions/runs/48522252580) on `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`.
+- Final-head Blog/Studio validation passed: run [48522818362](https://github.com/omaraandrey-dev/florial/actions/runs/48522818362) on `6519a259ad00ea0803613d8b8f534793a7d7f6ab`: TypeScript, lint, 651/651 tests, website build, Pages route manifest, migration syntax/read-only dry-run, Studio type-check and build.
+- Preview HTML was checked read-only for plant and equipment categories in BG/RU/EN (six routes). All six had the expected locale and zero Sanity image URLs without a width parameter. Parsed BG seeds: plants 60 products / 161 image references; equipment 275 products / 273 references; category-index 71 category records / 70 image references. All Sanity URLs in these seed fields were transformed; widths remained within source dimensions and 640px.
+- Preview seed script sizes: plants product seed 137,641 characters; equipment product seed 517,176; category-index seed 69,800. These are Preview observations, not byte-transfer measurements.
+- Browser Network/HAR candidate selection and actual image response bytes remain unmeasured; no CDN savings are claimed.
 - No changes to `main`, Production, Sanity documents/schema, Cloudflare settings/secrets, D1, DNS or Resend. Production release remains a separate approval gate.
 
 ## 2026-12-10 — Sanity SSR raw-image exposure and category query overlap mapped (read-only)

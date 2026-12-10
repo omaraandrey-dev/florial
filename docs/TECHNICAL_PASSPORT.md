@@ -4,7 +4,10 @@
 - Before writing the `florial-category-index-ssr-data` script, category image URLs are transformed through `resizeSanityImageForDisplay(..., 640, 75)`.
 - Before writing `florial-category-products-ssr-data`, product `imageUrl`, plant `mainImageUrl`, and all `galleryImageUrls` are transformed to 640px. Product records, sale variants and gallery choices are preserved. The shared builder leaves non-Sanity URLs unchanged.
 - `getSanityImageProps` now uses responsive candidates up to 2× `preferredWidth`, bounded by original asset width and the existing 1600px limit. Examples: preferred 160px → candidates no wider than 320px; preferred 640px → no wider than 1280px; preferred 1200px → no wider than 1600px.
-- Regression tests cover these bounds and the seed transformation code. Cloudflare Pages Preview check succeeded for the runtime commit (deployment `9628da45-3d00-4429-8690-d612f68c92b5`); GitHub validation workflows were still in progress at this record.
+- Regression tests cover these bounds and seed transformations. Cloudflare Pages Preview deployment `9628da45-3d00-4429-8690-d612f68c92b5` (`https://9628da45.florial.pages.dev`) succeeded.
+- Exact runtime-commit full SSR/SEO regression passed (run 48522252580). Final-head Blog/Studio validation passed (run 48522818362): TypeScript, lint, 651/651 tests, website build, Pages route manifest, migration syntax/read-only dry-run, Studio type-check and build.
+- Read-only Preview HTML check covered plants and equipment category routes in BG/RU/EN. All six returned expected locale and zero untransformed Sanity image URLs. BG seed payloads parsed successfully: plants 60 products / 161 image refs; equipment 275 / 273; category index 71 categories / 70 refs.
+- Network-selected responsive candidate widths and actual image response bytes remain unverified; this check does not prove CDN savings.
 - This is develop/Preview work only. No Sanity documents/assets/schema, Production, Cloudflare configuration/secrets, D1, DNS or Resend were changed. Do not infer measured CDN savings until browser Network and fresh Request Logs evidence is available.
 
 ---

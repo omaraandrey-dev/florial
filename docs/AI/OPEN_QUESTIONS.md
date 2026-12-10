@@ -4,7 +4,9 @@
 - Runtime commit: `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`.
 - Confirmed changes: category-index seed category `imageUrl` and category-product seed `imageUrl`, `mainImageUrl`, `galleryImageUrls` are transformed to width 640 before serialization; no product/gallery records are removed. Responsive candidates now cap at 2× preferred slot width, source width and 1600px.
 - Cloudflare Pages Preview check succeeded: `9628da45-3d00-4429-8690-d612f68c92b5` / https://9628da45.florial.pages.dev.
-- **Validation pending:** Blog/Studio workflow and full SSR/SEO regression were running at the time of this record. Check exact SHA workflow results before claiming acceptance.
+- **CI passed:** full SSR/SEO regression run 48522252580 for runtime commit `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`; Blog/Studio validation run 48522818362 for final code/test head `6519a259ad00ea0803613d8b8f534793a7d7f6ab` (651/651 tests, type-check, lint, website and Studio builds).
+- **Preview HTML passed:** six category routes (plants/equipment × BG/RU/EN) returned the requested locale; no untransformed Sanity image URL was found. BG seed parsing confirmed all category/product/main/gallery image fields carry width transforms.
+- **Still open:** inspect browser Network/HAR to confirm selected `srcset` widths and actual transfer bytes; run interactive catalogue checks for filters, sorting, pagination and variant image selection; obtain fresh complete Production Request Logs after any separately approved release. Do not claim CDN savings from URL inspection alone.
 - **Still open:** Preview raw HTML/JSON inspection and browser Network/HAR verification in BG/RU/EN; verify no untransformed Sanity URLs remain in category hydration seeds and compare bytes. Measure actual response sizes and CDN savings only with new request logs.
 - **Not included in this batch:** category query consolidation, smaller category product projections, cache HIT/MISS instrumentation, large transformed image format/byte investigation, Washingtonia redirect. Production release remains blocked pending separate owner approval.
 

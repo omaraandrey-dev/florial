@@ -574,7 +574,11 @@ No runtime source/tests, Sanity data/schema, Cloudflare configuration/secrets, D
 - Category-index seed category images and category-product seed main/product/gallery images are now transformed to 640px URLs before JSON serialization. Product data and all gallery choices are retained for client-side sale-variant image selection and catalogue filters/sorting/pagination.
 - Responsive candidate widths now stop at 2× preferred slot width, capped by original asset width and 1600px. Regression tests were added.
 - Cloudflare Pages Preview deployment check succeeded for runtime commit `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`: deployment ID `9628da45-3d00-4429-8690-d612f68c92b5`, URL https://9628da45.florial.pages.dev.
-- Blog/Studio validation and full SSR/SEO regression were still in progress when this log was written. Record exact run IDs and outcomes after completion.
+- Exact runtime commit full SSR/SEO regression passed: run 48522252580 on `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`. Final-head Blog/Studio validation passed: run 48522818362 on `6519a259ad00ea0803613d8b8f534793a7d7f6ab` (TypeScript, lint, 651/651 tests, website build, Pages route manifest, migration syntax/read-only dry-run, Studio type-check/build).
+- Preview deployment `9628da45-3d00-4429-8690-d612f68c92b5` was inspected on six category routes (plants/equipment × BG/RU/EN). All six had the requested locale and no Sanity CDN image URL without `w`. BG product seeds: plants 60 products / 161 image refs; equipment 275 / 273 refs. Category-index seed: 71 category records / 70 image refs. All seed Sanity URLs had width transforms; original dimensions were not exceeded, maximum 640px.
+- Preview script lengths: plants product seed 137,641 chars; equipment product seed 517,176 chars; category-index seed 69,800 chars. These are HTML payload character counts, not transferred image bytes.
+- No browser Network/HAR evidence of actual selected `srcset` candidate or response bytes yet; no CDN savings are claimed.
+- Next: interactive Preview catalogue checks, browser Network/HAR, then separate GROQ/query/cache work. Production release remains a separate owner approval gate.
 - No `main` or Production changes; no Sanity content/schema, Cloudflare settings/secrets, D1, DNS or Resend writes.
 - Next: exact-SHA CI completion; Preview inspection of category seeds and Network requests in BG/RU/EN; verify catalog variant image selection, filters, sorting and pagination. Only then move to GROQ/query or cache investigations.
 
