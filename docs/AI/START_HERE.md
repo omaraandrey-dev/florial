@@ -1,3 +1,13 @@
+## Актуальный рабочий статус — Sanity data/image audit (10.12.2026)
+
+- Единственный контрольный период Request Logs для поиска постоянных причин: **06–07.12.2026 UTC**. В эти дни работы/тестирования сайта не проводились. Даты 01–05.12 исключены из root-cause анализа. Более ранний расчёт 04–07.12 в записи 08.12 считается историческим и superseded.
+- Архив `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`, SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`: 9,878 записей; 2,330 image CDN requests / 603.32 MB; 75 изображений без `w` / 70.68 MB; 337 ответов >300 KB / 456.91 MB; 160 >1 MB / 357.54 MB; 7,511 `apicdn/query` / 55.29 MB.
+- Все 75 изображений без `w` имеют crawler User-Agent (GPTBot 35, Googlebot 27, Reflectionbot 13); это не доказывает route/referrer.
+- Текущая дорожная карта: [Sanity data efficiency and image delivery](../roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md). PR #597 открыт и не объединён. Не объединять в `main` без отдельного разрешения владельца.
+- Следующий шаг: сопоставить 75 raw image assets и 337 крупных ответов с кодом/маршрутами; отдельно проверить источники GROQ. Не считать query ID повторением одного документа и не считать кэш отсутствующим только по числу запросов.
+
+---
+
 > **Irrigation workstream completion notice (2026-11-27):** PR [#551](https://github.com/omaraandrey-dev/florial/pull/551) is merged into `main` as `97d4188abeeaaa7842a9924e1e30eccc20e3202e`. Cloudflare Pages Production deployment `09ab6446-e488-42a0-967f-0f7e0f05e44b` succeeded from that exact commit. The live algorithm is whole-polygon and sequential: 3504-PC rotors first, a rotor-only removal pass that preserves rotor coverage, R-VAN for residual uncovered areas, exact 1 m / 2 m directional strip patterns last, then a distinct whole-layout optimization pass and final global mixed-family Head-to-Head / coverage / overspray / clearance checks. Main-polygon rotor/R-VAN placement is not split into independent rectangles. The current algorithm, implementation map, limits, regression matrix and release evidence are documented in [the whole-polygon sequential layout specification](../engineering/IRRIGATION_ASSISTANT_WHOLE_POLYGON_SEQUENTIAL_LAYOUT_V1.md). **This workstream is paused after completion; do not make further solver changes without a new owner task or observed issue.**
 # Florial — START HERE
 
