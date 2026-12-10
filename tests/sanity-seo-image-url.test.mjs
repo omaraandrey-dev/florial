@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { resizeSanityImageUrl, resizeSanityImageForDisplay, getSanitySeoImageDimensions } from '../src/lib/sanityImageUrl.mjs'
+import { resizeSanityImageUrl, resizeSanityImageForDisplay, getSanitySeoImageDimensions, getSanityImageCandidateWidths } from '../src/lib/sanityImageUrl.mjs'
 import { buildEquipmentProductStructuredData } from '../functions/_lib/equipmentProductHtml.mjs'
 
 const original = 'https://cdn.sanity.io/images/bxvcy0qs/production/hero-2400x1600.png'
@@ -50,6 +50,20 @@ test('ordinary SSR images use auto-format resizing without forcing JPG transpare
   assert.equal(normalized.searchParams.has('fm'), false)
   assert.equal(resizeSanityImageForDisplay(original, 2200, 90).includes('w=1600'), true)
   assert.equal(resizeSanityImageForDisplay('https://images.example.com/photo.png'), 'https://images.example.com/photo.png')
+})
+
+test('responsive srcset candidates are bounded by slot width, source width and the 1600px ceiling', () => {
+  assert.deepEqual(
+    getSanityImageCandidateWidths(2400, 640),
+    [160, 240, 320, 480, 640, 720, 800, 960, 1200, 1280],
+  )
+  assert.deepEqual(getSanityImageCandidateWidths(2400, 160), [160, 240, 320])
+  assert.deepEqual(getSanityImageCandidateWidths(800, 640), [160, 240, 320, 480, 640, 720, 800])
+  assert.deepEqual(getSanityImageCandidateWidths(120, 640), [120])
+  assert.deepEqual(
+    getSanityImageCandidateWidths(2400, 1200),
+    [160, 240, 320, 480, 640, 720, 800, 960, 1200, 1280, 1600],
+  )
 })
 
 test('dimensionless Sanity assets receive resize parameters without fabricated height', () => {

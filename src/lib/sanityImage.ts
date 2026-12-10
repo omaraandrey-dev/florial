@@ -1,4 +1,4 @@
-import { resizeSanityImageForDisplay } from './sanityImageUrl.mjs'
+import { getSanityImageCandidateWidths, resizeSanityImageForDisplay } from './sanityImageUrl.mjs'
 
 /**
  * Build responsive, format-negotiated URLs through the shared Sanity URL builder.
@@ -22,10 +22,7 @@ export function getSanityImageProps(imageUrl: string, sizes: string, preferredWi
     const sourceHeight = dimensions ? Number(dimensions[2]) : undefined
     const buildUrl = (width: number) => resizeSanityImageForDisplay(imageUrl, width, 75)
 
-    const candidates = [160, 240, 320, 480, 640, 720, 800, 960, 1200, 1600]
-      .map((width) => sourceWidth ? Math.min(width, sourceWidth) : width)
-      .filter((width, index, all) => width > 0 && all.indexOf(width) === index)
-      .sort((a, b) => a - b)
+    const candidates = getSanityImageCandidateWidths(sourceWidth, preferredWidth)
     const fallbackWidth = sourceWidth ? Math.min(preferredWidth, sourceWidth) : preferredWidth
 
     return {

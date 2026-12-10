@@ -1,4 +1,73 @@
-## 2026-12-04 — Post-PR #594 and image audit checkpoint
+## 2026-12-10 — GROQ category-tree consolidation implemented on develop (CI/Preview verified; measurement pending)
+
+- Owner approved a develop-only implementation reusing the existing Category Index v5 result across SSR and later JSON seed injection.
+- `functions/_middleware.ts` now keeps one `CategoryIndexSeed` promise per `Request` in a `WeakMap`. Category pages use the matching plants/production category array for descendant resolution and category-product SSR; equipment product breadcrumbs use the production array; `onRequest` reuses the same promise when serializing `florial-category-index-ssr-data`.
+- Added the `slugValue` projection to both v5 category datasets for compatibility with existing SSR navigation/breadcrumb consumers. The v4 and product-category-tree v1 GROQ query paths were removed from middleware; category-product GROQ and category-detail GROQ remain unchanged. The Category Index Cache API namespace was bumped from v5 to v6 so previously cached v5 objects cannot omit the added `slugValue` field.
+- No product query projection, filtering, ordering, product variants, category detail data, SEO metadata, or Sanity documents/schema were changed.
+- Runtime implementation commit: `8eafe227c712ed7e28d3b95f35bffcd8612de6a3`; final test/documentation head before this status update: `356d6ed8e8f8d7521209fcfe6c2f2e08b41fda7c`.
+- Cloudflare Pages Preview deployment `59f12e9d-0e3c-49bf-a426-9fc60e23f652` succeeded: https://59f12e9d.florial.pages.dev.
+- Full SSR/SEO regression run `48529453679` passed against the exact runtime Preview: 177 current plant product routes + 3 locale-preserving legacy redirects, 51 plant category routes, 162 equipment category routes, 275 equipment products per locale, and the remaining public SSR/SEO checks.
+- Blog and Studio validation run `48530191338` passed on the final test head: TypeScript, lint, 652/652 tests, website build, Pages route manifest, migration syntax/read-only dry-run, Studio type-check and build.
+- Raw HTTP smoke verified category and product routes in BG/RU/EN. Interactive browser hydration after this consolidation was not separately exercised; the earlier interactive check belongs to the preceding image-delivery batch.
+- No savings are claimed yet. The 1,022 calls / 5.852 MB from 6–7 Dec remain a candidate baseline until fresh Sanity Request Logs confirm the reduction.
+- `main`, Production, Sanity content/schema, Cloudflare settings/secrets, D1, DNS and Resend were not changed.
+
+---
+
+## 2026-12-10 — GROQ category-tree audit (read-only)
+
+- v4 category tree: 374 requests / 2.860 MB in the 6–7 Dec control period.
+- Equipment product-category-tree v1: 648 requests / 2.992 MB.
+- Both are overlapping with the v5 category-index seed already fetched on the same routes. Published Sanity comparison found zero differences across 54 production and 17 plants category records for all consumer-relevant fields.
+- Candidate reuse amount: 1,022 calls / 5.852 MB for the control period; not yet realized or claimed as savings.
+- Proposed request-scoped shared category seed reuse is documented in the Sanity roadmap. No GROQ runtime code was changed.
+
+---
+
+## 2026-12-10 — Sanity image remediation in develop; validation pending
+
+- Current `main`: `930cc2d3827d79a249b7088d970acd990a3553b6`; current runtime commit on `develop`: `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`. PR #597 remains open and unmerged.
+- Owner approved a develop-only change to normalize category-index and category-product SSR hydration image URLs to `w=640` before serialization. The product seed retains every product and the plant main/gallery image choices.
+- Responsive `srcSet` candidate widths are now limited to up to 2× the preferred slot width, source dimensions and 1600px maximum.
+- Regression tests added for candidate-width policy and transformed category seed image fields.
+- Cloudflare Pages Preview check succeeded for the runtime commit: `9628da45-3d00-4429-8690-d612f68c92b5` / https://9628da45.florial.pages.dev.
+- Exact runtime commit full SSR/SEO regression passed (run 48522252580). Final-head Blog/Studio validation passed (run 48522818362): TypeScript, lint, all 651 tests, website build, Pages route manifest, read-only migration checks, Studio type-check/build.
+- Preview HTML verified six plant/equipment category routes across BG/RU/EN. All returned localized HTML and no untransformed Sanity CDN URLs. Parsed BG seeds: plants 60 products / 161 image references; equipment 275 / 273; category index 71 categories / 70 image references.
+- Browser interaction on BG plants category confirmed hydration, filter panel and controls, sort-by-price reordering, 20 cards per page and 4-page pagination; no runtime errors. Equipment category displayed the expected irrigation equipment and parameterized image URLs; no runtime errors. Resource inspection saw 31 Sanity image entries; all 20 equipment product-card images selected `w=480` at about 266px rendered width, while small category thumbnails selected `w=160`.
+- Cross-origin timing restrictions (TAO) made `transferSize`, `encodedBodySize` and `decodedBodySize` unavailable (all zero); actual image bytes remain unmeasured.
+- Browser Network/HAR and actual response-byte measurements remain pending; no CDN savings are claimed.
+- No `main`/Production, Sanity content/schema, Cloudflare settings/secrets, D1, DNS or Resend changes. Washingtonia routing, category query consolidation, Preview cache HIT/MISS instrumentation and GROQ projection reduction remain separate tasks.
+
+---
+
+## 2026-12-10 — Sanity image/data efficiency: read-only audit handoff
+
+- Verified branch starting point: main 930cc2d3827d79a249b7088d970acd990a3553b6; develop 8349413fb1bb468e1bc5b6fe4f39fc297bc52065. Fetch live refs again after documentation commits. PR #597 is open and unmerged.
+- Request Logs control period is **2026-12-06–2026-12-07 UTC only**. Baseline: 2,330 image requests / 603.32 MB; 7,511 GROQ queries / 55.29 MB.
+- Corrected large-image split: 337 responses >300 KB = 286 transformed / 51 untransformed; 160 >1 MB = 142 transformed / 18 untransformed.
+- All 75 untransformed image requests are crawler-attributed. Their 73 unique assets were mapped to published Sanity imageAsset docs (42 plants / 31 production). Live Production HTML confirms raw image URLs inside the two SSR JSON seeds; exact per-request referer is unavailable.
+- **Confirmed code-level source:** functions/_middleware.ts projects raw image URLs into florial-category-index-ssr-data and florial-category-products-ssr-data. Visible DOM images are transformed; serialized seed URLs are not.
+- Crawler UA families account for 90.8% of image bytes in the control period. This supports fixing the emitted URLs/data, not blocking crawlers.
+- SSR seed sizes: plants category 60 products / 130,235 chars; equipment root 275 products / 504,618 chars; category-index seed 66,580 chars / 70 image refs. Product records support client filtering/sorting/pagination; field trimming needs consumer tests.
+- Category query overlap: v5 index 2,071 calls; product-category-tree-v1 648; category-tree-v4 374. Query consolidation is a candidate. Cache implementation exists, but runtime HIT/MISS is unknown.
+- **Current phase:** read-only mapping and source analysis substantially complete; remediation scope prepared but not implemented. No runtime source/tests, Sanity data/schema, Cloudflare configuration/secrets, D1, DNS, Resend or Production resources changed.
+- Next: obtain explicit scope approval for a develop-only runtime change that normalizes SSR seed image URLs and adds regression tests; separately approve query consolidation and Preview instrumentation. Production remains a separate approval gate.
+- Washingtonia routing conflict remains separate and untouched.
+
+
+## 2026-12-05 — Sanity image delivery follow-up (read-only)
+
+- At the start of this read-only follow-up, `main` was `930cc2d3827d79a249b7088d970acd990a3553b6` and `develop` was `0d00f53e6187125a34c4925fe90ceb77f846b085` (6 commits ahead / 0 behind / no file differences; retained history only). The audit closeout then added documentation-only records to `develop`; the resulting `main...develop` file delta is limited to five documentation files and contains no runtime/test/configuration changes.
+- Production image runtime: PR #592 commit `72d38419ea5f685392b69187dfb9e8df5dc0abf6` passed exact-main Blog/Studio validation (run 47358575325) and full SSR/SEO regression (run 47358575408). Cloudflare Pages deployment `1de47423-83e5-48b4-b2a6-c17e313f67bd` succeeded from that exact commit on 2026-12-04 14:52 UTC. The latest successful canonical Production deployment is `713d23eb-293d-4d7e-b866-08d644af8580`, from `48fa8a4ddde7e0245de6c67b5eed523c3fa27781`; the later documentation-only main commit `930cc2d...` was skipped by Pages `path_config`, so no new runtime deployment was expected.
+- Read-only live HTML spot-check on 2026-12-05: 7 routes returned HTTP 200 — `/`, `/category/vsichko-za-polivane`, `/category/rastenia`, `/product/rain-bird-100-pga-9v`, `/product/evropeyska-vetriloobrazna-palma`, `/services/avtomatichno-napoyavane`, and `/blog/kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi`. Across these page snapshots, the sum of per-page-deduplicated Sanity CDN image URL references was 140 (cross-page duplicates are not removed). Every inspected Sanity image URL included `w`, `fit=max`, `auto=format`, and `q=75`; no nonconforming URL was found in this sample.
+- This is HTML/DOM URL verification, not browser Network byte measurement. Actual image response sizes, the 300 KB acceptance target, whole-site raw-original request count, and causal CDN savings remain unverified.
+- Sanity project `bxvcy0qs` usage snapshot on 2026-12-05: month-to-date API CDN Requests 44,623; direct API Requests 14. Daily history (CDN / direct): Dec 1 21,080 / 0; Dec 2 3,715 / 1; Dec 3 12,310 / 9; Dec 4 6,296 / 4; Dec 5 1,222 / 0. Dec 5 is partial; the usage tool's last-recorded timestamp is 00:00 UTC. Dec 4 includes both pre- and post-image-deployment traffic. These aggregate counters do not identify image URLs, routes, tags, or response bytes and must not be treated as proof of savings.
+- The connected Sanity tools expose aggregate usage snapshots/history but no Request Logs download action. Sanity's self-serve documentation says the export is available in Manage → Usage → Request logs, covering up to the last 7 days through the day before download, capped at 1 GB, with one new export every 24 hours. A fresh NDJSON.GZ export is required to analyze `body.responseSize`, image URL parameters, status and tags.
+- No runtime code, Sanity content/schema, D1, Cloudflare configuration/secrets, DNS, Resend, or Production resources were changed during this follow-up. No code defect was identified that justifies an unmeasured runtime change.
+
+---
+
+## Исторический checkpoint 2026-12-04 — Post-PR #594 and image audit checkpoint
 
 - Current repository baseline: `main` = `develop` = `48fa8a4ddde7e0245de6c67b5eed523c3fa27781` before this documentation-only update.
 - Latest main merge commit: `48fa8a4ddde7e0245de6c67b5eed523c3fa27781` (PR #594). Cloudflare Pages Production deployment `713d23eb-293d-4d7e-b866-08d644af8580` was verified successful for that commit. Runtime image URL implementation was introduced by PR #592 at `72d38419ea5f685392b69187dfb9e8df5dc0abf6`.

@@ -77,7 +77,7 @@ test('server middleware emits Product, Service, BlogPosting and CollectionPage s
   assert.match(middleware, /buildEquipmentCategoryEntries\(categoryProducts \|\| \[\], language, equipmentCategoryOptions\)/)
   assert.match(middleware, /seo\?\.noIndex === true \|\| categorySeo\?\.noIndex === true/)
   assert.match(middleware, /fetchPlantCategoryProducts\(doc\._id(?:,\s*\(categories\))?/)
-  assert.match(middleware, /fetchCategoryProducts\('production', doc\._id, \(categories\) => \{ equipmentCategoryTree = categories \}\)/)
+  assert.match(middleware, /fetchCategoryProducts\('production', doc\._id, categoryIndexSeed\.equipmentCategories, \(categories\) => \{ equipmentCategoryTree = categories \}\)/)
   assert.match(middleware, /"categoryId": category->_id/)
   assert.match(middleware, /"categoryIds": categories\[\]._ref/)
   assert.match(middleware, /type === 'product' \|\| type === 'service'/)
