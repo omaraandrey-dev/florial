@@ -7,7 +7,8 @@
 - Cloudflare Pages Preview check succeeded for the runtime commit: `9628da45-3d00-4429-8690-d612f68c92b5` / https://9628da45.florial.pages.dev.
 - Exact runtime commit full SSR/SEO regression passed (run 48522252580). Final-head Blog/Studio validation passed (run 48522818362): TypeScript, lint, all 651 tests, website build, Pages route manifest, read-only migration checks, Studio type-check/build.
 - Preview HTML verified six plant/equipment category routes across BG/RU/EN. All returned localized HTML and no untransformed Sanity CDN URLs. Parsed BG seeds: plants 60 products / 161 image references; equipment 275 / 273; category index 71 categories / 70 image references.
-- Browser interaction on BG plants category confirmed hydration, filter panel and controls, sort-by-price reordering, 20 cards per page and 4-page pagination; no runtime errors. Equipment category displayed the expected irrigation equipment and parameterized image URLs; no runtime errors.
+- Browser interaction on BG plants category confirmed hydration, filter panel and controls, sort-by-price reordering, 20 cards per page and 4-page pagination; no runtime errors. Equipment category displayed the expected irrigation equipment and parameterized image URLs; no runtime errors. Resource inspection saw 31 Sanity image entries; all 20 equipment product-card images selected `w=480` at about 266px rendered width, while small category thumbnails selected `w=160`.
+- Cross-origin timing restrictions (TAO) made `transferSize`, `encodedBodySize` and `decodedBodySize` unavailable (all zero); actual image bytes remain unmeasured.
 - Browser Network/HAR and actual response-byte measurements remain pending; no CDN savings are claimed.
 - No `main`/Production, Sanity content/schema, Cloudflare settings/secrets, D1, DNS or Resend changes. Washingtonia routing, category query consolidation, Preview cache HIT/MISS instrumentation and GROQ projection reduction remain separate tasks.
 
