@@ -1,3 +1,16 @@
+## 2026-12-10 — Sanity image/data efficiency: current handoff
+
+- Repository snapshot before this documentation correction: `main` `930cc2d3827d79a249b7088d970acd990a3553b6`; `develop` `57a809bdd46fec7bc3b13447c7967810163a991a`. The current develop head advances with each documentation commit; fetch live refs before further work.
+- PR [#597](https://github.com/omaraandrey-dev/florial/pull/597) is open, base `main`, head `develop`; not merged. It contains documentation-only changes.
+- **Owner-selected Sanity Request Logs control window: 2026-12-06–2026-12-07 UTC only.** No Florial site work or testing was performed on those dates. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The earlier 4–7 Dec baseline is superseded.
+- Archive `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`, SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`: 9,878 records / 659,907,006 total response bytes; 2,330 image CDN requests / 603,321,065 bytes; 75 image requests without `w` / 70,680,744 bytes; 337 image responses >300 KB / 456,910,172 bytes; 160 >1 MB / 357,541,068 bytes.
+- All 75 no-`w` image requests are crawler-attributed in the recorded User-Agent: GPTBot 35, Googlebot 27, Reflectionbot 13. Route attribution remains unknown.
+- Query control: 7,511 `apicdn/query` calls / 55,288,761 response bytes. Leading GROQ IDs and counts are in the roadmap. Query ID frequency alone does not prove no cache or same-document duplication.
+- **Current phase:** Phase 0 baseline recalculated; Phase 1 no-size asset mapping and Phase 2 large transformed image diagnosis are next. No runtime, Sanity, Cloudflare, D1, DNS, Resend or Production changes have been made.
+- Washingtonia routing conflict remains a separate high-priority issue, but the redirect change requires a separate explicit owner decision under WORK_PROTOCOL; no routing change is included here.
+
+---
+
 ## 2026-12-05 — Sanity image delivery follow-up (read-only)
 
 - At the start of this read-only follow-up, `main` was `930cc2d3827d79a249b7088d970acd990a3553b6` and `develop` was `0d00f53e6187125a34c4925fe90ceb77f846b085` (6 commits ahead / 0 behind / no file differences; retained history only). The audit closeout then added documentation-only records to `develop`; the resulting `main...develop` file delta is limited to five documentation files and contains no runtime/test/configuration changes.
