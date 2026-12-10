@@ -1,3 +1,12 @@
+## 2026-12-10 — Sanity observation pause after PR #597
+
+- По решению владельца следующая волна оптимизации приостановлена до накопления нескольких полных дней Sanity Request Logs после Production-развёртывания PR #597.
+- Следующий шаг — повторно изучить Request Logs, сравнить API CDN, Live API и image requests/bytes с предыдущим периодом и только затем решать, нужны ли дальнейшие изменения. Экономия Sanity после PR #597 пока не доказана.
+- До повторного анализа runtime-код, Sanity-запросы и Production не менять; оптимизационные PR не создавать и не объединять.
+- Firecrawl лимиты исчерпаны; не использовать до 04.01.2027 включительно. Возобновлять использование не ранее 05.01.2027 при наличии доступных лимитов.
+- Подробности и критерии возобновления: `docs/audits/2026-12-10-sanity-observation-pause.md`. Baseline: `docs/audits/2026-12-10-performance-baseline-firecrawl.md`.
+- Документационная фиксация בלבד; runtime и live services не менялись.
+
 ## 2026-12-10 — Firecrawl Production performance baseline (read-only)
 
 - Added [Firecrawl/CDP Production performance baseline](docs/audits/2026-12-10-performance-baseline-firecrawl.md) on `develop`: controlled mobile route transfer samples, Brotli/cache headers, SSR root and JSON seed sizes, field-level seed breakdown, Sanity usage and Cloudflare Functions measurement boundaries.
