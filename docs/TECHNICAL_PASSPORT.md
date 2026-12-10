@@ -1,3 +1,14 @@
+## 2026-12-10 — GROQ category-tree query overlap (read-only)
+
+- Current middleware runs category-index v5 in `fetchCategoryIndexSeed()` for category and product routes, then injects that seed in `onRequest`.
+- During `handleRequest`, category routes separately call `fetchCategoryProducts()` using `category-tree-v4`; equipment product routes separately call `fetchEquipmentProductCategoryTree()` using `product-category-tree-v1`.
+- Request-log counts for 6–7 Dec: v4 = 374 / 2.860 MB; v1 = 648 / 2.992 MB. Combined candidate reuse = 1,022 calls / 5.852 MB.
+- Published Sanity API comparison showed v4/v5 projection equivalence for all 54 production and 17 plants categories, with no field differences in IDs, parent, slug, order, product count, image URLs, translations or image text. Live counts: production 54 categories, no missing slugs, no external-only category images; plants 17 categories, no missing slugs, 60 products all within the v5 productType allowlist.
+- `src/App.tsx` skips the browser category-index fallback when a valid SSR seed is present. Product query and category detail query are separate and must remain until independently assessed.
+- Proposed next step: request-scoped shared `CategoryIndexSeed` reuse for category SSR, equipment product breadcrumbs and later JSON injection. No runtime query changes made; implementation requires owner approval and full SSR/Preview verification.
+
+---
+
 ## 2026-12-10 — Sanity category hydration image URL normalization (develop; Preview pending)
 
 - Runtime implementation on `develop`: commit `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`.

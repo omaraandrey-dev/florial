@@ -584,3 +584,37 @@ No runtime source/tests, Sanity data/schema, Cloudflare configuration/secrets, D
 - No `main` or Production changes; no Sanity content/schema, Cloudflare settings/secrets, D1, DNS or Resend writes.
 - Next: exact-SHA CI completion; Preview inspection of category seeds and Network requests in BG/RU/EN; verify catalog variant image selection, filters, sorting and pagination. Only then move to GROQ/query or cache investigations.
 
+
+
+## 12. GROQ category-tree reuse audit — 2026-12-10 (read-only)
+
+### Request-log evidence: clean control window 2026-12-06–2026-12-07
+
+- Category-index v5, production query ID `fa5e6ffb60c2824f`: 1,036 requests / 9.541 MB.
+- Category-index v5, plants query ID `96974adcf2b06d55`: 1,035 requests / 4.266 MB.
+- Category-tree v4 query ID `f847efb8b45f5cb4`: 374 requests / 2.860 MB (260 production, 114 plants).
+- Equipment product-category-tree v1 query ID `5f921b359723b4b4`: 648 requests / 2.992 MB.
+- v4 + v1 are **1,022 additional category-tree requests / 5.852 MB** in the control window. They are candidates for reuse of the v5 category-index data already fetched on the same category/product routes; this is a potential removable amount, not measured savings.
+- About-page root category lookups: 18 calls / 0.023 MB (9 production combined-about calls, 9 plants root-category calls); low priority.
+- Browser category-detail query ID `6dbefe33403c6d51`: 66 calls / 0.326 MB. SSR generic category-document queries are part of query ID `aeb1d747170eeeb8`; possible client/SSR overlap is a separate P2 candidate.
+
+### Source and live-data equivalence
+
+- `fetchCategoryIndexSeed()` runs the v5 queries for both datasets in `onRequest` for `/about`, `/category/*`, `/product/*` and `/products/*`.
+- Before `onRequest` injects that seed, `handleRequest` separately runs v4 in `fetchCategoryProducts()` for category SSR and v1 in `fetchEquipmentProductCategoryTree()` for equipment product breadcrumbs. Their cache paths differ from v5, so the cache does not share those results.
+- `src/App.tsx` consumes a valid category-index seed and marks categories loaded; the normal browser category-tree fallback is skipped. It also consumes the category-products seed and marks that category scope loaded. The separate category-detail fetch remains.
+- Read-only published Sanity API checks: production has 54 categories, 0 categories without slug, 0 external-only category images and 275 active slugged products. Plants has 17 categories, 0 categories without slug, 60 products, no products without slug, and 0 products outside the v5 productType allowlist.
+- Direct published-data comparison: v4 and v5 category projections matched for all 54/54 production categories and 17/17 plant categories, with zero differences in IDs, parent IDs, slugs, sort order, product counts, image URLs, translations, alt text or image titles. This validates equivalence for the currently published datasets; future data/schema changes still need regression coverage.
+- v5 contains the fields needed by the category navigation and equipment product breadcrumb consumers. Category product GROQ itself remains necessary and is not part of this consolidation.
+
+### Proposed next implementation (not yet approved or performed)
+
+1. Add request-scoped reuse of one `CategoryIndexSeed` promise so the same resolved data serves SSR category/product rendering and the later JSON seed injection. Do not rely solely on cache HIT behavior.
+2. Replace `fetchCategoryProducts()` v4 category-tree query with the matching v5 array from that shared seed.
+3. Replace `fetchEquipmentProductCategoryTree()` v1 query with the production category array from the same seed.
+4. Preserve the product query, category detail query, page output, product ordering and SEO fields.
+5. Add tests for request-scoped single fetch, descendant resolution, plant/equipment navigation and equipment product breadcrumbs; then run full SSR/SEO and Preview BG/RU/EN checks.
+6. Keep About root-category reuse and category-detail SSR seed as separate lower-priority work.
+
+No GROQ runtime query was changed in this audit. No Sanity documents or schema were changed.
+

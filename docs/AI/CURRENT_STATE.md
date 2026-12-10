@@ -1,3 +1,13 @@
+## 2026-12-10 — GROQ category-tree audit (read-only)
+
+- v4 category tree: 374 requests / 2.860 MB in the 6–7 Dec control period.
+- Equipment product-category-tree v1: 648 requests / 2.992 MB.
+- Both are overlapping with the v5 category-index seed already fetched on the same routes. Published Sanity comparison found zero differences across 54 production and 17 plants category records for all consumer-relevant fields.
+- Candidate reuse amount: 1,022 calls / 5.852 MB for the control period; not yet realized or claimed as savings.
+- Proposed request-scoped shared category seed reuse is documented in the Sanity roadmap. No GROQ runtime code was changed.
+
+---
+
 ## 2026-12-10 — Sanity image remediation in develop; validation pending
 
 - Current `main`: `930cc2d3827d79a249b7088d970acd990a3553b6`; current runtime commit on `develop`: `3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b`. PR #597 remains open and unmerged.

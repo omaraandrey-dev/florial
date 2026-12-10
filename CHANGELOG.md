@@ -1,3 +1,10 @@
+## 2026-12-10 — GROQ category-tree reuse audit (read-only)
+
+- Analyzed the clean 6–7 Dec Request Logs by query identifier and matched query groups to middleware callers.
+- Identified overlapping category-index v5, category-tree v4 and equipment product-category-tree v1 requests. v4 + v1 total 1,022 calls / 5.852 MB in the control window and are candidates for reuse of v5 data already fetched on those routes.
+- Verified live published Sanity category projections: zero differences across 54 production and 17 plants category records for consumer-relevant fields. Confirmed no slugless categories, no external-only production category images, and all 60 plants products fall within the v5 productType allowlist.
+- Recorded the proposed request-scoped seed reuse implementation in the roadmap. No runtime GROQ, Sanity content or schema changes were made.
+
 ## 2026-12-10 — Sanity SSR image seed and responsive delivery remediation (develop; Preview/CI validation in progress)
 
 - Owner approved a develop-only runtime change. Runtime commit: [3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b](https://github.com/omaraandrey-dev/florial/commit/3c1f4927e0112cc268a8f4a8b6c99920bb4ece3b).
