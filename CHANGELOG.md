@@ -1,3 +1,12 @@
+## 2026-12-10 — Firecrawl Production performance baseline (read-only)
+
+- Added [Firecrawl/CDP Production performance baseline](docs/audits/2026-12-10-performance-baseline-firecrawl.md) on `develop`: controlled mobile route transfer samples, Brotli/cache headers, SSR root and JSON seed sizes, field-level seed breakdown, Sanity usage and Cloudflare Functions measurement boundaries.
+- Confirmed exact repeated-field invariants on all 275 equipment and 60 plant products: per-product `categoryIds` duplicates `categories[]._id`; `slugValue` duplicates `slug.current`; `categoryTranslations` duplicates the Category Index translation for `categoryId`. The three fields total about 75,603 B equipment / 8,619 B plants in uncompressed JSON.
+- The report explicitly marks LCP/INP/CLS/TBT and stable multi-run medians as NOT MEASURED; no field Core Web Vitals or post-PR #597 Sanity savings are claimed.
+- Updated START_HERE and OPEN_QUESTIONS. Documentation-only changes on `develop`; no runtime, Sanity data/schema, Cloudflare settings, D1, DNS, Resend or Production changes.
+
+---
+
 ## 2026-12-10 — Performance & Optimization Auditor standard adopted
 
 - Owner adopted `docs/AI/PERFORMANCE_OPTIMIZATION_AUDITOR.md` as the permanent standard for Florial performance audits and relevant technical optimization work.
