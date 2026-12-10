@@ -1,3 +1,13 @@
+## 2026-12-10 — Sanity SSR raw-image exposure and category query overlap mapped (read-only)
+
+- Mapped all 75 no-w image requests in the 6–7 December control window to 73 unique published Sanity imageAsset documents (42 plants / 31 production); 72 have document references and one is the hardcoded Florial logo.
+- Confirmed raw Sanity image URLs are serialized in florial-category-index-ssr-data and florial-category-products-ssr-data by functions/_middleware.ts. Live Production HTML samples contain the largest logged raw plant/equipment asset URLs in the corresponding category seeds. Request Logs lack referers, so exact attribution for every request remains unproven.
+- Crawler User-Agent families account for 1,414 image requests / 547,831,684 bytes (90.8% of control-window image bytes).
+- Corrected >300 KB classification: 337 total responses = 286 transformed / 51 untransformed; 160 >1 MB = 142 transformed / 18 untransformed. The earlier table label that called all 337 responses transformed was inaccurate.
+- Measured live category seed payloads: plants 60 products / 130,235 chars; equipment 275 products / 504,618 chars; category-index seed 66,580 chars / 70 image references.
+- Identified three overlapping category-tree query paths: v5 index 2,071 calls, product-category-tree-v1 648, category-tree-v4 374. Cache API implementation exists; runtime HIT/MISS remains unverified.
+- Documentation and read-only Sanity queries only. No runtime source/tests, Sanity documents/schema, Cloudflare settings/secrets, D1, DNS, Resend or Production resources changed.
+
 ## 2026-12-10 — Sanity log baseline corrected to owner-selected 6–7 December window
 
 - Owner clarified that only 2026-12-06 and 2026-12-07 UTC are clean control days because no Florial site work or testing was performed on those dates. The initial 2026-12-04–2026-12-07 baseline in the 08.12 entry is historical and superseded for root-cause analysis; 2026-12-01–2026-12-05 are excluded.
