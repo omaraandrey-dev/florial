@@ -1,4 +1,4 @@
-## 13. GROQ category-tree consolidation — 2026-12-10 (develop implementation)
+## 13. GROQ category-tree consolidation — 2026-12-10 (develop implementation; CI/Preview verified)
 
 - **Owner approval received** for a develop-only implementation; Production release is not authorized by this approval.
 - `functions/_middleware.ts` now uses a request-scoped `WeakMap<Request, Promise<CategoryIndexSeed>>` so SSR and the later category-index JSON injection share the same v5 query result for a single request.

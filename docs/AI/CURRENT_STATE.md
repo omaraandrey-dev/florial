@@ -1,10 +1,15 @@
-## 2026-12-10 — GROQ category-tree consolidation implemented on develop (validation pending)
+## 2026-12-10 — GROQ category-tree consolidation implemented on develop (CI/Preview verified; measurement pending)
 
 - Owner approved a develop-only implementation reusing the existing Category Index v5 result across SSR and later JSON seed injection.
 - `functions/_middleware.ts` now keeps one `CategoryIndexSeed` promise per `Request` in a `WeakMap`. Category pages use the matching plants/production category array for descendant resolution and category-product SSR; equipment product breadcrumbs use the production array; `onRequest` reuses the same promise when serializing `florial-category-index-ssr-data`.
 - Added the `slugValue` projection to both v5 category datasets for compatibility with existing SSR navigation/breadcrumb consumers. The v4 and product-category-tree v1 GROQ query paths were removed from middleware; category-product GROQ and category-detail GROQ remain unchanged. The Category Index Cache API namespace was bumped from v5 to v6 so previously cached v5 objects cannot omit the added `slugValue` field.
 - No product query projection, filtering, ordering, product variants, category detail data, SEO metadata, or Sanity documents/schema were changed.
-- Code and regression test are committed on `develop` only. Exact-SHA CI and Preview BG/RU/EN validation are pending; no savings are claimed yet.
+- Runtime implementation commit: `8eafe227c712ed7e28d3b95f35bffcd8612de6a3`; final test/documentation head before this status update: `356d6ed8e8f8d7521209fcfe6c2f2e08b41fda7c`.
+- Cloudflare Pages Preview deployment `59f12e9d-0e3c-49bf-a426-9fc60e23f652` succeeded: https://59f12e9d.florial.pages.dev.
+- Full SSR/SEO regression run `48529453679` passed against the exact runtime Preview: 177 current plant product routes + 3 locale-preserving legacy redirects, 51 plant category routes, 162 equipment category routes, 275 equipment products per locale, and the remaining public SSR/SEO checks.
+- Blog and Studio validation run `48530191338` passed on the final test head: TypeScript, lint, 652/652 tests, website build, Pages route manifest, migration syntax/read-only dry-run, Studio type-check and build.
+- Raw HTTP smoke verified category and product routes in BG/RU/EN. Interactive browser hydration after this consolidation was not separately exercised; the earlier interactive check belongs to the preceding image-delivery batch.
+- No savings are claimed yet. The 1,022 calls / 5.852 MB from 6–7 Dec remain a candidate baseline until fresh Sanity Request Logs confirm the reduction.
 - `main`, Production, Sanity content/schema, Cloudflare settings/secrets, D1, DNS and Resend were not changed.
 
 ---

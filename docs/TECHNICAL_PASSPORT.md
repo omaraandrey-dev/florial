@@ -1,11 +1,13 @@
-## 2026-12-10 — Sanity category-tree request consolidation (develop; CI/Preview pending)
+## 2026-12-10 — Sanity category-tree request consolidation (develop; CI/Preview verified)
 
 - Owner approved a develop-only change to reuse Category Index v5 within each Pages request.
 - `functions/_middleware.ts` uses `WeakMap<Request, Promise<CategoryIndexSeed>>` to share the same in-flight/resolved seed between category/product SSR and the subsequent `onRequest` JSON injection. This is request-scoped reuse, not an assumption about Cloudflare Cache API HIT behavior.
 - Category SSR takes `plantCategories` or `equipmentCategories` from the shared seed; equipment product breadcrumb enrichment takes `equipmentCategories`. The v4 category-tree and product-category-tree v1 query callers were removed.
 - Added `slugValue` to both v5 projections to preserve the field consumed by existing SSR category navigation and product breadcrumb rendering. The Cache API namespace was bumped to `category-tree-v6` to prevent stale cached v5 objects from omitting the new field.
 - The category-product GROQ query, product projection, product sorting/ordering, variants, category detail query and browser category-detail query remain unchanged. Existing localized SSR HTML, category IDs and product data are intended to remain equivalent.
-- Regression assertions cover the shared request promise and all three consumers. Exact-head CI and Preview verification are pending; do not claim the 1,022 requests / 5.852 MB control-window candidate as realized savings.
+- Regression assertions cover the shared request promise and all three consumers. Final validation passed on head `356d6ed8e8f8d7521209fcfe6c2f2e08b41fda7c`: 652/652 tests, TypeScript, lint, website build, Pages route manifest, read-only migration checks, Studio type-check/build (run `48530191338`).
+- Runtime Preview commit `8eafe227c712ed7e28d3b95f35bffcd8612de6a3` deployed successfully as `59f12e9d-0e3c-49bf-a426-9fc60e23f652`; full SSR/SEO regression run `48529453679` passed. Plant and equipment category routes plus equipment product routes were checked raw in BG/RU/EN.
+- Browser-level interactive hydration after this consolidation was not separately rechecked. The 1,022 requests / 5.852 MB control-window amount remains a potential reduction, not measured savings.
 - `main` and Production remain unchanged; no Sanity documents/schema or Cloudflare settings/secrets were modified.
 
 ---

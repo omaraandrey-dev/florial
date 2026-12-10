@@ -620,7 +620,7 @@ No GROQ runtime query was changed in this audit. No Sanity documents or schema w
 
 
 
-## 13. GROQ category-tree reuse — implementation on develop (2026-12-10)
+## 13. GROQ category-tree reuse — implementation on develop (2026-12-10; CI/Preview verified)
 
 ### Scope implemented
 
@@ -633,9 +633,9 @@ No GROQ runtime query was changed in this audit. No Sanity documents or schema w
 
 ### Validation and measurement status
 
-- **Code review:** pending final diff review on exact commit.
-- **CI:** pending exact-SHA test, type-check, lint and build workflows.
-- **Preview:** pending BG/RU/EN raw SSR checks for plant/equipment category pages and equipment product breadcrumbs, plus interactive catalogue checks.
+- **Code review:** final implementation diff reviewed; legacy v4/v1 query paths are absent from middleware.
+- **CI:** full SSR/SEO regression run `48529453679` passed against runtime commit `8eafe227c712ed7e28d3b95f35bffcd8612de6a3`. Blog/Studio validation run `48530191338` passed on final test head `356d6ed8e8f8d7521209fcfe6c2f2e08b41fda7c`: 652/652 tests, TypeScript, lint, website build, Pages route manifest, read-only migration checks, Studio type-check and build.
+- **Preview:** deployment `59f12e9d-0e3c-49bf-a426-9fc60e23f652` succeeded. Raw SSR/SEO smoke passed for BG/RU/EN plant categories, equipment categories, plant product routes and equipment product routes. Browser-level interactive hydration/filter/sort/pagination after this consolidation was not separately exercised.
 - **Live Sanity:** no writes; published data equivalence was established in the read-only audit in section 12.
 - **Savings:** not yet measured. The 1,022 requests / 5.852 MB from 6–7 Dec remain the theoretical candidate baseline, not realized savings.
 - **Production:** unchanged; this implementation does not authorize merge to `main` or Production release.
