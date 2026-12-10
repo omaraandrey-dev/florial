@@ -1,3 +1,11 @@
+## 2026-12-10 — Sanity log baseline corrected to owner-selected 6–7 December window
+
+- Owner clarified that only 2026-12-06 and 2026-12-07 UTC are clean control days because no Florial site work or testing was performed on those dates. The initial 2026-12-04–2026-12-07 baseline in the 08.12 entry is historical and superseded for root-cause analysis; 2026-12-01–2026-12-05 are excluded.
+- Reparsed `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`; SHA-256: `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`. Control window: 9,878 records / 659,907,006 response bytes; 2,330 image CDN requests / 603,321,065 bytes; 75 image requests without `w` / 70,680,744 bytes; 337 image responses >300 KB / 456,910,172 bytes; 160 >1 MB / 357,541,068 bytes.
+- All 75 no-`w` image requests were crawler-attributed by User-Agent: GPTBot 35, Googlebot 27, Reflectionbot 13. This does not establish route/referrer or cause.
+- 7,511 `apicdn/query` calls returned 55,288,761 bytes. The leading GROQ identifiers and counts are recorded in the Sanity image/data efficiency roadmap. Query-template counts do not prove repeated retrieval of one document or absence of caching.
+- Corrected the active roadmap and current status documentation. The 05.12 live HTML spot-check remains a separate check and is not included in the log control window.
+- Documentation-only correction on `develop`; no runtime code/tests, Sanity data/schema, Cloudflare settings/secrets, D1, DNS, Resend or Production resources changed. PR #597 remains open and unmerged.
 ## 2026-12-08 — Sanity data efficiency and image delivery roadmap
 
 - Added the portable technical specification and cross-chat roadmap: [SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md](docs/roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md).
