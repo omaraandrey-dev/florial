@@ -1,14 +1,17 @@
-## 2026-12-10 — Sanity Request Logs control baseline corrected to 6–7 December
+## 2026-12-10 — Sanity Request Logs baseline and raw SSR seed source mapped
 
-- Owner selected **2026-12-06 and 2026-12-07 UTC only** as the clean control window because no Florial site work or testing was performed on those days. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The initial 4–7 December calculation in the 2026-12-08 roadmap creation record is historical and superseded.
-- Source archive: `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`; SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`.
-- Control-window totals: 9,878 log records; 659,907,006 total response bytes; 2,330 image CDN requests / 603,321,065 bytes; 75 images without `w` / 70,680,744 bytes; 337 transformed image responses >300 KB / 456,910,172 bytes; 160 >1 MB / 357,541,068 bytes.
-- 7,511 `apicdn/query` requests returned 55,288,761 bytes. Most frequent query identifiers: product lookup 1,252 (336 distinct slugs), equipment category list 1,036, plant category list 1,035, content lookup 659, equipment category tree 648, category selection with product counts 374.
-- All 75 image requests without `w` have crawler User-Agent classifications: GPTBot 35, Googlebot 27, Reflectionbot 13. This is log attribution only; it does not establish route/referrer or why the original URL was requested.
-- The 2026-12-05 seven-route Production HTML URL check remains a separate read-only check, not part of the Request Logs control period.
-- No runtime code, Sanity documents/schema, D1, Cloudflare settings/secrets, DNS, Resend or Production resources changed during this documentation correction.
+- Owner-selected clean control window: **2026-12-06–2026-12-07 UTC only**. Exclude 2026-12-01–2026-12-05 from root-cause attribution. Archive SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.
+- Control totals: 9,878 records; 659,907,006 total response bytes; 2,330 image CDN requests / 603,321,065 bytes; 7,511 apicdn/query calls / 55,288,761 bytes.
+- Corrected large-response classification: 337 image responses >300 KB = 286 transformed / 390,093,934 bytes and 51 untransformed / 66,816,238 bytes. Of 160 responses >1 MB, 142 are transformed / 310,836,031 bytes and 18 are untransformed / 46,705,037 bytes.
+- 75 no-w image requests / 70,680,744 bytes are all crawler-attributed (GPTBot 35, Googlebot 27, Reflectionbot 13). They represent 73 unique published Sanity imageAsset documents (42 plants / 31 production); 72 have document references and one is the hardcoded Florial logo.
+- Crawler User-Agent families account for 1,414 image requests / 547,831,684 bytes (90.8% of image-response bytes).
+- Confirmed code-level raw URL exposure in functions/_middleware.ts: fetchCategoryIndexSeed() serializes raw category image URLs into florial-category-index-ssr-data; fetchCategoryProducts() serializes raw product imageUrl and, for plants, mainImageUrl/galleryImageUrls into florial-category-products-ssr-data. Visible DOM images use the shared image URL builder; JSON seed data does not.
+- Live Production HTML samples: /category/rastenia seed — 60 products / 130,235 chars / 161 image refs; /category/vsichko-za-polivane seed — 275 products / 504,618 chars / 273 image refs; category-index seed — 66,580 chars / 70 category image refs. The complete product sets support filters, sorting and pagination; do not remove records without consumer tests.
+- Category query overlap: category-tree-v5 2,071 calls (production 1,036 / 9.54 MB; plants 1,035 / 4.27 MB); product-category-tree-v1 648 / 2.99 MB; category-tree-v4 374 / 2.86 MB. These account for 3,093 category-tree/index calls. Query consolidation is a candidate.
+- Equipment product-detail query: 1,252 calls across 336 distinct slugs (maximum 11 per slug; median 3), not one product fetched 1,252 times. Browser product-detail queries add 220 equipment calls / 5.01 MB and 63 plants calls / 0.67 MB.
+- Code uses Cloudflare Cache API match/put and in-flight deduplication. Runtime cache HIT/MISS ratio remains unverified. 141 same-asset/same-transform parameter-order variants across 317 requests may fragment CDN cache keys; actual impact is unproven.
+- No runtime code/tests, Sanity documents/assets/schema, D1, Cloudflare settings/secrets, DNS, Resend or Production resources changed in this read-only audit. Runtime changes require separate owner approval.
 
----
 
 ## 2026-12-05 — Sanity image delivery live HTML spot-check and measurement boundary
 
