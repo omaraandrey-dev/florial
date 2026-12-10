@@ -7,8 +7,8 @@
 **Development branch:** develop  
 **Production branch:** main  
 **Sanity project:** bxvcy0qs  
-**Primary evidence window:** 2026-12-04 through 2026-12-07 UTC  
-**Excluded diagnostic window:** 2026-12-01 through 2026-12-03 UTC
+**Primary evidence window:** 2026-12-06 through 2026-12-07 UTC  
+**Excluded diagnostic window:** 2026-12-01 through 2026-12-05 UTC
 
 > This is the portable technical task specification and cross-chat handoff for the Sanity over-fetching workstream. Every new chat or AI agent continuing this task must read this file first, then follow the current repository instructions and verify the live branch heads. Update the status and work log here after each completed phase. Chat history is not the source of truth.
 
@@ -61,47 +61,56 @@ The present authorization covers preparation of this roadmap and read-only analy
 
 Analyzed file: bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz. The archive contains 64,499 records dated 2026-12-01 through 2026-12-07 UTC; despite the filename, it contains no 2026-12-08 records.
 
-The owner explicitly excluded 1–3 December from root-cause analysis because Florial work and testing were taking place during those days. Do not attribute their request spikes to normal visitor behavior or use them to infer remaining Production defects. The working evidence window for this task is 4–7 December only.
+The owner subsequently clarified the measurement decision: use **only 6–7 December 2026 UTC** as the clean control window because no Florial site work or testing was performed on those two days. Exclude 1–5 December from root-cause attribution. The earlier 4–7 December calculation is superseded for this workstream; it remains only as historical context in the 8 December work log and must not be used as the active baseline.
 
-Recalculation of the archive for 4–7 December:
+The archive SHA-256 is `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`. The archive contains 64,499 records dated 2026-12-01 through 2026-12-07 UTC and no 2026-12-08 records.
+
+Recalculation of the archive for **6–7 December only**:
 
 | Measure | Observed |
 |---|---:|
-| Image CDN requests | 4,559 |
-| Image response bytes | 791,459,541 bytes (791.46 MB decimal) |
-| Requests with w or h parameter | 4,443 |
-| Bytes for requests with w or h | 689,462,681 bytes (689.46 MB) |
-| Requests without w or h | 116 |
-| Bytes without w or h | 101,996,860 bytes (102.00 MB) |
-| No-query-string requests within that group | 114 |
-| Bytes for no-query-string requests | 101,995,701 bytes |
-| Query-string requests without w/h | 2 |
-| Bytes for those two requests | 1,159 bytes |
-| Transformed requests over 300 KB | 360 |
-| Bytes transferred by those 360 requests | 480,177,785 bytes (480.18 MB) |
-| Transformed requests over 1 MB | 174 |
+| All Sanity log records | 9,878 |
+| Total response bytes across all records | 659,907,006 bytes (659.91 MB decimal) |
+| Image CDN requests | 2,330 |
+| Image response bytes | 603,321,065 bytes (603.32 MB decimal) |
+| Image requests with w parameter | 2,255 |
+| Image requests without w parameter | 75 |
+| Bytes for images without w | 70,680,744 bytes (70.68 MB) |
+| Transformed image responses over 300 KB | 337 |
+| Bytes transferred by those 337 responses | 456,910,172 bytes (456.91 MB) |
+| Image responses over 1 MB | 160 |
+| Bytes transferred by those 160 responses | 357,541,068 bytes (357.54 MB) |
+| Unique image URLs | 1,913 |
+| Distinct source image assets identified from URL paths | 488 |
+| Repeated exact image URLs | 276 URLs / 693 requests |
+| Maximum distinct URL variants for one source asset | 17 |
+| Requests where requested w equals source filename width | 563 |
 
-The 300 KB figure is an existing optimization target, not proof that every image type and role can always meet it. Measure by image role and format; do not destroy quality or transparency to force a universal threshold.
+The 300 KB figure is an existing optimization target, not proof that every image type and role can always meet it. Measure by image role and format; do not destroy quality or transparency to force a universal threshold. The 563 requests at source width already have a `w` transform; they are not unparameterized originals. Their suitability must be judged against the rendered slot and actual response format/bytes.
 
 Image requests by day:
 
-| UTC date | Requests | Image bytes | No-query requests | No-query bytes |
-|---|---:|---:|---:|---:|
-| 2026-12-04 | 1,876 | 92.69 MB | 18 | 9.52 MB |
-| 2026-12-05 | 353 | 95.45 MB | 21 | 21.79 MB |
-| 2026-12-06 | 1,227 | 393.82 MB | 59 | 55.94 MB |
-| 2026-12-07 | 1,103 | 209.50 MB | 16 | 14.74 MB |
+| UTC date | Requests | Image bytes | No-w requests | No-w bytes | >300 KB | >1 MB |
+|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-06 | 1,227 | 393.82 MB | 59 | 55.94 MB | 230 | 112 |
+| 2026-12-07 | 1,103 | 209.50 MB | 16 | 14.74 MB | 107 | 48 |
 
-The 4 December bucket includes traffic both before and after the PR #592 image runtime deployment at 14:52 UTC. It is not a clean post-release day. Any before/after analysis must split 4 December at the deployment time or use later complete UTC days.
+All 75 image requests without `w` in the control window were attributed by User-Agent to crawler classes: GPTBot 35, Googlebot 27 and Reflectionbot 13. This does not prove why each crawler requested the URL, nor does it identify the referring page. It does mean these 75 requests must not be described as ordinary customer image downloads.
 
-The 116 no-size requests had these observed User-Agent groups:
+The 6–7 December image responses had 2,329 status-200 responses and one status-0 response. The archive does not include complete request headers, so it cannot prove the `Accept` negotiation or explain why Sanity returned a particular format or byte size.
 
-- Googlebot-Image: 49 requests, approximately 30.23 MB.
-- GPTBot: 35 requests, approximately 31.65 MB.
-- Reflectionbot: 24 requests, approximately 32.21 MB.
-- Other/browser or missing classification: 8 requests, approximately 7.90 MB.
+The same control window contains 7,511 `apicdn/query` requests (55,288,761 response bytes). The most frequent query identifiers are:
 
-Request Logs do not contain the complete request headers needed to prove the Accept format negotiation for each client. User-Agent attribution is useful but not proof of why Sanity returned a particular format or byte size.
+| GROQ identifier | Requests | Observed query family / scope |
+|---|---:|---|
+| `7ecb8fe8dfb60457` | 1,252 | SSR product document lookup; 336 distinct `$slug` values |
+| `fa5e6ffb60c2824f` | 1,036 | SSR equipment category list, dataset `production` |
+| `96974adcf2b06d55` | 1,035 | SSR plant category list, dataset `plants` |
+| `aeb1d747170eeeb8` | 659 | SSR content document lookup, dataset `production` |
+| `5f921b359723b4b4` | 648 | SSR equipment category tree |
+| `f847efb8b45f5cb4` | 374 | SSR equipment category selection with product counts |
+
+These are counts of query-template executions, not proof that the same document was fetched repeatedly or that caching is absent. The exact query text, parameters, tags and caller must be checked before assigning a cause.
 
 ### 3.2 Existing Production image optimization
 
@@ -217,9 +226,9 @@ For the homepage, the current source query requests category collections, up to 
 **Status:** PARTIALLY COMPLETE — archive parsed; exact source-to-request mapping remains open.
 
 Tasks:
-1. Preserve the owner-selected analysis window: 4–7 December only. Exclude 1–3 December from root-cause conclusions.
-2. Split 4 December at the PR #592 Production deployment time (14:52 UTC).
-3. Recalculate image totals, transformed/no-size counts, response-size percentiles, status distribution and User-Agent groups from the original NDJSON.GZ.
+1. Preserve the owner-selected control window: 6–7 December UTC only. Exclude 1–5 December from root-cause attribution because site work/testing occurred during those days.
+2. Recalculate image totals, transformed/no-size counts, response-size distribution, status distribution and User-Agent groups from the original NDJSON.GZ; the active baseline is recorded in section 3.1.
+3. Keep the 5 December seven-route HTML inspection as a separate read-only HTML check, not as part of the log control window.
 4. Export a fresh complete Request Logs window after the next available period, ideally full UTC days after the image release; retain archive name, export time and exact dates.
 5. Build a reproducible script or notebook that emits the same aggregate CSV/JSON summary from an NDJSON.GZ file.
 6. Keep Production and Preview traffic separate wherever attribution is possible.
@@ -239,7 +248,7 @@ Exit criteria:
 **Status:** NOT STARTED.
 
 Tasks:
-1. Extract all 116 no-w/h image requests from the 4–7 December archive.
+1. Extract all 75 image requests without w from the 6–7 December control window.
 2. Group by exact asset URL, date/time, User-Agent, status, responseSize and referer.
 3. Map each asset to its Sanity dataset/document or public asset usage where possible; do not infer document identity from a filename alone.
 4. Search the exact Production code commit for the asset hash and all image URL emission paths.
@@ -262,7 +271,7 @@ Exit criteria:
 **Status:** NOT STARTED.
 
 Tasks:
-1. Analyze all 360 transformed responses above 300 KB; prioritize the 174 responses above 1 MB.
+1. Analyze all 337 transformed responses above 300 KB; prioritize the 160 responses above 1 MB.
 2. Group by unique asset + transform URL + User-Agent and identify repeated downloads.
 3. Identify source format and dimensions from the Sanity asset filename and, where possible, response headers.
 4. Capture actual Content-Type and Accept for representative browser, Googlebot-Image, GPTBot, Reflectionbot, ClaudeBot and other relevant clients.
@@ -307,7 +316,7 @@ Exit criteria:
 **Status:** NOT STARTED.
 
 Tasks:
-1. Inventory Sanity Request Log query tags and groqQueryIdentifier values for 4–7 December.
+1. Inventory Sanity Request Log query tags and groqQueryIdentifier values for 6–7 December.
 2. Rank query tags by request count and response bytes.
 3. Retrieve the exact query source and caller for each high-volume tag.
 4. Map every projected field to its consumers.
@@ -458,9 +467,9 @@ Every new chat or AI agent must:
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 — Evidence baseline | PARTIALLY COMPLETE | Archive 4–7 Dec recalculated; 4 Dec contains pre/post PR #592 traffic; reproducible report script and fresh logs still needed |
-| 1 — No-size image mapping | NOT STARTED | 116 requests / 102.00 MB require asset and route attribution |
-| 2 — Large transformed images | NOT STARTED | 360 responses >300 KB / 480.18 MB; 174 >1 MB |
+| 0 — Evidence baseline | PARTIALLY COMPLETE | 6–7 Dec control window recalculated; reproducible report script and fresh comparable logs still needed |
+| 1 — No-size image mapping | NOT STARTED | 75 image requests without w / 70.68 MB require asset and route attribution |
+| 2 — Large transformed images | NOT STARTED | 337 responses >300 KB / 456.91 MB; 160 >1 MB |
 | 3 — Responsive srcset/preload | NOT STARTED | Candidate widths and sizes require component-level review |
 | 4 — GROQ/SSR payload | NOT STARTED | Query inventory and consumer mapping required |
 | 5 — Duplicate reads/cache | NOT STARTED | Needs request and browser evidence |
@@ -479,3 +488,12 @@ Every new chat or AI agent must:
 - Recalculated the supplied Sanity Request Logs archive for 4–7 December only. The exact figures are recorded in section 3.1.
 - Reconciled the prior chat claim about untransformed URLs in the plants category seed with the 5 December documented seven-route Production audit. The discrepancy remains to be reproduced; no raw-seed defect is confirmed.
 - No runtime code, Sanity data/schema, Cloudflare settings/secrets, D1, DNS, Resend or Production resources were changed.
+
+
+### 2026-12-10 — owner-selected control window corrected to 6–7 December
+
+- The owner clarified that only 2026-12-06 and 2026-12-07 are suitable for root-cause analysis: no Florial site work or testing was performed on those dates. The previous 2026-12-04–2026-12-07 baseline is superseded; 1–5 December are excluded from root-cause attribution. The 5 December HTML inspection remains a separate read-only check and is not part of the log window.
+- Reparsed the original archive `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`; SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`. Control window: 9,878 records, 659,907,006 total response bytes; 2,330 image requests / 603,321,065 bytes; 75 image requests without `w` / 70,680,744 bytes; 337 responses >300 KB / 456,910,172 bytes; 160 >1 MB / 357,541,068 bytes.
+- All 75 no-`w` image requests are crawler-attributed in the available User-Agent field: GPTBot 35, Googlebot 27, Reflectionbot 13. This does not prove route attribution or request cause.
+- 7,511 `apicdn/query` calls returned 55,288,761 bytes. Leading query identifiers and counts are recorded in section 3.1; repeated query templates must not be equated with repeated retrieval of one document or absence of caching.
+- No runtime code, Sanity data/schema, Cloudflare configuration, D1, DNS, Resend or Production resource was changed by this correction. Phase 1 asset-to-route mapping and Phase 2 large-response analysis remain open.
