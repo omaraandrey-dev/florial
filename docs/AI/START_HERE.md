@@ -89,7 +89,7 @@ GitHub + Sanity + Cloudflare Pages/Functions + Cloudflare D1 + Resend. Supabase 
 ## Срочная активная задача — Sanity API usage (27.11.2026)
 
 - **P0: остановить аномальный расход Sanity Live API и исключить повторение.** Единая переносимая дорожная карта, текущий статус, этапы, критерии приёмки и журнал работ: [SANITY_API_USAGE_STABILIZATION_ROADMAP_2026-11-27.md](../roadmaps/SANITY_API_USAGE_STABILIZATION_ROADMAP_2026-11-27.md). Любой новый чат/ИИ должен начать с этого документа при продолжении данной задачи.
-- **P1: аудит избыточных данных и изображений Sanity.** Отдельное переносимое ТЗ, этапы исследования/исправления, критерии приёмки и handoff для нескольких чатов: [SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md](../roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md). Начинать с него при анализе лишних image CDN bytes, oversized transformed images, SSR/GROQ payloads и повторных reads. Рабочий диапазон исходного архива — 04–07.12 UTC; 01–03.12 исключены владельцем из root-cause анализа.
+- **P1: аудит избыточных данных и изображений Sanity.** Отдельное переносимое ТЗ, этапы исследования/исправления, критерии приёмки и handoff для нескольких чатов: [SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md](../roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md). Начинать с него при анализе лишних image CDN bytes, oversized transformed images, SSR/GROQ payloads и повторных reads. Контрольный период Request Logs — 06–07.12 UTC; 01–05.12 исключены владельцем из root-cause анализа.
 
 
 ## GitHub Actions CI policy (2026-11-28)
