@@ -7,6 +7,8 @@
 - Regression tests cover these bounds and seed transformations. Cloudflare Pages Preview deployment `9628da45-3d00-4429-8690-d612f68c92b5` (`https://9628da45.florial.pages.dev`) succeeded.
 - Exact runtime-commit full SSR/SEO regression passed (run 48522252580). Final-head Blog/Studio validation passed (run 48522818362): TypeScript, lint, 651/651 tests, website build, Pages route manifest, migration syntax/read-only dry-run, Studio type-check and build.
 - Read-only Preview HTML check covered plants and equipment category routes in BG/RU/EN. All six returned expected locale and zero untransformed Sanity image URLs. BG seed payloads parsed successfully: plants 60 products / 161 image refs; equipment 275 / 273; category index 71 categories / 70 refs.
+- Browser check on BG plants category confirmed hydration, filter controls, price-ascending sort reordering, 20 cards per page and four-page pagination; no runtime errors. Equipment category browser check confirmed correct equipment content and parameterized image `src`/`srcSet`; no runtime errors.
+- Sale-variant image switching and actual Network/HAR transfer-byte measurements remain open.
 - Network-selected responsive candidate widths and actual image response bytes remain unverified; this check does not prove CDN savings.
 - This is develop/Preview work only. No Sanity documents/assets/schema, Production, Cloudflare configuration/secrets, D1, DNS or Resend were changed. Do not infer measured CDN savings until browser Network and fresh Request Logs evidence is available.
 
