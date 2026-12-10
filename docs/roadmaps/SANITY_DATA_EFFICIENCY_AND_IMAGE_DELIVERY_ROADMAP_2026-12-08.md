@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-08  
 **Priority:** P1 performance / Sanity CDN transfer efficiency  
-**Status:** ANALYSIS IN PROGRESS — no runtime changes authorized by this document  
+**Status:** IMPLEMENTATION IN PROGRESS — owner-approved develop-only changes; Production release remains a separate approval gate  
 **Repository:** omaraandrey-dev/florial  
 **Development branch:** develop  
 **Production branch:** main  
@@ -618,3 +618,28 @@ No runtime source/tests, Sanity data/schema, Cloudflare configuration/secrets, D
 
 No GROQ runtime query was changed in this audit. No Sanity documents or schema were changed.
 
+
+
+## 13. GROQ category-tree reuse — implementation on develop (2026-12-10)
+
+### Scope implemented
+
+- Added request-scoped `CategoryIndexSeed` promise reuse with `WeakMap<Request, Promise<CategoryIndexSeed>>`. The SSR handler and final `onRequest` injection now request the same promise for the same `Request` object.
+- Replaced the category-tree v4 read in `fetchCategoryProducts()` with the matching `plantCategories` or `equipmentCategories` array from Category Index v5.
+- Replaced the equipment product-category-tree v1 read with the production category array from the same shared seed.
+- Added `slugValue` to both v5 projections so the existing category SSR and equipment breadcrumb consumers retain their expected field.
+- Preserved the separate category-product GROQ query and its projection. Product/category records, filtering, ordering, variants, SEO, category detail queries and browser catalogue fetch paths were not intentionally changed.
+- Added regression assertions for request-scoped reuse, plant/equipment category selection, equipment product breadcrumb data, later JSON seed injection and removal of both legacy query paths.
+
+### Validation and measurement status
+
+- **Code review:** pending final diff review on exact commit.
+- **CI:** pending exact-SHA test, type-check, lint and build workflows.
+- **Preview:** pending BG/RU/EN raw SSR checks for plant/equipment category pages and equipment product breadcrumbs, plus interactive catalogue checks.
+- **Live Sanity:** no writes; published data equivalence was established in the read-only audit in section 12.
+- **Savings:** not yet measured. The 1,022 requests / 5.852 MB from 6–7 Dec remain the theoretical candidate baseline, not realized savings.
+- **Production:** unchanged; this implementation does not authorize merge to `main` or Production release.
+
+### Separate follow-ups retained
+
+About-page root-category lookups, category-detail SSR/client overlap, GROQ product projection reduction, Cache API HIT/MISS instrumentation, image response-byte measurement and Washingtonia redirects remain separate work items.

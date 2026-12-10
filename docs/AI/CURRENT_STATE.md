@@ -1,3 +1,14 @@
+## 2026-12-10 — GROQ category-tree consolidation implemented on develop (validation pending)
+
+- Owner approved a develop-only implementation reusing the existing Category Index v5 result across SSR and later JSON seed injection.
+- `functions/_middleware.ts` now keeps one `CategoryIndexSeed` promise per `Request` in a `WeakMap`. Category pages use the matching plants/production category array for descendant resolution and category-product SSR; equipment product breadcrumbs use the production array; `onRequest` reuses the same promise when serializing `florial-category-index-ssr-data`.
+- Added the `slugValue` projection to both v5 category datasets for compatibility with existing SSR navigation/breadcrumb consumers. The v4 and product-category-tree v1 GROQ query paths were removed from middleware; category-product GROQ and category-detail GROQ remain unchanged.
+- No product query projection, filtering, ordering, product variants, category detail data, SEO metadata, or Sanity documents/schema were changed.
+- Code and regression test are committed on `develop` only. Exact-SHA CI and Preview BG/RU/EN validation are pending; no savings are claimed yet.
+- `main`, Production, Sanity content/schema, Cloudflare settings/secrets, D1, DNS and Resend were not changed.
+
+---
+
 ## 2026-12-10 — GROQ category-tree audit (read-only)
 
 - v4 category tree: 374 requests / 2.860 MB in the 6–7 Dec control period.

@@ -400,16 +400,37 @@ function getSanityRequestTag(dataset: string, cachePath: string): string {
 
 const sanityQueryInFlight = new Map<string, Promise<unknown>>()
 
-type CategoryIndexProductionSeed = {
-  equipmentCategories: any[]
+type CategoryIndexSeed = {
+  language: 'bg' | 'ru' | 'en'
+  equipmentCategories: SeoCategoryNode[]
+  plantCategories: SeoCategoryNode[]
 }
 
-async function fetchCategoryIndexSeed(language: 'bg' | 'ru' | 'en'): Promise<Record<string, unknown>> {
+type CategoryIndexProductionSeed = {
+  equipmentCategories: SeoCategoryNode[]
+}
+
+const categoryIndexSeedByRequest = new WeakMap<Request, Promise<CategoryIndexSeed>>()
+
+function getCategoryIndexSeedForRequest(request: Request, language: 'bg' | 'ru' | 'en'): Promise<CategoryIndexSeed> {
+  const existing = categoryIndexSeedByRequest.get(request)
+  if (existing) return existing
+
+  const pending = fetchCategoryIndexSeed(language)
+  categoryIndexSeedByRequest.set(request, pending)
+  pending.catch(() => {
+    if (categoryIndexSeedByRequest.get(request) === pending) categoryIndexSeedByRequest.delete(request)
+  })
+  return pending
+}
+
+async function fetchCategoryIndexSeed(language: 'bg' | 'ru' | 'en'): Promise<CategoryIndexSeed> {
   const productionQuery = `
     {
       "equipmentCategories": *[_type == "category"] | order(sortOrder asc, name asc) {
         _id, name, translations { bg { name }, ru { name }, en { name } },
         "slug": { "current": coalesce(slug.current, slug) },
+        "slugValue": coalesce(slug.current, slug),
         sortOrder, "parentId": parent->_id,
         "productCount": count(*[_type == "product" && isActive != false && defined(slug) && (category._ref == ^._id || ^._id in categories[]._ref)]),
         "imageUrl": image.asset->url,
@@ -423,6 +444,7 @@ async function fetchCategoryIndexSeed(language: 'bg' | 'ru' | 'en'): Promise<Rec
     *[_type == "category" && defined(coalesce(slug.current, slug))] | order(sortOrder asc, name asc) {
       _id, name, translations { bg { name }, ru { name }, en { name } },
       "slug": { "current": coalesce(slug.current, slug) },
+      "slugValue": coalesce(slug.current, slug),
       sortOrder, "parentId": parent->_id,
       "productCount": count(*[_type == "product" && productType in ["plant", "tree", "shrub", "flower", "perennial", "indoor", "citrus", "palm", "conifer", "fruit", "succulent", "climber", "ornamentalGrass", "groundcover", "bulb", "herb", "aquatic", "other"] && isActive != false && (category._ref == ^._id || ^._id in categories[]._ref)]),
       "imageUrl": coalesce(image.asset->url, externalImageUrl),
@@ -667,16 +689,8 @@ async function fetchAboutHtml(language: 'bg' | 'ru' | 'en'): Promise<{
   }
 }
 
-async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryId: string, onCategoryTree?: (categories: SeoCategoryNode[]) => void): Promise<SeoPlantProduct[]> {
-  const categoryQuery = '*[_type == "category"] | order(sortOrder asc) {_id,name,translations{bg{name},ru{name},en{name}},"parentId":parent->_id,"slugValue":coalesce(slug.current,slug),sortOrder,"productCount":count(*[_type == "product" && isActive != false && defined(slug) && (category._ref == ^._id || ^._id in categories[]._ref)]),"imageUrl":coalesce(image.asset->url,externalImageUrl),"imageAlt":image.alt,"imageAltEn":image.altEn,"imageAltRu":image.altRu,"imageTitle":image.title,"imageTitleEn":image.titleEn,"imageTitleRu":image.titleRu}'
-  const categories = await querySanityData<SeoCategoryNode[]>(
-    dataset,
-    categoryQuery,
-    {},
-    'sanity/' + dataset + '/category-tree-v4',
-    300,
-  )
-  if (!Array.isArray(categories)) throw new Error('Sanity ' + dataset + ' category tree is not an array')
+async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryId: string, categories: SeoCategoryNode[], onCategoryTree?: (categories: SeoCategoryNode[]) => void): Promise<SeoPlantProduct[]> {
+  if (!Array.isArray(categories)) throw new Error('Sanity ' + dataset + ' category index is not an array')
   onCategoryTree?.(categories)
 
   const categoryIds = collectDescendantCategoryIds(categoryId, categories)
@@ -738,8 +752,8 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
   return products
 }
 
-async function fetchPlantCategoryProducts(categoryId: string, onCategoryTree?: (categories: SeoCategoryNode[]) => void): Promise<SeoPlantProduct[]> {
-  return fetchCategoryProducts('plants', categoryId, onCategoryTree)
+async function fetchPlantCategoryProducts(categoryId: string, categories: SeoCategoryNode[], onCategoryTree?: (categories: SeoCategoryNode[]) => void): Promise<SeoPlantProduct[]> {
+  return fetchCategoryProducts('plants', categoryId, categories, onCategoryTree)
 }
 
 async function queryDocument(dataset: string, type: string, slug: string): Promise<SeoDocument | null> {
@@ -866,25 +880,6 @@ async function queryEquipmentProductDocument(slug: string): Promise<EquipmentPro
     60,
   )
   return result ? { ...result, _dataset: 'production' } : null
-}
-
-async function fetchEquipmentProductCategoryTree(): Promise<SeoCategoryNode[]> {
-  const query = `
-    *[_type == "category"] {
-      _id, name, translations { bg { name }, ru { name }, en { name } },
-      "parentId": parent->_id,
-      "slugValue": coalesce(slug.current, slug)
-    }
-  `
-  const result = await querySanityData<SeoCategoryNode[]>(
-    'production',
-    query,
-    {},
-    'sanity/production/product-category-tree-v1',
-    300,
-  )
-  if (!Array.isArray(result)) throw new Error('Sanity production product category tree is not an array')
-  return result
 }
 
 async function queryServiceDocument(slug: string): Promise<ServiceDetailDocument | null> {
@@ -2269,7 +2264,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
       let equipmentProductCategories: SeoCategoryNode[] = []
       if (type === 'product' && doc._dataset === 'production') {
         try {
-          equipmentProductCategories = await fetchEquipmentProductCategoryTree()
+          equipmentProductCategories = (await getCategoryIndexSeedForRequest(context.request, language)).equipmentCategories
         } catch {
           // Product detail content remains renderable if category breadcrumbs cannot be enriched.
           equipmentProductCategories = []
@@ -2278,12 +2273,14 @@ async function handleRequest(context: PagesContext): Promise<Response> {
       if (type === 'category') {
         if (doc._dataset === 'plants') {
           // Preserve the existing fail-closed behavior for plant category SSR.
-          categoryProducts = await fetchPlantCategoryProducts(doc._id, (categories) => { plantCategoryTree = categories })
+          const categoryIndexSeed = await getCategoryIndexSeedForRequest(context.request, language)
+          categoryProducts = await fetchPlantCategoryProducts(doc._id, categoryIndexSeed.plantCategories, (categories) => { plantCategoryTree = categories })
         } else {
           // Equipment categories use the same fetched catalogue for CollectionPage data and initial HTML.
           // React remains responsible for the interactive catalogue; a temporary query failure must not turn a valid category page into 503.
           try {
-            categoryProducts = await fetchCategoryProducts('production', doc._id, (categories) => { equipmentCategoryTree = categories })
+            const categoryIndexSeed = await getCategoryIndexSeedForRequest(context.request, language)
+            categoryProducts = await fetchCategoryProducts('production', doc._id, categoryIndexSeed.equipmentCategories, (categories) => { equipmentCategoryTree = categories })
           } catch {
             categoryProducts = null
           }
@@ -2472,7 +2469,7 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     try {
       const languageParam = url.searchParams.get('lang')
       const language: 'bg' | 'ru' | 'en' = languageParam === 'ru' ? 'ru' : languageParam === 'en' ? 'en' : 'bg'
-      const seed = await fetchCategoryIndexSeed(language)
+      const seed = await getCategoryIndexSeedForRequest(context.request, language)
       const seedScript = '<script id="florial-category-index-ssr-data" type="application/json">' +
         serializeInlineJson(seed) + '</script>'
       const html = await response.text()

@@ -86,3 +86,19 @@ test('category seed does not replace independent search or cart data paths', asy
   assert.match(app, /loadCart\(\)/)
   assert.match(app, /browser\.cart\.weight/)
 })
+
+
+test('category SSR, equipment breadcrumbs and JSON injection share one request-scoped v5 category index', async () => {
+  const middleware = await read('../functions/_middleware.ts')
+  assert.match(middleware, /const categoryIndexSeedByRequest = new WeakMap<Request, Promise<CategoryIndexSeed>>\(\)/)
+  assert.match(middleware, /function getCategoryIndexSeedForRequest\(request: Request, language:/)
+  assert.match(middleware, /const existing = categoryIndexSeedByRequest\.get\(request\)/)
+  assert.match(middleware, /categoryIndexSeedByRequest\.set\(request, pending\)/)
+  assert.match(middleware, /getCategoryIndexSeedForRequest\(context\.request, language\)/)
+  assert.match(middleware, /fetchPlantCategoryProducts\(doc\._id, categoryIndexSeed\.plantCategories/)
+  assert.match(middleware, /fetchCategoryProducts\('production', doc\._id, categoryIndexSeed\.equipmentCategories/)
+  assert.match(middleware, /equipmentProductCategories = \(await getCategoryIndexSeedForRequest\(context\.request, language\)\)\.equipmentCategories/)
+  assert.match(middleware, /const seed = await getCategoryIndexSeedForRequest\(context\.request, language\)/)
+  assert.match(middleware, /"slugValue": coalesce\(slug\.current, slug\)/)
+  assert.doesNotMatch(middleware, /category-tree-v4|product-category-tree-v1/)
+})

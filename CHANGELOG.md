@@ -1,3 +1,13 @@
+## 2026-12-10 — GROQ category-tree consolidation implemented on develop (validation pending)
+
+- Owner-approved develop-only change reuses one Category Index v5 promise per Pages `Request` across category SSR, equipment product breadcrumb enrichment and the later category-index JSON seed injection.
+- Removed the separate `category-tree-v4` and `product-category-tree-v1` GROQ query paths from `functions/_middleware.ts`. Added `slugValue` to both v5 category projections for existing SSR consumers.
+- Kept category-product GROQ, product projections, product ordering, variants, category detail query, SEO and browser catalogue behavior unchanged by design.
+- Added regression coverage for request-scoped reuse and the category/product SSR consumers. Exact-head CI and Preview checks are pending.
+- The 1,022 calls / 5.852 MB measured on 6–7 Dec are a potential baseline reduction only; post-change savings require fresh Request Logs. No `main`/Production, Sanity data/schema, Cloudflare settings/secrets, D1, DNS or Resend changes.
+
+---
+
 ## 2026-12-10 — GROQ category-tree reuse audit (read-only)
 
 - Analyzed the clean 6–7 Dec Request Logs by query identifier and matched query groups to middleware callers.

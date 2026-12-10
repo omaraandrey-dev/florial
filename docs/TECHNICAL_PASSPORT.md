@@ -1,3 +1,15 @@
+## 2026-12-10 — Sanity category-tree request consolidation (develop; CI/Preview pending)
+
+- Owner approved a develop-only change to reuse Category Index v5 within each Pages request.
+- `functions/_middleware.ts` uses `WeakMap<Request, Promise<CategoryIndexSeed>>` to share the same in-flight/resolved seed between category/product SSR and the subsequent `onRequest` JSON injection. This is request-scoped reuse, not an assumption about Cloudflare Cache API HIT behavior.
+- Category SSR takes `plantCategories` or `equipmentCategories` from the shared seed; equipment product breadcrumb enrichment takes `equipmentCategories`. The v4 category-tree and product-category-tree v1 query callers were removed.
+- Added `slugValue` to both v5 projections to preserve the field consumed by existing SSR category navigation and product breadcrumb rendering.
+- The category-product GROQ query, product projection, product sorting/ordering, variants, category detail query and browser category-detail query remain unchanged. Existing localized SSR HTML, category IDs and product data are intended to remain equivalent.
+- Regression assertions cover the shared request promise and all three consumers. Exact-head CI and Preview verification are pending; do not claim the 1,022 requests / 5.852 MB control-window candidate as realized savings.
+- `main` and Production remain unchanged; no Sanity documents/schema or Cloudflare settings/secrets were modified.
+
+---
+
 ## 2026-12-10 — GROQ category-tree query overlap (read-only)
 
 - Current middleware runs category-index v5 in `fetchCategoryIndexSeed()` for category and product routes, then injects that seed in `onRequest`.
