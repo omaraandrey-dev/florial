@@ -1,7 +1,7 @@
 ## Актуальный рабочий статус — Sanity optimization and performance standard (10.12.2026)
 
 - PR #597 объединён в `main`: оптимизирована доставка Sanity SSR image seeds и адаптивных image candidates; GROQ category-tree queries объединены через request-scoped Category Index v5 reuse. `develop` синхронизирован с Production `main` по содержимому после PR #597.
-- Текущий `main`: `becdf8930e540244510f5534628206a246923ad3`. Текущий `develop` на момент записи: `69c5116e287eec5864d84f25f3144c8abed52c6a`. Перед каждой новой задачей повторно получить live refs.
+- Текущий `main`: `becdf8930e540244510f5534628206a246923ad3`. `develop` до документационного обновления: `69c5116e287eec5864d84f25f3144c8abed52c6a`; итоговый HEAD после него: `686bc691fea3b3d1e1db9514f0b11bcd665283d9`. Перед каждой новой задачей повторно получить live refs.
 - CI подтверждение PR #597: 652/652 tests, type-check, lint, website build, Pages route manifest, read-only migration checks, Studio type-check/build; Preview и SSR/SEO regression подтверждены в CHANGELOG.
 - Фактическая экономия Sanity API/CDN пока не доказана: необходимы новые Request Logs после достаточного периода наблюдения. Не выдавать потенциальное сокращение запросов за измеренную экономию.
 - Постоянный стандарт аудита производительности: [PERFORMANCE_OPTIMIZATION_AUDITOR.md](PERFORMANCE_OPTIMIZATION_AUDITOR.md). Применять для новых задач производительности и технических работ, где важны скорость, объём данных, API usage или надёжность.
