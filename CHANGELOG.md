@@ -6,7 +6,6 @@
 - Added regression coverage for request-scoped reuse and the category/product SSR consumers. Full SSR/SEO regression run `48529453679` passed on runtime commit `8eafe227c712ed7e28d3b95f35bffcd8612de6a3`; Preview deployment `59f12e9d-0e3c-49bf-a426-9fc60e23f652` passed raw BG/RU/EN SSR smoke.
 - Final Blog and Studio validation run `48530191338` passed on head `356d6ed8e8f8d7521209fcfe6c2f2e08b41fda7c`: 652/652 tests, type-check, lint, website build, Pages route manifest, read-only migration checks, Studio type-check and build.
 - The 1,022 calls / 5.852 MB from 6–7 Dec remain a potential baseline reduction only; new Sanity Request Logs are required before claiming realized savings.
-- The 1,022 calls / 5.852 MB measured on 6–7 Dec are a potential baseline reduction only; post-change savings require fresh Request Logs. No `main`/Production, Sanity data/schema, Cloudflare settings/secrets, D1, DNS or Resend changes.
 
 ---
 
