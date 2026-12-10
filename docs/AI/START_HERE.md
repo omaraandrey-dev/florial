@@ -1,17 +1,11 @@
-## Актуальный рабочий статус — Sanity image/data audit (10.12.2026)
+## Актуальный рабочий статус — Sanity optimization and performance standard (10.12.2026)
 
-- Контрольный период Request Logs: **06–07.12.2026 UTC**. Архив SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.
-- База: 2,330 image CDN requests / 603.32 MB; 7,511 GROQ queries / 55.29 MB.
-- Исправлена классификация крупных изображений: 337 ответов >300 KB = 286 transformed и 51 raw; 160 ответов >1 MB = 142 transformed и 18 raw.
-- Все 75 запросов без w имеют crawler User-Agent. 73 уникальных asset URL (42 plants / 31 production) сопоставлены с опубликованными Sanity imageAsset. В live Production HTML подтверждены raw image URL в JSON seed-блоках каталога растений и оборудования.
-- Кодовый источник: functions/_middleware.ts сериализует необработанные URL в florial-category-index-ssr-data и florial-category-products-ssr-data; видимые изображения DOM уже преобразованы, JSON seed — нет.
-- Crawler UA families составляют 90.8% image bytes. Не блокировать ботов; исправлять выдаваемые URL и объём данных.
-- Обнаружено перекрытие трёх GROQ category-tree путей: v5 — 2,071 запроса, product-category-tree-v1 — 648, category-tree-v4 — 374. Кэш в коде реализован, фактический HIT/MISS не подтверждён.
-- Размер seed: /category/rastenia — 60 товаров / 130,235 символов; /category/vsichko-za-polivane — 275 товаров / 504,618 символов; category-index seed — 66,580 символов. Все товары могут быть нужны для фильтрации, сортировки и пагинации; удаление данных без тестов запрещено.
-- Дорожная карта: [Sanity data efficiency and image delivery](../roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md). PR #597 открыт и не объединён.
-- **Следующий шаг:** согласовать отдельный объём runtime-изменений на develop: нормализация URL в SSR JSON seeds + регрессионные тесты; затем отдельно консолидация GROQ и Preview-измерение кэша. Production не менять без отдельного разрешения.
-- В этом аудите не менялись runtime-код, Sanity, Cloudflare, D1, DNS, Resend или Production.
-
+- PR #597 объединён в `main`: оптимизирована доставка Sanity SSR image seeds и адаптивных image candidates; GROQ category-tree queries объединены через request-scoped Category Index v5 reuse. `develop` синхронизирован с Production `main` по содержимому после PR #597.
+- Текущий `main`: `becdf8930e540244510f5534628206a246923ad3`. Текущий `develop` на момент записи: `69c5116e287eec5864d84f25f3144c8abed52c6a`. Перед каждой новой задачей повторно получить live refs.
+- CI подтверждение PR #597: 652/652 tests, type-check, lint, website build, Pages route manifest, read-only migration checks, Studio type-check/build; Preview и SSR/SEO regression подтверждены в CHANGELOG.
+- Фактическая экономия Sanity API/CDN пока не доказана: необходимы новые Request Logs после достаточного периода наблюдения. Не выдавать потенциальное сокращение запросов за измеренную экономию.
+- Постоянный стандарт аудита производительности: [PERFORMANCE_OPTIMIZATION_AUDITOR.md](PERFORMANCE_OPTIMIZATION_AUDITOR.md). Применять для новых задач производительности и технических работ, где важны скорость, объём данных, API usage или надёжность.
+- Следующий этап performance baseline: read-only измерения LCP/INP/CLS/TTFB/FCP/TBT, transfer bytes, запросов и мобильных сценариев на одинаковых условиях. До отдельного согласования не менять runtime/Production.
 
 > **Irrigation workstream completion notice (2026-11-27):** PR [#551](https://github.com/omaraandrey-dev/florial/pull/551) is merged into `main` as `97d4188abeeaaa7842a9924e1e30eccc20e3202e`. Cloudflare Pages Production deployment `09ab6446-e488-42a0-967f-0f7e0f05e44b` succeeded from that exact commit. The live algorithm is whole-polygon and sequential: 3504-PC rotors first, a rotor-only removal pass that preserves rotor coverage, R-VAN for residual uncovered areas, exact 1 m / 2 m directional strip patterns last, then a distinct whole-layout optimization pass and final global mixed-family Head-to-Head / coverage / overspray / clearance checks. Main-polygon rotor/R-VAN placement is not split into independent rectangles. The current algorithm, implementation map, limits, regression matrix and release evidence are documented in [the whole-polygon sequential layout specification](../engineering/IRRIGATION_ASSISTANT_WHOLE_POLYGON_SEQUENTIAL_LAYOUT_V1.md). **This workstream is paused after completion; do not make further solver changes without a new owner task or observed issue.**
 # Florial — START HERE
