@@ -76,10 +76,18 @@ Recalculation of the archive for **6–7 December only**:
 | Image requests with w parameter | 2,255 |
 | Image requests without w parameter | 75 |
 | Bytes for images without w | 70,680,744 bytes (70.68 MB) |
-| Transformed image responses over 300 KB | 337 |
-| Bytes transferred by those 337 responses | 456,910,172 bytes (456.91 MB) |
-| Image responses over 1 MB | 160 |
-| Bytes transferred by those 160 responses | 357,541,068 bytes (357.54 MB) |
+| Image responses over 300 KB (all) | 337 |
+| Transformed image responses over 300 KB | 286 |
+| Untransformed image responses over 300 KB | 51 |
+| Bytes transferred by all 337 responses | 456,910,172 bytes (456.91 MB) |
+| Bytes transferred by 286 transformed responses | 390,093,934 bytes (390.09 MB) |
+| Bytes transferred by 51 untransformed responses | 66,816,238 bytes (66.82 MB) |
+| Image responses over 1 MB (all) | 160 |
+| Transformed image responses over 1 MB | 142 |
+| Untransformed image responses over 1 MB | 18 |
+| Bytes transferred by all 160 responses | 357,541,068 bytes (357.54 MB) |
+| Bytes transferred by 142 transformed responses | 310,836,031 bytes (310.84 MB) |
+| Bytes transferred by 18 untransformed responses | 46,705,037 bytes (46.71 MB) |
 | Unique image URLs | 1,913 |
 | Distinct source image assets identified from URL paths | 488 |
 | Repeated exact image URLs | 276 URLs / 693 requests |
@@ -167,7 +175,7 @@ For every public Sanity image URL, establish and test:
 
 ### 4.2 Oversized transformed image contract
 
-For transformed image responses above 300 KB:
+For image responses above 300 KB, first separate transformed and untransformed responses:
 
 - identify exact asset, URL parameters, source filename dimensions, response bytes, date/time, User-Agent and route/referrer where available;
 - group repeated requests for the same asset and transform;
@@ -271,7 +279,7 @@ Exit criteria:
 **Status:** NOT STARTED.
 
 Tasks:
-1. Analyze all 337 transformed responses above 300 KB; prioritize the 160 responses above 1 MB.
+1. Analyze all 337 image responses above 300 KB (286 transformed / 51 untransformed); prioritize the 160 responses above 1 MB (142 transformed / 18 untransformed).
 2. Group by unique asset + transform URL + User-Agent and identify repeated downloads.
 3. Identify source format and dimensions from the Sanity asset filename and, where possible, response headers.
 4. Capture actual Content-Type and Accept for representative browser, Googlebot-Image, GPTBot, Reflectionbot, ClaudeBot and other relevant clients.
@@ -463,7 +471,7 @@ Every new chat or AI agent must:
 - Next single task:
 - Owner approvals still required:
 
-## 8. Current status at creation
+## 8. Status snapshot at roadmap creation (historical; superseded by Section 10)
 
 | Phase | Status | Notes |
 |---|---|---|
@@ -497,3 +505,63 @@ Every new chat or AI agent must:
 - All 75 no-`w` image requests are crawler-attributed in the available User-Agent field: GPTBot 35, Googlebot 27, Reflectionbot 13. This does not prove route attribution or request cause.
 - 7,511 `apicdn/query` calls returned 55,288,761 bytes. Leading query identifiers and counts are recorded in section 3.1; repeated query templates must not be equated with repeated retrieval of one document or absence of caching.
 - No runtime code, Sanity data/schema, Cloudflare configuration, D1, DNS, Resend or Production resource was changed by this correction. Phase 1 asset-to-route mapping and Phase 2 large-response analysis remain open.
+
+
+## 10. Read-only audit findings — 2026-12-10
+
+### 10.1 Corrected large-response classification
+
+A second-pass parse of the same archive confirmed that the earlier label “337 transformed image responses >300 KB” was incorrect. **337 is the count of all image responses >300 KB**, including both transformed and untransformed requests:
+
+- 286 transformed responses >300 KB: 390,093,934 bytes (390.09 MB).
+- 51 untransformed responses >300 KB: 66,816,238 bytes (66.82 MB).
+- 160 total responses >1 MB: 142 transformed / 310,836,031 bytes (310.84 MB), and 18 untransformed / 46,705,037 bytes (46.71 MB).
+- 75 no-w image requests: 70,680,744 bytes (70.68 MB); 73 unique asset URLs (42 in plants, 31 in production). Two exact URLs were each requested twice.
+- The 563 requests where requested w equals the source filename width account for 141,485,039 bytes (141.49 MB). This is a candidate for role/slot review, not automatically a defect.
+
+### 10.2 Crawler share of image traffic
+
+User-Agent classification attributes 1,414 image requests and 547,831,684 bytes to crawler families — **90.8% of the 603,321,065 image-response bytes** in the control window. The 75 no-w requests are all crawler-attributed (GPTBot 35, Googlebot 27, Reflectionbot 13). This is a UA-based attribution, not verified identity; do not block crawlers as a substitute for correcting oversized or raw URLs.
+
+### 10.3 No-size URL mapping and SSR seed source
+
+- All 73 unique no-size image URLs were resolved to published Sanity sanity.imageAsset documents across the plants and production datasets. 72 assets have document references; one is the hardcoded Florial logo asset referenced from code.
+- The largest sampled plant assets (including the Washingtonia product image) appear untransformed inside the live florial-category-products-ssr-data block on /category/rastenia. Two sampled large equipment assets appear in the same seed block on /category/vsichko-za-polivane.
+- The live florial-category-index-ssr-data block contains 70 category image references (54 equipment categories and 17 plant categories, one category without an image); these are raw Sanity URLs.
+- Code path: fetchCategoryIndexSeed() in functions/_middleware.ts projects raw category imageUrl values and serializes the seed with serializeInlineJson. fetchCategoryProducts() projects raw product imageUrl; the plants projection additionally includes raw mainImageUrl and galleryImageUrls. The same raw data is serialized into florial-category-products-ssr-data.
+- Visible image elements are normalized through getSanityImageProps / the shared image URL builder, but the JSON seed is not normalized. The 7/7 largest sampled plant assets and 2/2 sampled equipment assets were found in the corresponding live category seed. Request Logs do not contain usable referers, so exact per-request route attribution for all 75 remains unproven. The seed is a confirmed raw-URL exposure and a strong likely source of crawler downloads.
+
+### 10.4 Live SSR payload sizes and consumer boundary
+
+Read-only Production HTML inspection:
+
+- /category/rastenia: 60 products; product seed 130,235 characters; 41 gallery URLs; 161 image references / 99 unique; category-index seed 66,580 characters.
+- /category/vsichko-za-polivane: 275 products; product seed 504,618 characters; 273 image references / 139 unique; category-index seed 66,580 characters; full HTML snapshot 666,767 characters.
+- A product detail route also carries the 66,580-character category-index seed with 70 category image references.
+- The full category product set is larger than the initial 20 displayed cards because the client uses it for filtering, sorting and pagination. Do not drop product records without proving the interaction contract.
+- src/components/Header.tsx uses static menu definitions and stable branding; it does not need Sanity category data for its menus. However, src/App.tsx still initializes global category state from the category-index seed, and product breadcrumbs/category filtering/search consume category data. A route-specific/minimal seed is a candidate, not a safe blind deletion.
+- The equipment product seed’s largest serialized fields are translations (~131.1 KB), category refs (~41.1 KB), categoryIds (~34.1 KB), imageUrl (~27.7 KB), categoryTranslations (~25.6 KB), descriptions (~20.3 KB), SEO (~16.0 KB) and localized image ALT fields (~44 KB combined). Several fields overlap between server rendering and client hydration; a separate client-seed projection should be considered after field-consumer tests.
+
+### 10.5 GROQ query overlap and cache boundary
+
+Control-window query inventory:
+
+- Category index category-tree-v5: production 1,036 calls / 9.54 MB; plants 1,035 calls / 4.27 MB.
+- Equipment product category tree product-category-tree-v1: 648 production calls / 2.99 MB. fetchEquipmentProductCategoryTree() is called for equipment product SSR structured data; its projection is a subset of the production category-index fields.
+- Category page tree category-tree-v4: 374 calls / 2.86 MB (260 production, 114 plants). It overlaps the category-index projection and is called by fetchCategoryProducts().
+- These three paths account for 3,093 category-tree/index query calls in the two-day window. They are a concrete consolidation candidate. Before implementation, preserve the production externalImageUrl fallback and verify all tree consumers.
+- Live Sanity read-only check: all 54 production and 17 plants categories have slugs; all 60 active plants products have product types included in the category-index allowlist. This supports, but does not by itself prove, equivalence of the projections.
+- Equipment product-detail query: 1,252 calls / 12.85 MB across 336 distinct slugs (maximum 11 calls per slug; median 3). This is not evidence that one product is being fetched 1,252 times.
+- Browser product-detail queries add 220 equipment calls / 5.01 MB and 63 plants calls / 0.67 MB; possible SSR/client duplication remains to be evaluated.
+- querySanityData() uses Cloudflare Cache API match/put and an in-flight map. Cache code is confirmed; Production/Preview HIT/MISS ratio is not. Do not claim caching is absent or effective from aggregate request counts alone.
+- 141 same-asset/same-transform combinations appear with alternate query-parameter ordering across 317 requests. This is a potential CDN cache-key fragmentation issue; actual cache impact is not established.
+
+### 10.6 Next steps and authorization boundary
+
+1. Prepare a narrow runtime change on develop to normalize image URLs in serialized category-index and category-product seeds, with tests that reject raw Sanity image URLs in those JSON blocks. Do not modify Sanity documents/assets.
+2. Design route-specific/minimal category-index seeds and a client-only product seed projection; preserve breadcrumbs, search, filters, sorting, pagination, variant images, accessibility and SEO.
+3. Consolidate the three category-tree query paths only after consumer-equivalence tests; preserve the production external-image fallback.
+4. Capture actual response Content-Type and transfer bytes for the largest PNGs under browser and crawler-like Accept headers. Do not force fm=webp or alter assets until format negotiation is measured.
+5. Audit the 141 query-order variants and the 283 browser product-detail reads as secondary items.
+
+No runtime source/tests, Sanity data/schema, Cloudflare configuration/secrets, D1, DNS, Resend or Production resources were changed in this read-only phase. Runtime implementation and Preview validation remain subject to a separately scoped owner approval; Production release remains a separate approval gate.
