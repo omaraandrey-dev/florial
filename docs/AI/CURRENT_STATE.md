@@ -1,15 +1,17 @@
-## 2026-12-10 — Sanity image/data efficiency: current handoff
+## 2026-12-10 — Sanity image/data efficiency: read-only audit handoff
 
-- Repository snapshot before this documentation correction: `main` `930cc2d3827d79a249b7088d970acd990a3553b6`; `develop` `57a809bdd46fec7bc3b13447c7967810163a991a`. The current develop head advances with each documentation commit; fetch live refs before further work.
-- PR [#597](https://github.com/omaraandrey-dev/florial/pull/597) is open, base `main`, head `develop`; not merged. It contains documentation-only changes.
-- **Owner-selected Sanity Request Logs control window: 2026-12-06–2026-12-07 UTC only.** No Florial site work or testing was performed on those dates. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The earlier 4–7 Dec baseline is superseded.
-- Archive `bxvcy0qs-2026-12-01-2026-12-08.ndjson.gz`, SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`: 9,878 records / 659,907,006 total response bytes; 2,330 image CDN requests / 603,321,065 bytes; 75 image requests without `w` / 70,680,744 bytes; 337 image responses >300 KB / 456,910,172 bytes; 160 >1 MB / 357,541,068 bytes.
-- All 75 no-`w` image requests are crawler-attributed in the recorded User-Agent: GPTBot 35, Googlebot 27, Reflectionbot 13. Route attribution remains unknown.
-- Query control: 7,511 `apicdn/query` calls / 55,288,761 response bytes. Leading GROQ IDs and counts are in the roadmap. Query ID frequency alone does not prove no cache or same-document duplication.
-- **Current phase:** Phase 0 baseline recalculated; Phase 1 no-size asset mapping and Phase 2 large transformed image diagnosis are next. No runtime, Sanity, Cloudflare, D1, DNS, Resend or Production changes have been made.
-- Washingtonia routing conflict remains a separate high-priority issue, but the redirect change requires a separate explicit owner decision under WORK_PROTOCOL; no routing change is included here.
+- Verified branch starting point: main 930cc2d3827d79a249b7088d970acd990a3553b6; develop 8349413fb1bb468e1bc5b6fe4f39fc297bc52065. Fetch live refs again after documentation commits. PR #597 is open and unmerged.
+- Request Logs control period is **2026-12-06–2026-12-07 UTC only**. Baseline: 2,330 image requests / 603.32 MB; 7,511 GROQ queries / 55.29 MB.
+- Corrected large-image split: 337 responses >300 KB = 286 transformed / 51 untransformed; 160 >1 MB = 142 transformed / 18 untransformed.
+- All 75 untransformed image requests are crawler-attributed. Their 73 unique assets were mapped to published Sanity imageAsset docs (42 plants / 31 production). Live Production HTML confirms raw image URLs inside the two SSR JSON seeds; exact per-request referer is unavailable.
+- **Confirmed code-level source:** functions/_middleware.ts projects raw image URLs into florial-category-index-ssr-data and florial-category-products-ssr-data. Visible DOM images are transformed; serialized seed URLs are not.
+- Crawler UA families account for 90.8% of image bytes in the control period. This supports fixing the emitted URLs/data, not blocking crawlers.
+- SSR seed sizes: plants category 60 products / 130,235 chars; equipment root 275 products / 504,618 chars; category-index seed 66,580 chars / 70 image refs. Product records support client filtering/sorting/pagination; field trimming needs consumer tests.
+- Category query overlap: v5 index 2,071 calls; product-category-tree-v1 648; category-tree-v4 374. Query consolidation is a candidate. Cache implementation exists, but runtime HIT/MISS is unknown.
+- **Current phase:** read-only mapping and source analysis substantially complete; remediation scope prepared but not implemented. No runtime source/tests, Sanity data/schema, Cloudflare configuration/secrets, D1, DNS, Resend or Production resources changed.
+- Next: obtain explicit scope approval for a develop-only runtime change that normalizes SSR seed image URLs and adds regression tests; separately approve query consolidation and Preview instrumentation. Production remains a separate approval gate.
+- Washingtonia routing conflict remains separate and untouched.
 
----
 
 ## 2026-12-05 — Sanity image delivery follow-up (read-only)
 
