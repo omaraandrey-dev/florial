@@ -1,11 +1,16 @@
-## 2026-12-10 — Sanity image/data efficiency roadmap: control window corrected
+## 2026-12-10 — Sanity image/data efficiency: raw SSR seeds and query overlap mapped
 
-- Owner-selected Request Logs control window is **2026-12-06–2026-12-07 UTC only**; no Florial site work/testing was performed on these dates. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The 4–7 Dec baseline from the initial 08.12 roadmap is historical and superseded.
-- Recalculated archive SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`: 9,878 records; 2,330 image requests / 603.32 MB; 75 images without `w` / 70.68 MB; 337 responses >300 KB / 456.91 MB; 160 >1 MB / 357.54 MB; 7,511 `apicdn/query` / 55.29 MB.
-- Phase 0 baseline corrected; next work is Phase 1 mapping of the 75 no-`w` assets and Phase 2 diagnosis of the 337 large transformed responses. Query-template repetitions need caller/parameter mapping; they do not prove absence of caching.
-- PR #597 remains open and documentation-only. No runtime or Production changes are made by this correction.
+- Owner-selected Request Logs control window: **2026-12-06–2026-12-07 UTC only**. Exclude 2026-12-01–2026-12-05 from root-cause attribution. Archive SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.
+- Baseline: 9,878 records; 2,330 image requests / 603.32 MB; 7,511 apicdn/query calls / 55.29 MB.
+- Corrected classification: 337 image responses >300 KB = 286 transformed / 51 untransformed; 160 >1 MB = 142 transformed / 18 untransformed.
+- All 75 no-w requests (70.68 MB) are crawler-attributed; 73 unique assets were mapped to published Sanity imageAsset docs (42 plants / 31 production). Live Production HTML confirms raw asset URLs inside category-product SSR seeds for the largest sampled plant/equipment assets.
+- Confirmed code source: functions/_middleware.ts serializes raw image URLs into florial-category-index-ssr-data and florial-category-products-ssr-data. Visible DOM images are transformed; serialized JSON seed URLs are not. Exact per-request route attribution remains unproven because logs lack usable referers.
+- Crawler User-Agent families account for 1,414 image requests / 547.83 MB (90.8% of image bytes). Do not block crawlers as a substitute for correcting emitted URLs and data.
+- Live category seed sizes: plants 60 products / 130,235 chars; equipment root 275 products / 504,618 chars; category-index seed 66,580 chars / 70 image refs. Full product sets support filters/sorting/pagination; field trimming requires consumer tests.
+- Category query overlap: category-tree-v5 2,071 calls; product-category-tree-v1 648; category-tree-v4 374. Total 3,093 category-tree/index calls. Consolidation is a candidate, not implemented.
+- Cache API match/put and in-flight dedup are present in code; runtime HIT/MISS is unknown. PR #597 remains open and documentation-only. No runtime or Production changes have been made.
+- Next work: prepare a separately approved develop-only seed URL normalization and regression-test scope; then evaluate category-tree consolidation, reduced client seed projections, large PNG Content-Type/Accept behavior and Preview cache telemetry.
 
----
 
 ## 2026-12-08 — Sanity data efficiency and image delivery roadmap opened (historical baseline; superseded 2026-12-10)
 
