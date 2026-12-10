@@ -1048,3 +1048,12 @@ Implementation: [balanced zones and order PDF](../engineering/IRRIGATION_ASSISTA
 - **OPEN — stable lab metrics:** repeat multiple mobile and desktop runs under fixed profiles; LCP/INP/CLS/TBT were not reliably measured in this Firecrawl checkpoint and must remain unclaimed until valid captures exist.
 - **OPEN — post-PR #597 Sanity verification:** wait for a sufficient observation period and compare complete UTC-day Request Logs. Aggregate daily usage is not evidence of causal savings.
 - No runtime code, Sanity documents/schemas, Cloudflare configuration, D1, DNS, Resend or Production changes were made.
+
+
+## 15. Пауза оптимизации после PR #597 и повторная проверка Sanity
+
+- **Решение владельца от 10.12.2026:** не начинать дальнейшие runtime-оптимизации, пока не накопится несколько полных дней статистики после Production-развёртывания PR #597.
+- После периода наблюдения получить Sanity Request Logs и сравнить API CDN, Live API, image requests/bytes и наиболее активные запросы. Экономия после PR #597 пока не доказана.
+- До повторного анализа не менять runtime-код, Sanity-запросы, Production и не создавать оптимизационные PR. После анализа подготовить выводы и согласовать следующий этап отдельно.
+- Firecrawl лимиты исчерпаны: не использовать его до 04.01.2027 включительно; возобновлять — не ранее 05.01.2027 и только при наличии лимитов.
+- Baseline и подробные ограничения измерений: [performance baseline](../audits/2026-12-10-performance-baseline-firecrawl.md). Полное решение и критерии возобновления: [Sanity observation pause](../audits/2026-12-10-sanity-observation-pause.md).
