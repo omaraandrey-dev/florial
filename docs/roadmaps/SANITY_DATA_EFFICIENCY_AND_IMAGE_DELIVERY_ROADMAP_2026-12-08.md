@@ -279,7 +279,7 @@ Exit criteria:
 **Status:** NOT STARTED.
 
 Tasks:
-1. Analyze all 337 image responses above 300 KB (286 transformed / 51 untransformed); prioritize the 160 responses above 1 MB (142 transformed / 18 untransformed).
+1. Analyze the 286 transformed responses above 300 KB; prioritize the 142 transformed responses above 1 MB. Track the 51 untransformed responses above 300 KB and 18 above 1 MB under Phase 1.
 2. Group by unique asset + transform URL + User-Agent and identify repeated downloads.
 3. Identify source format and dimensions from the Sanity asset filename and, where possible, response headers.
 4. Capture actual Content-Type and Accept for representative browser, Googlebot-Image, GPTBot, Reflectionbot, ClaudeBot and other relevant clients.
@@ -477,7 +477,7 @@ Every new chat or AI agent must:
 |---|---|---|
 | 0 — Evidence baseline | PARTIALLY COMPLETE | 6–7 Dec control window recalculated; reproducible report script and fresh comparable logs still needed |
 | 1 — No-size image mapping | NOT STARTED | 75 image requests without w / 70.68 MB require asset and route attribution |
-| 2 — Large transformed images | NOT STARTED | 337 responses >300 KB / 456.91 MB; 160 >1 MB |
+| 2 — Large transformed images | NOT STARTED | 286 transformed responses >300 KB / 390.09 MB; 142 transformed >1 MB / 310.84 MB. Untransformed responses are tracked separately in Phase 1. |
 | 3 — Responsive srcset/preload | NOT STARTED | Candidate widths and sizes require component-level review |
 | 4 — GROQ/SSR payload | NOT STARTED | Query inventory and consumer mapping required |
 | 5 — Duplicate reads/cache | NOT STARTED | Needs request and browser evidence |
