@@ -1,4 +1,13 @@
-## 2026-12-08 — Sanity data efficiency and image delivery roadmap opened
+## 2026-12-10 — Sanity image/data efficiency roadmap: control window corrected
+
+- Owner-selected Request Logs control window is **2026-12-06–2026-12-07 UTC only**; no Florial site work/testing was performed on these dates. Exclude 2026-12-01–2026-12-05 from root-cause attribution. The 4–7 Dec baseline from the initial 08.12 roadmap is historical and superseded.
+- Recalculated archive SHA-256 `d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624`: 9,878 records; 2,330 image requests / 603.32 MB; 75 images without `w` / 70.68 MB; 337 responses >300 KB / 456.91 MB; 160 >1 MB / 357.54 MB; 7,511 `apicdn/query` / 55.29 MB.
+- Phase 0 baseline corrected; next work is Phase 1 mapping of the 75 no-`w` assets and Phase 2 diagnosis of the 337 large transformed responses. Query-template repetitions need caller/parameter mapping; they do not prove absence of caching.
+- PR #597 remains open and documentation-only. No runtime or Production changes are made by this correction.
+
+---
+
+## 2026-12-08 — Sanity data efficiency and image delivery roadmap opened (historical baseline; superseded 2026-12-10)
 
 - New P1 workstream: [Sanity data efficiency and image delivery roadmap](SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md). This is separate from the broader Sanity API usage stabilization roadmap and focuses on image CDN bytes, responsive image selection, SSR/GROQ payload efficiency and repeated reads.
 - Initial Request Logs baseline for 2026-12-04–2026-12-07 UTC: 4,559 image requests / 791.46 MB; 116 requests without w/h / 102.00 MB; 360 transformed responses over 300 KB / 480.18 MB; 174 transformed responses over 1 MB. 2026-12-01–2026-12-03 are excluded from root-cause attribution by owner instruction.
