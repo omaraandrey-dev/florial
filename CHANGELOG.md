@@ -1,3 +1,11 @@
+## 2026-12-10 — Performance & Optimization Auditor standard adopted
+
+- Owner adopted `docs/AI/PERFORMANCE_OPTIMIZATION_AUDITOR.md` as the permanent standard for Florial performance audits and relevant technical optimization work.
+- The standard requires a reproducible before/after baseline, evidence-backed findings with file/line references, Sanity and Cloudflare usage analysis, mobile/network testing, regression checks, and explicit distinction between measured and unmeasured results.
+- Preserves Florial architecture and approval gates: no unapproved schema/data, new service, Production configuration, or `main` release changes.
+- Updated `docs/AI/START_HERE.md` to point to the standard and supersede the stale pre-merge PR #597 status with the verified post-merge state.
+- Documentation-only change on `develop`; no runtime code, Sanity, D1, Cloudflare configuration, or Production resources changed.
+
 ## 2026-12-10 — GROQ category-tree consolidation implemented on develop (CI/Preview verified; measurement pending)
 
 - Owner-approved develop-only change reuses one Category Index v5 promise per Pages `Request` across category SSR, equipment product breadcrumb enrichment and the later category-index JSON seed injection.
