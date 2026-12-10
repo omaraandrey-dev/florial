@@ -32,6 +32,18 @@ test('category seed carries the client card projection without changing the 20-c
   assert.match(categoryPage, /const pageSize = 20/)
 })
 
+test('category hydration seeds contain transformed URLs for every category and plant image field', async () => {
+  const middleware = await read('../functions/_middleware.ts')
+  assert.match(middleware, /function resizeCategoryImages\(categories: SeoCategoryNode\[\]\)/)
+  assert.match(middleware, /equipmentCategories: resizeCategoryImages\(production\.equipmentCategories\)/)
+  assert.match(middleware, /plantCategories: resizeCategoryImages\(plants\)/)
+  assert.match(middleware, /function resizeCategoryProductImages\(products: SeoPlantProduct\[\]\)/)
+  assert.match(middleware, /imageUrl: resizeSanityImageForDisplay\(product\.imageUrl, 640, 75\)/)
+  assert.match(middleware, /mainImageUrl: resizeSanityImageForDisplay\(product\.mainImageUrl, 640, 75\)/)
+  assert.match(middleware, /galleryImageUrls: product\.galleryImageUrls\.map\(\(url\) => resizeSanityImageForDisplay\(url, 640, 75\)\)/)
+  assert.match(middleware, /products: resizeCategoryProductImages\(categoryProducts\)/)
+})
+
 test('valid SSR category seed prevents the initial browser catalogue request', async () => {
   const app = await read('../src/App.tsx')
   const seedReader = app.indexOf('function readCategoryProductsSeed')

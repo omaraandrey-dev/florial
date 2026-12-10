@@ -33,6 +33,7 @@ type SeoPlantProduct = {
   name?: string
   sku?: string
   imageUrl?: string
+  mainImageUrl?: string
   galleryImageUrls?: string[]
   plantCare?: { minWinterTempC?: number }
   _catalogVariant?: { name?: string; nameEn?: string; nameRu?: string; priceEUR?: number; oldPriceEUR?: number; stockStatus?: string; saleHeightCm?: number; containerVolumeL?: number }
@@ -90,6 +91,30 @@ type SeoCategoryNode = {
   imageTitleEn?: string
   imageTitleRu?: string
   translations?: Record<string, { name?: string } | undefined>
+}
+
+function resizeCategoryImages(categories: SeoCategoryNode[]): SeoCategoryNode[] {
+  return categories.map((category) => ({
+    ...category,
+    ...(category.imageUrl
+      ? { imageUrl: resizeSanityImageForDisplay(category.imageUrl, 640, 75) }
+      : {}),
+  }))
+}
+
+function resizeCategoryProductImages(products: SeoPlantProduct[]): SeoPlantProduct[] {
+  return products.map((product) => ({
+    ...product,
+    ...(product.imageUrl
+      ? { imageUrl: resizeSanityImageForDisplay(product.imageUrl, 640, 75) }
+      : {}),
+    ...(product.mainImageUrl
+      ? { mainImageUrl: resizeSanityImageForDisplay(product.mainImageUrl, 640, 75) }
+      : {}),
+    ...(Array.isArray(product.galleryImageUrls)
+      ? { galleryImageUrls: product.galleryImageUrls.map((url) => resizeSanityImageForDisplay(url, 640, 75)) }
+      : {}),
+  }))
 }
 
 type SeoDocument = {
@@ -411,7 +436,11 @@ async function fetchCategoryIndexSeed(language: 'bg' | 'ru' | 'en'): Promise<Rec
     querySanityData<any[]>('plants', plantQuery, {}, 'sanity/plants/category-tree-v5', 300),
   ])
   if (!production || !Array.isArray(production.equipmentCategories) || !Array.isArray(plants)) throw new Error('Sanity category index seed is incomplete')
-  return { language, equipmentCategories: production.equipmentCategories, plantCategories: plants }
+  return {
+    language,
+    equipmentCategories: resizeCategoryImages(production.equipmentCategories),
+    plantCategories: resizeCategoryImages(plants),
+  }
 }
 async function querySanityData<T>(
   dataset: string,
@@ -2385,7 +2414,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
             categoryId: doc._id,
             categorySlug: doc.slugValue || slug,
             categoryIds: collectDescendantCategoryIds(doc._id, categoryTree),
-            products: categoryProducts,
+            products: resizeCategoryProductImages(categoryProducts),
           }
           const initialData = '<script id="florial-category-products-ssr-data" type="application/json">' +
             serializeInlineJson(categorySeed) + '</script>'

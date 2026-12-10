@@ -43,6 +43,25 @@ export function resizeSanityImageForDisplay(imageUrl, width = 1200, quality = 75
 }
 
 /**
+ * Responsive candidates are limited to 2x the rendered slot's preferred width
+ * for high-density displays, while respecting the source dimensions and the
+ * shared 1600px delivery ceiling.
+ */
+export function getSanityImageCandidateWidths(sourceWidth, preferredWidth = 640) {
+  const preferred = Number.isFinite(Number(preferredWidth)) && Number(preferredWidth) > 0
+    ? Math.round(Number(preferredWidth))
+    : 640
+  const maximum = Math.min(1600, Math.max(160, preferred * 2))
+  const source = Number(sourceWidth)
+  const sourceLimit = Number.isFinite(source) && source > 0 ? source : maximum
+
+  return [160, 240, 320, 480, 640, 720, 800, 960, 1200, 1280, 1600]
+    .map((width) => Math.min(width, sourceLimit))
+    .filter((width, index, all) => width > 0 && width <= maximum && all.indexOf(width) === index)
+    .sort((a, b) => a - b)
+}
+
+/**
  * Return dimensions derivable from the original Sanity filename and current
  * transformation parameters. Never invent dimensions for dimensionless assets.
  */
