@@ -81,3 +81,12 @@ test('published blog content and service details use a 24-hour in-memory cache',
   assert.equal((blog.match(/expiresAt: Date\.now\(\) \+ BLOG_PUBLIC_CONTENT_CACHE_TTL_MS/g) || []).length, 4)
   assert.match(service, /SERVICE_DETAIL_CACHE_TTL_MS = 24 \* 60 \* 60 \* 1000/)
 })
+
+test('missing blog and service documents keep a short negative cache TTL', async () => {
+  const blog = await read('../src/lib/blog.ts')
+  const service = await read('../src/lib/routeData/serviceDetails.ts')
+  assert.match(blog, /BLOG_NEGATIVE_CACHE_TTL_MS = 60_000/)
+  assert.match(blog, /post \? BLOG_PUBLIC_CONTENT_CACHE_TTL_MS : BLOG_NEGATIVE_CACHE_TTL_MS/)
+  assert.match(service, /SERVICE_DETAIL_NEGATIVE_CACHE_TTL_MS = 60_000/)
+  assert.match(service, /service \? SERVICE_DETAIL_CACHE_TTL_MS : SERVICE_DETAIL_NEGATIVE_CACHE_TTL_MS/)
+})
