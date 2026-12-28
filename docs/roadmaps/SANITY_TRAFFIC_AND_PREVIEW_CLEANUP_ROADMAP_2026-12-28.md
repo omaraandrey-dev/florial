@@ -112,17 +112,17 @@ Do not change Sanity data or schema.
 
 ## 6. Phase 4 — measure Category Index cache effectiveness and remaining GROQ traffic
 
-**Status: OPEN.**
+**Status: 24-HOUR TTL IMPLEMENTED ON DEVELOP; CACHE HIT/MISS MEASUREMENT OPEN.**
 
-Current Production code uses Category Index v6 and Category Products v2; Request Logs show a large volume of category-index requests. Request Logs alone do not prove Cloudflare Cache API HIT/MISS.
+Current code uses Category Index v6 and Category Products v2. Request Logs show upstream Sanity CDN requests but do not reveal Cache API HIT/MISS directly.
 
-1. Map current query IDs/tags to exact query builders and callers.
-2. Measure cache match/HIT/MISS and in-flight reuse with bounded, non-sensitive telemetry.
+1. Map query IDs/tags to exact query builders and callers.
+2. Compare full UTC-day Sanity Request Logs before and after an approved Production release.
 3. Separate Production from Preview and crawlers from browser traffic.
-4. Inspect cache key, TTL (300 seconds), dataset separation and invalidation behavior.
-5. Only then decide whether any query or cache behavior needs changing.
+4. Keep the existing cache keys, namespace, dataset separation and in-flight coalescing unless later evidence requires a change.
+5. Use bounded Preview-only telemetry only if Request Logs are insufficient to answer a specific question.
 
-Do not change TTL, cache namespace, cache key or query semantics without a measured reason and regression tests.
+The owner explicitly approved 24-hour public published-data freshness on 2026-12-28. The 24-hour TTL is now implemented on develop and guarded by regression tests; do not revert it to 300 seconds without a new owner decision.
 
 ### 2026-12-28 — Phase 4 read-only cache audit
 
@@ -134,6 +134,17 @@ Do not change TTL, cache namespace, cache key or query semantics without a measu
 - Live Cloudflare Workers Observability usage query for 2026-12-21–2026-12-28 UTC returned `events: 0` and an empty breakdown. This agrees with the earlier 2026-12-04 audit that found no usable Workers Observability event rows. Current Cache API HIT/MISS therefore remains **not measurable through the connected telemetry data**.
 - No TTL, cache key, namespace or query semantics changed in this audit.
 - Next bounded step: prepare temporary Preview-only diagnostic telemetry for Category Index v6 and Category Products v2, enabled only on the exact Preview host and explicit diagnostic request. It should report per-request hit/miss/coalesced counts without logging URLs, slugs, visitor identifiers or content. Remove it after the controlled test. Do not enable on Production or introduce a new telemetry service.
+
+### 2026-12-28 — owner-approved 24-hour public cache policy implemented on develop
+
+- Added `PUBLIC_SANITY_CACHE_TTL_SECONDS = 24 * 60 * 60` to `querySanityData()` and applied it to successful published public SSR reads: Category Index v6, Category Products v2, contacts/About data, category/blog document lookups, product detail, service detail, homepage, blog index/article/related posts and services directory.
+- Product SSR cache includes display price and status fields. This is an owner-approved display-freshness window; it does not make the cached value authoritative for an order.
+- Missing documents and empty blog article lookups keep a 60-second negative TTL to avoid hiding newly published/restored routes for a day.
+- Sitemap and services RSS Cache API headers changed from `s-maxage=300` to `s-maxage=86400`; stale-while-revalidate remains 600 seconds.
+- HTML response cache headers remain on their existing shorter route-specific windows. This avoids conflating HTML caching with the underlying Sanity data cache.
+- Checkout is unchanged: `functions/api/orders.ts` fetches current product/variant values from direct `api.sanity.io`, compares the submitted expected price, and rejects plant variants marked `outOfStock`. No order validation or equipment made-to-order behavior changed.
+- Added/updated tests in `tests/sanity-public-endpoint-caching.test.mjs` for 24-hour positive TTL, 60-second negative TTL, sitemap/RSS headers and live checkout validation. CI and Preview validation pending at this documentation checkpoint.
+- Develop-only. No Production merge/deploy, Sanity/D1 writes, Cloudflare settings/secrets or DNS changes. Cache HIT/MISS remains unmeasured; post-release Sanity Request Logs over at least seven full UTC days are the acceptance measurement.
 
 ## 7. Phase 5 — direct Sanity API and Preview hygiene
 
