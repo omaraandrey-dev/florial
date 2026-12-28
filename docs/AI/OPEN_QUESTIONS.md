@@ -1,3 +1,14 @@
+## 2026-12-28 — SSR image seed implementation status
+
+- **Public SSR image URLs:** normalized on `develop` for blog index/article, homepage, contacts, About, services directory and service detail. Unit tests and live Preview smoke passed for 636 image URL references across BG/RU/EN. PR #598 is open and unmerged; Production remains unchanged.
+- **Remaining verification:** interactive browser hydration QA is pending until Firecrawl is available from 2027-01-05. After a separately approved Production release, observe Sanity Request Logs to quantify raw-image request/byte reduction.
+- **Preview cleanup:** exact obsolete deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` deleted; branch remains. Monitor if a future push recreates it.
+- **Direct Sanity API:** December 19–25 archive shows an approximately 2.4k direct API cluster; re-count and attribute any remaining direct API requests after Preview cleanup.
+- **Product detail:** SSR emits identity-only route seed and React then fetches the full document. Audit whether safe data reuse can eliminate duplicate initial read without weakening dynamic price/stock behavior.
+- **Category Index cache:** v6 request volume is high, but Cache API HIT/MISS is not yet measured. Instrument bounded telemetry before changing TTL, cache key or query semantics.
+- **Analytics:** reconcile D1 page event counts and consented GA4 delivery; neither source alone provides unique human visitors.
+- Plan and acceptance gates: [SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
 ## 2026-12-28 — Sanity traffic and Preview cleanup follow-up
 
 - **Preview cleanup:** exact obsolete deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` deleted; Cloudflare GET now returns 404. Production deployment remains unchanged. Does the old alias return a non-serving response at the edge? HTTP verification is pending.
