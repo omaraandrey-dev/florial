@@ -1,3 +1,11 @@
+## 2026-12-28 — owner-approved 24-hour public Sanity cache policy
+
+- Implemented on develop: successful public SSR Sanity reads now use a 24-hour Cache API TTL across category index/products, product/category/service details, homepage, blog, services, contacts and About.
+- Missing documents and empty article results retain a 60-second negative TTL.
+- Sitemap and services RSS edge caches now use `s-maxage=86400`; HTML response TTLs remain separate and shorter.
+- Checkout remains on direct Live Sanity API and validates current product/variant prices; plant `outOfStock` variants remain rejected live.
+- Regression coverage updated; CI/Preview pending. Production unchanged. See [Sanity traffic roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
 ## 2026-12-28 — product detail query projections and Cache API audit
 
 - Phase 3 implemented on `develop`: browser product detail GROQ projections narrowed; `vatIncluded` restored to the equipment detail projection. CI [52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed 661/661 tests, type-check, lint, builds and read-only checks.
