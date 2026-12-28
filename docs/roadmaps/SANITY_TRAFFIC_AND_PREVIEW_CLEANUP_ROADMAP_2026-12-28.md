@@ -143,7 +143,10 @@ The owner explicitly approved 24-hour public published-data freshness on 2026-12
 - Sitemap and services RSS Cache API headers changed from `s-maxage=300` to `s-maxage=86400`; stale-while-revalidate remains 600 seconds.
 - HTML response cache headers remain on their existing shorter route-specific windows. This avoids conflating HTML caching with the underlying Sanity data cache.
 - Checkout is unchanged: `functions/api/orders.ts` fetches current product/variant values from direct `api.sanity.io`, compares the submitted expected price, and rejects plant variants marked `outOfStock`. No order validation or equipment made-to-order behavior changed.
-- Added/updated tests in `tests/sanity-public-endpoint-caching.test.mjs` for 24-hour positive TTL, 60-second negative TTL, sitemap/RSS headers and live checkout validation. CI and Preview validation pending at this documentation checkpoint.
+- Added/updated tests in `tests/sanity-public-endpoint-caching.test.mjs` for 24-hour positive TTL, 60-second negative TTL, sitemap/RSS headers and Live checkout validation.
+- CI [52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752) passed on `b65a241c1d61df74defb95b5f31d42119a03943f`: 662/662 tests, TypeScript, ESLint, website build, Pages route manifest, migration syntax/read-only dry-run, Studio TypeScript and build.
+- Full SSR/SEO regression [52294748073](https://github.com/omaraandrey-dev/florial/actions/runs/52294748073) passed on runtime commit `093f3ba1877995a7f048608d958f2ba9151d3ccb` against Preview `https://54249271.florial.pages.dev`. It checked public routes and sitemap across BG/RU/EN, including 25 services, 21 blog articles, 59 plants + 17 plant categories per locale, 54 equipment categories, 275 equipment products per locale, Contacts/About and 1,390 sitemap URLs.
+- Cloudflare Pages Preview deployment `54249271-9731-4119-8e45-3783d68748af` succeeded from develop. Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` was re-read and remains successful on main `becdf8930e540244510f5534628206a246923ad3`.
 - Develop-only. No Production merge/deploy, Sanity/D1 writes, Cloudflare settings/secrets or DNS changes. Cache HIT/MISS remains unmeasured; post-release Sanity Request Logs over at least seven full UTC days are the acceptance measurement.
 
 ## 7. Phase 5 — direct Sanity API and Preview hygiene
