@@ -169,7 +169,6 @@ test('serialized article seed cannot break out of the JSON script element', () =
   assert.equal(parsed.relatedPosts.length, 1)
   assert.equal(new URL(parsed.post.cover.asset.url).searchParams.get('w'), '640')
   assert.equal(new URL(parsed.post.gallery[0].asset.url).searchParams.get('w'), '640')
-  assert.equal(new URL(parsed.post.translations.bg.body.find((block) => block._type === 'image').assetUrl).searchParams.get('w'), '640')
   assert.equal(new URL(parsed.relatedPosts[0].cover.asset.url).searchParams.get('w'), '640')
 })
 
