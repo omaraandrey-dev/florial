@@ -10,7 +10,8 @@ const PLANT_PRODUCT_TYPES = new Set([
 
 const isPlantProductType = (productType?: string) => PLANT_PRODUCT_TYPES.has(productType || '')
 
-const PRODUCT_ROUTE_CACHE_TTL_MS = 30_000
+const PRODUCT_IDENTITY_CACHE_TTL_MS = 30_000
+const PRODUCT_DETAILS_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const productIdentityCache = new Map<string, { dataset: 'production' | 'plants'; id: string; expiresAt: number }>()
 const productDetailsCache = new Map<string, { product: Product; expiresAt: number }>()
 const productDetailsInFlight = new Map<string, Promise<Product | null>>()
@@ -18,7 +19,7 @@ const productIdentityInFlight = new Map<string, Promise<{ dataset: 'production' 
 
 function writeProductIdentity(slug: string, dataset: 'production' | 'plants', id: string) {
   productIdentityCache.delete(slug)
-  productIdentityCache.set(slug, { dataset, id, expiresAt: Date.now() + PRODUCT_ROUTE_CACHE_TTL_MS })
+  productIdentityCache.set(slug, { dataset, id, expiresAt: Date.now() + PRODUCT_IDENTITY_CACHE_TTL_MS })
   if (productIdentityCache.size > 100) {
     const oldestKey = productIdentityCache.keys().next().value
     if (oldestKey !== undefined) productIdentityCache.delete(oldestKey)
@@ -27,7 +28,7 @@ function writeProductIdentity(slug: string, dataset: 'production' | 'plants', id
 
 function writeProductDetails(key: string, product: Product) {
   productDetailsCache.delete(key)
-  productDetailsCache.set(key, { product, expiresAt: Date.now() + PRODUCT_ROUTE_CACHE_TTL_MS })
+  productDetailsCache.set(key, { product, expiresAt: Date.now() + PRODUCT_DETAILS_CACHE_TTL_MS })
   if (productDetailsCache.size > 100) {
     const oldestKey = productDetailsCache.keys().next().value
     if (oldestKey !== undefined) productDetailsCache.delete(oldestKey)
