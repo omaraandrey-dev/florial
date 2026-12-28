@@ -1,3 +1,12 @@
+## 2026-12-28 — product-detail GROQ projection optimization on develop
+
+- Narrowed browser-side equipment and plant detail translation projections to fields consumed by ProductPage; related content, related product and kit-component translations now request only the rendered fields.
+- Category dereferences no longer repeat full translations; fallback breadcrumb fields remain. Removed unused plant detail metadata (`isFeatured`, `plantDetails.availabilityNote`, `sourcePageUrl`).
+- Added missing `vatIncluded` to the equipment browser detail projection to match the existing ProductPage consumer.
+- Added `tests/product-detail-query-projection.test.mjs`.
+- Validation [run 52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398): 661/661 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration checks, Studio type-check/build passed.
+- Preview `https://a214c5dc.florial.pages.dev` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`. PR #598 remains open/unmerged. No Production, Sanity, D1, Cloudflare settings/secrets or DNS changes. Byte savings are not yet measured.
+
 ## 2026-12-28 — product-detail query economics audited
 
 - Re-counted December 19–25 request tags: SSR product queries 7,983 / 69.633 MB; browser detail queries 799 / 15.223 MB; optional related queries 588 / 1.620 MB.
