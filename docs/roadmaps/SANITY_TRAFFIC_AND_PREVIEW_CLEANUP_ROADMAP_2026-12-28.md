@@ -78,7 +78,7 @@ Acceptance: transformed URLs in all covered seed image fields; unchanged page co
 
 ## 5. Phase 3 — reduce duplicate product-detail reads
 
-**Status: READ-ONLY AUDIT COMPLETE — SAFE QUERY-TRIM CANDIDATES IDENTIFIED; IMPLEMENTATION NOT STARTED.**
+**Status: IMPLEMENTED ON DEVELOP — CI VERIFIED; BROWSER QA AND POST-RELEASE MEASUREMENT PENDING.**
 
 Current code path on `main`:
 - `functions/_middleware.ts` resolves the product document for SSR and emits `florial-product-route-data` containing only `slug`, `language`, `dataset` and `id`.
@@ -95,6 +95,20 @@ Implementation, if the audit confirms equivalence:
 5. Add tests proving no duplicate initial full-document fetch and no behavior regression.
 
 Do not change Sanity data or schema.
+
+### 2026-12-28 — Phase 3 implementation and validation
+
+- Updated `src/lib/routeData/productDetails.ts` to narrow the browser-side equipment and plant detail GROQ projections to fields consumed by the product page and its child cards.
+- Main product translations now request the localized fields used by ProductPage (name, short/long description, formatted description, specifications, compatibility, stock status and SEO) instead of the full translation objects.
+- Related-content translations are limited to name/title/short description; related-product and kit-component translations are limited to names. Category references retain the fields needed for fallback breadcrumbs (`_id`, name, slug and parent ID) but no longer repeat full category translations already supplied by Category Index.
+- Removed plant detail metadata not consumed by the current product page: `isFeatured`, `plantDetails.availabilityNote` and `sourcePageUrl`.
+- Corrected the equipment detail projection to include `vatIncluded`, which ProductPage already reads to display the VAT label.
+- Preserved product identity lookup, price/old price, stock status/quantity, plant sale variants, images/gallery, specifications, compatibility, PDFs, related products/content, kit components and category membership IDs.
+- Added `tests/product-detail-query-projection.test.mjs` to guard the narrowed projections and retained consumer fields.
+- CI validation passed on head `a25982bad442fcdf3c41bc722248547986180613`: **661/661 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, migration syntax/read-only dry-run, Studio type-check and Studio build. Workflow [52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398).
+- Cloudflare Pages Preview deployment `a214c5dc-5ad9-4d0c-8c17-6fba92d45d87` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`; deployment-specific URL: `https://a214c5dc.florial.pages.dev`.
+- Full SSR/SEO regression was skipped by its configured path filter; the changed runtime file is the browser detail loader, not SSR middleware/rendering. No browser interaction test is claimed. Interactive hydration and Network verification remain pending until Firecrawl is available from 2027-01-05.
+- No Production merge/deployment, Sanity writes/schema changes, D1 changes, Cloudflare settings/secrets or DNS changes. Sanity Request Logs have not yet measured the byte reduction.
 
 ## 6. Phase 4 — measure Category Index cache effectiveness and remaining GROQ traffic
 
