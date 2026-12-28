@@ -10,7 +10,7 @@
 - Missing documents and empty article results retain a 60-second negative TTL.
 - Sitemap and services RSS edge caches now use `s-maxage=86400`; HTML response TTLs remain separate and shorter.
 - Checkout remains on direct Live Sanity API and validates current product/variant prices; plant `outOfStock` variants remain rejected live.
-- Regression coverage updated; CI/Preview pending. Production unchanged. See [Sanity traffic roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+- Regression coverage passed: CI 662/662 tests and full SSR/SEO Preview smoke. Production unchanged; Request Logs measurement remains pending after any approved release. See [Sanity traffic roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
 
 ## 2026-12-28 — product detail query projections and Cache API audit
 
