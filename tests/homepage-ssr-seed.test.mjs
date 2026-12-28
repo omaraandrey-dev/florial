@@ -13,7 +13,7 @@ test('homepage SSR serializes its content without querying the site name or logo
  assert.ok(!middleware.includes('headerSettingsQuery') && !middleware.includes('headerSiteSettings'))
  for (const field of ['equipmentCategories', 'plantCategories', 'featuredPlants', 'featuredEquipment', 'services', 'pinnedPosts', 'latestPosts']) assert.ok(middleware.includes(field), 'homepage SSR payload is missing ' + field)
  assert.ok(middleware.includes('florial-homepage-ssr-data'))
- assert.ok(middleware.includes('serializeInlineJson(homepage.payload)'))
+ assert.ok(middleware.includes('serializeInlineJson(normalizeHomepageSeedPayload(homepage.payload))'))
 })
 
 test('homepage client accepts its locale seed and only requests fallback services on the homepage', async () => {
