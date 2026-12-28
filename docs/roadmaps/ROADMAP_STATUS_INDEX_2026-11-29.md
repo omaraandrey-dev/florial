@@ -1,3 +1,10 @@
+## 2026-12-28 — public SSR image seed normalization verified on develop
+
+- Implementation: blog index/article, homepage, contacts, About, services directory and service detail seeds normalize Sanity CDN image URLs.
+- PR #598 is open/unmerged. Preview `https://f570a57d.florial.pages.dev`, runtime commit `41e1e8665a0c270fdd78ebe90c11f4bdf02d04a3`.
+- Validation passed: 657/657 website tests, type-check, lint, build, Studio type-check/build, full SSR/SEO smoke and 636 live seed URL references across BG/RU/EN.
+- Production not changed; browser hydration QA and post-release Sanity log measurement remain pending.
+
 ## 2026-12-28 — Sanity traffic / Preview cleanup reopened
 
 - New owner-authorized bounded workstream: [Sanity traffic, Preview cleanup and data-efficiency roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
