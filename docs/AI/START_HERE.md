@@ -1,3 +1,10 @@
+## 2026-12-28 — Category Index Cache API audit
+
+- Source verified: Category Index v6 and Category Products v2 use Cloudflare Cache API with TTL 300 seconds and same-isolate in-flight deduplication.
+- No runtime HIT/MISS telemetry is emitted. Cloudflare Workers Observability usage for 2026-12-21–2026-12-28 UTC returned zero events.
+- Next bounded task: prepare explicit opt-in, Preview-only cache diagnostics; do not change Production, cache TTL, keys or query semantics.
+- See the [Sanity traffic roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
 ## 2026-12-28 — product-detail query projection optimization
 
 - Phase 3 implementation is on `develop`: browser product detail GROQ projections now request only fields consumed by ProductPage and nested cards; equipment query also includes the already-consumed `vatIncluded` field.
