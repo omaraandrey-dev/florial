@@ -1,3 +1,11 @@
+## 2026-12-28 — 24-hour public Sanity cache policy
+
+- **Implemented on develop:** successful public published SSR data now uses a 24-hour Cloudflare Cache API TTL, including categories, catalogue/product detail, homepage, blog, services, contacts and About. Sitemap and services RSS use a 24-hour edge TTL.
+- Missing documents and empty article lookups retain a 60-second negative TTL.
+- Checkout remains uncached against the Live Sanity API: submitted prices are compared to current product/variant prices; plant variant `outOfStock` is checked live. Equipment order behavior is unchanged.
+- HTML page cache headers remain short and separate from the 24-hour underlying Sanity data cache.
+- **Pending:** run CI/Preview checks, then release only after separate owner approval and compare at least seven full UTC days of Sanity Request Logs. Cache API HIT/MISS is still not exposed by connected telemetry.
+
 ## 2026-12-28 — Category Index Cache API measurement
 
 - Source verification: `querySanityData()` uses Cache API `match/put`, 300-second TTL for Category Index v6 and Category Products v2, and same-isolate in-flight coalescing keyed by `cachePath`.
