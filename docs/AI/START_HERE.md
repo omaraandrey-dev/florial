@@ -6,7 +6,7 @@
 - Updated `src/lib/routeData/serviceDetails.ts`: public service details use a 24-hour in-memory cache.
 - Updated `src/pages/IrrigationAssistantPage.tsx`: public irrigation-assistant product catalogue cache uses 24 hours.
 - These browser caches are module-memory caches for the current SPA runtime; they are not persisted across a full browser reload or a new tab. No localStorage/IndexedDB cache was introduced.
-- Server-side Cache API policy in `functions/_middleware.ts` remains 24 hours for positive public content/catalogue results and 60 seconds for negative lookups. HTML response caching remains separate.
+- On `develop`, server-side Cache API policy in `functions/_middleware.ts` uses 24 hours for positive public content/catalogue results and 60 seconds for negative lookups. Production `main` remains on the previous 300-second Sanity data TTL until PR #598 is separately approved and merged; HTML response caching remains separate.
 - Checkout validation in `functions/api/orders.ts` remains an uncached direct Live Sanity API read and continues validating current product prices and plant variants before creating the order. No checkout code was changed.
 - Regression coverage updated in `tests/sanity-client-read-cache.test.mjs` to assert the 24-hour browser cache policy and the intentionally short identity TTL.
 - Blog and Studio validation [52300014573](https://github.com/omaraandrey-dev/florial/actions/runs/52300014573) passed: **663/663 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
