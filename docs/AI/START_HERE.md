@@ -1,3 +1,12 @@
+## 2026-12-28 — Phase 2 implementation and validation
+
+- Public SSR image-seed normalization is implemented on `develop` and verified by GitHub Actions + exact Cloudflare Preview; it is **not in Production**.
+- PR #598 is open, clean/mergeable and not merged: https://github.com/omaraandrey-dev/florial/pull/598.
+- Live Preview: `https://f570a57d.florial.pages.dev` (runtime commit `41e1e8665a0c270fdd78ebe90c11f4bdf02d04a3`).
+- Full SSR/SEO and image-seed smoke passed: run [52285363564](https://github.com/omaraandrey-dev/florial/actions/runs/52285363564); 636 URL references checked across seven public SSR seeds and BG/RU/EN.
+- Website and Studio validation passed: run [52285363658](https://github.com/omaraandrey-dev/florial/actions/runs/52285363658); 657/657 tests plus type-check, lint, builds, route manifest and read-only migration dry-run.
+- No Production merge/deploy was performed. Interactive browser QA remains pending; Firecrawl cooldown through 2027-01-04, use only from 2027-01-05.
+
 ## 2026-12-28 — Sanity traffic and Preview cleanup workstream reopened
 
 - Owner authorized execution of the bounded roadmap on `develop`; Production release remains a separate approval gate.
