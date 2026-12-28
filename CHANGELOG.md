@@ -1,3 +1,12 @@
+## 2026-12-28 — obsolete Sanity Preview removed; traffic optimization roadmap reopened
+
+- Owner authorized the bounded Sanity traffic/data-efficiency workstream on `develop`; Production release remains a separate approval gate.
+- Added [Sanity traffic, Preview cleanup and data-efficiency roadmap](docs/roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md), covering Preview hygiene, SSR image payload normalization, product-detail read reuse, cache telemetry, direct API attribution and post-release measurement.
+- Deleted only Cloudflare Pages Preview deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` (`feat/ssr-blog-articles-v1`, source commit `0b9c23b2bb3af420457e35e22f2205cf5315b737`). Delete API succeeded; subsequent GET returned HTTP 404.
+- Verified Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` remained successful from `main` commit `becdf8930e540244510f5534628206a246923ad3`, alias `https://florial-bg.com`.
+- The Git branch and PR history were retained. No source code, Sanity data/schema, D1, Cloudflare settings/secrets, DNS, or Production resource changed.
+- The old Preview alias HTTP response and post-removal Sanity traffic effect remain unverified/pending.
+
 ## 2026-12-10 — Sanity observation pause after PR #597
 
 - По решению владельца следующая волна оптимизации приостановлена до накопления нескольких полных дней Sanity Request Logs после Production-развёртывания PR #597.
