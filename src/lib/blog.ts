@@ -75,10 +75,9 @@ function blogDetailProjection(language: BlogLanguage) {
   }`
 }
 
-// Share in-flight list requests between Header, BlogSection and blog routes.
-// The short TTL prevents repeated fetches during navigation without keeping stale
-// published content indefinitely; rejected requests are evicted immediately.
-const BLOG_LIST_CACHE_TTL_MS = 60_000
+// Published blog content changes infrequently; keep the browser SPA cache aligned with the 24-hour edge cache.
+// Failed requests are still evicted immediately so errors never become cached content.
+const BLOG_PUBLIC_CONTENT_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const blogListCache = new Map<string, {expiresAt: number; promise: Promise<BlogPostCard[]>; token: object}>()
 
 export function fetchBlogPosts(limit?: number, language: BlogLanguage = 'bg'): Promise<BlogPostCard[]> {
@@ -96,12 +95,11 @@ export function fetchBlogPosts(limit?: number, language: BlogLanguage = 'bg'): P
     throw error
   })
 
-  blogListCache.set(cacheKey, {expiresAt: Date.now() + BLOG_LIST_CACHE_TTL_MS, promise, token: cacheToken})
+  blogListCache.set(cacheKey, {expiresAt: Date.now() + BLOG_PUBLIC_CONTENT_CACHE_TTL_MS, promise, token: cacheToken})
   return promise
 }
 
 
-const BLOG_SLUG_LIST_CACHE_TTL_MS = 60_000
 const blogSlugListCache = new Map<string, {expiresAt: number; promise: Promise<BlogPostCard[]>; token: object}>()
 
 export function fetchBlogPostsBySlugs(slugs: string[], language: BlogLanguage = 'bg'): Promise<BlogPostCard[]> {
@@ -126,11 +124,10 @@ export function fetchBlogPostsBySlugs(slugs: string[], language: BlogLanguage = 
     throw error
   })
 
-  blogSlugListCache.set(cacheKey, {expiresAt: Date.now() + BLOG_SLUG_LIST_CACHE_TTL_MS, promise, token: cacheToken})
+  blogSlugListCache.set(cacheKey, {expiresAt: Date.now() + BLOG_PUBLIC_CONTENT_CACHE_TTL_MS, promise, token: cacheToken})
   return promise
 }
 
-const BLOG_DETAIL_CACHE_TTL_MS = 60_000
 const blogDetailCache = new Map<string, {expiresAt: number; promise: Promise<BlogPost | null>; token: object}>()
 
 export function fetchBlogPost(slug: string, language: BlogLanguage = 'bg'): Promise<BlogPost | null> {
@@ -147,11 +144,10 @@ export function fetchBlogPost(slug: string, language: BlogLanguage = 'bg'): Prom
     throw error
   })
 
-  blogDetailCache.set(cacheKey, {expiresAt: Date.now() + BLOG_DETAIL_CACHE_TTL_MS, promise, token: cacheToken})
+  blogDetailCache.set(cacheKey, {expiresAt: Date.now() + BLOG_PUBLIC_CONTENT_CACHE_TTL_MS, promise, token: cacheToken})
   return promise
 }
 
-const BLOG_RELATED_CACHE_TTL_MS = 60_000
 const blogRelatedCache = new Map<string, {expiresAt: number; promise: Promise<BlogPostCard[]>; token: object}>()
 
 export function fetchRelatedBlogPosts(excludeId: string, tags: string[], language: BlogLanguage = 'bg'): Promise<BlogPostCard[]> {
@@ -182,7 +178,7 @@ export function fetchRelatedBlogPosts(excludeId: string, tags: string[], languag
     throw error
   })
 
-  blogRelatedCache.set(cacheKey, {expiresAt: Date.now() + BLOG_RELATED_CACHE_TTL_MS, promise, token: cacheToken})
+  blogRelatedCache.set(cacheKey, {expiresAt: Date.now() + BLOG_PUBLIC_CONTENT_CACHE_TTL_MS, promise, token: cacheToken})
   return promise
 }
 export function blogSlug(post: BlogPostCard | BlogPost): string {
