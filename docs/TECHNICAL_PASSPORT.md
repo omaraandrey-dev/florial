@@ -1,3 +1,14 @@
+## 2026-12-28 — Product detail GROQ projection optimization (develop)
+
+- Browser detail query implementation: `src/lib/routeData/productDetails.ts`.
+- Equipment and plant main-product translations are explicitly projected to the localized fields consumed by ProductPage. Nested related-content, related-product, kit-component and recommended-product translations are bounded to rendered name/title/short-description fields. Category references retain minimal breadcrumb fallback data without duplicating full translations from Category Index.
+- Plant-only unused fields `isFeatured`, `plantDetails.availabilityNote` and `sourcePageUrl` are no longer requested by the browser detail query.
+- Equipment browser detail now requests `vatIncluded`, which ProductPage already consumes.
+- Prices, old prices, stock status/quantity, sale variants, image/gallery fields, specifications, compatibility, PDFs, related records, kit components, category IDs and exact-ID resolution are preserved.
+- Added projection regression coverage in `tests/product-detail-query-projection.test.mjs`.
+- Validation [run 52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed 661/661 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration checks, Studio type-check/build. Preview `https://a214c5dc.florial.pages.dev` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`.
+- This is develop-only. Browser hydration/Network QA and measured Sanity response-byte reduction remain pending. No Production merge/deploy or Sanity/D1/Cloudflare configuration writes.
+
 ## 2026-12-10 — Sanity category-tree request consolidation (develop; CI/Preview verified)
 
 - Owner approved a develop-only change to reuse Category Index v5 within each Pages request.
