@@ -1,3 +1,11 @@
+## 2026-12-28 — 24-hour public Sanity cache rollout verified on develop
+
+- - CI [Blog and Studio validation run 52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752) passed on test/documentation head `b65a241c1d61df74defb95b5f31d42119a03943f`: **662/662 tests**, TypeScript, ESLint, website build, Pages route manifest, migration syntax/read-only dry-run, Studio TypeScript and Studio build.
+- Full SSR/SEO regression [run 52294748073](https://github.com/omaraandrey-dev/florial/actions/runs/52294748073) passed on runtime head `093f3ba1877995a7f048608d958f2ba9151d3ccb`; it checked BG/RU/EN homepage, 25 service routes, 21 blog articles, 59 plant products + 17 plant categories per locale, 54 equipment categories and 275 equipment products per locale, contacts/About, robots and 1,390 sitemap URLs.
+- Exact Preview deployment `54249271-9731-4119-8e45-3783d68748af` succeeded: `https://54249271.florial.pages.dev`, runtime commit `093f3ba1877995a7f048608d958f2ba9151d3ccb`.
+- PR #598 remains open/unmerged. Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` was re-read and remains successful on `main` `becdf8930e540244510f5534628206a246923ad3`.
+- No Production merge/deployment or Sanity/D1/Cloudflare settings/DNS writes. Cache HIT/MISS is not directly exposed by current telemetry; post-release Request Logs are still required to measure actual savings.
+
 ## 2026-12-28 — Owner-approved 24-hour public Sanity cache policy implemented on develop
 
 - `functions/_middleware.ts` now uses a 24-hour Cache API TTL for successful published public SSR reads: Category Index v6, Category Products v2, product/category/service detail, homepage, blog, services directory, contacts and About data.
