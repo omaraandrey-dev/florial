@@ -1,3 +1,12 @@
+## 2026-12-28 — Owner-approved 24-hour public Sanity cache policy implemented on develop
+
+- `functions/_middleware.ts` now uses a 24-hour Cache API TTL for successful published public SSR reads: Category Index v6, Category Products v2, product/category/service detail, homepage, blog, services directory, contacts and About data.
+- Missing product/service/blog/category documents retain a 60-second negative TTL so newly published or restored routes do not remain missing for a full day.
+- Sitemap and services RSS edge caches now use `s-maxage=86400`. HTML page cache headers remain short and separate; this change targets the underlying published Sanity data cache.
+- `functions/api/orders.ts` remains on direct Live Sanity API and validates current submitted prices; plant variant out-of-stock validation remains Live. No checkout freshness or order behavior was weakened.
+- Focused regression coverage added/updated in `tests/sanity-public-endpoint-caching.test.mjs`. CI/Preview validation is pending.
+- Develop-only. No Production merge/deploy, Sanity/D1 writes, Cloudflare settings/secrets or DNS changes. Cache HIT/MISS remains unmeasured; post-release Sanity Request Logs are needed to quantify savings.
+
 ## 2026-12-28 — Category Index Cache API audit
 
 - Source verified: Category Index v6 and Category Products v2 use Cloudflare Cache API with TTL 300 seconds and same-isolate in-flight deduplication.
