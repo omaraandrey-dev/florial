@@ -1,3 +1,11 @@
+## 2026-12-28 — Product-detail query audit
+
+- The browser product detail read is **one exact-ID query**, not two slug lookups; the SSR identity seed is intentionally compact and already avoids repeating both slug lookups.
+- December 19–25 logs: SSR product reads 7,983 / 69.633 MB; browser detail reads 799 / 15.223 MB; optional related reads 588 / 1.620 MB.
+- 70.0% of equipment detail, 72.6% of plant detail and 61.9–70.6% of related-query user-agents were recognized crawlers. Avoid expanding every SSR response with a full product document without measuring incremental bytes.
+- Candidate next steps: trim fields proven unused in the browser detail projection; reduce duplicate category dereferencing using the Category Index seed already present on product routes; assess combining optional related queries. Preserve exact-ID lookup and current price/stock behavior.
+- Phase 3 is audited but not implemented. Details and counts are in [the roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
 ## 2026-12-28 — SSR image seed implementation status
 
 - **Public SSR image URLs:** normalized on `develop` for blog index/article, homepage, contacts, About, services directory and service detail. Unit tests and live Preview smoke passed for 636 image URL references across BG/RU/EN. PR #598 is open and unmerged; Production remains unchanged.
