@@ -117,7 +117,7 @@ Do not change Sanity data or schema.
 - These JavaScript module-memory caches are per running SPA instance and are cleared by a full reload/new tab. No persistent browser storage was introduced.
 - The edge Cache API positive TTL remains 24 hours; negative document lookups remain 60 seconds. HTML response cache policy remains separate.
 - Checkout remains unchanged: `functions/api/orders.ts` reads the Live Sanity API directly and checks current prices and plant sale variants before order creation.
-- Regression tests now assert 24-hour TTLs and the short identity TTL. Full SSR/SEO regression [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) passed on the runtime revision; the general validation run was in progress when this note was written.
+- Regression tests now assert 24-hour TTLs and the short identity TTL. Blog and Studio validation [52300014573](https://github.com/omaraandrey-dev/florial/actions/runs/52300014573) passed: 663/663 tests, type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build. Preview deployment `bdfda531-9b04-4903-9ef8-05e826fdad6f` succeeded from runtime commit `727d1099463426f8a1b52405adccd723a1a51ad7` at `https://bdfda531.florial.pages.dev`. Full SSR/SEO regression [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) was skipped by its path filter because only browser-side cache TTL files changed; no SSR regression pass is claimed for this phase.
 - No Production release. Sanity Request Logs measurement remains pending after a separately approved release.
 
 ## 6. Phase 4 — measure Category Index cache effectiveness and remaining GROQ traffic
