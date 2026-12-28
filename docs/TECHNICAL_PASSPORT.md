@@ -15,7 +15,7 @@
 - `functions/sitemap.xml.ts` and `functions/feeds/services-bg.xml.ts` now use `s-maxage=86400` (stale-while-revalidate remains 600 seconds).
 - HTML response caching in middleware remains separately configured at its existing shorter route TTLs; only the underlying published Sanity data cache was lengthened.
 - `functions/api/orders.ts` remains a direct `api.sanity.io` Live API read and compares submitted expected prices against current product/variant prices; plant `outOfStock` variants are rejected live. No checkout validation behavior was changed.
-- Added/updated static regression coverage in `tests/sanity-public-endpoint-caching.test.mjs`. CI/Preview result pending. Develop-only; Production unchanged.
+- Added/updated static regression coverage in `tests/sanity-public-endpoint-caching.test.mjs`. CI passed 662/662 tests and full SSR/SEO Preview regression passed on the exact runtime Preview. Develop-only; Production unchanged.
 - Cache API HIT/MISS remains unmeasured with currently connected Workers Observability; verify savings through post-release Sanity Request Logs over at least seven full UTC days.
 
 ## 2026-12-28 — Category Index Cache API observability audit
