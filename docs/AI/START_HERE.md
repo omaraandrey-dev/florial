@@ -9,7 +9,9 @@
 - Server-side Cache API policy in `functions/_middleware.ts` remains 24 hours for positive public content/catalogue results and 60 seconds for negative lookups. HTML response caching remains separate.
 - Checkout validation in `functions/api/orders.ts` remains an uncached direct Live Sanity API read and continues validating current product prices and plant variants before creating the order. No checkout code was changed.
 - Regression coverage updated in `tests/sanity-client-read-cache.test.mjs` to assert the 24-hour browser cache policy and the intentionally short identity TTL.
-- Full SSR/SEO regression run [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) passed on current runtime revision. General Blog and Studio validation run [52300014573](https://github.com/omaraandrey-dev/florial/actions/runs/52300014573) is still running at the time of this entry.
+- Blog and Studio validation [52300014573](https://github.com/omaraandrey-dev/florial/actions/runs/52300014573) passed: **663/663 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Preview deployment `bdfda531-9b04-4903-9ef8-05e826fdad6f` succeeded from runtime commit `727d1099463426f8a1b52405adccd723a1a51ad7`: `https://bdfda531.florial.pages.dev`.
+- Full SSR/SEO regression workflow [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) completed, but its full-regression job was skipped by the path filter because only browser-side cache TTL files changed; no SSR regression pass is claimed for this phase.
 - All changes are on `develop` / PR #598. No Production merge/deployment, Sanity write, D1 change, Cloudflare setting/secret or DNS change.
 - Measurement limitation: in-memory browser caches reduce repeated SPA-navigation reads but reset on full reload. The shared server Cache API TTL is the primary cross-request reuse mechanism. Actual Sanity request/byte reduction must be measured after a separately approved Production release.
 
