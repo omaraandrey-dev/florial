@@ -1,3 +1,14 @@
+## 2026-12-28 — Sanity traffic and Preview cleanup follow-up
+
+- **Preview cleanup:** exact obsolete deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` deleted; Cloudflare GET now returns 404. Production deployment remains unchanged. Does the old alias return a non-serving response at the edge? HTTP verification is pending.
+- **Preview branch:** `feat/ssr-blog-articles-v1` still exists in GitHub; PR #541 is merged. Monitor whether a future push recreates a Preview. Do not delete the branch without separate confirmation.
+- **Sanity direct API:** December 19–25 archive contains an approximately 2.4k direct API cluster, mostly December 19 and 22. A prior recount reported 2,416; re-count the source archive and map remaining query IDs before making a final attribution.
+- **Image SSR seeds:** inspect actual nested image URL fields and React consumers in blog index/article, homepage, contacts, about, services and service detail payloads; normalize only confirmed Sanity CDN URLs and preserve all content.
+- **Product detail:** SSR currently emits identity-only `florial-product-route-data`; React then fetches the full document. Determine safe field-level reuse without weakening price/stock authority or dynamic behavior.
+- **Category Index cache:** high v6 query volume is visible, but runtime Cache API HIT/MISS is not. Add bounded telemetry only after reviewing cache key, TTL, dataset and privacy implications.
+- **Analytics:** reconcile D1 event counts and consented GA4 event delivery; neither source alone gives unique human visitors.
+- Author-approved work plan and acceptance gates: [SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md). No Production release approval is included.
+
 ## 13. GROQ category-tree consolidation — 2026-12-10 (develop implementation; CI/Preview verified)
 
 - **Owner approval received** for a develop-only implementation; Production release is not authorized by this approval.
