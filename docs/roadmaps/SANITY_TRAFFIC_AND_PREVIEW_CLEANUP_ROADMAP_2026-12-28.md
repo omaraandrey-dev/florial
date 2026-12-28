@@ -56,7 +56,7 @@ Only the named Preview deployment was deleted. The Git branch, PR history, Produ
 
 ## 4. Phase 2 — normalize images in all public SSR/hydration payloads
 
-**Status: AUDIT / IMPLEMENTATION NEXT.**
+**Status: IMPLEMENTED ON DEVELOP — CI AND LIVE PREVIEW VERIFIED; NOT RELEASED TO PRODUCTION.**
 
 Confirmed code entry points on `main` commit `becdf893`:
 
@@ -183,3 +183,17 @@ Verified against Production source commit `becdf8930e540244510f5534628206a246923
 - **Already handled:** category-index and category-products seeds pass through `resizeCategoryImages()` / `resizeCategoryProductImages()`; do not duplicate or regress those transformations.
 
 This is source-code evidence of untransformed values entering several hydration payloads, not yet a live Production HTML re-check for every route. The exact image fields consumed by React and all non-Sanity URL cases must be tested before implementation. No runtime code was changed in this audit.
+
+
+### 2026-12-28 — Phase 2 implementation and validation
+
+- Implemented targeted seed URL normalization in `functions/_lib/ssrImageSeeds.mjs` and wired it into blog index/article serializers plus homepage, contacts, About, services-directory and service-detail hydration payloads.
+- Non-Sanity URLs are unchanged by the shared `resizeSanityImageForDisplay()` policy. Text, captions, alt fields, links, records, gallery structure and locale payload shape are preserved.
+- Existing category-index/category-products transforms remain unchanged.
+- Added `tests/ssr-image-seeds.test.mjs`, updated relevant SSR tests, and added live HTTP script `scripts/smoke-ssr-image-seeds.mjs` to the full regression workflow.
+- PR #598 is open from `develop` to `main`, head `7fb4957f4e87f861454784d73787a2bf2cd92b00`; it is mergeable/clean and **not merged**.
+- Runtime-bearing Preview commit: `41e1e8665a0c270fdd78ebe90c11f4bdf02d04a3`; exact successful Preview deployment: `f570a57d-8d95-42a8-b661-2ebd72ce5bd4`, URL `https://f570a57d.florial.pages.dev`.
+- Full SSR/SEO regression and live image-seed smoke passed: workflow run [52285363564](https://github.com/omaraandrey-dev/florial/actions/runs/52285363564). The live smoke checked 212 image URL references per locale (BG/RU/EN), **636 total**, across seven public SSR seed types. All Sanity CDN image URLs had `w`, `fit`, `auto` and `q` parameters; non-Sanity URLs were left unchanged.
+- Website/Studio validation passed: workflow run [52285363658](https://github.com/omaraandrey-dev/florial/actions/runs/52285363658). 657/657 website utility tests passed; app/Pages Functions type-check, lint, build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build passed.
+- No Production deployment, main merge, Sanity write/schema change, D1 change, Cloudflare settings/secrets or DNS change occurred.
+- Interactive browser QA is pending. Firecrawl remains unavailable until 2027-01-05; Browser Use was not used.
