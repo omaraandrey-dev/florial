@@ -1,0 +1,169 @@
+# Florial — Sanity traffic, Preview cleanup and data-efficiency roadmap
+
+**Created:** 2026-12-28  
+**Owner authorization:** 2026-12-28 — proceed with the bounded workstreams below on `develop`; Production release remains a separate approval gate.  
+**Repository:** `omaraandrey-dev/florial`  
+**Development branch:** `develop`  
+**Production branch:** `main`  
+**Sanity project:** `bxvcy0qs`  
+**Related plans:** [Sanity data efficiency and image delivery](SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md); [Sanity API usage stabilization](SANITY_API_USAGE_STABILIZATION_ROADMAP_2026-11-27.md).
+
+## 1. Purpose
+
+Reduce avoidable Sanity requests and image bytes while preserving the existing Florial architecture, SSR/SEO behavior, client hydration, catalogue behavior, localization, order-time price/stock validation and published content.
+
+The December 19–25 Request Logs show that image delivery improved after the earlier image work, while GROQ CDN traffic rose and a new direct-API request cluster appeared. The next work must distinguish Production traffic from crawlers and obsolete Preview deployments before changing runtime code.
+
+## 2. Evidence snapshot — 2026-12-28
+
+Archive: `bxvcy0qs-2026-12-19-2026-12-26.ndjson.gz`. The archive contains 42,089 records and covers **2026-12-19 through 2026-12-25 UTC**; it contains no December 26 records.
+
+Preliminary comparison with the preceding seven-day archive (December 11–17):
+
+- Images: 5,508 requests / approximately 462.4 MB, versus 8,188 / approximately 887.4 MB (about 33% fewer requests and 48% fewer bytes).
+- Image URLs without transform parameters: 52 requests / approximately 56.9 MB, versus 564 / approximately 274.8 MB.
+- GROQ through Sanity CDN: 33,975 requests, versus 27,551 (about 23% more).
+- Direct Sanity API: approximately 2.4k requests, concentrated mainly on December 19 and December 22. A later recount in the prior analysis reported 2,416; revalidate the exact count from the source archive before using it as a final metric.
+
+These are request-log counts, not unique visitors or Core Web Vitals. Normalize future comparisons by complete UTC days, response bytes, request tags, user-agent family and D1 page-view counts. Do not attribute every request to a human visitor or to Production.
+
+## 3. Phase 1 — remove the obsolete Preview deployment
+
+**Status: COMPLETED — 2026-12-28.**
+
+Target was verified in Cloudflare Pages before deletion:
+
+- Project: `florial`; environment: `preview`.
+- Deployment ID: `3f31220c-5ec6-4e9b-ae18-79cc09361d4b`.
+- Created: 2026-11-25 06:35 UTC.
+- Source branch: `feat/ssr-blog-articles-v1`.
+- Source commit: `0b9c23b2bb3af420457e35e22f2205cf5315b737`.
+- The deployment had one branch alias: `https://feat-ssr-blog-articles-v1.florial.pages.dev`.
+- Related PR #541 is merged; the Git branch still exists.
+
+Owner authorized removal of this exact obsolete Preview. Cloudflare DELETE completed successfully. A subsequent GET of the same deployment ID returned HTTP 404 / deployment does not exist.
+
+Production isolation check:
+
+- Production deployment: `382c42fa-df5d-436f-bd64-afbcff05f1ba`.
+- Environment: `production`; branch: `main`; commit: `becdf8930e540244510f5534628206a246923ad3`.
+- Status: `success`; production alias: `https://florial-bg.com`.
+- Re-read after Preview deletion returned the same Production deployment ID, commit, status and alias.
+
+Only the named Preview deployment was deleted. The Git branch, PR history, Production deployment, custom domain, Cloudflare settings, secrets, D1, Sanity data and schemas were not changed. The alias's HTTP response was not independently tested; the Cloudflare deployment record itself is confirmed absent. A future push to the still-existing branch could create a new Preview.
+
+**Follow-up:** monitor for recreation of this branch Preview and check whether the old direct-API request cluster falls in subsequent Sanity logs. Do not delete other deployments or branches as part of this phase without checking their owner and purpose.
+
+## 4. Phase 2 — normalize images in all public SSR/hydration payloads
+
+**Status: AUDIT / IMPLEMENTATION NEXT.**
+
+Confirmed code entry points on `main` commit `becdf893`:
+
+- `functions/_lib/blogIndexHtml.mjs`: `serializeBlogIndexPayload()` serializes the supplied posts array as-is.
+- `functions/_lib/blogArticleHtml.mjs`: `serializeBlogArticlePayload()` serializes `post` and `relatedPosts` as-is; rendered cover image separately passes through `resizeSanityImageUrl()`.
+- `functions/_middleware.ts`: emits `florial-homepage-ssr-data`, `florial-contacts-ssr-data`, `florial-about-ssr-data`, `florial-services-ssr-data` and `florial-service-detail-data`.
+
+The serializers are confirmed candidates for inspection, not proof that every nested image field is currently an untransformed Sanity URL. Before editing, map every image field and its React consumer, inspect HTML/JSON-LD/OG/preload/sitemap paths, and distinguish Sanity CDN assets from external URLs.
+
+Implementation on `develop`:
+1. Reuse the established Sanity image URL transformer for applicable Sanity URLs in serialized payloads.
+2. Preserve non-Sanity URLs, source asset identity, image quality, transparency, galleries, captions, alt/title and all records.
+3. Do not remove payload fields or records as part of URL normalization.
+4. Add tests for blog index, article body/related cards, homepage, services, contacts, about and service detail payloads.
+5. Add a regression assertion that no applicable original Sanity image URL is emitted in the covered public SSR seeds.
+6. Verify BG/RU/EN raw SSR output and client hydration on Preview. Keep Firecrawl unavailable until 2027-01-05; do not use Browser Use without separate permission.
+
+Acceptance: transformed URLs in all covered seed image fields; unchanged page content and route metadata; no broken external image URLs; existing tests plus new regressions pass.
+
+## 5. Phase 3 — reduce duplicate product-detail reads
+
+**Status: AUDIT / IMPLEMENTATION NEXT.**
+
+Current code path on `main`:
+- `functions/_middleware.ts` resolves the product document for SSR and emits `florial-product-route-data` containing only `slug`, `language`, `dataset` and `id`.
+- `src/App.tsx` consumes that identity and calls `fetchProductDetailsByIdentity()`.
+- `src/lib/routeData/productDetails.ts` fetches the full product document in the browser.
+
+This is a deliberate identity-only seed, not automatically a defect. Audit the SSR projection, browser projection and actual UI consumers field by field. Determine whether safe detail data can be passed to the client without increasing HTML excessively or weakening dynamic price/stock behavior.
+
+Implementation, if the audit confirms equivalence:
+1. Reuse the SSR-resolved document for first client render where all required fields are present.
+2. Keep server-side checkout/order price and stock validation authoritative.
+3. Preserve variant selection, galleries, related/recommended products, language, dataset boundaries and error/fallback behavior.
+4. Keep a lightweight refresh only where a field genuinely needs revalidation.
+5. Add tests proving no duplicate initial full-document fetch and no behavior regression.
+
+Do not change Sanity data or schema.
+
+## 6. Phase 4 — measure Category Index cache effectiveness and remaining GROQ traffic
+
+**Status: OPEN.**
+
+Current Production code uses Category Index v6 and Category Products v2; Request Logs show a large volume of category-index requests. Request Logs alone do not prove Cloudflare Cache API HIT/MISS.
+
+1. Map current query IDs/tags to exact query builders and callers.
+2. Measure cache match/HIT/MISS and in-flight reuse with bounded, non-sensitive telemetry.
+3. Separate Production from Preview and crawlers from browser traffic.
+4. Inspect cache key, TTL (300 seconds), dataset separation and invalidation behavior.
+5. Only then decide whether any query or cache behavior needs changing.
+
+Do not change TTL, cache namespace, cache key or query semantics without a measured reason and regression tests.
+
+## 7. Phase 5 — direct Sanity API and Preview hygiene
+
+**Status: IN PROGRESS — target Preview removed; observation pending.**
+
+1. Re-check new Request Logs after the obsolete deployment removal.
+2. Compare direct `api.sanity.io` requests, `apicdn.sanity.io` GROQ requests, tags, status, query IDs, user-agent and daily pattern.
+3. Map any remaining direct API query IDs to current `main` and `develop` source.
+4. Inventory other active Preview deployments only when they appear in evidence; do not bulk-delete deployments.
+5. Confirm whether the old branch alias is recreated after any future push.
+
+Acceptance: no unexplained direct API cluster; every remaining source is mapped or explicitly marked unknown.
+
+## 8. Phase 6 — reconcile analytics and real traffic
+
+**Status: OPEN.**
+
+- Compare D1 `site_events` page views with Sanity request volumes by full UTC day.
+- Treat D1 page views as event counts, not unique users; do not equate the difference to bot requests.
+- Re-check GA4 Realtime/DebugView after consented test visits. Do not create orders or leads for analytics testing.
+- Keep crawler traffic visible; do not block legitimate search/AI crawlers as a substitute for efficient HTML and payloads.
+
+## 9. Phase 7 — controlled release and measurement
+
+**Status: NOT STARTED.**
+
+For each bounded runtime batch:
+1. Work only on `develop`.
+2. Run focused unit/regression tests, full SSR/SEO regression, type-check, lint and builds.
+3. Deploy to Preview and check raw BG/RU/EN HTTP output; perform interactive browser QA only with an approved tool.
+4. Update this roadmap, CHANGELOG, START_HERE, OPEN_QUESTIONS and Technical Passport where warranted.
+5. Open/review PR `develop → main`; Production merge/deploy requires separate explicit owner approval.
+6. After release, observe at least seven full UTC days and compare like-for-like logs.
+
+Report separate results for image requests/bytes, raw image URLs, direct API, CDN GROQ, top query IDs, cache HIT/MISS, D1 page events, Cloudflare Functions and errors. Do not claim a Core Web Vitals improvement without field or lab measurements.
+
+## 10. Guardrails
+
+- No Sanity document/schema/data writes or plan upgrades.
+- No Cloudflare Production settings, secrets, bindings, DNS or D1 changes.
+- No Production deployment or `main` merge without separate approval.
+- No bulk Preview cleanup; each deployment must be identified and checked.
+- No Header/menu/Footer/global architecture changes.
+- Do not weaken checkout validation, Manager permissions, localization, SEO or catalogue behavior.
+- Do not use Firecrawl before 2027-01-05. Do not use Browser Use without explicit permission.
+- Clearly label code-verified, live-verified, CI-verified and unknown facts.
+
+## 11. Work log
+
+### 2026-12-28 — new Request Logs analysis and obsolete Preview cleanup
+
+- Analyzed the 2026-12-19–2026-12-25 archive; preliminary image bytes improved while GROQ CDN calls rose. Exact direct API count needs one clean re-count from the source archive.
+- Identified old Preview deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b`, branch `feat/ssr-blog-articles-v1`, source commit `0b9c23b2bb3af420457e35e22f2205cf5315b737`.
+- Confirmed related PR #541 is merged and the deployment has one branch alias.
+- Deleted only this Preview deployment with owner approval. Cloudflare API returned success; follow-up GET returned HTTP 404.
+- Re-read Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba`: still successful from `main` commit `becdf893...`, alias `https://florial-bg.com`.
+- No Git branch, source code, Sanity data/schema, D1, Cloudflare settings/secrets, DNS or Production resource was changed.
+- Alias HTTP response and post-removal Sanity traffic effect remain to be measured.
