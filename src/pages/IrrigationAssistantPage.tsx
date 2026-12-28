@@ -21,7 +21,7 @@ interface IrrigationAssistantPageProps {
   onSetIrrigationProject: (project: IrrigationProjectSnapshot) => void
 }
 
-const IRRIGATION_CATALOG_CACHE_TTL_MS = 30_000
+const IRRIGATION_CATALOG_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const irrigationCatalogCache = new Map<string, { expiresAt: number; promise: Promise<Product[]> }>()
 
 function fetchIrrigationCatalogProducts(skus: string[]): Promise<Product[]> {
