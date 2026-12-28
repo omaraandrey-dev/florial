@@ -1248,7 +1248,7 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
   }`
 
   // The homepage needs data from two datasets. Consolidate nine former CDN reads
-  // into one object query per dataset and cache the combined projections for 60 seconds.
+  // into one object query per dataset and cache the published projections for 24 hours.
   const [production, plants] = await Promise.all([
     querySanityData<any>('production', productionHomepageQuery, { slugs: HOMEPAGE_PINNED_SLUGS }, 'homepage/production-combined-v2', PUBLIC_SANITY_CACHE_TTL_SECONDS),
     querySanityData<any>('plants', plantsHomepageQuery, {}, 'homepage/plants-combined-v2', PUBLIC_SANITY_CACHE_TTL_SECONDS),
