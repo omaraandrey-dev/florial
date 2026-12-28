@@ -3,7 +3,7 @@ import type { ServiceItem } from '../../types'
 
 type ServiceLanguage = 'bg' | 'ru' | 'en'
 
-const SERVICE_DETAIL_CACHE_TTL_MS = 60_000
+const SERVICE_DETAIL_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const serviceDetailCache = new Map<string, {expiresAt: number; promise: Promise<ServiceItem | null>; token: object}>()
 
 export async function fetchServiceDetails(
