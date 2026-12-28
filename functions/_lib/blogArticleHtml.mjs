@@ -1,4 +1,5 @@
 import { resizeSanityImageUrl, resizeSanityImageForDisplay } from '../../src/lib/sanityImageUrl.mjs'
+import { normalizeBlogArticlePayload } from './ssrImageSeeds.mjs'
 
 const SITE_URL = 'https://florial-bg.com'
 const SANITY_IMAGE_PREFIX = '/images/bxvcy0qs/production/'
@@ -335,7 +336,8 @@ export function renderBlogArticleHtml({ post, relatedPosts = [], language }) {
 }
 
 export function serializeBlogArticlePayload(post, relatedPosts, language) {
-  return JSON.stringify({ slug: slugValue(post), language, post, relatedPosts }).replace(/</g, '\\u003c')
+  const normalized = normalizeBlogArticlePayload(post, relatedPosts)
+  return JSON.stringify({ slug: slugValue(normalized.post), language, post: normalized.post, relatedPosts: normalized.relatedPosts }).replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
     .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
 }
