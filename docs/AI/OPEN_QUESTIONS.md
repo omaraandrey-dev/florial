@@ -1,3 +1,11 @@
+## 2026-12-28 — Product-detail query projection status
+
+- **Implemented on develop:** bounded equipment/plant detail translations, nested related-content/related-product/kit translations and category reference projections to the fields consumed by the UI. Removed unused plant metadata and added the missing equipment `vatIncluded` field.
+- CI [52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed 661/661 tests plus type-check, lint, builds and read-only validation. Preview `https://a214c5dc.florial.pages.dev` succeeded.
+- **Still open:** interactive browser hydration/Network verification after 2027-01-05; compare response bytes and browser detail request volumes in fresh Sanity Request Logs after an approved Production release.
+- Full SSR/SEO regression was skipped by the workflow's path filter because SSR middleware/renderers were not changed; do not represent this as an SSR smoke pass.
+- PR #598 remains open and unmerged; Production unchanged. Phase 4 Cache API HIT/MISS is not instrumented or measured yet.
+
 ## 2026-12-28 — Product-detail query audit
 
 - The browser product detail read is **one exact-ID query**, not two slug lookups; the SSR identity seed is intentionally compact and already avoids repeating both slug lookups.
