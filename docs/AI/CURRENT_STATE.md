@@ -1,3 +1,10 @@
+## 2026-12-28 — owner-approved 24-hour public Sanity cache policy implemented on develop
+
+- Public published SSR reads through `querySanityData()` now use a 24-hour Cloudflare Cache API TTL; missing documents/empty article results retain a 60-second negative TTL.
+- Scope includes Category Index v6, Category Products v2, product/category/service details, homepage, blog, services directory, contacts and About. Sitemap and services RSS edge caches also use 24 hours.
+- HTML cache headers remain separate/short. Checkout remains on direct Live Sanity API and validates current prices; plant variant out-of-stock check remains live.
+- Regression tests updated; CI and Preview validation pending. Production not changed. See `docs/roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md`.
+
 ## 2026-12-10 — GROQ category-tree consolidation implemented on develop (CI/Preview verified; measurement pending)
 
 - Owner approved a develop-only implementation reusing the existing Category Index v5 result across SSR and later JSON seed injection.
