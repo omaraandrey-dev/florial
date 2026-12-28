@@ -37,8 +37,8 @@ test('public SSR category and blog document lookups use the published API CDN an
 
   assert.match(helper, /\.apicdn\.sanity\.io/)
   assert.match(helper, /searchParams\.set\('perspective', 'published'\)/)
-  assert.match(helper, /const PUBLIC_SANITY_CACHE_TTL_SECONDS = 24 \* 60 \* 60/)
-  assert.match(helper, /const SANITY_NEGATIVE_CACHE_TTL_SECONDS = 60/)
+  assert.match(source, /const PUBLIC_SANITY_CACHE_TTL_SECONDS = 24 \* 60 \* 60/)
+  assert.match(source, /const SANITY_NEGATIVE_CACHE_TTL_SECONDS = 60/)
   assert.match(helper, /typeof ttlSeconds === 'function' \? ttlSeconds\(body\.result as T\) : ttlSeconds/)
   assert.match(documentLookup, /querySanityData<SeoDocument \| null>\(/)
   assert.match(documentLookup, /\(document\) => document \? PUBLIC_SANITY_CACHE_TTL_SECONDS : SANITY_NEGATIVE_CACHE_TTL_SECONDS/)
