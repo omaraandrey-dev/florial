@@ -1,3 +1,12 @@
+## 2026-12-28 — public SSR image seed normalization implemented on develop
+
+- Added `functions/_lib/ssrImageSeeds.mjs` and normalized Sanity CDN image URLs in blog index/article, homepage, contacts, About, services directory and service detail hydration seeds.
+- Preserved non-Sanity URLs, content, alt/caption/link fields and payload structures; existing category seed transforms were not changed.
+- Added unit tests and live Preview smoke `scripts/smoke-ssr-image-seeds.mjs`; full regression workflow now checks seven SSR seed types in BG/RU/EN.
+- PR #598 remains open and unmerged. Exact Preview `https://f570a57d.florial.pages.dev`; runtime commit `41e1e8665a0c270fdd78ebe90c11f4bdf02d04a3`.
+- Validation passed: 657/657 tests, app/Pages Functions type-check, lint, build, Pages route manifest, read-only migration dry-run, Studio type-check/build, full SSR/SEO smoke and 636 live SSR image URL checks. Runs: [52285363564](https://github.com/omaraandrey-dev/florial/actions/runs/52285363564), [52285363658](https://github.com/omaraandrey-dev/florial/actions/runs/52285363658).
+- No Production release, Sanity/D1 writes, Cloudflare settings/secrets or DNS changes.
+
 ## 2026-12-28 — obsolete Sanity Preview removed; traffic optimization roadmap reopened
 
 - Owner authorized the bounded Sanity traffic/data-efficiency workstream on `develop`; Production release remains a separate approval gate.
