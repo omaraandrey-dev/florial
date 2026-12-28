@@ -1,3 +1,11 @@
+## 2026-12-28 — 24-hour public Sanity data caching on develop
+
+- Added `PUBLIC_SANITY_CACHE_TTL_SECONDS = 24 * 60 * 60` in `functions/_middleware.ts` and applied it to successful published SSR reads: category index/products, product detail, category/service documents, homepage, blog index/article/related posts, services directory, contacts and About data.
+- Preserved a 60-second negative cache for missing documents and empty blog article lookups.
+- Updated sitemap and services RSS Cache API freshness from 300 seconds to 86,400 seconds.
+- Kept HTML response caching separate and short. Kept `functions/api/orders.ts` on direct Live Sanity API for current-price comparison and plant variant out-of-stock validation.
+- Added/updated cache-policy regression tests. CI and Preview validation pending. Production remains unchanged; no Sanity/D1/Cloudflare configuration or DNS writes.
+
 ## 2026-12-28 — product-detail GROQ projection optimization on develop
 
 - Narrowed browser-side equipment and plant detail translation projections to fields consumed by ProductPage; related content, related product and kit-component translations now request only the rendered fields.
