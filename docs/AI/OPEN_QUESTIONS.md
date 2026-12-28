@@ -1,3 +1,11 @@
+## 2026-12-28 — Category Index Cache API measurement
+
+- Source verification: `querySanityData()` uses Cache API `match/put`, 300-second TTL for Category Index v6 and Category Products v2, and same-isolate in-flight coalescing keyed by `cachePath`.
+- No runtime HIT/MISS counters or diagnostic headers exist. Sanity Request Logs only reveal upstream requests, not Cache API hits.
+- Cloudflare Workers Observability usage for 2026-12-21–2026-12-28 UTC returned zero events. Prior 2026-12-04 audit also found no usable events.
+- **Open:** add temporary Preview-only, explicit opt-in diagnostics for Cache API hit/miss/coalesced outcomes. Keep Production disabled; no new telemetry service. Define exact diagnostic header and cleanup path before implementation.
+- Do not change cache TTL, key, namespace or query semantics until measured. Details in [roadmap Phase 4](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
 ## 2026-12-28 — Product-detail query projection status
 
 - **Implemented on develop:** bounded equipment/plant detail translations, nested related-content/related-product/kit translations and category reference projections to the fields consumed by the UI. Removed unused plant metadata and added the missing equipment `vatIncluded` field.
