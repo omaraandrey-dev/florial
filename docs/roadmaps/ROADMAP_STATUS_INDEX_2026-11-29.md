@@ -1,3 +1,10 @@
+## 2026-12-28 — product detail query projections and Cache API audit
+
+- Phase 3 implemented on `develop`: browser product detail GROQ projections narrowed; `vatIncluded` restored to the equipment detail projection. CI [52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed 661/661 tests, type-check, lint, builds and read-only checks.
+- Preview `https://a214c5dc.florial.pages.dev` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`. PR #598 remains open/unmerged.
+- Phase 4 read-only source audit: Category Index v6 and Category Products v2 use Cloudflare Cache API with TTL 300s plus same-isolate in-flight dedup. No HIT/MISS telemetry is emitted; Cloudflare Workers Observability usage for 2026-12-21–2026-12-28 returned zero events.
+- Next: design temporary Preview-only cache diagnostics; interactive browser QA and post-release Sanity Request Logs measurement remain pending. Production unchanged.
+
 ## 2026-12-28 — public SSR image seed normalization verified on develop
 
 - Implementation: blog index/article, homepage, contacts, About, services directory and service detail seeds normalize Sanity CDN image URLs.
