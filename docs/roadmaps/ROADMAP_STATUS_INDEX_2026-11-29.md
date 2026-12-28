@@ -1,3 +1,11 @@
+## 2026-12-28 — Sanity traffic / Preview cleanup reopened
+
+- New owner-authorized bounded workstream: [Sanity traffic, Preview cleanup and data-efficiency roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+- Exact obsolete Preview deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` deleted; follow-up Cloudflare GET returned 404. The Git branch and merged PR #541 were retained.
+- Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` remains successful from `main` `becdf893...` with `https://florial-bg.com`.
+- Next priorities: inspect and normalize confirmed raw Sanity image URLs in public SSR seeds; audit duplicate product-detail reads; instrument Category Index cache HIT/MISS; re-measure direct API and GROQ traffic after Preview cleanup.
+- No runtime or Production release in this phase. Firecrawl cooldown remains until 2027-01-05.
+
 ## 2026-12-10 — Sanity image/data efficiency: raw SSR seeds and query overlap mapped
 
 - Owner-selected Request Logs control window: **2026-12-06–2026-12-07 UTC only**. Exclude 2026-12-01–2026-12-05 from root-cause attribution. Archive SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.
