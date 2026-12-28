@@ -1,3 +1,18 @@
+## 2026-12-28 — browser-side public Sanity cache TTL aligned to 24 hours
+
+- Updated `src/lib/routeData/productDetails.ts`: full public product details now remain in the in-memory SPA cache for 24 hours. The slug-to-product-ID routing cache intentionally remains 30 seconds so renamed/deactivated slugs are rechecked promptly.
+- Updated `src/lib/routeData/search.ts`: public equipment and plant search results use a 24-hour in-memory cache.
+- Updated `src/lib/blog.ts`: blog index, slug-list, article-detail and related-article caches use one 24-hour TTL.
+- Updated `src/lib/routeData/serviceDetails.ts`: public service details use a 24-hour in-memory cache.
+- Updated `src/pages/IrrigationAssistantPage.tsx`: public irrigation-assistant product catalogue cache uses 24 hours.
+- These browser caches are module-memory caches for the current SPA runtime; they are not persisted across a full browser reload or a new tab. No localStorage/IndexedDB cache was introduced.
+- Server-side Cache API policy in `functions/_middleware.ts` remains 24 hours for positive public content/catalogue results and 60 seconds for negative lookups. HTML response caching remains separate.
+- Checkout validation in `functions/api/orders.ts` remains an uncached direct Live Sanity API read and continues validating current product prices and plant variants before creating the order. No checkout code was changed.
+- Regression coverage updated in `tests/sanity-client-read-cache.test.mjs` to assert the 24-hour browser cache policy and the intentionally short identity TTL.
+- Full SSR/SEO regression run [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) passed on current runtime revision. General Blog and Studio validation run [52300014573](https://github.com/omaraandrey-dev/florial/actions/runs/52300014573) is still running at the time of this entry.
+- All changes are on `develop` / PR #598. No Production merge/deployment, Sanity write, D1 change, Cloudflare setting/secret or DNS change.
+- Measurement limitation: in-memory browser caches reduce repeated SPA-navigation reads but reset on full reload. The shared server Cache API TTL is the primary cross-request reuse mechanism. Actual Sanity request/byte reduction must be measured after a separately approved Production release.
+
 ## 2026-12-28 — 24-hour public Sanity cache: CI and Preview verified
 
 - - CI [Blog and Studio validation run 52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752) passed on test/documentation head `b65a241c1d61df74defb95b5f31d42119a03943f`: **662/662 tests**, TypeScript, ESLint, website build, Pages route manifest, migration syntax/read-only dry-run, Studio TypeScript and Studio build.
