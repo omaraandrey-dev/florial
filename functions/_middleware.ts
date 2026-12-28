@@ -16,6 +16,13 @@ import { buildPlantProductStructuredData, renderPlantProductHtml, renderPortable
 import { renderContactsHtml } from './_lib/contactsHtml.mjs'
 import { renderAboutHtml } from './_lib/aboutHtml.mjs'
 import { ABOUT_PAGE_CONTENT, ABOUT_PAGE_CENTRES, ABOUT_PAGE_TEAM } from '../src/content/aboutPageContent'
+import {
+  normalizeAboutRolePhotos,
+  normalizeContactsSeedImages,
+  normalizeHomepageSeedPayload,
+  normalizeServiceDetailSeed,
+  normalizeServicesDirectorySeed,
+} from './_lib/ssrImageSeeds.mjs'
 
 const SITE_NAME = 'Florial'
 const SITE_URL = 'https://florial-bg.com'
@@ -1950,7 +1957,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
           },
         )
         const initialData = '<script id="florial-services-ssr-data" type="application/json">' +
-          serializeInlineJson({ language, services, rolePhotos }) + '</script>'
+          serializeInlineJson({ language, ...normalizeServicesDirectorySeed(services, rolePhotos) }) + '</script>'
         return headed.replace(/<\/head>/i, initialData + '\n</head>')
       }, 'public, max-age=0, s-maxage=60, stale-while-revalidate=120')
     } catch {
@@ -2036,7 +2043,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
         const homepage = await fetchHomepageHtml(language)
         body = homepage.html
         homepageSeedScript = '<script id="florial-homepage-ssr-data" type="application/json">' +
-          serializeInlineJson(homepage.payload) + '</script>'
+          serializeInlineJson(normalizeHomepageSeedPayload(homepage.payload)) + '</script>'
         cacheControl = 'public, max-age=0, s-maxage=60, stale-while-revalidate=120'
       } catch (error) {
         console.error('Florial homepage SSR data unavailable; serving the existing static fallback:', error)
@@ -2047,7 +2054,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
         const contacts = await fetchContactsHtml(language)
         body = contacts.html
         contactsSeedScript = '<script id="florial-contacts-ssr-data" type="application/json">' +
-          serializeInlineJson({ language, images: contacts.images }) + '</script>'
+          serializeInlineJson({ language, images: normalizeContactsSeedImages(contacts.images) }) + '</script>'
         cacheControl = 'public, max-age=0, s-maxage=60, stale-while-revalidate=120'
       } catch (error) {
         console.error('Florial contacts SSR images unavailable; serving contact details without images:', error)
@@ -2059,7 +2066,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
       body = about.html
       if (about.rolePhotos.length > 0) {
         aboutSeedScript = '<script id="florial-about-ssr-data" type="application/json">' +
-          serializeInlineJson({ language, rolePhotos: about.rolePhotos }) + '</script>'
+          serializeInlineJson({ language, rolePhotos: normalizeAboutRolePhotos(about.rolePhotos) }) + '</script>'
       }
       cacheControl = about.complete
         ? 'public, max-age=0, s-maxage=60, stale-while-revalidate=120'
@@ -2387,7 +2394,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
             _dataset: 'production',
           }
           const initialData = '<script id="florial-service-detail-data" type="application/json">' +
-            serializeInlineJson({ slug: serviceDocument.slugValue || slug, language, service }) + '</script>'
+            serializeInlineJson({ slug: serviceDocument.slugValue || slug, language, service: normalizeServiceDetailSeed(service) }) + '</script>'
           return headed.replace(/<\/head>/i, initialData + '\n</head>')
         }
         if (type === 'product' && (doc._dataset === 'production' || doc._dataset === 'plants')) {
