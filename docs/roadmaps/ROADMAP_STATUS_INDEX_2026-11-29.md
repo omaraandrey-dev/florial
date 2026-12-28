@@ -3,7 +3,9 @@
 - Public browser SPA caches now retain product details, search results, blog content, service details and irrigation-assistant catalogue data for 24 hours.
 - Product slug-to-ID routing identity remains 30 seconds; checkout continues to validate current prices and plant variants through the Live Sanity API.
 - Browser caches are in-memory per SPA runtime and do not persist across reloads/new tabs. Edge Cache API positive TTL remains 24 hours; negative lookups 60 seconds.
-- Regression tests updated. Full SSR/SEO regression passed; general validation is running. PR #598 remains open/unmerged; Production unchanged.
+- Regression tests updated. - Blog and Studio validation [52300014573](https://github.com/omaraandrey-dev/florial/actions/runs/52300014573) passed on the test/documentation head: **663/663 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Preview deployment `bdfda531-9b04-4903-9ef8-05e826fdad6f` succeeded from runtime commit `727d1099463426f8a1b52405adccd723a1a51ad7`: `https://bdfda531.florial.pages.dev`.
+- Full SSR/SEO regression workflow [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) completed, but its full-regression job was skipped by the configured path filter because this phase changed only browser-side cache TTL files and did not change SSR middleware/renderers. No SSR regression pass is claimed for this phase. PR #598 remains open/unmerged; Production unchanged.
 - Details: [Sanity traffic and Preview cleanup roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
 
 ## 2026-12-28 — 24-hour public Sanity cache policy: CI and Preview verified
