@@ -1,3 +1,12 @@
+## 2026-12-28 — Category Index Cache API observability audit
+
+- `querySanityData()` in `functions/_middleware.ts` uses `caches.default.match/put`; cache keys are based on `SITE_URL + '/__edge-cache/' + cachePath`.
+- Category Index v6: production and plants datasets use separate cache paths; both TTL 300 seconds. Category Products v2: per-dataset/per-category path; TTL 300 seconds.
+- Same-isolate concurrent misses are coalesced by `sanityQueryInFlight` keyed by `cachePath`. This does not prove cross-isolate reuse.
+- `getSanityRequestTag()` labels upstream calls by family/dataset; it does not expose Cache API hit/miss state.
+- No Cache API metrics/headers are emitted. Cloudflare Workers Observability usage query for 2026-12-21–2026-12-28 UTC returned zero events. Runtime cache effectiveness is not measurable from the currently connected telemetry.
+- Next: bounded, opt-in Preview-only diagnostics for hit/miss/coalesced counts; no Production instrumentation, TTL/key changes or new telemetry service until separately reviewed.
+
 ## 2026-12-28 — Product detail GROQ projection optimization (develop)
 
 - Browser detail query implementation: `src/lib/routeData/productDetails.ts`.
