@@ -110,6 +110,16 @@ Do not change Sanity data or schema.
 - Full SSR/SEO regression was skipped by its configured path filter; the changed runtime file is the browser detail loader, not SSR middleware/rendering. No browser interaction test is claimed. Interactive hydration and Network verification remain pending until Firecrawl is available from 2027-01-05.
 - No Production merge/deployment, Sanity writes/schema changes, D1 changes, Cloudflare settings/secrets or DNS changes. Sanity Request Logs have not yet measured the byte reduction.
 
+### 2026-12-28 — browser-side public content cache TTL alignment
+
+- Browser SPA in-memory caches now use 24 hours for public product details, product search, blog lists/slug lists/article details/related articles, service details and the irrigation-assistant equipment catalogue.
+- Product slug-to-ID identity remains 30 seconds intentionally; it is routing metadata and should recheck renamed/deactivated products promptly. Product content cache is independently 24 hours.
+- These JavaScript module-memory caches are per running SPA instance and are cleared by a full reload/new tab. No persistent browser storage was introduced.
+- The edge Cache API positive TTL remains 24 hours; negative document lookups remain 60 seconds. HTML response cache policy remains separate.
+- Checkout remains unchanged: `functions/api/orders.ts` reads the Live Sanity API directly and checks current prices and plant sale variants before order creation.
+- Regression tests now assert 24-hour TTLs and the short identity TTL. Full SSR/SEO regression [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) passed on the runtime revision; the general validation run was in progress when this note was written.
+- No Production release. Sanity Request Logs measurement remains pending after a separately approved release.
+
 ## 6. Phase 4 — measure Category Index cache effectiveness and remaining GROQ traffic
 
 **Status: 24-HOUR TTL IMPLEMENTED ON DEVELOP; CACHE HIT/MISS MEASUREMENT OPEN.**
