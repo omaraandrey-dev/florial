@@ -1,3 +1,11 @@
+## 2026-12-28 — product-detail query projection optimization
+
+- Phase 3 implementation is on `develop`: browser product detail GROQ projections now request only fields consumed by ProductPage and nested cards; equipment query also includes the already-consumed `vatIncluded` field.
+- CI [run 52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed **661/661 tests**, type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build.
+- Preview deployment `a214c5dc-5ad9-4d0c-8c17-6fba92d45d87` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`; URL `https://a214c5dc.florial.pages.dev`.
+- Browser hydration/Network verification and measured Sanity response-byte reduction remain pending. Full SSR regression was skipped by path filter because only the browser loader changed.
+- PR #598 remains open/unmerged; no Production release. See the [Sanity traffic roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
 ## 2026-12-28 — product-detail query audit
 
 - Phase 3 read-only audit completed and recorded in the [Sanity traffic roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
