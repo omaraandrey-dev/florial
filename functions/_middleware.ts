@@ -978,7 +978,7 @@ async function queryServiceDocument(slug: string): Promise<ServiceDetailDocument
     }
   `
   const service = await querySanityData<ServiceDetailDocument | null>(
-    'production', query, { slug }, 'services/detail-v1/' + encodeURIComponent(slug), 60,
+    'production', query, { slug }, 'services/detail-v1/' + encodeURIComponent(slug), (service) => service ? PUBLIC_SANITY_CACHE_TTL_SECONDS : SANITY_NEGATIVE_CACHE_TTL_SECONDS,
   )
   return service ? { ...service, _dataset: 'production' } : null
 }
