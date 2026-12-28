@@ -1,3 +1,12 @@
+## 2026-12-28 — Sanity traffic and Preview cleanup workstream reopened
+
+- Owner authorized execution of the bounded roadmap on `develop`; Production release remains a separate approval gate.
+- New portable plan: [Sanity traffic, Preview cleanup and data-efficiency roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md). Read it before continuing this workstream.
+- The obsolete Preview deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` (branch `feat/ssr-blog-articles-v1`, source commit `0b9c23b2bb3af420457e35e22f2205cf5315b737`) was deleted on 2026-12-28. Cloudflare GET for that deployment now returns 404.
+- Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` remains successful from `main` commit `becdf8930e540244510f5534628206a246923ad3`, alias `https://florial-bg.com`.
+- The Git branch remains in GitHub; only the exact obsolete Preview deployment was removed. The Preview alias HTTP response and effect on subsequent Sanity logs remain to be observed.
+- The previous 2026-12-10 optimization pause is superseded for the bounded work described in the new roadmap. Do not use Firecrawl before 2027-01-05. Runtime changes remain develop-only; no Production release is authorized.
+
 ## Актуальный рабочий статус — Sanity optimization and performance standard (10.12.2026)
 
 - PR #597 объединён в `main`: оптимизирована доставка Sanity SSR image seeds и адаптивных image candidates; GROQ category-tree queries объединены через request-scoped Category Index v5 reuse. `develop` синхронизирован с Production `main` по содержимому после PR #597.
