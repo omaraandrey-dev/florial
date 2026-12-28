@@ -1,11 +1,11 @@
 ## 2026-12-28 — browser-side public Sanity cache TTL alignment
 
-- Public browser SPA caches now retain product details, search results, blog content, service details and irrigation-assistant catalogue data for 24 hours.
+- Public browser SPA caches now retain product details, search results, blog content, service details and irrigation-assistant catalogue data for 24 hours; missing blog/service documents use a 60-second negative TTL.
 - Product slug-to-ID routing identity remains 30 seconds; checkout continues to validate current prices and plant variants through the Live Sanity API.
 - Browser caches are in-memory per SPA runtime and do not persist across reloads/new tabs. On `develop`, Edge Cache API positive TTL is 24 hours and negative lookups 60 seconds; Production `main` remains at 300 seconds until PR #598 is separately approved and merged.
-- Regression tests updated. Blog and Studio validation [52300014573](https://github.com/omaraandrey-dev/florial/actions/runs/52300014573) passed on the test/documentation head: **663/663 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
-- Cloudflare Pages Preview deployment `bdfda531-9b04-4903-9ef8-05e826fdad6f` succeeded from runtime commit `727d1099463426f8a1b52405adccd723a1a51ad7`: `https://bdfda531.florial.pages.dev`.
-- Full SSR/SEO regression workflow [52300014561](https://github.com/omaraandrey-dev/florial/actions/runs/52300014561) completed, but its full-regression job was skipped by the configured path filter because this phase changed only browser-side cache TTL files and did not change SSR middleware/renderers. No SSR regression pass is claimed for this phase. PR #598 remains open/unmerged; Production unchanged.
+- Regression tests updated. Blog and Studio validation [52301180180](https://github.com/omaraandrey-dev/florial/actions/runs/52301180180) passed on the test/documentation head: **664/664 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Preview deployment `4a298112-9509-4863-86a6-5adba4a9934e` succeeded from runtime commit `602ce7f72d0f23ca21ad7f89a1ebfef0a986c88d`: `https://4a298112.florial.pages.dev`.
+- Full SSR/SEO regression workflow [52301180162](https://github.com/omaraandrey-dev/florial/actions/runs/52301180162) completed, but its full-regression job was skipped by the configured path filter because this phase changed only browser-side cache TTL files and did not change SSR middleware/renderers. No SSR regression pass is claimed for this phase. PR #598 remains open/unmerged; Production unchanged.
 - Details: [Sanity traffic and Preview cleanup roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
 
 ## 2026-12-28 — 24-hour public Sanity cache policy: CI and Preview verified
