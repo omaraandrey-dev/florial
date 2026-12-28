@@ -167,3 +167,19 @@ Report separate results for image requests/bytes, raw image URLs, direct API, CD
 - Re-read Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba`: still successful from `main` commit `becdf893...`, alias `https://florial-bg.com`.
 - No Git branch, source code, Sanity data/schema, D1, Cloudflare settings/secrets, DNS or Production resource was changed.
 - Alias HTTP response and post-removal Sanity traffic effect remain to be measured.
+
+
+### 2026-12-28 — public SSR image-seed source map (read-only, `main`)
+
+Verified against Production source commit `becdf8930e540244510f5534628206a246923ad3`:
+
+- **Blog index:** `functions/_middleware.ts` query returns `cover.asset.url`; `serializeBlogIndexPayload()` in `functions/_lib/blogIndexHtml.mjs` serializes posts without transforming nested image URLs. HTML rendering separately uses responsive transformed URLs.
+- **Blog article:** the article query returns cover URL, gallery asset URLs and inline body `assetUrl`; related-post query returns cover URLs. `serializeBlogArticlePayload()` in `functions/_lib/blogArticleHtml.mjs` serializes `post` and `relatedPosts` unchanged, while rendered HTML separately resizes images.
+- **Homepage:** `fetchHomepageHtml()` returns a payload containing equipment/plant category images, featured plant/equipment images, service images, hero image and pinned/latest blog posts. The SSR renderer uses responsive image helpers, but the hydration payload is built from the original query objects.
+- **Contacts:** `fetchContactsHtml()` maps raw Sanity image URLs into `images`; the HTML renderer resizes them, while `florial-contacts-ssr-data` serializes the raw image map.
+- **About:** `fetchAboutHtml()` maps raw role-photo URLs into `rolePhotos`; the HTML renderer resizes images, while `florial-about-ssr-data` serializes the raw URLs.
+- **Services directory:** `florial-services-ssr-data` serializes `services` and `rolePhotos`; the directory renderer independently transforms displayed image URLs.
+- **Service detail:** `florial-service-detail-data` serializes the service document. The source projection includes top-level/hero images, gallery URLs, content-block image URLs and related-content images; the HTML renderer transforms displayed URLs. The seed path needs field-by-field consumer verification before normalizing.
+- **Already handled:** category-index and category-products seeds pass through `resizeCategoryImages()` / `resizeCategoryProductImages()`; do not duplicate or regress those transformations.
+
+This is source-code evidence of untransformed values entering several hydration payloads, not yet a live Production HTML re-check for every route. The exact image fields consumed by React and all non-Sanity URL cases must be tested before implementation. No runtime code was changed in this audit.
