@@ -78,7 +78,7 @@ Acceptance: transformed URLs in all covered seed image fields; unchanged page co
 
 ## 5. Phase 3 — reduce duplicate product-detail reads
 
-**Status: AUDIT / IMPLEMENTATION NEXT.**
+**Status: READ-ONLY AUDIT COMPLETE — SAFE QUERY-TRIM CANDIDATES IDENTIFIED; IMPLEMENTATION NOT STARTED.**
 
 Current code path on `main`:
 - `functions/_middleware.ts` resolves the product document for SSR and emits `florial-product-route-data` containing only `slug`, `language`, `dataset` and `id`.
@@ -197,3 +197,25 @@ This is source-code evidence of untransformed values entering several hydration 
 - Website/Studio validation passed: workflow run [52285363658](https://github.com/omaraandrey-dev/florial/actions/runs/52285363658). 657/657 website utility tests passed; app/Pages Functions type-check, lint, build, Pages route manifest, read-only migration dry-run, Studio type-check and Studio build passed.
 - No Production deployment, main merge, Sanity write/schema change, D1 change, Cloudflare settings/secrets or DNS change occurred.
 - Interactive browser QA is pending. Firecrawl remains unavailable until 2027-01-05; Browser Use was not used.
+
+### 2026-12-28 — Phase 3 read-only audit: product-detail query economics
+
+The prior idea of embedding the complete browser product document into every SSR response is **not recommended** based on the log distribution:
+
+- SSR product queries: equipment 6,750 requests / 63.654 MB; plants 1,233 / 5.979 MB. Total: 7,983 requests / 69.633 MB.
+- Browser detail queries by exact request tags: equipment 587 / 12.488 MB; plants 212 / 2.735 MB. Total: 799 / 15.223 MB.
+- Optional related reads: equipment category-related 425 / 0.719 MB; plant related-and-recommended 163 / 0.901 MB. Total: 588 / 1.620 MB.
+- Recognized crawler user-agents account for 70.0% of equipment detail requests, 72.6% of plant detail requests, 61.9% of category-related requests and 70.6% of related-and-recommended requests.
+
+The current SSR seed passes exact `dataset` and `_id`. The browser uses one detail query by ID; it does **not** repeat both slug lookups. The identity-only seed is deliberate and already avoids two browser slug-resolution queries.
+
+Why not embed the full detail document in SSR: the SSR product query runs about ten times as often as the browser detail query. Expanding the SSR projection for every crawler/visitor could increase Sanity response bytes for many more requests than it would eliminate. The incremental byte cost has not been measured, so do not implement a full-document SSR seed by assumption.
+
+Verified source observations:
+
+- `ProductPage` consumes product detail fields for images/gallery, prices/stock, translations/SEO, plant care/variants, specifications/compatibility, PDFs, related products/content and kit components.
+- The product route already receives Category Index seed through `onRequest`; the browser detail query also dereferences category records with translations. This is a candidate for reducing category projection to the minimum fields needed by breadcrumb resolution.
+- Plant browser detail query includes `isFeatured`, `plantDetails.availabilityNote` and `sourcePageUrl`; no consumer was found in `src` for these properties in the current ProductPage flow.
+- Equipment category-related and plant related/recommended data are fetched as separate browser queries. These are 588 calls / 1.620 MB combined; evaluate safe query combination or cache reuse separately.
+
+**Next bounded Phase 3 work:** trim only fields proven unused by the browser product page, reduce redundant category dereferencing using the already-loaded Category Index, and evaluate merging related reads only if GROQ semantics, response bytes and behavior can be validated. Keep the exact-ID lookup, product detail data, price/stock behavior and SPA fallback. No Phase 3 runtime code was changed in this audit.
