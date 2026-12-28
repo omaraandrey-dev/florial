@@ -1,3 +1,10 @@
+## 2026-12-28 — product-detail query economics audited
+
+- Re-counted December 19–25 request tags: SSR product queries 7,983 / 69.633 MB; browser detail queries 799 / 15.223 MB; optional related queries 588 / 1.620 MB.
+- Confirmed browser detail requests use exact dataset + `_id` from the SSR identity seed; the two slug lookups are already avoided on direct SSR product routes.
+- Recognized crawlers account for 70.0% of equipment detail calls and 72.6% of plant detail calls. A full detail seed in every SSR response is not recommended without measuring its incremental cost.
+- Recorded safe query-projection and related-query optimization candidates in the roadmap. No Phase 3 runtime code was changed.
+
 ## 2026-12-28 — public SSR image seed normalization implemented on develop
 
 - Added `functions/_lib/ssrImageSeeds.mjs` and normalized Sanity CDN image URLs in blog index/article, homepage, contacts, About, services directory and service detail hydration seeds.
