@@ -1,3 +1,9 @@
+## 2026-12-28 — 24-hour public Sanity cache policy: CI and Preview verified
+
+- CI [52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752): 662/662 tests, type-check, lint, website build, route manifest, read-only migration validation, Studio type-check/build passed.
+- Full SSR/SEO regression [52294748073](https://github.com/omaraandrey-dev/florial/actions/runs/52294748073) passed on Preview `https://54249271.florial.pages.dev`, runtime commit `093f3ba1877995a7f048608d958f2ba9151d3ccb`, across BG/RU/EN.
+- PR #598 remains open/unmerged. Production unchanged. Next: owner-approved release, then at least seven full UTC days of Sanity Request Logs to measure savings.
+
 ## 2026-12-28 — owner-approved 24-hour public Sanity cache policy
 
 - Implemented on develop: successful public SSR Sanity reads now use a 24-hour Cache API TTL across category index/products, product/category/service details, homepage, blog, services, contacts and About.
