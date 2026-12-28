@@ -10,7 +10,9 @@ const PLANT_PRODUCT_TYPES = new Set([
 
 const isPlantProductType = (productType?: string) => PLANT_PRODUCT_TYPES.has(productType || '')
 
+// Keep slug-to-ID routing short-lived so renamed/deactivated products are rechecked promptly.
 const PRODUCT_IDENTITY_CACHE_TTL_MS = 30_000
+// Product descriptions, specifications and displayed prices may be up to one day old.
 const PRODUCT_DETAILS_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const productIdentityCache = new Map<string, { dataset: 'production' | 'plants'; id: string; expiresAt: number }>()
 const productDetailsCache = new Map<string, { product: Product; expiresAt: number }>()
