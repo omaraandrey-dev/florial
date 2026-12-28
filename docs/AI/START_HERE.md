@@ -1,3 +1,11 @@
+## 2026-12-28 — product-detail query audit
+
+- Phase 3 read-only audit completed and recorded in the [Sanity traffic roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+- Important correction: the compact SSR identity seed causes one browser detail query by exact `_id`; it does not repeat two slug lookups.
+- Full product data should not be copied into every SSR response without measuring incremental bytes: SSR product requests are far more frequent than browser detail reads, and most browser detail requests are from recognized crawlers.
+- Next safe candidates: trim browser query fields proven unused by ProductPage; reuse the Category Index seed instead of dereferencing category translations again; separately evaluate combining optional related-content queries.
+- No Phase 3 runtime code changes were made. PR #598 remains open/unmerged; Production unchanged.
+
 ## 2026-12-28 — Phase 2 implementation and validation
 
 - Public SSR image-seed normalization is implemented on `develop` and verified by GitHub Actions + exact Cloudflare Preview; it is **not in Production**.
