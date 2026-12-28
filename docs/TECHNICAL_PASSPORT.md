@@ -1,3 +1,14 @@
+## 2026-12-28 — 24-hour public Sanity Cache API policy (develop)
+
+- `functions/_middleware.ts` defines `PUBLIC_SANITY_CACHE_TTL_SECONDS = 24 * 60 * 60` for successful published public SSR reads through `querySanityData()`.
+- Covered cache families: Category Index v6 (both datasets), Category Products v2, contacts photos, About data, generic category/blog document lookup, plant/equipment product detail, service detail, homepage (both datasets), blog index/article/related posts and services directory.
+- Missing product/service/category/blog documents and empty blog article lookups retain a 60-second negative TTL.
+- `functions/sitemap.xml.ts` and `functions/feeds/services-bg.xml.ts` now use `s-maxage=86400` (stale-while-revalidate remains 600 seconds).
+- HTML response caching in middleware remains separately configured at its existing shorter route TTLs; only the underlying published Sanity data cache was lengthened.
+- `functions/api/orders.ts` remains a direct `api.sanity.io` Live API read and compares submitted expected prices against current product/variant prices; plant `outOfStock` variants are rejected live. No checkout validation behavior was changed.
+- Added/updated static regression coverage in `tests/sanity-public-endpoint-caching.test.mjs`. CI/Preview result pending. Develop-only; Production unchanged.
+- Cache API HIT/MISS remains unmeasured with currently connected Workers Observability; verify savings through post-release Sanity Request Logs over at least seven full UTC days.
+
 ## 2026-12-28 — Category Index Cache API observability audit
 
 - `querySanityData()` in `functions/_middleware.ts` uses `caches.default.match/put`; cache keys are based on `SITE_URL + '/__edge-cache/' + cachePath`.
