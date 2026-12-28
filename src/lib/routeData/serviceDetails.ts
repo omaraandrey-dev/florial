@@ -4,6 +4,7 @@ import type { ServiceItem } from '../../types'
 type ServiceLanguage = 'bg' | 'ru' | 'en'
 
 const SERVICE_DETAIL_CACHE_TTL_MS = 24 * 60 * 60 * 1000
+const SERVICE_DETAIL_NEGATIVE_CACHE_TTL_MS = 60_000
 const serviceDetailCache = new Map<string, {expiresAt: number; promise: Promise<ServiceItem | null>; token: object}>()
 
 export async function fetchServiceDetails(
@@ -119,7 +120,11 @@ export async function fetchServiceDetails(
   `
 
   const cacheToken = {}
-  const promise = sanityClient.fetch<ServiceItem | null>(serviceDetailQuery, {slug}).catch((error) => {
+  const promise = sanityClient.fetch<ServiceItem | null>(serviceDetailQuery, {slug}).then((service) => {
+    const entry = serviceDetailCache.get(cacheKey)
+    if (entry?.token === cacheToken) entry.expiresAt = Date.now() + (service ? SERVICE_DETAIL_CACHE_TTL_MS : SERVICE_DETAIL_NEGATIVE_CACHE_TTL_MS)
+    return service
+  }).catch((error) => {
     if (serviceDetailCache.get(cacheKey)?.token === cacheToken) serviceDetailCache.delete(cacheKey)
     throw error
   })
