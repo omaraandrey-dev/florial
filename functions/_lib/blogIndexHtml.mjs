@@ -1,4 +1,5 @@
 import { resizeSanityImageForDisplay, resizeSanityImageUrl } from '../../src/lib/sanityImageUrl.mjs'
+import { normalizeBlogIndexPosts } from './ssrImageSeeds.mjs'
 
 const SITE_URL = 'https://florial-bg.com'
 
@@ -365,7 +366,7 @@ export function renderBlogIndexHtml({ posts = [], language = 'bg' } = {}) {
 }
 
 export function serializeBlogIndexPayload(posts, language = 'bg') {
-  return JSON.stringify({ language, posts: Array.isArray(posts) ? posts : [] }).replace(/</g, '\\u003c')
+  return JSON.stringify({ language, posts: normalizeBlogIndexPosts(Array.isArray(posts) ? posts : []) }).replace(/</g, '\\u003c')
 }
 
 export function blogIndexDirectionIds() {
