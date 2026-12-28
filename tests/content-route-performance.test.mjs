@@ -368,7 +368,7 @@ test('contacts page reuses the SSR location-photo payload and batches SPA fallba
   const page = await read('../src/pages/ContactsPage.tsx')
 
   assert.match(middleware, /florial-contacts-ssr-data/)
-  assert.match(middleware, /images: contacts\.images/)
+  assert.match(middleware, /images: normalizeContactsSeedImages\(contacts\.images\)/)
   assert.match(app, /function readContactsSeed\(language: string\)/)
   assert.match(app, /initialImages=\{initialContactsSeed\?\.images\}/)
   assert.match(page, /if \(initialImages\)/)
