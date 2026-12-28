@@ -12,7 +12,7 @@
 - Missing product/service/blog/category documents retain a 60-second negative TTL so newly published or restored routes do not remain missing for a full day.
 - Sitemap and services RSS edge caches now use `s-maxage=86400`. HTML page cache headers remain short and separate; this change targets the underlying published Sanity data cache.
 - `functions/api/orders.ts` remains on direct Live Sanity API and validates current submitted prices; plant variant out-of-stock validation remains Live. No checkout freshness or order behavior was weakened.
-- Focused regression coverage added/updated in `tests/sanity-public-endpoint-caching.test.mjs`. CI/Preview validation is pending.
+- Focused regression coverage added/updated in `tests/sanity-public-endpoint-caching.test.mjs`; CI/Preview validation passed (662/662 tests and full SSR/SEO smoke). See the validation record above.
 - Develop-only. No Production merge/deploy, Sanity/D1 writes, Cloudflare settings/secrets or DNS changes. Cache HIT/MISS remains unmeasured; post-release Sanity Request Logs are needed to quantify savings.
 
 ## 2026-12-28 — Category Index Cache API audit
