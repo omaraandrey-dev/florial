@@ -131,6 +131,10 @@ test('serialized client seed is safe inside a JSON script element', () => {
   const parsed = JSON.parse(payload)
   assert.equal(parsed.language, 'bg')
   assert.equal(parsed.posts[0].translations.bg.title, '</script><script>alert(1)</script>')
+  const coverUrl = new URL(parsed.posts[0].cover.asset.url)
+  assert.equal(coverUrl.searchParams.get('w'), '640')
+  assert.equal(coverUrl.searchParams.get('fit'), 'max')
+  assert.equal(coverUrl.searchParams.get('auto'), 'format')
 })
 
 test('BlogPage consumes same-locale SSR seed and keeps client-side filtering/search implementation', async () => {
