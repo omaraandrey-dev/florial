@@ -78,6 +78,7 @@ function blogDetailProjection(language: BlogLanguage) {
 // Published blog content changes infrequently; keep the browser SPA cache aligned with the 24-hour edge cache.
 // Failed requests are still evicted immediately so errors never become cached content.
 const BLOG_PUBLIC_CONTENT_CACHE_TTL_MS = 24 * 60 * 60 * 1000
+const BLOG_NEGATIVE_CACHE_TTL_MS = 60_000
 const blogListCache = new Map<string, {expiresAt: number; promise: Promise<BlogPostCard[]>; token: object}>()
 
 export function fetchBlogPosts(limit?: number, language: BlogLanguage = 'bg'): Promise<BlogPostCard[]> {
@@ -90,7 +91,11 @@ export function fetchBlogPosts(limit?: number, language: BlogLanguage = 'bg'): P
   const cacheToken = {}
   const promise = sanityClient.fetch<BlogPostCard[]>(
     `*[_type == "blogPost" && isPublished == true && defined(publishedAt)] | order(publishedAt desc)${slice}${blogCardProjection(language)}`
-  ).catch((error) => {
+  ).then((posts) => {
+    const entry = blogListCache.get(cacheKey)
+    if (entry?.token === cacheToken) entry.expiresAt = Date.now() + (posts?.length ? BLOG_PUBLIC_CONTENT_CACHE_TTL_MS : BLOG_NEGATIVE_CACHE_TTL_MS)
+    return posts
+  }).catch((error) => {
     if (blogListCache.get(cacheKey)?.token === cacheToken) blogListCache.delete(cacheKey)
     throw error
   })
@@ -115,10 +120,13 @@ export function fetchBlogPostsBySlugs(slugs: string[], language: BlogLanguage = 
     {slugs: orderedSlugs}
   ).then((posts) => {
     const bySlug = new Map((posts || []).map((post) => [blogSlug(post), post]))
-    return orderedSlugs.flatMap((slug) => {
+    const result = orderedSlugs.flatMap((slug) => {
       const post = bySlug.get(slug)
       return post ? [post] : []
     })
+    const entry = blogSlugListCache.get(cacheKey)
+    if (entry?.token === cacheToken && result.length === 0) entry.expiresAt = Date.now() + BLOG_NEGATIVE_CACHE_TTL_MS
+    return result
   }).catch((error) => {
     if (blogSlugListCache.get(cacheKey)?.token === cacheToken) blogSlugListCache.delete(cacheKey)
     throw error
@@ -139,7 +147,12 @@ export function fetchBlogPost(slug: string, language: BlogLanguage = 'bg'): Prom
   const promise = sanityClient.fetch<BlogPost[]>(
     `*[_type == "blogPost" && isPublished == true && defined(publishedAt) && (slug.current == $slug || slug == $slug)][0...1]${blogDetailProjection(language)}`,
     {slug}
-  ).then((posts) => posts?.[0] || null).catch((error) => {
+  ).then((posts) => {
+    const post = posts?.[0] || null
+    const entry = blogDetailCache.get(cacheKey)
+    if (entry?.token === cacheToken) entry.expiresAt = Date.now() + (post ? BLOG_PUBLIC_CONTENT_CACHE_TTL_MS : BLOG_NEGATIVE_CACHE_TTL_MS)
+    return post
+  }).catch((error) => {
     if (blogDetailCache.get(cacheKey)?.token === cacheToken) blogDetailCache.delete(cacheKey)
     throw error
   })
