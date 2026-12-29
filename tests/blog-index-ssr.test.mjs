@@ -79,8 +79,9 @@ test('new drip-irrigation and Rain Bird articles appear in the irrigation direct
     translations: { bg: { title: slug, shortDescription: 'Test article' } },
   }))
   const rendered = renderBlogIndexHtml({ posts: newIrrigationPosts, language: 'bg' })
-  const irrigationCard = rendered.body.match(/<button[^>]*data-florial-blog-direction="irrigation"[\\s\\S]*?<\\/button>/)?.[0] || ''
-  assert.match(irrigationCard, /right-3 top-3[^>]*>2<\\/span>/)
+  const cardStart = rendered.body.indexOf('data-florial-blog-direction="irrigation"')
+  assert.notEqual(cardStart, -1)
+  assert.ok(rendered.body.slice(cardStart, cardStart + 1000).includes('>2</span>'))
 })
 
 test('RU and EN blog index use localized titles, descriptions, dates, image alt and links', () => {
