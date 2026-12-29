@@ -1,3 +1,26 @@
+## 2026-12-29 — RU/EN localisation audit and completion for remaining service pages
+
+- Audited the 25 published service documents other than the landscape-design page, checking localized names/descriptions, Hero, advantages, process steps, lead forms, SEO keywords, primary/Hero image ALT, gallery ALT and image-bearing content-block ALT against the live Sanity Production documents and the current service-detail projection in `src/lib/routeData/serviceDetails.ts`.
+- Created and re-read pre-change JSON backups for all seven services in GitHub branch `backup/service-localisations-2026-12-29`:
+  - `backups/sanity/2026-12-29-service-avtomatichno-napoyavane.json`
+  - `backups/sanity/2026-12-29-service-zasazhdane-na-lavandula.json`
+  - `backups/sanity/2026-12-29-service-zasazhdane-na-iglolistni-rasteniya.json`
+  - `backups/sanity/2026-12-29-service-ozelenyavane.json`
+  - `backups/sanity/2026-12-29-service-rulonna-treva.json`
+  - `backups/sanity/2026-12-29-service-remont-i-poddrazhka.json`
+  - `backups/sanity/2026-12-29-service-zasazhdane-na-rasteniya.json`
+- Updated and published five Sanity Production documents:
+  - `avtomatichno-napoyavane` (`04c7ab3b-1888-41cb-9917-6b9014cd1ac3`): RU/EN lead forms (title, submit label, success message, five fields and placeholders), RU/EN SEO keywords, primary-image and Hero-image ALT.
+  - `zasazhdane-na-lavandula` (`4ee02515-24f2-42b7-8fc7-e98d5e75ffcf`): RU/EN ALT for the existing primary image.
+  - `zasazhdane-na-iglolistni-rasteniya` (`d978a193-d607-419c-97fb-8906a8e9a3ff`): RU/EN ALT for the one gallery image that lacked localized ALT.
+  - `remont-i-poddrazhka` (`f308f26a-b12c-4975-93f5-6089144ceab6`): RU/EN translations for four advantages and four process steps; RU/EN lead forms (title, submit label, success message, five fields and placeholders); RU/EN SEO keywords; primary-image, Hero-image and all five gallery-image ALT values.
+  - `zasazhdane-na-rasteniya` (`cfdbf22c-a7d9-480b-b88b-d1529a9389ef`): RU/EN lead forms (title, submit label, success message, five fields and placeholders) and RU/EN ALT for all five image-bearing content blocks.
+- Two audited services required no Sanity writes: `ozelenyavane` and `rulonna-treva`. Their image-bearing content blocks already contain RU/EN `translations.imageAlt` values consumed by the current service-detail query/UI; empty `image.altRu/altEn` fields are not missing rendered translations. The conifer service's content block has no image asset, so no ALT was fabricated.
+- Preserved Bulgarian source content, descriptions, short descriptions, existing localized text, CTA, slugs, image assets, gallery/content-block keys, references, field names and required flags. No Sanity schema, frontend code, API, D1, Cloudflare setting or secret was changed.
+- Post-publication Sanity Production queries verified RU/EN descriptions, Hero, advantages/steps where present, all five translated form fields for each updated form, SEO keywords added, and RU/EN ALT for every existing image in the approved scope. Stable root/source fields and image asset references for updated documents were compared against the pre-change backups and remained unchanged.
+- Published revisions: automatic irrigation `rrimNiVcixHc9ncyHhqRMM`; lavender planting `rrimNiVcixHc9ncyHhqbJI`; conifer planting `rrimNiVcixHc9ncyHhqRMM`; irrigation repair/maintenance `1sLKYqEfD5ZnejlxV8LuDw`; planting service `1sLKYqEfD5ZnejlxV8LuDw`.
+- Live page smoke was not completed. Service detail browser/SSR caches are configured for 24 hours, so updated published content may not appear immediately in already cached responses. No Production cache purge was performed.
+
 ## 2026-12-29 — Localisation completion: landscape design service
 
 - Updated and published the existing Sanity Production service document `c7d2c120-6024-4876-b240-ff6585df91e4` (`landshaften-dizain`).
