@@ -43,7 +43,7 @@ const blogCategories: BlogCategory[] = [
   {
     id: 'irrigation',
     tags: ['автоматично напояване', 'автоматично поливане', 'поливни системи'],
-    slugs: ['kak-raboti-avtomatichnata-polivna-sistema', 'avtomatika-za-polivane-rain-bird-kontroleri', 'polivane-na-treva-razprskvachi-dyuzhi', 'sravnenie-rotatorni-dyuzi-rain-bird-r-van-hunter-mp-rotator', 'cena-sistema-avtomatichno-napoyavane-burgas', 'etapi-montazh-avtomatichna-polivna-instalatsiya', 'rain-bird-oborudvane', 'podroben-landshaften-proekt-gradina'],
+    slugs: ['kak-raboti-avtomatichnata-polivna-sistema', 'avtomatika-za-polivane-rain-bird-kontroleri', 'polivane-na-treva-razprskvachi-dyuzhi', 'sravnenie-rotatorni-dyuzi-rain-bird-r-van-hunter-mp-rotator', 'cena-sistema-avtomatichno-napoyavane-burgas', 'etapi-montazh-avtomatichna-polivna-instalatsiya', 'rain-bird-oborudvane', 'podroben-landshaften-proekt-gradina', 'kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi', 'rain-bird-istoriya-na-markata'],
     label: {bg: 'Автоматично напояване', ru: 'Автоматический полив', en: 'Automatic irrigation'},
     description: {bg: 'Проектиране, монтаж и оборудване', ru: 'Проектирование, монтаж и оборудование', en: 'Design, installation and equipment'},
   },
@@ -117,6 +117,8 @@ const reviewedBlogSlugs = new Set([
   'landshaften-proekt-zima-burgas',
   'landshaften-proekt-nesebar',
   'etapi-landshaften-proekt-nesebar',
+  'kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi',
+  'rain-bird-istoriya-na-markata',
 ])
 
 function matchesBlogCategory(post: BlogPostCard, category: BlogCategory) {
