@@ -1,14 +1,11 @@
-## 2026-12-29 — Blog content corrections and irrigation-category parity
+## 2026-12-29 — Blog corrections released to Production
 
-- Read-only audit covered 21 published blog posts in Sanity Production.
-- Added `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` and `rain-bird-istoriya-na-markata` to the irrigation direction in both client and SSR category maps; added a regression test for their inclusion and parity.
-- Published corrections to `blogPost-kiparis-totem`, `blogPost-sistema-magluvane-terasa-besedka` and `blogPost-landshaften-proekt-nesebar`: clarified historical BGN prices and removed unmatched BG-only contact headings. No EUR prices were invented.
-- Complete pre-change JSON backups are stored in `docs/backups/sanity/2026-12-29/`. Sanity validation: 3 valid, 0 invalid; custom slug callbacks were skipped by the beta validator. All three documents were published and re-read.
-- Branch synchronization merge commit: `7c312ff5ac1af0de0829d9b01f86e9b35499ffde`; current `main` is an ancestor of `develop`. No force-push/history rewrite.
-- PR #599 is mergeable and remains open. Exact-head Blog and Studio validation [52631639752](https://github.com/omaraandrey-dev/florial/actions/runs/52631639752) passed **665/665 tests**, application/Pages type-check, lint, website build, route manifest, read-only migration validation, Studio type-check and build.
-- Exact-head full SSR/SEO regression [52631639750](https://github.com/omaraandrey-dev/florial/actions/runs/52631639750) passed against Preview `https://c8d28dab.florial.pages.dev` (runtime commit `82d0b96622fa546af5dc7de209c2280fc4b1f39a`), including all 21 blog articles in BG/RU/EN and 636 SSR image references.
-- No Production deployment or cache purge; do not merge PR #599 into `main` without separate owner approval.
-- Three long articles remain for separate editorial review; see `OPEN_QUESTIONS.md`.
+- PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged into `main`: `0459bc819b718ffe98c54747d82c32cb748d14fe`.
+- Cloudflare Pages Production deployment `18dd0484-8b97-4636-b264-1c0db193796d` succeeded from the exact merge commit and is attached to `https://florial-bg.com`.
+- Blog and Studio validation [52632806866](https://github.com/omaraandrey-dev/florial/actions/runs/52632806866) passed on the exact merge SHA: **665/665 tests**, app/Pages type-check, lint, website build, route manifest, read-only migration validation, Studio type-check/build.
+- Full Production SSR/SEO regression and image-seed smoke [52632806297](https://github.com/omaraandrey-dev/florial/actions/runs/52632806297) passed against `https://florial-bg.com`: 21 blog articles and all other BG/RU/EN route groups, 1,390 sitemap URLs and 636 SSR image URL references.
+- Both `main` and `develop` are synchronized at the merge commit. No cache purge or unrelated infrastructure/data changes.
+- Three long blog articles remain for semantic BG/RU/EN editorial review; see `OPEN_QUESTIONS.md`.
 
 ## 2026-12-29 — PR #598 released to Production
 

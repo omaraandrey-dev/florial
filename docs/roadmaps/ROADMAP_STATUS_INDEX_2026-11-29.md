@@ -1,3 +1,11 @@
+## 2026-12-29 — PR #599 blog corrections released to Production
+
+- PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged at `0459bc819b718ffe98c54747d82c32cb748d14fe`; `main` and `develop` are synchronized.
+- Cloudflare Pages Production deployment `18dd0484-8b97-4636-b264-1c0db193796d` succeeded and is attached to `https://florial-bg.com`.
+- Exact merge-SHA Blog and Studio validation [52632806866](https://github.com/omaraandrey-dev/florial/actions/runs/52632806866) passed 665/665 tests and all build/type-check steps.
+- Full Production SSR/SEO and image-seed smoke [52632806297](https://github.com/omaraandrey-dev/florial/actions/runs/52632806297) passed: 21 blog articles, 25 service details, all plant/equipment route groups, 1,390 sitemap URLs and 636 SSR image URL references across BG/RU/EN.
+- Three long blog articles remain for separate semantic editorial review; no broad rewrite was included.
+
 ## 2026-12-29 — PR #598 released to Production
 
 - PR [#598](https://github.com/omaraandrey-dev/florial/pull/598) merged into `main`; merge commit: `0ad96d9662dd777ca0ece74f679ce7057c01db3c`.
