@@ -1,3 +1,17 @@
+## 2026-12-29 — RU/EN SEO keywords completed for sprinkler and solenoid-valve services
+
+- Updated and published two previously identified Sanity Production service documents, limited to the missing localized SEO keyword arrays:
+  - Sprinkler installation/replacement/repair/adjustment: `montazh-podmyana-remont-razpruskvachi-nesebar` (`8a4ec08b-e064-4d85-8d97-52837afe6d6f`): added five RU keywords and five EN keywords.
+  - Solenoid-valve installation/repair/cleaning/replacement: `montazh-remont-elektromagnitni-klapani` (`d6dd1e83-f504-45a2-83de-974e144669e8`): added five RU keywords and five EN keywords.
+- Preserved existing Bulgarian SEO keywords, localized names/descriptions/meta titles/meta descriptions, slugs, content, images, references and all other fields. No schema, frontend, API, D1, Cloudflare setting or secret was changed.
+- Created complete pre-change JSON backups and re-read/parsed them successfully in GitHub branch `backup/service-seo-keywords-2026-12-29`:
+  - `backups/sanity/2026-12-29-service-montazh-podmyana-remont-razpruskvachi-nesebar.json` (source revision `Cq0WfbdWfPjjye8LFnNjzV`)
+  - `backups/sanity/2026-12-29-service-montazh-remont-elektromagnitni-klapani.json` (source revision `qvVg1luYRxJZnxaWi0wVbV`)
+- Sanity draft validation reported both documents valid with no markers; validation was incomplete only because custom slug callbacks are not run by this beta validator. Both drafts were published successfully.
+- Re-read the Sanity Production published perspective and verified all five RU and five EN keywords on each document, with original BG keyword arrays unchanged.
+- No live page smoke or cache purge was performed. Existing service detail cache may delay visible updates for up to its configured 24-hour TTL.
+- The two SEO-keyword follow-ups from the earlier 2026-12-29 service localisation audit are now complete. The separate `dostavka-poliv` content gap remains unresolved because no Bulgarian source description exists; no content was invented or added.
+
 ## 2026-12-29 — RU/EN localisation audit and completion for remaining service pages
 
 - Audited the 25 published service documents other than the landscape-design page, checking localized names/descriptions, Hero, advantages, process steps, lead forms, SEO keywords, primary/Hero image ALT, gallery ALT and image-bearing content-block ALT against the live Sanity Production documents and the current service-detail projection in `src/lib/routeData/serviceDetails.ts`.
