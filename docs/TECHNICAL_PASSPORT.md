@@ -1,3 +1,13 @@
+## 2026-12-29 — Blog category corrections and exact-head CI/Preview verification
+
+- Published three approved blog-content corrections in Sanity Production; complete pre-change JSON backups are stored under `docs/backups/sanity/2026-12-29/`. Historical BGN amounts remain explicitly historical; no current EUR prices were invented.
+- Added the two new irrigation articles to the curated blog direction in both client and SSR category maps; added regression coverage.
+- `develop` was synchronized with current `main` by merge commit `7c312ff5ac1af0de0829d9b01f86e9b35499ffde`; `main` is an ancestor of `develop`, with no force-push or history rewrite.
+- PR #599 remains open and mergeable. Blog and Studio validation [52631639752](https://github.com/omaraandrey-dev/florial/actions/runs/52631639752) passed **665/665 tests**, app/Pages type-check, lint, website build, route manifest, read-only migration checks, Studio type-check/build.
+- Full SSR/SEO regression [52631639750](https://github.com/omaraandrey-dev/florial/actions/runs/52631639750) passed against Preview `https://c8d28dab.florial.pages.dev` (runtime-bearing commit `82d0b96622fa546af5dc7de209c2280fc4b1f39a`): BG/RU/EN homepage, 25 service details, 21 blog articles, plant/equipment routes, Contacts/About, robots and 1,390 sitemap URLs; 636 SSR image URL references passed normalization.
+- No Production deployment or cache purge was performed. Merge into `main` requires separate owner approval.
+- Editorial comparison remains open for `landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar` and `etapi-landshaften-proekt-nesebar`.
+
 ## 2026-12-29 — PR #598 released to Production
 
 - PR [#598](https://github.com/omaraandrey-dev/florial/pull/598) merged into `main`; merge commit: `0ad96d9662dd777ca0ece74f679ce7057c01db3c`.
