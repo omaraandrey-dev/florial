@@ -1,16 +1,3 @@
-## 2026-12-29 — Blog category and historical-price corrections
-
-- Read-only audit covered all 21 currently published blog posts in Sanity Production. All BG/RU/EN titles, summaries, SEO fields and cover ALT were present; inline image ALT values were present in each localized body. Three long articles remain for a separate editorial comparison; no broad rewrite was performed.
-- Added the published articles `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` and `rain-bird-istoriya-na-markata` to the curated irrigation direction in both `src/pages/BlogPage.tsx` and `functions/_lib/blogIndexHtml.mjs`. Added regression coverage in `tests/blog-index-ssr.test.mjs` to verify both articles appear in the irrigation card and preserve client/SSR parity.
-- Updated and published three existing Sanity Production blog documents:
-  - `blogPost-kiparis-totem`: labelled the BG 100 BGN price as historical and directed readers to the catalogue for current pricing; removed the unmatched BG-only contact heading.
-  - `blogPost-sistema-magluvane-terasa-besedka`: labelled the BG 500 BGN installed price and related scope statements as historical; removed a duplicated legacy “500 лева” span from the heading.
-  - `blogPost-landshaften-proekt-nesebar`: removed the unmatched BG-only “Контакт” heading.
-- Complete pre-change Sanity JSON backups were saved in `docs/backups/sanity/2026-12-29/` for all three documents. Sanity draft validation reported 3 valid / 0 invalid; custom slug callbacks were skipped by the beta validator. All three drafts were published and the published documents were re-read to verify the corrected text.
-- No current EUR prices were invented, no Sanity schema or unrelated document fields were changed, and no Production code deployment or cache purge was performed.
-- Code and regression test changes are on `develop` / PR #599. A Cloudflare Pages Preview deployment succeeded on earlier PR head `82d0b966`; the later test assertion correction is not covered by that Preview. GitHub Actions test results for the latest head have not yet been returned.
-- Remaining editorial follow-up: compare the full RU/EN text against BG for `landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar` and `etapi-landshaften-proekt-nesebar`.
-
 ## 2026-12-29 — RU/EN SEO keywords completed for sprinkler and solenoid-valve services
 
 - Updated and published two previously identified Sanity Production service documents, limited to the missing localized SEO keyword arrays:
@@ -60,6 +47,19 @@
 - Pre-change JSON backup saved and re-read successfully in GitHub branch `backup/sanity-landshaften-dizain-2026-12-29`, file `backups/sanity/2026-12-29-landshaften-dizain.json`; backup source revision: `y2TDpG5qG8p5QpVOSxSVtG`.
 - Sanity draft validation and publication succeeded. Published revision: `dzOtcRORnq12IBirRDdDxE`; published document was re-queried and all requested RU/EN fields were verified.
 - Live page smoke was not completed: the public page could not be fetched by the available web checker. Production SSR service data uses a 24-hour Cache API TTL, so an already cached HTML response may continue showing the previous content until expiry. No Production cache purge was performed.
+
+## 2026-12-29 — Blog category and historical-price corrections
+
+- Read-only audit covered all 21 currently published blog posts in Sanity Production. All BG/RU/EN titles, summaries, SEO fields and cover ALT were present; inline image ALT values were present in each localized body. Three long articles remain for a separate editorial comparison; no broad rewrite was performed.
+- Added the published articles `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` and `rain-bird-istoriya-na-markata` to the curated irrigation direction in both `src/pages/BlogPage.tsx` and `functions/_lib/blogIndexHtml.mjs`. Added regression coverage in `tests/blog-index-ssr.test.mjs` to verify both articles appear in the irrigation card and preserve client/SSR parity.
+- Updated and published three existing Sanity Production blog documents:
+  - `blogPost-kiparis-totem`: labelled the BG 100 BGN price as historical and directed readers to the catalogue for current pricing; removed the unmatched BG-only contact heading.
+  - `blogPost-sistema-magluvane-terasa-besedka`: labelled the BG 500 BGN installed price and related scope statements as historical; removed a duplicated legacy “500 лева” span from the heading.
+  - `blogPost-landshaften-proekt-nesebar`: removed the unmatched BG-only “Контакт” heading.
+- Complete pre-change Sanity JSON backups were saved in `docs/backups/sanity/2026-12-29/` for all three documents. Sanity draft validation reported 3 valid / 0 invalid; custom slug callbacks were skipped by the beta validator. All three drafts were published and the published documents were re-read to verify the corrected text.
+- No current EUR prices were invented, no Sanity schema or unrelated document fields were changed, and no Production code deployment or cache purge was performed.
+- Code and regression test changes are on `develop` / PR #599. A Cloudflare Pages Preview deployment succeeded on earlier PR head `82d0b966`; the later test assertion correction is not covered by that Preview. GitHub Actions test results for the latest head have not yet been returned.
+- Remaining editorial follow-up: compare the full RU/EN text against BG for `landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar` and `etapi-landshaften-proekt-nesebar`.
 
 ## 2026-12-29 — PR #598 released to Production
 
