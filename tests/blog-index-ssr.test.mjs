@@ -69,6 +69,20 @@ test('BG blog index renders all published cards in source order with four curate
   assert.ok(rendered.body.includes('srcset='))
 })
 
+test('new drip-irrigation and Rain Bird articles appear in the irrigation direction', () => {
+  const newIrrigationPosts = [
+    'kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi',
+    'rain-bird-istoriya-na-markata',
+  ].map((slug) => ({
+    slug: { current: slug },
+    tags: ['Капково напояване'],
+    translations: { bg: { title: slug, shortDescription: 'Test article' } },
+  }))
+  const rendered = renderBlogIndexHtml({ posts: newIrrigationPosts, language: 'bg' })
+  const irrigationCard = rendered.body.match(/<button[^>]*data-florial-blog-direction="irrigation"[\\s\\S]*?<\\/button>/)?.[0] || ''
+  assert.match(irrigationCard, /right-3 top-3[^>]*>2<\\/span>/)
+})
+
 test('RU and EN blog index use localized titles, descriptions, dates, image alt and links', () => {
   const ru = renderBlogIndexHtml({ posts, language: 'ru' })
   const en = renderBlogIndexHtml({ posts, language: 'en' })
