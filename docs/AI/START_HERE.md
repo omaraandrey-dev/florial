@@ -4,7 +4,10 @@
 - Added `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` and `rain-bird-istoriya-na-markata` to the irrigation direction in both client and SSR category maps; added a regression test for their inclusion and parity.
 - Published corrections to `blogPost-kiparis-totem`, `blogPost-sistema-magluvane-terasa-besedka` and `blogPost-landshaften-proekt-nesebar`: clarified historical BGN prices and removed unmatched BG-only contact headings. No EUR prices were invented.
 - Complete pre-change JSON backups are stored in `docs/backups/sanity/2026-12-29/`. Sanity validation: 3 valid, 0 invalid; custom slug callbacks were skipped by the beta validator. All three documents were published and re-read.
-- Code/test changes are on `develop` / PR #599. No Production deployment or cache purge. Latest-head GitHub Actions test results are not yet confirmed; the available Cloudflare Preview was built from earlier head `82d0b966`.
+- Branch synchronization merge commit: `7c312ff5ac1af0de0829d9b01f86e9b35499ffde`; current `main` is an ancestor of `develop`. No force-push/history rewrite.
+- PR #599 is mergeable and remains open. Exact-head Blog and Studio validation [52631639752](https://github.com/omaraandrey-dev/florial/actions/runs/52631639752) passed **665/665 tests**, application/Pages type-check, lint, website build, route manifest, read-only migration validation, Studio type-check and build.
+- Exact-head full SSR/SEO regression [52631639750](https://github.com/omaraandrey-dev/florial/actions/runs/52631639750) passed against Preview `https://c8d28dab.florial.pages.dev` (runtime commit `82d0b96622fa546af5dc7de209c2280fc4b1f39a`), including all 21 blog articles in BG/RU/EN and 636 SSR image references.
+- No Production deployment or cache purge; do not merge PR #599 into `main` without separate owner approval.
 - Three long articles remain for separate editorial review; see `OPEN_QUESTIONS.md`.
 
 ## 2026-12-29 — PR #598 released to Production
