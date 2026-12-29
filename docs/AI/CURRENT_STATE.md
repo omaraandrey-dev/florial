@@ -1,3 +1,12 @@
+## 2026-12-29 — Blog content corrections and irrigation-category parity
+
+- Read-only audit covered 21 published blog posts in Sanity Production.
+- Added `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` and `rain-bird-istoriya-na-markata` to the irrigation direction in both client and SSR category maps; added a regression test for their inclusion and parity.
+- Published corrections to `blogPost-kiparis-totem`, `blogPost-sistema-magluvane-terasa-besedka` and `blogPost-landshaften-proekt-nesebar`: clarified historical BGN prices and removed unmatched BG-only contact headings. No EUR prices were invented.
+- Complete pre-change JSON backups are stored in `docs/backups/sanity/2026-12-29/`. Sanity validation: 3 valid, 0 invalid; custom slug callbacks were skipped by the beta validator. All three documents were published and re-read.
+- Code/test changes are on `develop` / PR #599. No Production deployment or cache purge. Latest-head GitHub Actions test results are not yet confirmed; the available Cloudflare Preview was built from earlier head `82d0b966`.
+- Three long articles remain for separate editorial review; see `OPEN_QUESTIONS.md`.
+
 ## 2026-12-29 — PR #598 released to Production
 
 - PR [#598](https://github.com/omaraandrey-dev/florial/pull/598) merged into `main`; merge commit: `0ad96d9662dd777ca0ece74f679ce7057c01db3c`.
