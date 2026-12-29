@@ -1,0 +1,987 @@
+{
+  "_createdAt": "2026-11-13T02:59:39Z",
+  "_id": "d978a193-d607-419c-97fb-8906a8e9a3ff",
+  "_rev": "lnbesCk3yRtXTdkFzzxaFs",
+  "_system": {
+    "base": {
+      "id": "d978a193-d607-419c-97fb-8906a8e9a3ff",
+      "rev": "1qyPYQSEDVHtpwb6uA9SLt"
+    }
+  },
+  "_type": "service",
+  "_updatedAt": "2026-11-20T12:03:51Z",
+  "advantages": [
+    {
+      "_key": "ad1",
+      "text": "Съобразяваме вида със слънцето, почвата и вятъра.",
+      "title": "Подбор според мястото"
+    },
+    {
+      "_key": "ad2",
+      "text": "Растенията се засаждат така, че да се вкоренят.",
+      "title": "Правилна дълбочина и разстояние"
+    },
+    {
+      "_key": "ad3",
+      "text": "Равномерно поливане по цялата дължина.",
+      "title": "Капкова линия за плета"
+    },
+    {
+      "_key": "ad4",
+      "text": "Ясен план за първите сезони.",
+      "title": "Насоки за грижа"
+    }
+  ],
+  "callToAction": {
+    "buttonLabel": "Изпрати запитване",
+    "text": "Изпратете ни снимки на мястото и размерите, а ние ще предложим вид, брой растения и начин на засаждане.",
+    "title": "Планирате жив плет или иглолистен акцент?"
+  },
+  "contentBlocks": [
+    {
+      "_key": "aa9c58607ed3",
+      "_type": "serviceContentBlock",
+      "imagePosition": "left"
+    }
+  ],
+  "description": [
+    {
+      "_key": "b01",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s01",
+          "_type": "span",
+          "marks": [],
+          "text": "Иглолистните са сред най-благодарните растения: зелени са и през януари. Но първите седмици в новия дом са решаващи. Затова не просто забиваме лопатата, а оглеждаме мястото, подготвяме почвата, засаждаме на правилната дълбочина и ви оставяме ясен план за поливане. И да, правим го с усмивка, защото добрата работа върви по-леко."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b02",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s02",
+          "_type": "span",
+          "marks": [],
+          "text": "Florial засажда туи, кипариси, ели, смърч и други иглолистни растения за жив плет, колони и акценти в Несебър, Равда, Слънчев бряг, Свети Влас, Ахелой, Поморие, Кошарица, Каблешково и околните селища."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b03",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s03",
+          "_type": "span",
+          "marks": [],
+          "text": "Какво засаждаме"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "b04",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s04",
+          "_type": "span",
+          "marks": [],
+          "text": "Жив плет от туи по линия, с равномерно разстояние."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b05",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s05",
+          "_type": "span",
+          "marks": [],
+          "text": "Колони и акценти: кипариси и спирално оформени туи."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b06",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s06",
+          "_type": "span",
+          "marks": [],
+          "text": "Ели и смърч за просторни дворове."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b07",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s07",
+          "_type": "span",
+          "marks": [],
+          "text": "Оформени растения: подрязани форми и топки на щам."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b08",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s08",
+          "_type": "span",
+          "marks": [],
+          "text": "Оглед и подготовка на терена"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "b09",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s09",
+          "_type": "span",
+          "marks": [],
+          "text": "Проверяваме слънцето, почвата, оттичането на водата и зрелия размер на растението, както и разстоянията до сгради, огради и комуникации. Елите предпочитат влажна, но добре дренирана почва и защитено място. Кипарисът понася суша, но не обича застояла вода и студени сухи ветрове. За имоти в Несебър, Равда, Слънчев бряг и Свети Влас отделно се взираме в ветровете и оттичането на водата. Мястото решава повече от размера на растението."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b10",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s10",
+          "_type": "span",
+          "marks": [],
+          "text": "Засаждане на дървета, храсти и живи плетове"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "b11",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s11",
+          "_type": "span",
+          "marks": [],
+          "text": "Яма и дълбочина"
+        }
+      ],
+      "markDefs": [],
+      "style": "h3"
+    },
+    {
+      "_key": "b12",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s12",
+          "_type": "span",
+          "marks": [],
+          "text": "Ямата е 2–3 пъти по-широка от кореновата бала, но не по-дълбока от нея. Растението се поставя така, че основата на стъблото да остане на нивото на почвата. Обвитите корени разрохваме внимателно."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b13",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s13",
+          "_type": "span",
+          "marks": [],
+          "text": "Плет по линия"
+        }
+      ],
+      "markDefs": [],
+      "style": "h3"
+    },
+    {
+      "_key": "b14",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s14",
+          "_type": "span",
+          "marks": [],
+          "text": "Копаем обща ивица, а не отделни ями, и разпределяме растенията равномерно по опънат шнур."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b15",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s15",
+          "_type": "span",
+          "marks": [],
+          "text": "Мулч и опора"
+        }
+      ],
+      "markDefs": [],
+      "style": "h3"
+    },
+    {
+      "_key": "b16",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s16",
+          "_type": "span",
+          "marks": [],
+          "text": "Слой мулч от около 5–10 см пази влагата, но не бива да опира до стъблото. Опора се слага само при големи екземпляри и ветровити места и се маха до два сезона."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b17",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s17",
+          "_type": "span",
+          "marks": [],
+          "text": "Първоначално поливане и последващи грижи"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "b18",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s18",
+          "_type": "span",
+          "marks": [],
+          "text": "Първите две до три години корените още не са се разпрострели, затова поливането решава дали растението ще се вкорени. При плет капковата линия по цялата дължина подава вода равномерно. Не торим веднага след засаждане."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b19",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s19",
+          "_type": "span",
+          "marks": [],
+          "text": "Подрязване"
+        }
+      ],
+      "markDefs": [],
+      "style": "h3"
+    },
+    {
+      "_key": "b20",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s20",
+          "_type": "span",
+          "marks": [],
+          "text": "През първата година режем само сухото и повреденото. По-късно не режем в старата кафява дървесина: повечето иглолистни не се възстановяват от нея."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b21",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s21",
+          "_type": "span",
+          "marks": [],
+          "text": "Кога засаждаме"
+        }
+      ],
+      "markDefs": [],
+      "style": "h3"
+    },
+    {
+      "_key": "b22",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s22",
+          "_type": "span",
+          "marks": [],
+          "text": "Най-добре напролет или през есента. Отлагаме работата при замръзнала, заблатена или много суха почва."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b23",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s23",
+          "_type": "span",
+          "marks": [],
+          "text": "Какво може да включва услугата"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "b24",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s24",
+          "_type": "span",
+          "marks": [],
+          "text": "Оглед и оценка на мястото."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b25",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s25",
+          "_type": "span",
+          "marks": [],
+          "text": "Консултация за вид и размер."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b26",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s26",
+          "_type": "span",
+          "marks": [],
+          "text": "Планиране на разстоянията и позициите."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b27",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s27",
+          "_type": "span",
+          "marks": [],
+          "text": "Подготовка на ивицата или ямата."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b28",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s28",
+          "_type": "span",
+          "marks": [],
+          "text": "Засаждане, мулчиране и опора при нужда."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b29",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s29",
+          "_type": "span",
+          "marks": [],
+          "text": "Първо поливане и инструкции за грижа."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b30",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s30",
+          "_type": "span",
+          "marks": [],
+          "text": "Доставка на растенията, специализирана техника, изграждане на поливна система и сезонна поддръжка се уточняват отделно. Цената зависи от вида, размера, броя растения, достъпа и обхвата на работата."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "g01",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "gs01",
+          "_type": "span",
+          "marks": [],
+          "text": "Къде засаждаме по Черноморието"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "g02",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "gs02",
+          "_type": "span",
+          "marks": [],
+          "text": "Засаждаме иглолистни растения в Несебър, Равда, Слънчев бряг, Свети Влас, Ахелой, Поморие, Кошарица, Каблешково и околните селища. За къщи, вили и хотелски градини край морето преценяваме и особеностите на мястото: открито или защитено, колко вятър достига до растението и как се оттича водата. Така изборът на вид и разстояние е съобразен с вашия двор, а не с общ шаблон."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "b31",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s31",
+          "_type": "span",
+          "marks": [],
+          "text": "Заявете засаждане"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "b32",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "s32",
+          "_type": "span",
+          "marks": [],
+          "text": "Изпратете ни населено място, снимки на мястото, дължината на плета или броя растения и желаната височина. Ако растенията вече са избрани или закупени, посочете вида."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "gallery": [
+    {
+      "_key": "daf94ef67b84",
+      "_type": "image",
+      "alt": "Иглолистни растения за жив плет и акценти в градина",
+      "altEn": "Conifers for hedges and focal points in a garden",
+      "altRu": "Хвойные растения для живой изгороди и акцентов в саду",
+      "asset": {
+        "_ref": "image-cca01f16649ed3cd9a2d4787a4b691e0865e8407-1376x768-jpg",
+        "_type": "reference"
+      },
+      "linkUrl": "/category/igol_listni"
+    },
+    {
+      "_key": "c52167608fac",
+      "_type": "image",
+      "alt": "Професионално засаждане на иглолистни растения за жив плет в Несебър и околностите",
+      "altEn": "Professional conifer planting for hedges in Nessebar and the surrounding area",
+      "altRu": "Профессиональная посадка хвойных для живой изгороди в Несебре и окрестностях",
+      "asset": {
+        "_ref": "image-d292203c8ab0a582196b0a631ad07fb8c0edcd15-1376x768-jpg",
+        "_type": "reference"
+      },
+      "linkUrl": "/category/rasteniya-zhiv-plet"
+    },
+    {
+      "_key": "1796117d9faf",
+      "_type": "image",
+      "alt": "Озеленяване и ландшафтен дизайн на градина с иглолистни растения",
+      "altEn": "Garden landscaping and design with conifers",
+      "altRu": "Озеленение и ландшафтный дизайн сада с хвойными растениями",
+      "asset": {
+        "_ref": "image-460eba3d596671187e5a382f4449ed09fcf78bfc-1518x957-png",
+        "_type": "reference"
+      },
+      "linkUrl": "/services/landshaften-dizain"
+    },
+    {
+      "_key": "afed651c3c6d",
+      "_type": "image",
+      "asset": {
+        "_ref": "image-988056fd451b18ce58ed681046fdf0a787c4d6b9-1200x896-jpg",
+        "_type": "reference"
+      }
+    }
+  ],
+  "hero": {
+    "image": {
+      "_type": "image",
+      "alt": "Засаждане на иглолистни растения в градина по Черноморието: туи, кипариси, ели и смърч",
+      "altEn": "Planting conifers in a garden on the Black Sea coast: arborvitae, cypress, fir and spruce",
+      "altRu": "Посадка хвойных растений в саду на Черноморском побережье: туи, кипарисы, пихты и ели",
+      "asset": {
+        "_ref": "image-9732924f1474c1f260c860035bb04aa56289f4a5-1376x768-jpg",
+        "_type": "reference"
+      },
+      "linkUrl": "/category/darveta-i-hrasti"
+    },
+    "subtitle": "Избираме мястото, подготвяме терена и засаждаме внимателно, а вие просто ще се радвате на зелената картина.",
+    "title": "Засаждане на иглолистни растения: туи, кипариси, ели и смърч"
+  },
+  "image": {
+    "_type": "image",
+    "alt": "Професионално засаждане на иглолистни растения за жив плет в Несебър и околностите",
+    "altEn": "Professional conifer planting for hedges in Nessebar and the surrounding area",
+    "altRu": "Профессиональная посадка хвойных для живой изгороди в Несебре и окрестностях",
+    "asset": {
+      "_ref": "image-d292203c8ab0a582196b0a631ad07fb8c0edcd15-1376x768-jpg",
+      "_type": "reference"
+    },
+    "linkUrl": "/category/rasteniya-zhiv-plet"
+  },
+  "leadForm": {
+    "fields": [
+      {
+        "_key": "f1",
+        "label": "Име",
+        "name": "name",
+        "placeholder": "Вашето име",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "_key": "f2",
+        "label": "Телефон",
+        "name": "phone",
+        "placeholder": "Телефон за връзка",
+        "required": true,
+        "type": "tel"
+      },
+      {
+        "_key": "f3",
+        "label": "Имейл",
+        "name": "email",
+        "placeholder": "Вашият имейл (по желание)",
+        "required": false,
+        "type": "email"
+      },
+      {
+        "_key": "f4",
+        "label": "Населено място",
+        "name": "location",
+        "placeholder": "Например Несебър, Равда или Бургас",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "_key": "f5",
+        "label": "Вид растения, дължина на плета или брой растения, снимки",
+        "name": "details",
+        "placeholder": "Опишете мястото и желаното засаждане",
+        "required": false,
+        "type": "textarea"
+      }
+    ],
+    "submitLabel": "Изпрати запитване",
+    "successMessage": "Благодарим Ви! Получихме запитването Ви за засаждане на иглолистни растения. Екипът на Florial ще се свърже с Вас.",
+    "title": "Заявка за засаждане на иглолистни растения"
+  },
+  "name": "Засаждане на иглолистни растения",
+  "relatedContent": [
+    {
+      "_key": "r1",
+      "_ref": "bbdb6864-f4b5-4969-ae31-62fc2043a25c",
+      "_type": "reference"
+    },
+    {
+      "_key": "r2",
+      "_ref": "blogPost-landshaften-dizain-proekt-zasazhdenie",
+      "_type": "reference"
+    },
+    {
+      "_key": "r3",
+      "_ref": "blogPost-kiparis-totem",
+      "_type": "reference"
+    },
+    {
+      "_key": "r4",
+      "_ref": "e577ef6b-d164-488f-b2f0-29ff7e8e7e9b",
+      "_type": "reference"
+    },
+    {
+      "_key": "large-specimen-delivery",
+      "_ref": "df7893e8-902e-4265-921c-3cb0fd270cc8",
+      "_type": "reference"
+    }
+  ],
+  "seo": {
+    "keywords": [
+      "засаждане на иглолистни",
+      "засаждане на туи",
+      "засаждане на жив плет",
+      "засаждане на кипариси Несебър",
+      "туи Равда",
+      "озеленяване Слънчев бряг"
+    ],
+    "metaDescription": "Професионално засаждане на туи, кипариси, ели и смърч: оглед, подготовка на терена и поливане в Несебър, Равда, Слънчев бряг, Поморие и Бургас.",
+    "metaTitle": "Засаждане на иглолистни и туи | Несебър, Бургас | Florial",
+    "noIndex": false
+  },
+  "serviceCategory": "planting",
+  "serviceLayout": "standard",
+  "shortDescription": "Засаждане на туи, кипариси, ели и смърч за жив плет, колони и акценти в Несебър, Равда, Слънчев бряг и околностите: оглед на терена, подготовка на ямата и ясен план за поливане.",
+  "slug": {
+    "_type": "slug",
+    "current": "zasazhdane-na-iglolistni-rasteniya"
+  },
+  "sortOrder": 35,
+  "steps": [
+    {
+      "_key": "st1",
+      "text": "Уточняваме мястото, вида и достъпа.",
+      "title": "Оглед и консултация"
+    },
+    {
+      "_key": "st2",
+      "text": "Определяме позиции, брой растения и разстояние.",
+      "title": "План и разстояния"
+    },
+    {
+      "_key": "st3",
+      "text": "Копаем и засаждаме на правилната дълбочина.",
+      "title": "Подготовка и засаждане"
+    },
+    {
+      "_key": "st4",
+      "text": "Пазим влагата и стабилизираме растението.",
+      "title": "Мулч, опора и поливане"
+    },
+    {
+      "_key": "st5",
+      "text": "Обясняваме поливането и подрязването за първите сезони.",
+      "title": "Инструкции"
+    }
+  ],
+  "translations": {
+    "en": {
+      "advantages": [
+        {
+          "_key": "ead1",
+          "text": "We consider sun, soil and wind.",
+          "title": "Selection for the site"
+        },
+        {
+          "_key": "ead2",
+          "text": "Plants are set so they can establish.",
+          "title": "Correct depth and spacing"
+        },
+        {
+          "_key": "ead3",
+          "text": "Even watering along the full length.",
+          "title": "Drip line for hedges"
+        },
+        {
+          "_key": "ead4",
+          "text": "A clear plan for the first seasons.",
+          "title": "Aftercare guidance"
+        }
+      ],
+      "callToAction": {
+        "buttonLabel": "Send enquiry",
+        "text": "Send us photos of the site and the dimensions, and we will suggest species, number of plants and the planting approach.",
+        "title": "Planning a hedge or a conifer focal point?"
+      },
+      "description": "Conifers are among the most rewarding garden plants: they are green even in January. But the first weeks in a new home decide everything. So we do not just push in a spade: we assess the site, prepare the soil, plant at the right depth and leave you with a clear watering plan. And yes, we do it with a smile, because good work goes more smoothly that way.\n\nFlorial plants arborvitae, cypress, fir, spruce and other conifers for hedges, columns and focal points in Nessebar, Ravda, Sunny Beach, Sveti Vlas, Aheloy, Pomorie, Kosharitsa, Kableshkovo and nearby settlements.\n\n## What we plant\n\n- Arborvitae hedges planted along a line at even spacing.\n- Columns and accents: cypress and spiral-shaped arborvitae.\n- Fir and spruce for spacious gardens.\n- Shaped plants: clipped forms and ball-on-stem specimens.\n\n## Site assessment and preparation\n\nWe check sunlight, soil, drainage and the mature size of the plant, as well as distances to buildings, fences and utilities. Firs prefer moist but well-drained soil and a sheltered position. Cypress tolerates dry conditions but dislikes standing water and cold, drying winds. For properties in Nessebar, Ravda, Sunny Beach and Sveti Vlas we also look closely at wind exposure and drainage. The site matters more than the size of the plant.\n\n## Planting trees, shrubs and hedges\n\n### Pit and depth\n\nThe pit is 2–3 times wider than the root ball but no deeper. The plant is set so that the base of the trunk stays level with the soil. Circling roots are gently loosened.\n\n### Hedges in a line\n\nWe dig one continuous strip rather than separate holes and space the plants evenly along a stretched line.\n\n### Mulch and support\n\nA mulch layer of about 5–10 cm holds moisture but should not touch the trunk. Support is added only for large specimens and windy sites and removed within two seasons.\n\n## Initial watering and aftercare\n\nFor the first two to three years the roots have not spread yet, so watering decides whether the plant establishes. For hedges, a drip line along the full length delivers water evenly. We do not fertilise straight after planting.\n\n### Pruning\n\nIn the first year we remove only dead or damaged growth. Later, do not cut into old brown wood: most conifers do not regrow from it.\n\n### When we plant\n\nBest in spring or autumn. We postpone work when the soil is frozen, waterlogged or very dry.\n\n## What the service may include\n\n- Site inspection and assessment.\n- Advice on species and size.\n- Planning spacing and positions.\n- Preparing the planting strip or pit.\n- Planting, mulching and support where needed.\n- Initial watering and aftercare instructions.\n\nPlant delivery, specialist equipment, irrigation installation and seasonal maintenance are agreed separately. The price depends on species, size, number of plants, access and scope of work.\n\n## Where we plant on the Black Sea coast\n\nWe plant conifers in Nessebar, Ravda, Sunny Beach, Sveti Vlas, Aheloy, Pomorie, Kosharitsa, Kableshkovo and nearby settlements. For houses, villas and hotel gardens by the sea we also consider the character of the site: whether it is open or sheltered, how much wind reaches the plant and how water drains. That way the species and spacing are chosen for your garden, not from a generic template.\n\n## Request conifer planting\n\nSend us the town, photos of the site, the hedge length or number of plants and the desired height. If the plants have already been chosen or bought, include the species.",
+      "hero": {
+        "subtitle": "We choose the spot, prepare the ground and plant with care, so you can simply enjoy the green result.",
+        "title": "Conifer Planting: Arborvitae, Cypress, Fir and Spruce"
+      },
+      "leadForm": {
+        "fields": [
+          {
+            "_key": "ef1",
+            "label": "Name",
+            "name": "name",
+            "placeholder": "Your name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "ef2",
+            "label": "Phone",
+            "name": "phone",
+            "placeholder": "Contact phone number",
+            "required": true,
+            "type": "tel"
+          },
+          {
+            "_key": "ef3",
+            "label": "Email",
+            "name": "email",
+            "placeholder": "Your email (optional)",
+            "required": false,
+            "type": "email"
+          },
+          {
+            "_key": "ef4",
+            "label": "Town or location",
+            "name": "location",
+            "placeholder": "For example, Nessebar, Ravda or Burgas",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "ef5",
+            "label": "Plant species, hedge length or number of plants, photos",
+            "name": "details",
+            "placeholder": "Describe the site and planting you have in mind",
+            "required": false,
+            "type": "textarea"
+          }
+        ],
+        "submitLabel": "Send enquiry",
+        "successMessage": "Thank you! We have received your conifer planting enquiry. The Florial team will contact you.",
+        "title": "Conifer planting enquiry"
+      },
+      "name": "Conifer Planting",
+      "seo": {
+        "keywords": [
+          "conifer planting Bulgaria",
+          "arborvitae planting",
+          "hedge planting Nessebar",
+          "cypress planting",
+          "Sunny Beach landscaping"
+        ],
+        "metaDescription": "Professional planting of arborvitae, cypress, fir and spruce: site assessment, preparation and watering in Nessebar, Ravda, Sunny Beach, Pomorie and Burgas.",
+        "metaTitle": "Conifer and Arborvitae Planting | Nessebar, Burgas | Florial",
+        "noIndex": false
+      },
+      "shortDescription": "Planting arborvitae, cypress, fir and spruce for hedges, columns and focal points in Nessebar, Ravda, Sunny Beach and the surrounding area, with site assessment, planting-pit preparation and a clear watering plan.",
+      "steps": [
+        {
+          "_key": "est1",
+          "text": "We confirm the location, species and access.",
+          "title": "Site review and consultation"
+        },
+        {
+          "_key": "est2",
+          "text": "We set positions, plant numbers and spacing.",
+          "title": "Plan and spacing"
+        },
+        {
+          "_key": "est3",
+          "text": "We dig and plant at the right depth.",
+          "title": "Preparation and planting"
+        },
+        {
+          "_key": "est4",
+          "text": "We protect moisture and stabilise the plant.",
+          "title": "Mulch, support and watering"
+        },
+        {
+          "_key": "est5",
+          "text": "We explain watering and pruning for the first seasons.",
+          "title": "Instructions"
+        }
+      ]
+    },
+    "ru": {
+      "advantages": [
+        {
+          "_key": "rad1",
+          "text": "Учитываем солнце, почву и ветер.",
+          "title": "Подбор под место"
+        },
+        {
+          "_key": "rad2",
+          "text": "Растения сажаются так, чтобы укорениться.",
+          "title": "Правильная глубина и расстояние"
+        },
+        {
+          "_key": "rad3",
+          "text": "Равномерный полив по всей длине.",
+          "title": "Капельная линия для изгороди"
+        },
+        {
+          "_key": "rad4",
+          "text": "Понятный план на первые сезоны.",
+          "title": "Рекомендации по уходу"
+        }
+      ],
+      "callToAction": {
+        "buttonLabel": "Отправить заявку",
+        "text": "Пришлите фотографии участка и размеры, а мы предложим вид, количество растений и способ посадки.",
+        "title": "Планируете живую изгородь или хвойный акцент?"
+      },
+      "description": "Хвойные относятся к самым благодарным растениям: они зелёные и в январе. Но первые недели на новом месте решают всё. Поэтому мы не просто втыкаем лопату: осматриваем участок, готовим почву, сажаем на правильную глубину и оставляем вам понятный план полива. И да, делаем это с улыбкой, потому что хорошая работа спорится легче.\n\nFlorial сажает туи, кипарисы, пихты, ели и другие хвойные растения для живых изгородей, колонн и акцентов в Несебре, Равде, Солнечном Береге, Святом Власе, Ахелое, Поморие, Кошарице, Каблешкове и ближайших населённых пунктах.\n\n## Что мы сажаем\n\n- Живую изгородь из туй по линии, с равномерным расстоянием.\n- Колонны и акценты: кипарисы и спирально оформленные туи.\n- Пихты и ели для просторных дворов.\n- Формованные растения: стриженые формы и шары на штамбе.\n\n## Осмотр и подготовка участка\n\nПроверяем солнце, почву, отвод воды и взрослый размер растения, а также расстояния до зданий, ограждений и коммуникаций. Пихты предпочитают влажную, но хорошо дренированную почву и защищённое место. Кипарис переносит засуху, но не любит застоя воды и холодных сухих ветров. Для участков в Несебре, Равде, Солнечном Береге и Святом Власе отдельно смотрим на ветер и отвод воды. Место важнее размера растения.\n\n## Посадка деревьев, кустарников и живых изгородей\n\n### Яма и глубина\n\nЯма в 2–3 раза шире корневого кома, но не глубже него. Растение ставят так, чтобы основание ствола осталось на уровне почвы. Закрученные корни аккуратно расправляем.\n\n### Изгородь по линии\n\nКопаем общую полосу, а не отдельные ямы, и распределяем растения равномерно по натянутому шнуру.\n\n### Мульча и опора\n\nСлой мульчи около 5–10 см сохраняет влагу, но не должен касаться ствола. Опору ставят только для крупных экземпляров и на ветреных местах и снимают в течение двух сезонов.\n\n## Первый полив и уход после посадки\n\nПервые два–три года корни ещё не разрослись, поэтому именно полив решает, приживётся ли растение. Для изгороди капельная линия по всей длине подаёт воду равномерно. Сразу после посадки не подкармливаем.\n\n### Обрезка\n\nВ первый год убираем только сухое и повреждённое. Позже не режем в старую коричневую древесину: большинство хвойных из неё не отрастает.\n\n### Когда сажаем\n\nЛучше весной или осенью. Откладываем работы, если почва промёрзла, заболочена или очень сухая.\n\n## Что может входить в услугу\n\n- Осмотр и оценка места.\n- Консультация по виду и размеру.\n- Планирование расстояний и позиций.\n- Подготовка полосы или ямы.\n- Посадка, мульчирование и опора при необходимости.\n- Первый полив и инструкции по уходу.\n\nДоставка растений, специальная техника, монтаж системы полива и сезонное обслуживание согласовываются отдельно. Стоимость зависит от вида, размера, количества растений, доступа и объёма работ.\n\n## Где мы сажаем на Черноморском побережье\n\nСажаем хвойные в Несебре, Равде, Солнечном Береге, Святом Власе, Ахелое, Поморие, Кошарице, Каблешкове и ближайших населённых пунктах. Для домов, вилл и гостиничных садов у моря учитываем особенности места: открытое оно или защищённое, сколько ветра доходит до растения и как уходит вода. Так вид и расстояние подбираются под ваш двор, а не по общему шаблону.\n\n## Закажите посадку\n\nПришлите населённый пункт, фотографии участка, длину изгороди или количество растений и желаемую высоту. Если растения уже выбраны или куплены, укажите вид.",
+      "hero": {
+        "subtitle": "Подбираем место, готовим участок и аккуратно сажаем, а вам остаётся радоваться зелёной картине.",
+        "title": "Посадка хвойных растений: туи, кипарисы, пихты и ели"
+      },
+      "leadForm": {
+        "fields": [
+          {
+            "_key": "rf1",
+            "label": "Имя",
+            "name": "name",
+            "placeholder": "Ваше имя",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "rf2",
+            "label": "Телефон",
+            "name": "phone",
+            "placeholder": "Контактный телефон",
+            "required": true,
+            "type": "tel"
+          },
+          {
+            "_key": "rf3",
+            "label": "Электронная почта",
+            "name": "email",
+            "placeholder": "Ваш email (необязательно)",
+            "required": false,
+            "type": "email"
+          },
+          {
+            "_key": "rf4",
+            "label": "Населённый пункт",
+            "name": "location",
+            "placeholder": "Например, Несебр, Равда или Бургас",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "rf5",
+            "label": "Вид растений, длина изгороди или количество, фото",
+            "name": "details",
+            "placeholder": "Опишите участок и желаемую посадку",
+            "required": false,
+            "type": "textarea"
+          }
+        ],
+        "submitLabel": "Отправить заявку",
+        "successMessage": "Спасибо! Мы получили вашу заявку на посадку хвойных растений. Команда Florial свяжется с вами.",
+        "title": "Заявка на посадку хвойных растений"
+      },
+      "name": "Посадка хвойных растений",
+      "seo": {
+        "keywords": [
+          "посадка хвойных",
+          "посадка туй",
+          "живая изгородь",
+          "посадка кипарисов Несебр",
+          "туи Равда",
+          "озеленение Солнечный Берег"
+        ],
+        "metaDescription": "Профессиональная посадка туй, кипарисов, пихт и елей: осмотр, подготовка участка и полив в Несебре, Равде, Солнечном Береге, Поморие и Бургасе.",
+        "metaTitle": "Посадка хвойных и туй | Несебр, Бургас | Florial",
+        "noIndex": false
+      },
+      "shortDescription": "Посадка туй, кипарисов, пихт и елей для живой изгороди, колонн и акцентов в Несебре, Равде, Солнечном Береге и окрестностях: осмотр участка, подготовка ямы и понятный план полива.",
+      "steps": [
+        {
+          "_key": "rst1",
+          "text": "Уточняем место, вид и доступ.",
+          "title": "Осмотр и консультация"
+        },
+        {
+          "_key": "rst2",
+          "text": "Определяем позиции, количество растений и расстояние.",
+          "title": "План и расстояния"
+        },
+        {
+          "_key": "rst3",
+          "text": "Копаем и сажаем на правильную глубину.",
+          "title": "Подготовка и посадка"
+        },
+        {
+          "_key": "rst4",
+          "text": "Сохраняем влагу и стабилизируем растение.",
+          "title": "Мульча, опора и полив"
+        },
+        {
+          "_key": "rst5",
+          "text": "Объясняем полив и обрезку на первые сезоны.",
+          "title": "Инструкции"
+        }
+      ]
+    }
+  }
+}
