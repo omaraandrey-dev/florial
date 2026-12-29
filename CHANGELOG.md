@@ -54,7 +54,7 @@
 - Added the published articles `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` and `rain-bird-istoriya-na-markata` to the curated irrigation direction in both `src/pages/BlogPage.tsx` and `functions/_lib/blogIndexHtml.mjs`. Added regression coverage in `tests/blog-index-ssr.test.mjs` to verify both articles appear in the irrigation card and preserve client/SSR parity.
 - Updated and published three existing Sanity Production blog documents:
   - `blogPost-kiparis-totem`: labelled the BG 100 BGN price as historical and directed readers to the catalogue for current pricing; removed the unmatched BG-only contact heading.
-  - `blogPost-sistema-magluvane-terasa-besedka`: labelled the BG 500 BGN installed price and related scope statements as historical; removed a duplicated legacy “500 лева” span from the heading.
+  - `blogPost-sistema-magluvane-terasa-besedka`: labelled the BG 500 BGN installed price and related scope statements as historical; removed duplicated legacy text from the price heading and package-scope note.
   - `blogPost-landshaften-proekt-nesebar`: removed the unmatched BG-only “Контакт” heading.
 - Complete pre-change Sanity JSON backups were saved in `docs/backups/sanity/2026-12-29/` for all three documents. Sanity draft validation reported 3 valid / 0 invalid; custom slug callbacks were skipped by the beta validator. All three drafts were published and the published documents were re-read to verify the corrected text.
 - No current EUR prices were invented, no Sanity schema or unrelated document fields were changed, and no Production code deployment or cache purge was performed.
