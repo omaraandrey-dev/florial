@@ -1,0 +1,1477 @@
+{
+  "_createdAt": "2026-10-18T09:05:28Z",
+  "_id": "e86d4175-e74e-4200-a4bd-e56a56672e0e",
+  "_rev": "CSxh3cFbcDVp859mktrlx2",
+  "_system": {
+    "base": {
+      "id": "e86d4175-e74e-4200-a4bd-e56a56672e0e",
+      "rev": "F22ZJc16DPSeL2Sh2nePt9"
+    }
+  },
+  "_type": "service",
+  "_updatedAt": "2026-11-17T11:09:28Z",
+  "advantages": [
+    {
+      "_key": "adv0",
+      "text": "Подготвяме основата и полагаме рулонна трева според състоянието на терена.",
+      "title": "Тревна площ с готов чим"
+    },
+    {
+      "_key": "adv1",
+      "text": "Съобразяваме дърветата, храстите и цветята с мястото и условията за отглеждане.",
+      "title": "Подбор на растения"
+    },
+    {
+      "_key": "adv2",
+      "text": "Можем да съчетаем тревни площи, цветни композиции, живи плетове и поливане.",
+      "title": "Цялостно озеленяване"
+    },
+    {
+      "_key": "adv3",
+      "text": "При предаването обясняваме основните грижи след полагането на тревата и засаждането.",
+      "title": "Препоръки за грижа"
+    }
+  ],
+  "callToAction": {
+    "buttonLabel": "Заявете оглед",
+    "text": "Изпратете ни запитване и опишете какво искате да промените. Ще обсъдим обекта и следващите стъпки.",
+    "title": "Планирате озеленяване на вашия имот?"
+  },
+  "contentBlocks": [
+    {
+      "_key": "block1",
+      "_type": "serviceContentBlock",
+      "image": {
+        "_type": "image",
+        "alt": "Подготовка на терена",
+        "asset": {
+          "_ref": "image-7dfb0a203e09994dbf616b04515e48ccf609a692-1280x960-jpg",
+          "_type": "reference"
+        }
+      },
+      "imagePosition": "left",
+      "text": "Почистваме и оформяме терена, подготвяме почвата и планираме тревните площи, цветните лехи и местата за засаждане.",
+      "translations": {
+        "en": {
+          "imageAlt": "Site preparation",
+          "text": "We clear and shape the site, prepare the soil and plan lawns, flower beds and planting areas."
+        },
+        "ru": {
+          "imageAlt": "Подготовка участка",
+          "text": "Очищаем и формируем участок, подготавливаем почву и планируем газоны, клумбы и места посадок."
+        }
+      }
+    },
+    {
+      "_key": "block2",
+      "_type": "serviceContentBlock",
+      "image": {
+        "_type": "image",
+        "alt": "Засаждане и озеленяване",
+        "asset": {
+          "_ref": "image-d5f22e736e2f44c37fb2abfe461952e6bff2ffa0-1440x1440-png",
+          "_type": "reference"
+        }
+      },
+      "imagePosition": "right",
+      "text": "Изпълняваме засаждането и изграждаме растителни композиции за частни дворове, хотели и търговски обекти.",
+      "translations": {
+        "en": {
+          "imageAlt": "Planting and landscaping",
+          "text": "We plant and create landscape compositions for private gardens, hotels and commercial properties."
+        },
+        "ru": {
+          "imageAlt": "Посадка и озеленение",
+          "text": "Выполняем посадки и создаём растительные композиции для частных садов, отелей и коммерческих объектов."
+        }
+      }
+    },
+    {
+      "_key": "block3",
+      "_type": "serviceContentBlock",
+      "image": {
+        "_type": "image",
+        "alt": "Завършена градина",
+        "asset": {
+          "_ref": "image-4b0348c66ea7675858c70fe07726a8a39c5bd82a-5395x4046-jpg",
+          "_type": "reference"
+        }
+      },
+      "imagePosition": "left",
+      "text": "Комбинираме тревни площи, декоративни растения и напояване в цялостно решение, което е красиво и удобно за поддръжка.",
+      "translations": {
+        "en": {
+          "imageAlt": "Finished garden",
+          "text": "We combine lawns, ornamental plants and irrigation into a complete solution that is attractive and easy to maintain."
+        },
+        "ru": {
+          "imageAlt": "Готовый сад",
+          "text": "Объединяем газоны, декоративные растения и полив в единое решение, которое красиво выглядит и удобно в уходе."
+        }
+      }
+    }
+  ],
+  "description": [
+    {
+      "_key": "bgintro",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgintros",
+          "_type": "span",
+          "marks": [],
+          "text": "Озеленяването на двора започва с добра подготовка и решения, съобразени с конкретния терен. Florial изпълнява озеленяване на частни имоти, дворове и зелени площи в Несебър, Равда, Слънчев бряг и района. Според задачата работата може да включва подготовка на почвата, полагане на рулонен тревен чим, засаждане на дървета и храсти, оформяне на цветни лехи и живи плетове, както и автоматично поливане."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgintroimages",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgintroimagess",
+          "_type": "span",
+          "marks": [],
+          "text": "[[gallery:intro]]"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bglawnhead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bglawnheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Рулонен тревен чим и изграждане на тревни площи"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bglawn1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bglawn1s",
+          "_type": "span",
+          "marks": [],
+          "text": "Рулонната трева е добър избор, когато искате бързо да оформите завършена зелена площ. За да се получи равна и устойчива морава, първо се оценява състоянието на терена. Премахват се строителни и растителни остатъци, оформя се основата и се подготвя почвата. При необходимост се коригират наклоните и се предвижда отвеждане на излишната вода."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bglawn2",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bglawn2s0",
+          "_type": "span",
+          "marks": [],
+          "text": "Подбираме начина на изпълнение според площта, достъпа и състоянието на почвата. След полагането са важни правилното първоначално поливане и грижите през периода на прихващане. Вижте услугата "
+        },
+        {
+          "_key": "bglawn2s1",
+          "_type": "span",
+          "marks": [
+            "bglawn2l1",
+            "strong"
+          ],
+          "text": "Рулонна трева"
+        },
+        {
+          "_key": "bglawn2s2",
+          "_type": "span",
+          "marks": [],
+          "text": " и статията за "
+        },
+        {
+          "_key": "bglawn2s3",
+          "_type": "span",
+          "marks": [
+            "bglawn2l3"
+          ],
+          "text": "тревните площи"
+        },
+        {
+          "_key": "bglawn2s4",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "bglawn2l1",
+          "_type": "link",
+          "href": "/services/rulonna-treva"
+        },
+        {
+          "_key": "bglawn2l3",
+          "_type": "link",
+          "href": "/blog/kupete-travna-plosht"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgtreehead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgtreeheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Засаждане на дървета и декоративни храсти"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgtree1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgtree1s0",
+          "_type": "span",
+          "marks": [],
+          "text": "Дърветата и храстите оформят структурата на градината, създават сянка и придават обем на зелените пространства. Изборът им зависи от свободната площ, изложението, почвата и желаната визия. В каталога можете да разгледате "
+        },
+        {
+          "_key": "bgtree1s1",
+          "_type": "span",
+          "marks": [
+            "bgtree1l1",
+            "strong"
+          ],
+          "text": "декоративни дървета и храсти"
+        },
+        {
+          "_key": "bgtree1s2",
+          "_type": "span",
+          "marks": [],
+          "text": ", а за самото изпълнение вижте услугата "
+        },
+        {
+          "_key": "bgtree1s3",
+          "_type": "span",
+          "marks": [
+            "bgtree1l3"
+          ],
+          "text": "засаждане на растения"
+        },
+        {
+          "_key": "bgtree1s4",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "bgtree1l1",
+          "_type": "link",
+          "href": "/category/darveta-i-hrasti"
+        },
+        {
+          "_key": "bgtree1l3",
+          "_type": "link",
+          "href": "/services/zasazhdane-na-rasteniya"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgflowerhead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgflowerheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Цветни лехи и растителни композиции"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgflower1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgflower1s0",
+          "_type": "span",
+          "marks": [],
+          "text": "Цветните лехи добавят сезонен цвят и свързват тревните площи с дърветата, храстите и архитектурата на имота. Подреждаме растенията според мястото им в композицията, височината, периода на цъфтеж и условията за отглеждане. Разгледайте "
+        },
+        {
+          "_key": "bgflower1s1",
+          "_type": "span",
+          "marks": [
+            "bgflower1l1",
+            "strong"
+          ],
+          "text": "цветята и розите"
+        },
+        {
+          "_key": "bgflower1s2",
+          "_type": "span",
+          "marks": [],
+          "text": " и "
+        },
+        {
+          "_key": "bgflower1s3",
+          "_type": "span",
+          "marks": [
+            "bgflower1l3"
+          ],
+          "text": "многогодишните цветя"
+        },
+        {
+          "_key": "bgflower1s4",
+          "_type": "span",
+          "marks": [],
+          "text": ". За изпълнение на цветни композиции можете да заявите и услугата "
+        },
+        {
+          "_key": "bgflower1s5",
+          "_type": "span",
+          "marks": [
+            "bgflower1l5"
+          ],
+          "text": "изграждане на цветни лехи"
+        },
+        {
+          "_key": "bgflower1s6",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "bgflower1l1",
+          "_type": "link",
+          "href": "/category/tsvetya-i-rozi"
+        },
+        {
+          "_key": "bgflower1l3",
+          "_type": "link",
+          "href": "/category/mnogogodishni-tsvetya"
+        },
+        {
+          "_key": "bgflower1l5",
+          "_type": "link",
+          "href": "/services/izgrazhdane-tsvetni-lehi"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bghedgehead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bghedgeheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Живи плетове и зелени ограждения"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bghedge1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bghedge1s0",
+          "_type": "span",
+          "marks": [],
+          "text": "Живият плет може да очертае границите на имота, да отдели различни зони и да осигури повече уединение. Видът и схемата на засаждане се избират според желаната височина, ширина и поддръжка. Вижте нашата категория "
+        },
+        {
+          "_key": "bghedge1s1",
+          "_type": "span",
+          "marks": [
+            "bghedge1l1",
+            "strong"
+          ],
+          "text": "растения за жив плет"
+        },
+        {
+          "_key": "bghedge1s2",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "bghedge1l1",
+          "_type": "link",
+          "href": "/category/rasteniya-zhiv-plet"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgmedhead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgmedheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Палми, маслини и средиземноморски акценти"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgmed1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgmed1s0",
+          "_type": "span",
+          "marks": [],
+          "text": "Палмите и маслиновите дървета придават характерен средиземноморски вид на дворовете и градините по Черноморието. При избора се съобразяваме с мястото за засаждане и условията, в които ще се развива растението. Разгледайте "
+        },
+        {
+          "_key": "bgmed1s1",
+          "_type": "span",
+          "marks": [
+            "bgmed1l1",
+            "strong"
+          ],
+          "text": "палмите и юките"
+        },
+        {
+          "_key": "bgmed1s2",
+          "_type": "span",
+          "marks": [],
+          "text": ", статията за "
+        },
+        {
+          "_key": "bgmed1s3",
+          "_type": "span",
+          "marks": [
+            "bgmed1l3"
+          ],
+          "text": "маслините"
+        },
+        {
+          "_key": "bgmed1s4",
+          "_type": "span",
+          "marks": [],
+          "text": " и материала за "
+        },
+        {
+          "_key": "bgmed1s5",
+          "_type": "span",
+          "marks": [
+            "bgmed1l5"
+          ],
+          "text": "палмите във Florial"
+        },
+        {
+          "_key": "bgmed1s6",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "bgmed1l1",
+          "_type": "link",
+          "href": "/category/palmi-yuki"
+        },
+        {
+          "_key": "bgmed1l3",
+          "_type": "link",
+          "href": "/blog/maslina-sredizemnomorie"
+        },
+        {
+          "_key": "bgmed1l5",
+          "_type": "link",
+          "href": "/blog/nov-vnos-palmi-2025"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgirrighead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgirrigheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Автоматично поливане за тревата и растенията"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgirrig1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgirrig1s0",
+          "_type": "span",
+          "marks": [],
+          "text": "Тревните площи и цветните композиции имат различни нужди от вода. Когато проектът го изисква, предвиждаме зони за поливане и подходящо оборудване, така че водата да достига до растенията според тяхното разположение. Разгледайте "
+        },
+        {
+          "_key": "bgirrig1s1",
+          "_type": "span",
+          "marks": [
+            "bgirrig1l1",
+            "strong"
+          ],
+          "text": "оборудването за автоматично поливане"
+        },
+        {
+          "_key": "bgirrig1s2",
+          "_type": "span",
+          "marks": [],
+          "text": " и услугата "
+        },
+        {
+          "_key": "bgirrig1s3",
+          "_type": "span",
+          "marks": [
+            "bgirrig1l3"
+          ],
+          "text": "проектиране и изграждане на автоматично поливане"
+        },
+        {
+          "_key": "bgirrig1s4",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "bgirrig1l1",
+          "_type": "link",
+          "href": "/category/vsichko-za-polivane"
+        },
+        {
+          "_key": "bgirrig1l3",
+          "_type": "link",
+          "href": "/services/avtomatichno-napoyavane"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgstepshead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgstepsheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Етапи на работа"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgstep1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgstep1s",
+          "_type": "span",
+          "marks": [],
+          "text": "1. Оглед и уточняване на задачата. Обсъждаме желания резултат, съществуващите насаждения, достъпа и особеностите на терена."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgstep2",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgstep2s",
+          "_type": "span",
+          "marks": [],
+          "text": "2. Подготовка. Почистваме и оформяме площта, подготвяме почвата и уточняваме местата за тревата, дърветата, храстите и цветните лехи."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgstep3",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgstep3s",
+          "_type": "span",
+          "marks": [],
+          "text": "3. Изпълнение. Според договорения обхват полагаме рулонния чим, изграждаме поливането и засаждаме растенията."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgstep4",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgstep4s",
+          "_type": "span",
+          "marks": [],
+          "text": "4. Завършване и предаване. Проверяваме изпълнените работи, извършваме първоначално поливане и даваме препоръки за последваща грижа."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgcarehead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgcareheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Грижи след озеленяването"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgcare",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgcares",
+          "_type": "span",
+          "marks": [],
+          "text": "През първия период след полагането на тревата и засаждането е важно да се спазват препоръките за поливане и грижа. Нуждите зависят от сезона, времето, вида на растенията и особеностите на терена. При предаването уточняваме основните грижи, които ще помогнат на новата зелена площ да се развива нормално."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgfaqhead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaqheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Често задавани въпроси"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgfaq1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq1s",
+          "_type": "span",
+          "marks": [],
+          "text": "Може ли озеленяването да включва само тревна площ?"
+        }
+      ],
+      "style": "h3"
+    },
+    {
+      "_key": "bgfaq1a",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq1as",
+          "_type": "span",
+          "marks": [],
+          "text": "Да. Можете да заявите отделно подготовка на терена и полагане на рулонна трева. Обхватът се уточнява след разговор и оглед."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgfaq2",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq2s",
+          "_type": "span",
+          "marks": [],
+          "text": "Може ли да се изгради поливна система заедно с озеленяването?"
+        }
+      ],
+      "style": "h3"
+    },
+    {
+      "_key": "bgfaq2a",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq2as",
+          "_type": "span",
+          "marks": [],
+          "text": "Да. Поливането може да бъде включено в общата работа или да се планира като отделна услуга според особеностите на обекта."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgfaq3",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq3s",
+          "_type": "span",
+          "marks": [],
+          "text": "От какво зависи офертата?"
+        }
+      ],
+      "style": "h3"
+    },
+    {
+      "_key": "bgfaq3a",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq3as",
+          "_type": "span",
+          "marks": [],
+          "text": "Офертата зависи от площта, състоянието на терена, необходимата подготовка, избраните растения и материали, достъпа до обекта и обема на работата."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgfaq4",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq4s",
+          "_type": "span",
+          "marks": [],
+          "text": "В кои райони работи Florial?"
+        }
+      ],
+      "style": "h3"
+    },
+    {
+      "_key": "bgfaq4a",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgfaq4as",
+          "_type": "span",
+          "marks": [],
+          "text": "Обсъждаме проекти в Несебър, Равда, Слънчев бряг, Свети Влас, Ахелой, Поморие, Кошарица, Каблешково и близките населени места."
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelatedhead",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrelatedheads",
+          "_type": "span",
+          "marks": [],
+          "text": "Свързани услуги и материали"
+        }
+      ],
+      "style": "h2"
+    },
+    {
+      "_key": "bgrelated0",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs0",
+          "_type": "span",
+          "marks": [
+            "bgrl0"
+          ],
+          "text": "Засаждане на дървета и декоративни храсти"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl0",
+          "_type": "link",
+          "href": "/services/zasazhdane-na-rasteniya"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs1",
+          "_type": "span",
+          "marks": [
+            "bgrl1"
+          ],
+          "text": "Професионално засаждане на маслини"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl1",
+          "_type": "link",
+          "href": "/services/profesionalno-zasazhdane-na-maslini"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated2",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs2",
+          "_type": "span",
+          "marks": [
+            "bgrl2"
+          ],
+          "text": "Палми и юки"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl2",
+          "_type": "link",
+          "href": "/category/palmi-yuki"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated3",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs3",
+          "_type": "span",
+          "marks": [
+            "bgrl3"
+          ],
+          "text": "Статия за палмите"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl3",
+          "_type": "link",
+          "href": "/blog/nov-vnos-palmi-2025"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated4",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs4",
+          "_type": "span",
+          "marks": [
+            "bgrl4"
+          ],
+          "text": "Изграждане на цветни лехи"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl4",
+          "_type": "link",
+          "href": "/services/izgrazhdane-tsvetni-lehi"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated5",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs5",
+          "_type": "span",
+          "marks": [
+            "bgrl5"
+          ],
+          "text": "Растения за жив плет"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl5",
+          "_type": "link",
+          "href": "/category/rasteniya-zhiv-plet"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated6",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs6",
+          "_type": "span",
+          "marks": [
+            "bgrl6"
+          ],
+          "text": "Рулонна трева"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl6",
+          "_type": "link",
+          "href": "/services/rulonna-treva"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated7",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs7",
+          "_type": "span",
+          "marks": [
+            "bgrl7"
+          ],
+          "text": "Автоматично поливане"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl7",
+          "_type": "link",
+          "href": "/services/avtomatichno-napoyavane"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "bgrelated8",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "bgrs8",
+          "_type": "span",
+          "marks": [
+            "bgrl8"
+          ],
+          "text": "Маслина — продажба и засаждане"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_key": "bgrl8",
+          "_type": "link",
+          "href": "/blog/maslina-sredizemnomorie"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "gallery": [
+    {
+      "_key": "img0",
+      "_type": "image",
+      "alt": "Озеленяване на частен имот",
+      "altEn": "Landscaping of a private property",
+      "altRu": "Озеленение частного участка",
+      "asset": {
+        "_ref": "image-7ed4bb710510f296dc720c7b81e485d38fe5ecfb-1600x1200-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "img1",
+      "_type": "image",
+      "alt": "Подготвена зелена площ в двор",
+      "altEn": "Prepared green area in a garden",
+      "altRu": "Подготовленная зелёная зона во дворе",
+      "asset": {
+        "_ref": "image-7dfb0a203e09994dbf616b04515e48ccf609a692-1280x960-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "img2",
+      "_type": "image",
+      "alt": "Засаждане на декоративни растения в градина",
+      "altEn": "Planting ornamental greenery in a garden",
+      "altRu": "Посадка декоративных растений в саду",
+      "asset": {
+        "_ref": "image-d5f22e736e2f44c37fb2abfe461952e6bff2ffa0-1440x1440-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "img3",
+      "_type": "image",
+      "alt": "Декоративни дървета и храсти в озеленен двор",
+      "altEn": "Ornamental trees and shrubs in a landscaped garden",
+      "altRu": "Декоративные деревья и кустарники в озеленённом дворе",
+      "asset": {
+        "_ref": "image-250ecbe5019e609d78a9d05743e034b9d4ddfe6b-1200x900-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "img4",
+      "_type": "image",
+      "alt": "Зелена площ с оформени насаждения",
+      "altEn": "Green area with established planting",
+      "altRu": "Зелёная территория с оформленными посадками",
+      "asset": {
+        "_ref": "image-23070f164113bebe7a6f294af0c713abc9441c1c-1200x900-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "fbecf7b03cff",
+      "_type": "image",
+      "alt": "Рулонен тревен чим, положен върху подготвена площ",
+      "altEn": "Roll-out turf laid on a prepared base",
+      "altRu": "Рулонный газон, уложенный на подготовленное основание",
+      "asset": {
+        "_ref": "image-64008aa3ad24584fd6890a5769f04e7afb2d381c-5616x2592-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "ed96b4f74e1a",
+      "_type": "image",
+      "alt": "Равна тревна площ с готово зелено покритие",
+      "altEn": "Level lawn with an established green surface",
+      "altRu": "Ровная лужайка с готовым зелёным покрытием",
+      "asset": {
+        "_ref": "image-f6fa3886f023ec6a7010947bc4c55c6ea7b03d89-2824x2118-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "6f4c8223f1c0",
+      "_type": "image",
+      "alt": "Рулонна трева в озеленен двор",
+      "altEn": "Roll-out turf in a landscaped garden",
+      "altRu": "Рулонный газон на благоустроенном участке",
+      "asset": {
+        "_ref": "image-7e7846cc4840f63f25efbb4b0b961fd0165101bb-2560x1920-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_key": "bc772eab7d78",
+      "_type": "image",
+      "alt": "Цветна леха с декоративни растения",
+      "altEn": "Flower bed with ornamental plants",
+      "altRu": "Цветник с декоративными растениями",
+      "asset": {
+        "_ref": "image-8eb26f922ff33aa069694a32b8d2f197f81a55c1-5219x3914-jpg",
+        "_type": "reference"
+      }
+    }
+  ],
+  "hero": {
+    "image": {
+      "_type": "image",
+      "alt": "Озеленен двор с тревна площ и декоративни растения",
+      "altEn": "Landscaped garden with lawn and ornamental plants",
+      "altRu": "Озеленённый двор с газоном и декоративными растениями",
+      "asset": {
+        "_ref": "image-7ed4bb710510f296dc720c7b81e485d38fe5ecfb-1600x1200-jpg",
+        "_type": "reference"
+      }
+    },
+    "subtitle": "Подготвяме терена, изграждаме тревни площи с рулонен чим и засаждаме растения за завършена градина в Несебър и района.",
+    "title": "Озеленяване на терени и изграждане на градини"
+  },
+  "image": {
+    "_type": "image",
+    "alt": "Озеленяване на частен двор с тревна площ",
+    "altEn": "Private garden landscaping with lawn",
+    "altRu": "Озеленение частного двора с газоном",
+    "asset": {
+      "_ref": "image-8be155faeaa97b10ff24d1c0bc2bf629f402786c-1024x1024-jpg",
+      "_type": "reference"
+    }
+  },
+  "isActive": true,
+  "leadForm": {
+    "fields": [
+      {
+        "_key": "f1",
+        "label": "Име",
+        "name": "name",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "_key": "f2",
+        "label": "Телефон",
+        "name": "phone",
+        "required": true,
+        "type": "tel"
+      },
+      {
+        "_key": "f3",
+        "label": "Имейл",
+        "name": "email",
+        "required": false,
+        "type": "email"
+      },
+      {
+        "_key": "f4",
+        "label": "Населено място",
+        "name": "location",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "_key": "f5",
+        "label": "Опишете проекта и желаните дейности",
+        "name": "details",
+        "required": false,
+        "type": "textarea"
+      }
+    ],
+    "submitLabel": "Изпрати запитване",
+    "successMessage": "Благодарим Ви! Получихме Вашата заявка за озеленяване. Ще се свържем с Вас.",
+    "title": "Заявка за озеленяване"
+  },
+  "name": "Озеленяване на терени",
+  "relatedContent": [
+    {
+      "_key": "rel-lawn",
+      "_ref": "ea332108-42e7-444f-9632-08111c6fda90",
+      "_type": "reference"
+    },
+    {
+      "_key": "rel-planting",
+      "_ref": "cfdbf22c-a7d9-480b-b88b-d1529a9389ef",
+      "_type": "reference"
+    },
+    {
+      "_key": "rel-olive",
+      "_ref": "blogPost-maslina-sredizemnomorie",
+      "_type": "reference"
+    },
+    {
+      "_key": "rel-palms",
+      "_ref": "blogPost-nov-vnos-palmi-2025",
+      "_type": "reference"
+    }
+  ],
+  "seo": {
+    "keywords": [
+      "озеленяване на терени",
+      "рулонен тревен чим",
+      "изграждане на тревни площи",
+      "засаждане на дървета",
+      "цветни лехи",
+      "озеленяване Несебър",
+      "озеленяване Равда"
+    ],
+    "metaDescription": "Озеленяване в Несебър, Равда и Слънчев бряг. Подготовка на терена, рулонен чим, засаждане на дървета и цветя, живи плетове и поливане.",
+    "metaTitle": "Озеленяване на терени | Несебър | Градински център Флориал",
+    "noIndex": false
+  },
+  "serviceCategory": "landscaping",
+  "serviceLayout": "standard",
+  "shortDescription": "Подготовка на терена, рулонен тревен чим, засаждане на дървета и храсти, цветни лехи, живи плетове и автоматично поливане.",
+  "slug": {
+    "_type": "slug",
+    "current": "ozelenyavane"
+  },
+  "sortOrder": 21,
+  "sourcePageUrl": "https://www.drop.od.ua/bg/landscapelanding",
+  "steps": [
+    {
+      "_key": "step0",
+      "text": "Обсъждаме желания резултат и оценяваме особеностите на терена.",
+      "title": "Оглед и уточняване"
+    },
+    {
+      "_key": "step1",
+      "text": "Почистваме, оформяме и подготвяме почвата според избраното озеленяване.",
+      "title": "Подготовка на площта"
+    },
+    {
+      "_key": "step2",
+      "text": "Изпълняваме тревните площи, засаждането и останалите договорени работи.",
+      "title": "Полагане и засаждане"
+    },
+    {
+      "_key": "step3",
+      "text": "Проверяваме резултата и даваме препоръки за първоначалните грижи.",
+      "title": "Проверка и предаване"
+    }
+  ],
+  "translations": {
+    "en": {
+      "advantages": [
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSS8",
+          "text": "We prepare the base and lay turf according to the condition of the site.",
+          "title": "Ready lawn with roll-out turf"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSSh",
+          "text": "Trees, shrubs and flowers are selected to suit the location and growing conditions.",
+          "title": "Plant selection"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSTG",
+          "text": "Lawn areas, flower beds, hedges and irrigation can be combined in one project.",
+          "title": "Complete landscaping"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSTp",
+          "text": "At handover, we explain the basic care required after turf installation and planting.",
+          "title": "Aftercare guidance"
+        }
+      ],
+      "callToAction": {
+        "buttonLabel": "Request a site visit",
+        "text": "Send us an enquiry and tell us what you would like to change. We will discuss the site and the next steps.",
+        "title": "Planning to landscape your property?"
+      },
+      "description": "Landscaping starts with understanding the site and preparing it for the planned work. Florial provides landscaping for private gardens, yards and green areas in Nessebar, Ravda, Sunny Beach and nearby settlements. Depending on the project, the work can include soil preparation, roll-out turf, planting trees and shrubs, creating flower beds and hedges, and installing automatic irrigation.\n\n[[gallery:intro]]\n\n## Roll-out turf and lawn installation\n\nRoll-out turf is a practical option when you want an established-looking lawn in a short time. Before installation, we assess the site, remove construction and plant debris, prepare and level the base, and improve the soil where needed. We also consider surface levels and how excess water will drain away.\n\nThe installation method depends on the area, site access and soil condition. After laying, the lawn needs an appropriate initial watering schedule and care while it establishes. See our [roll-out turf service](/services/rulonna-treva) and [article about lawn areas](/blog/kupete-travna-plosht).\n\n## Planting trees and ornamental shrubs\n\nTrees and shrubs give a garden its structure, provide shade and add depth to green spaces. Selection depends on available space, light, soil and the intended garden layout. Browse our [ornamental trees and shrubs](/category/darveta-i-hrasti), or learn more about our [planting service](/services/zasazhdane-na-rasteniya).\n\n## Flower beds and planting compositions\n\nFlower beds connect lawns, trees, shrubs and the architecture of a property. We arrange plants with their position, mature height, flowering period and growing conditions in mind. Browse [flowers and roses](/category/tsvetya-i-rozi) and [perennial flowers](/category/mnogogodishni-tsvetya). You can also request our [flower-bed installation service](/services/izgrazhdane-tsvetni-lehi).\n\n## Hedges and green boundaries\n\nA living hedge can define property boundaries, separate garden areas and provide privacy. Plant selection and spacing depend on the required height, width and maintenance. Explore our [plants for hedges](/category/rasteniya-zhiv-plet).\n\n## Palms, olive trees and Mediterranean accents\n\nPalms and olive trees bring a Mediterranean character to gardens. We consider the planting location and the conditions in which each plant will grow. Browse [palms and yuccas](/category/palmi-yuki), read about [olive trees](/blog/maslina-sredizemnomorie), or see the article about [palms at Florial](/blog/nov-vnos-palmi-2025).\n\n## Automatic irrigation for lawns and plants\n\nLawns and flower beds have different watering needs. Where irrigation is part of the project, we plan the zones and select equipment to suit the planting layout. Explore our [automatic irrigation equipment](/category/vsichko-za-polivane) and our [automatic irrigation design and installation service](/services/avtomatichno-napoyavane).\n\n## How it works\n\n1. Site visit and discussion. We clarify the desired result, existing planting, access and site conditions.\n2. Preparation. We clear and shape the area, prepare the soil and mark out the lawn, trees, shrubs and flower beds.\n3. Installation. According to the agreed scope, we lay turf, install irrigation and plant the selected greenery.\n4. Completion. We review the work, carry out initial watering and explain the basic aftercare.\n\n## Care after landscaping\n\nAfter turf installation and planting, it is important to follow the watering and care recommendations. These depend on the season, weather, plant varieties and site conditions. At handover, we explain the main steps for looking after the new green areas.\n\n## Frequently asked questions\n\n### Can I order only a roll-out lawn?\n\nYes. Site preparation and roll-out turf installation can be requested as a separate service. The scope is confirmed after discussing and inspecting the site.\n\n### Can landscaping include an automatic irrigation system?\n\nYes. Irrigation can be included in the overall project or arranged as a separate service, depending on the site.\n\n### What affects the landscaping quote?\n\nThe quote depends on the area, current site condition, preparation required, selected plants and materials, access and the agreed scope of work.\n\n### Which areas does Florial cover?\n\nWe discuss projects in Nessebar, Ravda, Sunny Beach, Sveti Vlas, Aheloy, Pomorie, Kosharitsa, Kableshkovo and nearby settlements.\n\n## Related services and guides\n\n- [Tree and shrub planting](/services/zasazhdane-na-rasteniya)\n- [Professional olive tree planting](/services/profesionalno-zasazhdane-na-maslini)\n- [Palms and yuccas](/category/palmi-yuki)\n- [Article about palms](/blog/nov-vnos-palmi-2025)\n- [Flower-bed installation](/services/izgrazhdane-tsvetni-lehi)\n- [Plants for hedges](/category/rasteniya-zhiv-plet)\n- [Roll-out turf](/services/rulonna-treva)\n- [Automatic irrigation](/services/avtomatichno-napoyavane)\n- [Olive trees — sale and planting](/blog/maslina-sredizemnomorie)",
+      "hero": {
+        "subtitle": "We prepare the site, install roll-out turf and plant greenery for gardens in Nessebar and nearby areas.",
+        "title": "Garden landscaping and lawn installation"
+      },
+      "leadForm": {
+        "fields": [
+          {
+            "_key": "f1",
+            "label": "Name",
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "f2",
+            "label": "Phone",
+            "name": "phone",
+            "required": true,
+            "type": "tel"
+          },
+          {
+            "_key": "f3",
+            "label": "Email",
+            "name": "email",
+            "required": false,
+            "type": "email"
+          },
+          {
+            "_key": "f4",
+            "label": "Town or village",
+            "name": "location",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "f5",
+            "label": "Describe the site and the work you have in mind",
+            "name": "details",
+            "required": false,
+            "type": "textarea"
+          }
+        ],
+        "submitLabel": "Send enquiry",
+        "successMessage": "Thank you. We have received your landscaping enquiry and will contact you.",
+        "title": "Landscaping enquiry"
+      },
+      "name": "Landscaping",
+      "seo": {
+        "keywords": [
+          "garden landscaping",
+          "roll-out turf",
+          "lawn installation",
+          "tree planting",
+          "flower beds",
+          "landscaping Nessebar"
+        ],
+        "metaDescription": "Garden landscaping in Nessebar, Ravda and Sunny Beach. Site preparation, roll-out turf, tree and flower planting, hedges and automatic irrigation.",
+        "metaTitle": "Garden landscaping | Nessebar | Florial",
+        "noIndex": false
+      },
+      "shortDescription": "Site preparation, roll-out turf, tree and shrub planting, flower beds, hedges and automatic irrigation.",
+      "steps": [
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSPs",
+          "text": "We clarify the intended result and assess the site.",
+          "title": "Site visit and discussion"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSQR",
+          "text": "We clear, shape and prepare the soil for the agreed landscaping.",
+          "title": "Site preparation"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSR0",
+          "text": "We install the lawn, plant greenery and complete the agreed work.",
+          "title": "Turf installation and planting"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSRZ",
+          "text": "We check the work and provide initial aftercare guidance.",
+          "title": "Review and handover"
+        }
+      ]
+    },
+    "ru": {
+      "advantages": [
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSUO",
+          "text": "Подготавливаем основание и укладываем рулонный газон с учётом состояния участка.",
+          "title": "Готовый газон"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSUx",
+          "text": "Подбираем деревья, кустарники и цветы с учётом места и условий выращивания.",
+          "title": "Подбор растений"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSVW",
+          "text": "Сочетаем газоны, цветники, живые изгороди и автоматический полив.",
+          "title": "Комплексное озеленение"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSW5",
+          "text": "При завершении работ объясняем основные правила ухода за газоном и посадками.",
+          "title": "Рекомендации по уходу"
+        }
+      ],
+      "callToAction": {
+        "buttonLabel": "Заказать осмотр",
+        "text": "Отправьте запрос и расскажите, какие работы хотите выполнить. Мы обсудим участок и дальнейшие шаги.",
+        "title": "Планируете озеленение участка?"
+      },
+      "description": "Озеленение участка начинается с оценки территории и подготовки основания. Florial выполняет работы по озеленению частных дворов и зелёных зон в Несебре, Равде, Солнечном Береге и ближайших населённых пунктах. В зависимости от задачи работы могут включать подготовку почвы, укладку рулонного газона, посадку деревьев и кустарников, устройство цветников и живых изгородей, а также автоматический полив.\n\n[[gallery:intro]]\n\n## Рулонный газон и устройство газонных площадей\n\nРулонный газон подходит, когда нужно быстро получить готовую зелёную поверхность. Перед укладкой оцениваем состояние участка, убираем строительные и растительные остатки, формируем основание и подготавливаем почву. При необходимости корректируем уклоны и предусматриваем отвод лишней воды.\n\nСпособ выполнения зависит от площади, доступа к участку и состояния грунта. После укладки важны правильный первоначальный полив и уход в период укоренения. Подробнее: [услуга по укладке рулонного газона](/services/rulonna-treva) и [статья о газонных покрытиях](/blog/kupete-travna-plosht).\n\n## Посадка деревьев и декоративных кустарников\n\nДеревья и кустарники формируют структуру сада, создают тень и добавляют объём зелёным зонам. Подбор зависит от свободного пространства, освещения, почвы и желаемого вида сада. В каталоге можно посмотреть [декоративные деревья и кустарники](/category/darveta-i-hrasti), или узнать подробнее об услуге [посадки растений](/services/zasazhdane-na-rasteniya).\n\n## Цветники и цветочные композиции\n\nЦветники связывают газон, деревья, кустарники и архитектуру участка. При составлении композиции учитываем расположение растений, их высоту, сроки цветения и условия выращивания. Выберите [цветы и розы](/category/tsvetya-i-rozi) или [многолетние цветы](/category/mnogogodishni-tsvetya). Для устройства клумб можно заказать [услугу создания цветников](/services/izgrazhdane-tsvetni-lehi).\n\n## Живые изгороди и зелёные ограждения\n\nЖивая изгородь помогает обозначить границы участка, разделить сад на зоны и создать больше уединения. Виды растений и схему посадки выбираем с учётом желаемой высоты, ширины и дальнейшего ухода. Посмотрите [растения для живой изгороди](/category/rasteniya-zhiv-plet).\n\n## Пальмы, оливковые деревья и средиземноморские акценты\n\nПальмы и оливковые деревья придают саду средиземноморский характер. При выборе учитываем место посадки и условия, в которых растение будет развиваться. В каталоге представлены [пальмы и юкки](/category/palmi-yuki). Также можно прочитать о [маслинах](/blog/maslina-sredizemnomorie) и [поступлении пальм во Florial](/blog/nov-vnos-palmi-2025).\n\n## Автоматический полив газона и растений\n\nУ газона и цветников разные потребности в воде. Если проект предусматривает полив, заранее определяем зоны и подбираем оборудование с учётом расположения растений. Посмотрите [оборудование для автоматического полива](/category/vsichko-za-polivane) и услугу [проектирования и монтажа автоматического полива](/services/avtomatichno-napoyavane).\n\n## Этапы работы\n\n1. Осмотр и обсуждение задачи. Уточняем желаемый результат, существующие насаждения, доступ и особенности территории.\n2. Подготовка. Очищаем и формируем участок, готовим почву и определяем места для газона, деревьев, кустарников и цветников.\n3. Выполнение работ. В согласованном объёме укладываем рулонный газон, монтируем полив и высаживаем растения.\n4. Завершение. Проверяем выполненные работы, проводим первоначальный полив и даём рекомендации по уходу.\n\n## Уход после озеленения\n\nПосле укладки газона и посадки растений важно соблюдать рекомендации по поливу и уходу. Они зависят от сезона, погоды, видов растений и особенностей участка. При завершении работ объясняем основные действия, необходимые для дальнейшего развития зелёной зоны.\n\n## Часто задаваемые вопросы\n\n### Можно ли заказать только рулонный газон?\n\nДа. Можно отдельно заказать подготовку основания и укладку рулонного газона. Объём работ уточняется после обсуждения и осмотра участка.\n\n### Можно ли совместить озеленение с монтажом автополива?\n\nДа. Систему полива можно включить в общий объём работ или заказать отдельно, в зависимости от особенностей объекта.\n\n### От чего зависит стоимость озеленения?\n\nНа предложение влияют площадь, состояние участка, объём подготовки, выбранные растения и материалы, доступ к объекту и состав работ.\n\n### В каких районах работает Florial?\n\nОбсуждаем проекты в Несебре, Равде, Солнечном Береге, Святом Власе, Ахелое, Поморие, Кошарице, Каблешково и близлежащих населённых пунктах.\n\n## Связанные услуги и материалы\n\n- [Посадка деревьев и декоративных кустарников](/services/zasazhdane-na-rasteniya)\n- [Профессиональная посадка оливковых деревьев](/services/profesionalno-zasazhdane-na-maslini)\n- [Пальмы и юкки](/category/palmi-yuki)\n- [Статья о пальмах](/blog/nov-vnos-palmi-2025)\n- [Создание цветников](/services/izgrazhdane-tsvetni-lehi)\n- [Растения для живой изгороди](/category/rasteniya-zhiv-plet)\n- [Рулонный газон](/services/rulonna-treva)\n- [Автоматический полив](/services/avtomatichno-napoyavane)\n- [Маслины — продажа и посадка](/blog/maslina-sredizemnomorie)",
+      "hero": {
+        "subtitle": "Готовим территорию, укладываем рулонный газон и высаживаем растения для благоустройства сада в Несебре и окрестностях.",
+        "title": "Озеленение участков и устройство садов"
+      },
+      "leadForm": {
+        "fields": [
+          {
+            "_key": "f1",
+            "label": "Имя",
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "f2",
+            "label": "Телефон",
+            "name": "phone",
+            "required": true,
+            "type": "tel"
+          },
+          {
+            "_key": "f3",
+            "label": "Электронная почта",
+            "name": "email",
+            "required": false,
+            "type": "email"
+          },
+          {
+            "_key": "f4",
+            "label": "Населённый пункт",
+            "name": "location",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "f5",
+            "label": "Опишите участок и желаемые работы",
+            "name": "details",
+            "required": false,
+            "type": "textarea"
+          }
+        ],
+        "submitLabel": "Отправить заявку",
+        "successMessage": "Спасибо! Мы получили вашу заявку на озеленение и свяжемся с вами.",
+        "title": "Заявка на озеленение"
+      },
+      "name": "Озеленение участков",
+      "seo": {
+        "keywords": [
+          "озеленение участков",
+          "рулонный газон",
+          "укладка газона",
+          "посадка деревьев",
+          "цветники",
+          "озеленение Несебр"
+        ],
+        "metaDescription": "Озеленение в Несебре, Равде и Солнечном Береге: подготовка участка, рулонный газон, посадка деревьев и цветов, живые изгороди и автополив.",
+        "metaTitle": "Озеленение участков | Несебр | Florial",
+        "noIndex": false
+      },
+      "shortDescription": "Подготовка территории, рулонный газон, посадка деревьев и кустарников, цветники, живые изгороди и автоматический полив.",
+      "steps": [
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSWe",
+          "text": "Уточняем желаемый результат и оцениваем особенности участка.",
+          "title": "Осмотр и обсуждение"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSXD",
+          "text": "Очищаем, формируем и готовим почву под выбранные работы.",
+          "title": "Подготовка территории"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSXm",
+          "text": "Выполняем газон, посадки и остальные согласованные работы.",
+          "title": "Укладка и посадка"
+        },
+        {
+          "_key": "TWrZB2Xi5BnjjvN2EyFSYL",
+          "text": "Проверяем результат и даём рекомендации по первоначальному уходу.",
+          "title": "Проверка и передача"
+        }
+      ]
+    }
+  }
+}
