@@ -1,3 +1,14 @@
+## 2026-12-29 — Localisation completion: landscape design service
+
+- Updated and published the existing Sanity Production service document `c7d2c120-6024-4876-b240-ff6585df91e4` (`landshaften-dizain`).
+- Added RU/EN translations for all four advantages and all four process steps.
+- Added RU/EN lead-form content: title, submit label, success message and five localized field definitions/placeholders. Preserved technical field names, required flags and the Bulgarian root form.
+- Added RU/EN ALT text to the existing primary image. The image asset, all 13 gallery items and their existing BG/RU/EN ALT texts were preserved.
+- Existing CTA, descriptions, SEO, slug, references and all unrelated document fields were left unchanged. No schema, frontend, API, D1, Cloudflare setting or secret was changed.
+- Pre-change JSON backup saved and re-read successfully in GitHub branch `backup/sanity-landshaften-dizain-2026-12-29`, file `backups/sanity/2026-12-29-landshaften-dizain.json`; backup source revision: `y2TDpG5qG8p5QpVOSxSVtG`.
+- Sanity draft validation and publication succeeded. Published revision: `dzOtcRORnq12IBirRDdDxE`; published document was re-queried and all requested RU/EN fields were verified.
+- Live page smoke was not completed: the public page could not be fetched by the available web checker. Production SSR service data uses a 24-hour Cache API TTL, so an already cached HTML response may continue showing the previous content until expiry. No Production cache purge was performed.
+
 ## 2026-12-28 — browser-side public Sanity cache TTL aligned to 24 hours
 
 - Updated `src/lib/routeData/productDetails.ts`: full public product details now remain in the in-memory SPA cache for 24 hours. The slug-to-product-ID routing cache intentionally remains 30 seconds so renamed/deactivated slugs are rechecked promptly.
