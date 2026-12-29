@@ -1,3 +1,66 @@
+## 2026-12-29 — Blog category and historical-price corrections
+
+- Read-only audit covered all 21 currently published blog posts in Sanity Production. All BG/RU/EN titles, summaries, SEO fields and cover ALT were present; inline image ALT values were present in each localized body. Three long articles remain for a separate editorial comparison; no broad rewrite was performed.
+- Added the published articles `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` and `rain-bird-istoriya-na-markata` to the curated irrigation direction in both `src/pages/BlogPage.tsx` and `functions/_lib/blogIndexHtml.mjs`. Added regression coverage in `tests/blog-index-ssr.test.mjs` to verify both articles appear in the irrigation card and preserve client/SSR parity.
+- Updated and published three existing Sanity Production blog documents:
+  - `blogPost-kiparis-totem`: labelled the BG 100 BGN price as historical and directed readers to the catalogue for current pricing; removed the unmatched BG-only contact heading.
+  - `blogPost-sistema-magluvane-terasa-besedka`: labelled the BG 500 BGN installed price and related scope statements as historical; removed a duplicated legacy “500 лева” span from the heading.
+  - `blogPost-landshaften-proekt-nesebar`: removed the unmatched BG-only “Контакт” heading.
+- Complete pre-change Sanity JSON backups were saved in `docs/backups/sanity/2026-12-29/` for all three documents. Sanity draft validation reported 3 valid / 0 invalid; custom slug callbacks were skipped by the beta validator. All three drafts were published and the published documents were re-read to verify the corrected text.
+- No current EUR prices were invented, no Sanity schema or unrelated document fields were changed, and no Production code deployment or cache purge was performed.
+- Code and regression test changes are on `develop` / PR #599. A Cloudflare Pages Preview deployment succeeded on earlier PR head `82d0b966`; the later test assertion correction is not covered by that Preview. GitHub Actions test results for the latest head have not yet been returned.
+- Remaining editorial follow-up: compare the full RU/EN text against BG for `landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar` and `etapi-landshaften-proekt-nesebar`.
+
+## 2026-12-29 — RU/EN SEO keywords completed for sprinkler and solenoid-valve services
+
+- Updated and published two previously identified Sanity Production service documents, limited to the missing localized SEO keyword arrays:
+  - Sprinkler installation/replacement/repair/adjustment: `montazh-podmyana-remont-razpruskvachi-nesebar` (`8a4ec08b-e064-4d85-8d97-52837afe6d6f`): added five RU keywords and five EN keywords.
+  - Solenoid-valve installation/repair/cleaning/replacement: `montazh-remont-elektromagnitni-klapani` (`d6dd1e83-f504-45a2-83de-974e144669e8`): added five RU keywords and five EN keywords.
+- Preserved existing Bulgarian SEO keywords, localized names/descriptions/meta titles/meta descriptions, slugs, content, images, references and all other fields. No schema, frontend, API, D1, Cloudflare setting or secret was changed.
+- Created complete pre-change JSON backups and re-read/parsed them successfully in GitHub branch `backup/service-seo-keywords-2026-12-29`:
+  - `backups/sanity/2026-12-29-service-montazh-podmyana-remont-razpruskvachi-nesebar.json` (source revision `Cq0WfbdWfPjjye8LFnNjzV`)
+  - `backups/sanity/2026-12-29-service-montazh-remont-elektromagnitni-klapani.json` (source revision `qvVg1luYRxJZnxaWi0wVbV`)
+- Sanity draft validation reported both documents valid with no markers; validation was incomplete only because custom slug callbacks are not run by this beta validator. Both drafts were published successfully.
+- Re-read the Sanity Production published perspective and verified all five RU and five EN keywords on each document, with original BG keyword arrays unchanged.
+- No live page smoke or cache purge was performed. Existing service detail cache may delay visible updates for up to its configured 24-hour TTL.
+- The two SEO-keyword follow-ups from the earlier 2026-12-29 service localisation audit are now complete. The separate `dostavka-poliv` content gap remains unresolved because no Bulgarian source description exists; no content was invented or added.
+
+## 2026-12-29 — RU/EN localisation audit and completion for remaining service pages
+
+- Audited the 25 published service documents other than the landscape-design page, checking localized names/descriptions, Hero, advantages, process steps, lead forms, SEO keywords, primary/Hero image ALT, gallery ALT and image-bearing content-block ALT against the live Sanity Production documents and the current service-detail projection in `src/lib/routeData/serviceDetails.ts`.
+- Created and re-read pre-change JSON backups for all seven services in GitHub branch `backup/service-localisations-2026-12-29`:
+  - `backups/sanity/2026-12-29-service-avtomatichno-napoyavane.json`
+  - `backups/sanity/2026-12-29-service-zasazhdane-na-lavandula.json`
+  - `backups/sanity/2026-12-29-service-zasazhdane-na-iglolistni-rasteniya.json`
+  - `backups/sanity/2026-12-29-service-ozelenyavane.json`
+  - `backups/sanity/2026-12-29-service-rulonna-treva.json`
+  - `backups/sanity/2026-12-29-service-remont-i-poddrazhka.json`
+  - `backups/sanity/2026-12-29-service-zasazhdane-na-rasteniya.json`
+- Updated and published five Sanity Production documents:
+  - `avtomatichno-napoyavane` (`04c7ab3b-1888-41cb-9917-6b9014cd1ac3`): RU/EN lead forms (title, submit label, success message, five fields and placeholders), RU/EN SEO keywords, primary-image and Hero-image ALT.
+  - `zasazhdane-na-lavandula` (`4ee02515-24f2-42b7-8fc7-e98d5e75ffcf`): RU/EN ALT for the existing primary image.
+  - `zasazhdane-na-iglolistni-rasteniya` (`d978a193-d607-419c-97fb-8906a8e9a3ff`): RU/EN ALT for the one gallery image that lacked localized ALT.
+  - `remont-i-poddrazhka` (`f308f26a-b12c-4975-93f5-6089144ceab6`): RU/EN translations for four advantages and four process steps; RU/EN lead forms (title, submit label, success message, five fields and placeholders); RU/EN SEO keywords; primary-image, Hero-image and all five gallery-image ALT values.
+  - `zasazhdane-na-rasteniya` (`cfdbf22c-a7d9-480b-b88b-d1529a9389ef`): RU/EN lead forms (title, submit label, success message, five fields and placeholders) and RU/EN ALT for all five image-bearing content blocks.
+- Two audited services required no Sanity writes: `ozelenyavane` and `rulonna-treva`. Their image-bearing content blocks already contain RU/EN `translations.imageAlt` values consumed by the current service-detail query/UI; empty `image.altRu/altEn` fields are not missing rendered translations. The conifer service's content block has no image asset, so no ALT was fabricated.
+- Preserved Bulgarian source content, descriptions, short descriptions, existing localized text, CTA, slugs, image assets, gallery/content-block keys, references, field names and required flags. No Sanity schema, frontend code, API, D1, Cloudflare setting or secret was changed.
+- Post-publication Sanity Production queries verified RU/EN descriptions, Hero, advantages/steps where present, all five translated form fields for each updated form, SEO keywords added, and RU/EN ALT for every existing image in the approved scope. Stable root/source fields and image asset references for updated documents were compared against the pre-change backups and remained unchanged.
+- Published revisions: automatic irrigation `rrimNiVcixHc9ncyHhqRMM`; lavender planting `rrimNiVcixHc9ncyHhqbJI`; conifer planting `rrimNiVcixHc9ncyHhqRMM`; irrigation repair/maintenance `1sLKYqEfD5ZnejlxV8LuDw`; planting service `1sLKYqEfD5ZnejlxV8LuDw`.
+- Live page smoke was not completed. Service detail browser/SSR caches are configured for 24 hours, so updated published content may not appear immediately in already cached responses. No Production cache purge was performed.
+- Follow-up findings outside the seven-document approval were left unchanged: `montazh-podmyana-remont-razpruskvachi-nesebar` (`8a4ec08b-e064-4d85-8d97-52837afe6d6f`) and `montazh-remont-elektromagnitni-klapani` (`d6dd1e83-f504-45a2-83de-974e144669e8`) have RU/EN descriptions but no RU/EN SEO keyword arrays; these need a separate exact-scope approval. `dostavka-poliv` (`9e4efe1b-e434-4cfe-a646-1cc9d9c93bce`) has no source description in BG or RU/EN, so there is no source text to translate; its content requires a separate owner decision.
+
+
+## 2026-12-29 — Localisation completion: landscape design service
+
+- Updated and published the existing Sanity Production service document `c7d2c120-6024-4876-b240-ff6585df91e4` (`landshaften-dizain`).
+- Added RU/EN translations for all four advantages and all four process steps.
+- Added RU/EN lead-form content: title, submit label, success message and five localized field definitions/placeholders. Preserved technical field names, required flags and the Bulgarian root form.
+- Added RU/EN ALT text to the existing primary image. The image asset, all 13 gallery items and their existing BG/RU/EN ALT texts were preserved.
+- Existing CTA, descriptions, SEO, slug, references and all unrelated document fields were left unchanged. No schema, frontend, API, D1, Cloudflare setting or secret was changed.
+- Pre-change JSON backup saved and re-read successfully in GitHub branch `backup/sanity-landshaften-dizain-2026-12-29`, file `backups/sanity/2026-12-29-landshaften-dizain.json`; backup source revision: `y2TDpG5qG8p5QpVOSxSVtG`.
+- Sanity draft validation and publication succeeded. Published revision: `dzOtcRORnq12IBirRDdDxE`; published document was re-queried and all requested RU/EN fields were verified.
+- Live page smoke was not completed: the public page could not be fetched by the available web checker. Production SSR service data uses a 24-hour Cache API TTL, so an already cached HTML response may continue showing the previous content until expiry. No Production cache purge was performed.
+
 ## 2026-12-29 — PR #598 released to Production
 
 - PR [#598](https://github.com/omaraandrey-dev/florial/pull/598) merged into `main`; merge commit: `0ad96d9662dd777ca0ece74f679ce7057c01db3c`.
