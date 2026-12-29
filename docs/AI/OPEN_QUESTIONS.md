@@ -1,3 +1,13 @@
+## 2026-12-29 — Blog editorial review still pending
+
+- The approved first-stage blog corrections are published and recorded in the current changelog.
+- Editorial comparison remains open for the BG/RU/EN body content of:
+  - `landshaften-dizain-proekt-zasazhdenie`
+  - `landshaften-proekt-nesebar`
+  - `etapi-landshaften-proekt-nesebar`
+- Do not rewrite these articles based only on block counts or text length; compare semantic coverage and preserve valid localized adaptations before proposing exact edits.
+- SEO length tuning is a separate, non-critical follow-up: several blog SEO descriptions exceed the 160-character guideline and three titles exceed the 60-character guideline. No changes were authorized for this scope.
+
 ## 2026-12-29 — PR #598 released to Production
 
 - PR [#598](https://github.com/omaraandrey-dev/florial/pull/598) merged into `main`; merge commit: `0ad96d9662dd777ca0ece74f679ce7057c01db3c`.
