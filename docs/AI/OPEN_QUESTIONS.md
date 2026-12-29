@@ -8,6 +8,8 @@
 - Do not rewrite these articles based only on block counts or text length; compare semantic coverage and preserve valid localized adaptations before proposing exact edits.
 - SEO length tuning is a separate, non-critical follow-up: several blog SEO descriptions exceed the 160-character guideline and three titles exceed the 60-character guideline. No changes were authorized for this scope.
 
+- Production integration status: PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) is mergeable and exact-head CI/Preview validation passed (Blog and Studio 665/665; full SSR/SEO regression passed). It remains open pending a separate explicit owner decision to merge `develop` into `main`; no Production deployment has been performed.
+
 ## 2026-12-29 — PR #598 released to Production
 
 - PR [#598](https://github.com/omaraandrey-dev/florial/pull/598) merged into `main`; merge commit: `0ad96d9662dd777ca0ece74f679ce7057c01db3c`.
