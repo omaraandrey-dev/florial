@@ -20,6 +20,8 @@
 - Post-publication Sanity Production queries verified RU/EN descriptions, Hero, advantages/steps where present, all five translated form fields for each updated form, SEO keywords added, and RU/EN ALT for every existing image in the approved scope. Stable root/source fields and image asset references for updated documents were compared against the pre-change backups and remained unchanged.
 - Published revisions: automatic irrigation `rrimNiVcixHc9ncyHhqRMM`; lavender planting `rrimNiVcixHc9ncyHhqbJI`; conifer planting `rrimNiVcixHc9ncyHhqRMM`; irrigation repair/maintenance `1sLKYqEfD5ZnejlxV8LuDw`; planting service `1sLKYqEfD5ZnejlxV8LuDw`.
 - Live page smoke was not completed. Service detail browser/SSR caches are configured for 24 hours, so updated published content may not appear immediately in already cached responses. No Production cache purge was performed.
+- Follow-up findings outside the seven-document approval were left unchanged: `montazh-podmyana-remont-razpruskvachi-nesebar` (`8a4ec08b-e064-4d85-8d97-52837afe6d6f`) and `montazh-remont-elektromagnitni-klapani` (`d6dd1e83-f504-45a2-83de-974e144669e8`) have RU/EN descriptions but no RU/EN SEO keyword arrays; these need a separate exact-scope approval. `dostavka-poliv` (`9e4efe1b-e434-4cfe-a646-1cc9d9c93bce`) has no source description in BG or RU/EN, so there is no source text to translate; its content requires a separate owner decision.
+
 
 ## 2026-12-29 — Localisation completion: landscape design service
 
