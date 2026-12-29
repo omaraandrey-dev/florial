@@ -16,6 +16,13 @@ import { buildPlantProductStructuredData, renderPlantProductHtml, renderPortable
 import { renderContactsHtml } from './_lib/contactsHtml.mjs'
 import { renderAboutHtml } from './_lib/aboutHtml.mjs'
 import { ABOUT_PAGE_CONTENT, ABOUT_PAGE_CENTRES, ABOUT_PAGE_TEAM } from '../src/content/aboutPageContent'
+import {
+  normalizeAboutRolePhotos,
+  normalizeContactsSeedImages,
+  normalizeHomepageSeedPayload,
+  normalizeServiceDetailSeed,
+  normalizeServicesDirectorySeed,
+} from './_lib/ssrImageSeeds.mjs'
 
 const SITE_NAME = 'Florial'
 const SITE_URL = 'https://florial-bg.com'
@@ -398,6 +405,11 @@ function getSanityRequestTag(dataset: string, cachePath: string): string {
   return 'florial.ssr.' + family + '.' + dataset
 }
 
+// Owner-approved freshness policy: public published catalogue/content may be up to 24 hours old.
+// Checkout validation deliberately bypasses this cache and reads the Live Sanity API.
+const PUBLIC_SANITY_CACHE_TTL_SECONDS = 24 * 60 * 60
+const SANITY_NEGATIVE_CACHE_TTL_SECONDS = 60
+
 const sanityQueryInFlight = new Map<string, Promise<unknown>>()
 
 type CategoryIndexSeed = {
@@ -454,8 +466,8 @@ async function fetchCategoryIndexSeed(language: 'bg' | 'ru' | 'en'): Promise<Cat
     }
   `
   const [production, plants] = await Promise.all([
-    querySanityData<CategoryIndexProductionSeed>('production', productionQuery, {}, 'sanity/production/category-tree-v6', 300),
-    querySanityData<any[]>('plants', plantQuery, {}, 'sanity/plants/category-tree-v6', 300),
+    querySanityData<CategoryIndexProductionSeed>('production', productionQuery, {}, 'sanity/production/category-tree-v6', PUBLIC_SANITY_CACHE_TTL_SECONDS),
+    querySanityData<any[]>('plants', plantQuery, {}, 'sanity/plants/category-tree-v6', PUBLIC_SANITY_CACHE_TTL_SECONDS),
   ])
   if (!production || !Array.isArray(production.equipmentCategories) || !Array.isArray(plants)) throw new Error('Sanity category index seed is incomplete')
   return {
@@ -550,7 +562,7 @@ async function fetchContactsHtml(language: string): Promise<{ html: string; imag
     query,
     {},
     'sanity/production/contacts-location-photos-v1',
-    300,
+    PUBLIC_SANITY_CACHE_TTL_SECONDS,
   )
   if (!Array.isArray(photos)) throw new Error('Sanity contacts photo query is not an array')
   const images: Record<string, string> = {}
@@ -627,14 +639,14 @@ async function fetchAboutHtml(language: 'bg' | 'ru' | 'en'): Promise<{
       productionAboutQuery,
       {},
       'sanity/production/about-combined-v2',
-      300,
+      PUBLIC_SANITY_CACHE_TTL_SECONDS,
     ),
     querySanityData<AboutCategoryDocument[]>(
       'plants',
       plantCategoryQuery,
       {},
       'sanity/plants/about-plant-category-v1',
-      300,
+      PUBLIC_SANITY_CACHE_TTL_SECONDS,
     ),
   ])
 
@@ -746,7 +758,7 @@ async function fetchCategoryProducts(dataset: 'production' | 'plants', categoryI
     productQuery,
     { categoryIds },
     'sanity/' + dataset + '/category-products-v2/' + encodeURIComponent(categoryId),
-    300,
+    PUBLIC_SANITY_CACHE_TTL_SECONDS,
   )
   if (!Array.isArray(products)) throw new Error('Sanity ' + dataset + ' category products is not an array')
   return products
@@ -764,7 +776,7 @@ async function queryDocument(dataset: string, type: string, slug: string): Promi
     { type, slug },
     'sanity/' + (type === 'category' ? 'category-document-v2/' : '') + encodeURIComponent(dataset) + '/' +
       encodeURIComponent(type) + '/' + encodeURIComponent(slug),
-    (document) => document ? 300 : 60,
+    (document) => document ? PUBLIC_SANITY_CACHE_TTL_SECONDS : SANITY_NEGATIVE_CACHE_TTL_SECONDS,
   )
 
   return result ? { ...result, _dataset: dataset } : null
@@ -812,7 +824,7 @@ async function queryPlantProductDocument(slug: string): Promise<PlantProductDocu
     query,
     { slug },
     'sanity/plants/plant-product-detail-v1/' + encodeURIComponent(slug),
-    60,
+    (document) => document ? PUBLIC_SANITY_CACHE_TTL_SECONDS : SANITY_NEGATIVE_CACHE_TTL_SECONDS,
   )
   return result ? { ...result, _dataset: 'plants' } : null
 }
@@ -877,7 +889,7 @@ async function queryEquipmentProductDocument(slug: string): Promise<EquipmentPro
     query,
     { slug },
     'sanity/production/equipment-product-detail-v1/' + encodeURIComponent(slug),
-    60,
+    (document) => document ? PUBLIC_SANITY_CACHE_TTL_SECONDS : SANITY_NEGATIVE_CACHE_TTL_SECONDS,
   )
   return result ? { ...result, _dataset: 'production' } : null
 }
@@ -966,7 +978,7 @@ async function queryServiceDocument(slug: string): Promise<ServiceDetailDocument
     }
   `
   const service = await querySanityData<ServiceDetailDocument | null>(
-    'production', query, { slug }, 'services/detail-v1/' + encodeURIComponent(slug), 60,
+    'production', query, { slug }, 'services/detail-v1/' + encodeURIComponent(slug), (service) => service ? PUBLIC_SANITY_CACHE_TTL_SECONDS : SANITY_NEGATIVE_CACHE_TTL_SECONDS,
   )
   return service ? { ...service, _dataset: 'production' } : null
 }
@@ -1236,10 +1248,10 @@ async function fetchHomepageHtml(language: string): Promise<{ html: string; payl
   }`
 
   // The homepage needs data from two datasets. Consolidate nine former CDN reads
-  // into one object query per dataset and cache the combined projections for 60 seconds.
+  // into one object query per dataset and cache the published projections for 24 hours.
   const [production, plants] = await Promise.all([
-    querySanityData<any>('production', productionHomepageQuery, { slugs: HOMEPAGE_PINNED_SLUGS }, 'homepage/production-combined-v2', 60),
-    querySanityData<any>('plants', plantsHomepageQuery, {}, 'homepage/plants-combined-v2', 60),
+    querySanityData<any>('production', productionHomepageQuery, { slugs: HOMEPAGE_PINNED_SLUGS }, 'homepage/production-combined-v2', PUBLIC_SANITY_CACHE_TTL_SECONDS),
+    querySanityData<any>('plants', plantsHomepageQuery, {}, 'homepage/plants-combined-v2', PUBLIC_SANITY_CACHE_TTL_SECONDS),
   ])
   const { equipmentCategories, featuredEquipment, services, hero, pinnedPosts, latestPosts } = production || {}
   const { plantCategories, featuredPlants } = plants || {}
@@ -1767,7 +1779,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
         blogIndexQuery,
         {},
         'blog/index-v1/' + language,
-        60,
+        PUBLIC_SANITY_CACHE_TTL_SECONDS,
       )
       if (!Array.isArray(posts)) throw new Error('Blog index Sanity query returned an invalid collection')
       const rendered = renderBlogIndexHtml({ posts, language })
@@ -1827,7 +1839,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
         articleQuery,
         { slug: articleSlug },
         'blog/article-v1/' + language + '/' + encodeURIComponent(articleSlug),
-        60,
+        (documents) => Array.isArray(documents) && documents.length > 0 ? PUBLIC_SANITY_CACHE_TTL_SECONDS : SANITY_NEGATIVE_CACHE_TTL_SECONDS,
       )
       const post = Array.isArray(matches) ? matches[0] : null
       if (!post) return notFoundResponse(language)
@@ -1849,7 +1861,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
           relatedQuery,
           { excludeId: post._id, tags: Array.isArray(post.tags) ? post.tags : [] },
           'blog/article-related-v1/' + language + '/' + encodeURIComponent(post._id),
-          60,
+          PUBLIC_SANITY_CACHE_TTL_SECONDS,
         )
         if (Array.isArray(result)) relatedPosts = result
       } catch {
@@ -1927,7 +1939,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
         servicesDirectoryQuery,
         {},
         'services/directory-combined-v2',
-        60,
+        PUBLIC_SANITY_CACHE_TTL_SECONDS,
       )
       const services = directoryData?.services
       const rolePhotos = directoryData?.rolePhotos
@@ -1950,7 +1962,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
           },
         )
         const initialData = '<script id="florial-services-ssr-data" type="application/json">' +
-          serializeInlineJson({ language, services, rolePhotos }) + '</script>'
+          serializeInlineJson({ language, ...normalizeServicesDirectorySeed(services, rolePhotos) }) + '</script>'
         return headed.replace(/<\/head>/i, initialData + '\n</head>')
       }, 'public, max-age=0, s-maxage=60, stale-while-revalidate=120')
     } catch {
@@ -2036,7 +2048,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
         const homepage = await fetchHomepageHtml(language)
         body = homepage.html
         homepageSeedScript = '<script id="florial-homepage-ssr-data" type="application/json">' +
-          serializeInlineJson(homepage.payload) + '</script>'
+          serializeInlineJson(normalizeHomepageSeedPayload(homepage.payload)) + '</script>'
         cacheControl = 'public, max-age=0, s-maxage=60, stale-while-revalidate=120'
       } catch (error) {
         console.error('Florial homepage SSR data unavailable; serving the existing static fallback:', error)
@@ -2047,7 +2059,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
         const contacts = await fetchContactsHtml(language)
         body = contacts.html
         contactsSeedScript = '<script id="florial-contacts-ssr-data" type="application/json">' +
-          serializeInlineJson({ language, images: contacts.images }) + '</script>'
+          serializeInlineJson({ language, images: normalizeContactsSeedImages(contacts.images) }) + '</script>'
         cacheControl = 'public, max-age=0, s-maxage=60, stale-while-revalidate=120'
       } catch (error) {
         console.error('Florial contacts SSR images unavailable; serving contact details without images:', error)
@@ -2059,7 +2071,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
       body = about.html
       if (about.rolePhotos.length > 0) {
         aboutSeedScript = '<script id="florial-about-ssr-data" type="application/json">' +
-          serializeInlineJson({ language, rolePhotos: about.rolePhotos }) + '</script>'
+          serializeInlineJson({ language, rolePhotos: normalizeAboutRolePhotos(about.rolePhotos) }) + '</script>'
       }
       cacheControl = about.complete
         ? 'public, max-age=0, s-maxage=60, stale-while-revalidate=120'
@@ -2387,7 +2399,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
             _dataset: 'production',
           }
           const initialData = '<script id="florial-service-detail-data" type="application/json">' +
-            serializeInlineJson({ slug: serviceDocument.slugValue || slug, language, service }) + '</script>'
+            serializeInlineJson({ slug: serviceDocument.slugValue || slug, language, service: normalizeServiceDetailSeed(service) }) + '</script>'
           return headed.replace(/<\/head>/i, initialData + '\n</head>')
         }
         if (type === 'product' && (doc._dataset === 'production' || doc._dataset === 'plants')) {

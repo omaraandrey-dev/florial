@@ -1,17 +1,87 @@
-## Актуальный рабочий статус — Sanity image/data audit (10.12.2026)
+## 2026-12-28 — browser-side public Sanity cache TTL aligned to 24 hours
 
-- Контрольный период Request Logs: **06–07.12.2026 UTC**. Архив SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.
-- База: 2,330 image CDN requests / 603.32 MB; 7,511 GROQ queries / 55.29 MB.
-- Исправлена классификация крупных изображений: 337 ответов >300 KB = 286 transformed и 51 raw; 160 ответов >1 MB = 142 transformed и 18 raw.
-- Все 75 запросов без w имеют crawler User-Agent. 73 уникальных asset URL (42 plants / 31 production) сопоставлены с опубликованными Sanity imageAsset. В live Production HTML подтверждены raw image URL в JSON seed-блоках каталога растений и оборудования.
-- Кодовый источник: functions/_middleware.ts сериализует необработанные URL в florial-category-index-ssr-data и florial-category-products-ssr-data; видимые изображения DOM уже преобразованы, JSON seed — нет.
-- Crawler UA families составляют 90.8% image bytes. Не блокировать ботов; исправлять выдаваемые URL и объём данных.
-- Обнаружено перекрытие трёх GROQ category-tree путей: v5 — 2,071 запроса, product-category-tree-v1 — 648, category-tree-v4 — 374. Кэш в коде реализован, фактический HIT/MISS не подтверждён.
-- Размер seed: /category/rastenia — 60 товаров / 130,235 символов; /category/vsichko-za-polivane — 275 товаров / 504,618 символов; category-index seed — 66,580 символов. Все товары могут быть нужны для фильтрации, сортировки и пагинации; удаление данных без тестов запрещено.
-- Дорожная карта: [Sanity data efficiency and image delivery](../roadmaps/SANITY_DATA_EFFICIENCY_AND_IMAGE_DELIVERY_ROADMAP_2026-12-08.md). PR #597 открыт и не объединён.
-- **Следующий шаг:** согласовать отдельный объём runtime-изменений на develop: нормализация URL в SSR JSON seeds + регрессионные тесты; затем отдельно консолидация GROQ и Preview-измерение кэша. Production не менять без отдельного разрешения.
-- В этом аудите не менялись runtime-код, Sanity, Cloudflare, D1, DNS, Resend или Production.
+- Updated `src/lib/routeData/productDetails.ts`: full public product details now remain in the in-memory SPA cache for 24 hours. The slug-to-product-ID routing cache intentionally remains 30 seconds so renamed/deactivated slugs are rechecked promptly.
+- Updated `src/lib/routeData/search.ts`: public equipment and plant search results use a 24-hour in-memory cache.
+- Updated `src/lib/blog.ts`: blog index, slug-list, article-detail and related-article caches use one 24-hour TTL.
+- Updated `src/lib/routeData/serviceDetails.ts`: public service details use a 24-hour in-memory cache.
+- Missing blog articles and services use a 60-second negative cache; successful published documents use 24 hours, and failed requests are evicted.
+- Updated `src/pages/IrrigationAssistantPage.tsx`: public irrigation-assistant product catalogue cache uses 24 hours.
+- These browser caches are module-memory caches for the current SPA runtime; they are not persisted across a full browser reload or a new tab. No localStorage/IndexedDB cache was introduced.
+- On `develop`, server-side Cache API policy in `functions/_middleware.ts` uses 24 hours for positive public content/catalogue results and 60 seconds for negative lookups. Production `main` remains on the previous 300-second Sanity data TTL until PR #598 is separately approved and merged; HTML response caching remains separate.
+- Checkout validation in `functions/api/orders.ts` remains an uncached direct Live Sanity API read and continues validating current product prices and plant variants before creating the order. No checkout code was changed.
+- Regression coverage updated in `tests/sanity-client-read-cache.test.mjs` to assert the 24-hour browser cache policy and the intentionally short identity TTL.
+- Blog and Studio validation [52301180180](https://github.com/omaraandrey-dev/florial/actions/runs/52301180180) passed: **664/664 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Preview deployment `4a298112-9509-4863-86a6-5adba4a9934e` succeeded from runtime commit `602ce7f72d0f23ca21ad7f89a1ebfef0a986c88d`: `https://4a298112.florial.pages.dev`.
+- Full SSR/SEO regression workflow [52301180162](https://github.com/omaraandrey-dev/florial/actions/runs/52301180162) completed, but its full-regression job was skipped by the path filter because this phase changed only browser-side cache logic and did not change SSR middleware/renderers; no SSR regression pass is claimed for this phase.
+- All changes are on `develop` / PR #598. No Production merge/deployment, Sanity write, D1 change, Cloudflare setting/secret or DNS change.
+- Measurement limitation: in-memory browser caches reduce repeated SPA-navigation reads but reset on full reload. The shared server Cache API TTL is the primary cross-request reuse mechanism. Actual Sanity request/byte reduction must be measured after a separately approved Production release.
 
+## 2026-12-28 — 24-hour public Sanity cache rollout verified on develop
+
+- - CI [Blog and Studio validation run 52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752) passed on test/documentation head `b65a241c1d61df74defb95b5f31d42119a03943f`: **662/662 tests**, TypeScript, ESLint, website build, Pages route manifest, migration syntax/read-only dry-run, Studio TypeScript and Studio build.
+- Full SSR/SEO regression [run 52294748073](https://github.com/omaraandrey-dev/florial/actions/runs/52294748073) passed on runtime head `093f3ba1877995a7f048608d958f2ba9151d3ccb`; it checked BG/RU/EN homepage, 25 service routes, 21 blog articles, 59 plant products + 17 plant categories per locale, 54 equipment categories and 275 equipment products per locale, contacts/About, robots and 1,390 sitemap URLs.
+- Exact Preview deployment `54249271-9731-4119-8e45-3783d68748af` succeeded: `https://54249271.florial.pages.dev`, runtime commit `093f3ba1877995a7f048608d958f2ba9151d3ccb`.
+- PR #598 remains open/unmerged. Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` was re-read and remains successful on `main` `becdf8930e540244510f5534628206a246923ad3`.
+- No Production merge/deployment or Sanity/D1/Cloudflare settings/DNS writes. Cache HIT/MISS is not directly exposed by current telemetry; post-release Request Logs are still required to measure actual savings.
+
+## 2026-12-28 — Owner-approved 24-hour public Sanity cache policy implemented on develop
+
+- `functions/_middleware.ts` now uses a 24-hour Cache API TTL for successful published public SSR reads: Category Index v6, Category Products v2, product/category/service detail, homepage, blog, services directory, contacts and About data.
+- Missing product/service/blog/category documents retain a 60-second negative TTL so newly published or restored routes do not remain missing for a full day.
+- Sitemap and services RSS edge caches now use `s-maxage=86400`. HTML page cache headers remain short and separate; this change targets the underlying published Sanity data cache.
+- `functions/api/orders.ts` remains on direct Live Sanity API and validates current submitted prices; plant variant out-of-stock validation remains Live. No checkout freshness or order behavior was weakened.
+- Focused regression coverage added/updated in `tests/sanity-public-endpoint-caching.test.mjs`; CI/Preview validation passed (662/662 tests and full SSR/SEO smoke). See the validation record above.
+- Develop-only. No Production merge/deploy, Sanity/D1 writes, Cloudflare settings/secrets or DNS changes. Cache HIT/MISS remains unmeasured; post-release Sanity Request Logs are needed to quantify savings.
+
+## 2026-12-28 — Category Index Cache API audit
+
+- Source verified: Category Index v6 and Category Products v2 use Cloudflare Cache API with TTL 300 seconds and same-isolate in-flight deduplication.
+- No runtime HIT/MISS telemetry is emitted. Cloudflare Workers Observability usage for 2026-12-21–2026-12-28 UTC returned zero events.
+- Next bounded task: prepare explicit opt-in, Preview-only cache diagnostics; do not change Production, cache TTL, keys or query semantics.
+- See the [Sanity traffic roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
+## 2026-12-28 — product-detail query projection optimization
+
+- Phase 3 implementation is on `develop`: browser product detail GROQ projections now request only fields consumed by ProductPage and nested cards; equipment query also includes the already-consumed `vatIncluded` field.
+- CI [run 52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed **661/661 tests**, type-check, lint, website build, Pages route manifest, read-only migration dry-run and Studio type-check/build.
+- Preview deployment `a214c5dc-5ad9-4d0c-8c17-6fba92d45d87` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`; URL `https://a214c5dc.florial.pages.dev`.
+- Browser hydration/Network verification and measured Sanity response-byte reduction remain pending. Full SSR regression was skipped by path filter because only the browser loader changed.
+- PR #598 remains open/unmerged; no Production release. See the [Sanity traffic roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
+## 2026-12-28 — product-detail query audit
+
+- Phase 3 read-only audit completed and recorded in the [Sanity traffic roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+- Important correction: the compact SSR identity seed causes one browser detail query by exact `_id`; it does not repeat two slug lookups.
+- Full product data should not be copied into every SSR response without measuring incremental bytes: SSR product requests are far more frequent than browser detail reads, and most browser detail requests are from recognized crawlers.
+- Next safe candidates: trim browser query fields proven unused by ProductPage; reuse the Category Index seed instead of dereferencing category translations again; separately evaluate combining optional related-content queries.
+- No Phase 3 runtime code changes were made. PR #598 remains open/unmerged; Production unchanged.
+
+## 2026-12-28 — Phase 2 implementation and validation
+
+- Public SSR image-seed normalization is implemented on `develop` and verified by GitHub Actions + exact Cloudflare Preview; it is **not in Production**.
+- PR #598 is open, clean/mergeable and not merged: https://github.com/omaraandrey-dev/florial/pull/598.
+- Live Preview: `https://f570a57d.florial.pages.dev` (runtime commit `41e1e8665a0c270fdd78ebe90c11f4bdf02d04a3`).
+- Full SSR/SEO and image-seed smoke passed: run [52285363564](https://github.com/omaraandrey-dev/florial/actions/runs/52285363564); 636 URL references checked across seven public SSR seeds and BG/RU/EN.
+- Website and Studio validation passed: run [52285363658](https://github.com/omaraandrey-dev/florial/actions/runs/52285363658); 657/657 tests plus type-check, lint, builds, route manifest and read-only migration dry-run.
+- No Production merge/deploy was performed. Interactive browser QA remains pending; Firecrawl cooldown through 2027-01-04, use only from 2027-01-05.
+
+## 2026-12-28 — Sanity traffic and Preview cleanup workstream reopened
+
+- Owner authorized execution of the bounded roadmap on `develop`; Production release remains a separate approval gate.
+- New portable plan: [Sanity traffic, Preview cleanup and data-efficiency roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md). Read it before continuing this workstream.
+- The obsolete Preview deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` (branch `feat/ssr-blog-articles-v1`, source commit `0b9c23b2bb3af420457e35e22f2205cf5315b737`) was deleted on 2026-12-28. Cloudflare GET for that deployment now returns 404.
+- Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` remains successful from `main` commit `becdf8930e540244510f5534628206a246923ad3`, alias `https://florial-bg.com`.
+- The Git branch remains in GitHub; only the exact obsolete Preview deployment was removed. The Preview alias HTTP response and effect on subsequent Sanity logs remain to be observed.
+- The previous 2026-12-10 optimization pause is superseded for the bounded work described in the new roadmap. Do not use Firecrawl before 2027-01-05. Runtime changes remain develop-only; no Production release is authorized.
+
+## Актуальный рабочий статус — Sanity optimization and performance standard (10.12.2026)
+
+- PR #597 объединён в `main`: оптимизирована доставка Sanity SSR image seeds и адаптивных image candidates; GROQ category-tree queries объединены через request-scoped Category Index v5 reuse. `develop` синхронизирован с Production `main` по содержимому после PR #597.
+- Текущий `main`: `becdf8930e540244510f5534628206a246923ad3`. `develop` до документационных обновлений: `69c5116e287eec5864d84f25f3144c8abed52c6a`; текущий HEAD всегда получать непосредственно из GitHub перед новой задачей. Перед каждой новой задачей повторно получить live refs.
+- CI подтверждение PR #597: 652/652 tests, type-check, lint, website build, Pages route manifest, read-only migration checks, Studio type-check/build; Preview и SSR/SEO regression подтверждены в CHANGELOG.
+- Фактическая экономия Sanity API/CDN пока не доказана: необходимы новые Request Logs после достаточного периода наблюдения. Не выдавать потенциальное сокращение запросов за измеренную экономию.
+- Постоянный стандарт аудита производительности: [PERFORMANCE_OPTIMIZATION_AUDITOR.md](PERFORMANCE_OPTIMIZATION_AUDITOR.md). Применять для новых задач производительности и технических работ, где важны скорость, объём данных, API usage или надёжность.
+- Performance baseline частично выполнен через Firecrawl/CDP: зафиксированы transfer bytes, TTFB/FCP/load, Brotli/cache headers, SSR roots и объём JSON seeds. LCP/INP/CLS/TBT и стабильные медианы ещё не измерены. Подробности: [Production performance baseline](../audits/2026-12-10-performance-baseline-firecrawl.md). По решению владельца дальнейшая оптимизация приостановлена до накопления нескольких полных дней Sanity Request Logs и повторного анализа. Runtime-код и Production не менять. Firecrawl не использовать до 05.01.2027; подробности: [решение о паузе и мониторинге](../audits/2026-12-10-sanity-observation-pause.md).
 
 > **Irrigation workstream completion notice (2026-11-27):** PR [#551](https://github.com/omaraandrey-dev/florial/pull/551) is merged into `main` as `97d4188abeeaaa7842a9924e1e30eccc20e3202e`. Cloudflare Pages Production deployment `09ab6446-e488-42a0-967f-0f7e0f05e44b` succeeded from that exact commit. The live algorithm is whole-polygon and sequential: 3504-PC rotors first, a rotor-only removal pass that preserves rotor coverage, R-VAN for residual uncovered areas, exact 1 m / 2 m directional strip patterns last, then a distinct whole-layout optimization pass and final global mixed-family Head-to-Head / coverage / overspray / clearance checks. Main-polygon rotor/R-VAN placement is not split into independent rectangles. The current algorithm, implementation map, limits, regression matrix and release evidence are documented in [the whole-polygon sequential layout specification](../engineering/IRRIGATION_ASSISTANT_WHOLE_POLYGON_SEQUENTIAL_LAYOUT_V1.md). **This workstream is paused after completion; do not make further solver changes without a new owner task or observed issue.**
 # Florial — START HERE

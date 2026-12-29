@@ -22,6 +22,7 @@ on:
       - "scripts/smoke-service-details-ssr.mjs"
       - "scripts/smoke-services-directory-ssr.mjs"
       - "scripts/smoke-ssr-regression.mjs"
+      - "scripts/smoke-ssr-image-seeds.mjs"
       - "scripts/lib/cloudflare-email.mjs"
       - "scripts/ci/should-run-workflow.mjs"
       - ".github/workflows/ssr-seo-regression.yml"
@@ -46,6 +47,7 @@ on:
       - "scripts/smoke-service-details-ssr.mjs"
       - "scripts/smoke-services-directory-ssr.mjs"
       - "scripts/smoke-ssr-regression.mjs"
+      - "scripts/smoke-ssr-image-seeds.mjs"
       - "scripts/lib/cloudflare-email.mjs"
       - "scripts/ci/should-run-workflow.mjs"
       - ".github/workflows/ssr-seo-regression.yml"
@@ -103,6 +105,7 @@ jobs:
             scripts/smoke-service-details-ssr.mjs
             scripts/smoke-services-directory-ssr.mjs
             scripts/smoke-ssr-regression.mjs
+            scripts/smoke-ssr-image-seeds.mjs
             scripts/lib/cloudflare-email.mjs
             scripts/ci/should-run-workflow.mjs
             .github/workflows/ssr-seo-regression.yml
@@ -178,3 +181,5 @@ jobs:
           exit 1
       - name: Run complete raw first-response SSR/SEO regression
         run: node scripts/smoke-ssr-regression.mjs
+      - name: Verify transformed image URLs in public SSR hydration seeds
+        run: node scripts/smoke-ssr-image-seeds.mjs

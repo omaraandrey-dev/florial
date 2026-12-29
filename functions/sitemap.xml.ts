@@ -137,7 +137,7 @@ function xmlResponse(urls: Map<string, string | undefined>): Response {
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600',
+      'Cache-Control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=600',
       'X-Content-Type-Options': 'nosniff',
     },
   })

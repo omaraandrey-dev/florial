@@ -1,3 +1,49 @@
+## 2026-12-28 — browser-side public Sanity cache TTL alignment
+
+- Public browser SPA caches now retain product details, search results, blog content, service details and irrigation-assistant catalogue data for 24 hours; missing blog/service documents use a 60-second negative TTL.
+- Product slug-to-ID routing identity remains 30 seconds; checkout continues to validate current prices and plant variants through the Live Sanity API.
+- Browser caches are in-memory per SPA runtime and do not persist across reloads/new tabs. On `develop`, Edge Cache API positive TTL is 24 hours and negative lookups 60 seconds; Production `main` remains at 300 seconds until PR #598 is separately approved and merged.
+- Regression tests updated. Blog and Studio validation [52301180180](https://github.com/omaraandrey-dev/florial/actions/runs/52301180180) passed on the test/documentation head: **664/664 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Cloudflare Pages Preview deployment `4a298112-9509-4863-86a6-5adba4a9934e` succeeded from runtime commit `602ce7f72d0f23ca21ad7f89a1ebfef0a986c88d`: `https://4a298112.florial.pages.dev`.
+- Full SSR/SEO regression workflow [52301180162](https://github.com/omaraandrey-dev/florial/actions/runs/52301180162) completed, but its full-regression job was skipped by the configured path filter because this phase changed only browser-side cache TTL files and did not change SSR middleware/renderers. No SSR regression pass is claimed for this phase. PR #598 remains open/unmerged; Production unchanged.
+- Details: [Sanity traffic and Preview cleanup roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
+## 2026-12-28 — 24-hour public Sanity cache policy: CI and Preview verified
+
+- CI [52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752): 662/662 tests, type-check, lint, website build, route manifest, read-only migration validation, Studio type-check/build passed.
+- Full SSR/SEO regression [52294748073](https://github.com/omaraandrey-dev/florial/actions/runs/52294748073) passed on Preview `https://54249271.florial.pages.dev`, runtime commit `093f3ba1877995a7f048608d958f2ba9151d3ccb`, across BG/RU/EN.
+- PR #598 remains open/unmerged. Production unchanged. Next: owner-approved release, then at least seven full UTC days of Sanity Request Logs to measure savings.
+
+## 2026-12-28 — owner-approved 24-hour public Sanity cache policy
+
+- Implemented on develop: successful public SSR Sanity reads now use a 24-hour Cache API TTL across category index/products, product/category/service details, homepage, blog, services, contacts and About.
+- Missing documents and empty article results retain a 60-second negative TTL.
+- Sitemap and services RSS edge caches now use `s-maxage=86400`; HTML response TTLs remain separate and shorter.
+- Checkout remains on direct Live Sanity API and validates current product/variant prices; plant `outOfStock` variants remain rejected live.
+- Regression coverage passed: CI 662/662 tests and full SSR/SEO Preview smoke. Production unchanged; Request Logs measurement remains pending after any approved release. See [Sanity traffic roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
+## 2026-12-28 — product detail query projections and Cache API audit
+
+- Phase 3 implemented on `develop`: browser product detail GROQ projections narrowed; `vatIncluded` restored to the equipment detail projection. CI [52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed 661/661 tests, type-check, lint, builds and read-only checks.
+- Preview `https://a214c5dc.florial.pages.dev` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`. PR #598 remains open/unmerged.
+- Phase 4 read-only source audit: Category Index v6 and Category Products v2 use Cloudflare Cache API with TTL 300s plus same-isolate in-flight dedup. No HIT/MISS telemetry is emitted; Cloudflare Workers Observability usage for 2026-12-21–2026-12-28 returned zero events.
+- Next: design temporary Preview-only cache diagnostics; interactive browser QA and post-release Sanity Request Logs measurement remain pending. Production unchanged.
+
+## 2026-12-28 — public SSR image seed normalization verified on develop
+
+- Implementation: blog index/article, homepage, contacts, About, services directory and service detail seeds normalize Sanity CDN image URLs.
+- PR #598 is open/unmerged. Preview `https://f570a57d.florial.pages.dev`, runtime commit `41e1e8665a0c270fdd78ebe90c11f4bdf02d04a3`.
+- Validation passed: 657/657 website tests, type-check, lint, build, Studio type-check/build, full SSR/SEO smoke and 636 live seed URL references across BG/RU/EN.
+- Production not changed; browser hydration QA and post-release Sanity log measurement remain pending.
+
+## 2026-12-28 — Sanity traffic / Preview cleanup reopened
+
+- New owner-authorized bounded workstream: [Sanity traffic, Preview cleanup and data-efficiency roadmap](SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+- Exact obsolete Preview deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` deleted; follow-up Cloudflare GET returned 404. The Git branch and merged PR #541 were retained.
+- Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` remains successful from `main` `becdf893...` with `https://florial-bg.com`.
+- Next priorities: inspect and normalize confirmed raw Sanity image URLs in public SSR seeds; audit duplicate product-detail reads; instrument Category Index cache HIT/MISS; re-measure direct API and GROQ traffic after Preview cleanup.
+- No runtime or Production release in this phase. Firecrawl cooldown remains until 2027-01-05.
+
 ## 2026-12-10 — Sanity image/data efficiency: raw SSR seeds and query overlap mapped
 
 - Owner-selected Request Logs control window: **2026-12-06–2026-12-07 UTC only**. Exclude 2026-12-01–2026-12-05 from root-cause attribution. Archive SHA-256: d419ffd2324e6aad4e6dc2c94edc991da150c1fc6fbbd648496c048401a5b624.

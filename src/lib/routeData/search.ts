@@ -1,7 +1,7 @@
 import { sanityClient, publicPlantsClient } from '../sanity'
 import type { Product } from '../../types'
 
-const SEARCH_PRODUCTS_CACHE_TTL_MS = 30_000
+const SEARCH_PRODUCTS_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 let searchProductsCache: { expiresAt: number; promise: Promise<Product[]> } | null = null
 
 export async function fetchSearchProducts(isCancelled: () => boolean = () => false): Promise<Product[]> {

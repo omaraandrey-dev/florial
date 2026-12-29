@@ -10,7 +10,10 @@ const PLANT_PRODUCT_TYPES = new Set([
 
 const isPlantProductType = (productType?: string) => PLANT_PRODUCT_TYPES.has(productType || '')
 
-const PRODUCT_ROUTE_CACHE_TTL_MS = 30_000
+// Keep slug-to-ID routing short-lived so renamed/deactivated products are rechecked promptly.
+const PRODUCT_IDENTITY_CACHE_TTL_MS = 30_000
+// Product descriptions, specifications and displayed prices may be up to one day old.
+const PRODUCT_DETAILS_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const productIdentityCache = new Map<string, { dataset: 'production' | 'plants'; id: string; expiresAt: number }>()
 const productDetailsCache = new Map<string, { product: Product; expiresAt: number }>()
 const productDetailsInFlight = new Map<string, Promise<Product | null>>()
@@ -18,7 +21,7 @@ const productIdentityInFlight = new Map<string, Promise<{ dataset: 'production' 
 
 function writeProductIdentity(slug: string, dataset: 'production' | 'plants', id: string) {
   productIdentityCache.delete(slug)
-  productIdentityCache.set(slug, { dataset, id, expiresAt: Date.now() + PRODUCT_ROUTE_CACHE_TTL_MS })
+  productIdentityCache.set(slug, { dataset, id, expiresAt: Date.now() + PRODUCT_IDENTITY_CACHE_TTL_MS })
   if (productIdentityCache.size > 100) {
     const oldestKey = productIdentityCache.keys().next().value
     if (oldestKey !== undefined) productIdentityCache.delete(oldestKey)
@@ -27,7 +30,7 @@ function writeProductIdentity(slug: string, dataset: 'production' | 'plants', id
 
 function writeProductDetails(key: string, product: Product) {
   productDetailsCache.delete(key)
-  productDetailsCache.set(key, { product, expiresAt: Date.now() + PRODUCT_ROUTE_CACHE_TTL_MS })
+  productDetailsCache.set(key, { product, expiresAt: Date.now() + PRODUCT_DETAILS_CACHE_TTL_MS })
   if (productDetailsCache.size > 100) {
     const oldestKey = productDetailsCache.keys().next().value
     if (oldestKey !== undefined) productDetailsCache.delete(oldestKey)
@@ -156,13 +159,18 @@ async function fetchProductDetailsUncached(foundProduct: Product, isCancelled: (
         *[_type == "product" && _id == $id][0] {
           _id,
           name,
-          translations,
+          translations {
+            bg { name, shortDescription, description, formattedDescription, specifications, compatibility, stockStatus, seo },
+            ru { name, shortDescription, description, formattedDescription, specifications, compatibility, stockStatus, seo },
+            en { name, shortDescription, description, formattedDescription, specifications, compatibility, stockStatus, seo }
+          },
           "productType": "equipment",
           "slug": { "current": coalesce(slug.current, slug) },
           sku,
           "brand": brand->name,
           priceEUR,
           oldPriceEUR,
+          vatIncluded,
           stockStatus,
           stockQuantity,
           weightKg,
@@ -178,19 +186,16 @@ async function fetchProductDetailsUncached(foundProduct: Product, isCancelled: (
           seo,
           "manualPDFUrl": manualPDF.asset->url,
           "catalogPDFUrl": catalogPDF.asset->url,
-          "category": category->name,
-          "categoryTranslations": category->translations,
           "categoryRelatedContent": { "buttonUrl": category->helpBlock.buttonUrl },
           "categoryId": category->_id,
-          "categorySlug": coalesce(category->slug.current, category->slug),
-          "categoryParentId": category->parent->_id,
           "categories": categories[]-> {
-            _id, name, translations,
+            _id, name,
             "slug": { "current": coalesce(slug.current, slug) },
             "parentId": parent->_id
           },
           "relatedProducts": relatedProducts[]->{
-            _id, name, translations,
+            _id, name,
+            translations { bg { name }, ru { name }, en { name } },
             "productType": "equipment",
             "slug": { "current": coalesce(slug.current, slug) },
             sku, priceEUR, oldPriceEUR, stockStatus,
@@ -201,7 +206,12 @@ async function fetchProductDetailsUncached(foundProduct: Product, isCancelled: (
             shortDescription
           },
           "relatedContent": relatedContent[]->{
-            _id, _type, name, title, translations,
+            _id, _type, name, title,
+            translations {
+              bg { name, title, shortDescription },
+              ru { name, title, shortDescription },
+              en { name, title, shortDescription }
+            },
             "slug": { "current": coalesce(slug.current, slug) },
             shortDescription, isActive, isPublished,
             "imageUrl": coalesce(image.asset->url, cover.asset->url, hero.image.asset->url),
@@ -212,7 +222,8 @@ async function fetchProductDetailsUncached(foundProduct: Product, isCancelled: (
           "kitComponents": kitComponents[]{
             _key, quantity, unit, note { bg, ru, en },
             "product": product->{
-              _id, name, translations,
+              _id, name,
+              translations { bg { name }, ru { name }, en { name } },
               "slug": { "current": coalesce(slug.current, slug) },
               sku,
               "imageUrl": coalesce(mainImage.asset->url, image.asset->url),
@@ -224,26 +235,27 @@ async function fetchProductDetailsUncached(foundProduct: Product, isCancelled: (
   
       const plantDetailQuery = `
         *[_type == "product" && _id == $id][0] {
-          _id, name, translations, productType,
+          _id, name, productType,
+          translations {
+            bg { name, shortDescription, description, formattedDescription, specifications, compatibility, stockStatus, seo },
+            ru { name, shortDescription, description, formattedDescription, specifications, compatibility, stockStatus, seo },
+            en { name, shortDescription, description, formattedDescription, specifications, compatibility, stockStatus, seo }
+          },
           "slug": { "current": coalesce(slug.current, slug) },
           sku, "brand": brand->name, priceEUR, oldPriceEUR, vatIncluded, stockStatus, stockQuantity,
           saleVariants[]{_key, name, nameEn, nameRu, sku, saleHeightCm, containerVolumeL, priceEUR, oldPriceEUR, stockStatus, stockQuantity},
           shortDescription, description, seo,
           scientificName, plantCare, careGuide, recommendedIrrigation,
-          relatedContentBySlug, isFeatured, plantDetails { availabilityNote }, sourcePageUrl,
+          relatedContentBySlug,
           "categoryRelatedContent": { "buttonUrl": category->helpBlock.buttonUrl },
           "imageUrl": coalesce(mainImage.asset->url, image.asset->url, category->image.asset->url, category->externalImageUrl, category->parent->image.asset->url, category->parent->externalImageUrl),
           "imageAlt": coalesce(mainImage.alt, name, translations.bg.name),
           "imageAltEn": coalesce(mainImage.altEn, translations.en.name, name),
           "imageAltRu": coalesce(mainImage.altRu, translations.ru.name, name),
           "galleryImages": gallery[]{_key, "url": asset->url, alt, altEn, altRu},
-          "category": category->name,
-          "categoryTranslations": category->translations,
           "categoryId": category->_id,
-          "categorySlug": coalesce(category->slug.current, category->slug),
-          "categoryParentId": category->parent->_id,
           "categories": categories[]->{
-            _id, name, translations,
+            _id, name,
             "slug": { "current": coalesce(slug.current, slug) },
             "parentId": parent->_id
           }
@@ -293,7 +305,8 @@ async function fetchProductDetailsUncached(foundProduct: Product, isCancelled: (
                   "imageAltRu": coalesce(image.altRu, mainImage.altRu, cover.altRu, translations.ru.title, translations.ru.name, title, name)
                 },
                 "recommendedProduct": *[_type == "product" && coalesce(slug.current, slug) == $recommendedSlug && isActive != false][0] {
-                  _id, name, translations,
+                  _id, name,
+                  translations { bg { name }, ru { name }, en { name } },
                   "productType": "equipment",
                   "slug": { "current": coalesce(slug.current, slug) },
                   sku, priceEUR, oldPriceEUR, stockStatus,

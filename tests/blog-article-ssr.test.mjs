@@ -167,6 +167,9 @@ test('serialized article seed cannot break out of the JSON script element', () =
   assert.equal(parsed.slug, 'landshaften-proekt-nesebar')
   assert.equal(parsed.post.translations.bg.title, '</script><script>alert(1)</script>')
   assert.equal(parsed.relatedPosts.length, 1)
+  assert.equal(new URL(parsed.post.cover.asset.url).searchParams.get('w'), '640')
+  assert.equal(new URL(parsed.post.gallery[0].asset.url).searchParams.get('w'), '640')
+  assert.equal(new URL(parsed.relatedPosts[0].cover.asset.url).searchParams.get('w'), '640')
 })
 
 test('article renderer mirrors the existing client contact CTA, video and image behavior', async () => {

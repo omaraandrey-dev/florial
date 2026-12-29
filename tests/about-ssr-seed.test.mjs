@@ -11,7 +11,7 @@ test('About page reuses the photo documents already fetched for its SSR HTML', a
 
   assert.match(middleware, /rolePhotos: photos\.map\(\(photo\) => \(\{/)
   assert.match(middleware, /id="florial-about-ssr-data"/)
-  assert.match(middleware, /rolePhotos: about\.rolePhotos/)
+  assert.match(middleware, /rolePhotos: normalizeAboutRolePhotos\(about\.rolePhotos\)/)
   assert.match(app, /getElementById\('florial-about-ssr-data'\)/)
   assert.match(app, /initialRolePhotos=\{initialAboutSeed\?\.language === language \? initialAboutSeed\.rolePhotos : undefined\}/)
   assert.match(page, /initialRolePhotos\?: ServiceRolePhoto\[\]/)

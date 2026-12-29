@@ -1,3 +1,61 @@
+## 2026-12-28 — browser-side public Sanity cache TTL aligned to 24 hours
+
+- Updated `src/lib/routeData/productDetails.ts`: full public product details now remain in the in-memory SPA cache for 24 hours. The slug-to-product-ID routing cache intentionally remains 30 seconds so renamed/deactivated slugs are rechecked promptly.
+- Updated `src/lib/routeData/search.ts`: public equipment and plant search results use a 24-hour in-memory cache.
+- Updated `src/lib/blog.ts`: blog index, slug-list, article-detail and related-article caches use one 24-hour TTL.
+- Updated `src/lib/routeData/serviceDetails.ts`: public service details use a 24-hour in-memory cache.
+- Missing blog articles and services use a 60-second negative cache; successful published documents use 24 hours, and failed requests are evicted.
+- Updated `src/pages/IrrigationAssistantPage.tsx`: public irrigation-assistant product catalogue cache uses 24 hours.
+- These browser caches are module-memory caches for the current SPA runtime; they are not persisted across a full browser reload or a new tab. No localStorage/IndexedDB cache was introduced.
+- On `develop`, server-side Cache API policy in `functions/_middleware.ts` uses 24 hours for positive public content/catalogue results and 60 seconds for negative lookups. Production `main` remains on the previous 300-second Sanity data TTL until PR #598 is separately approved and merged; HTML response caching remains separate.
+- Checkout validation in `functions/api/orders.ts` remains an uncached direct Live Sanity API read and continues validating current product prices and plant variants before creating the order. No checkout code was changed.
+- Regression coverage updated in `tests/sanity-client-read-cache.test.mjs` to assert the 24-hour browser cache policy and the intentionally short identity TTL.
+- Blog and Studio validation [52301180180](https://github.com/omaraandrey-dev/florial/actions/runs/52301180180) passed: **664/664 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Preview deployment `4a298112-9509-4863-86a6-5adba4a9934e` succeeded from runtime commit `602ce7f72d0f23ca21ad7f89a1ebfef0a986c88d`: `https://4a298112.florial.pages.dev`.
+- Full SSR/SEO regression workflow [52301180162](https://github.com/omaraandrey-dev/florial/actions/runs/52301180162) completed, but its full-regression job was skipped by the path filter because this phase changed only browser-side cache logic and did not change SSR middleware/renderers; no SSR regression pass is claimed for this phase.
+- All changes are on `develop` / PR #598. No Production merge/deployment, Sanity write, D1 change, Cloudflare setting/secret or DNS change.
+- Measurement limitation: in-memory browser caches reduce repeated SPA-navigation reads but reset on full reload. The shared server Cache API TTL is the primary cross-request reuse mechanism. Actual Sanity request/byte reduction must be measured after a separately approved Production release.
+
+## 2026-12-28 — 24-hour public Sanity Cache API policy — validation evidence
+
+- - CI [Blog and Studio validation run 52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752) passed on test/documentation head `b65a241c1d61df74defb95b5f31d42119a03943f`: **662/662 tests**, TypeScript, ESLint, website build, Pages route manifest, migration syntax/read-only dry-run, Studio TypeScript and Studio build.
+- Full SSR/SEO regression [run 52294748073](https://github.com/omaraandrey-dev/florial/actions/runs/52294748073) passed on runtime head `093f3ba1877995a7f048608d958f2ba9151d3ccb`; it checked BG/RU/EN homepage, 25 service routes, 21 blog articles, 59 plant products + 17 plant categories per locale, 54 equipment categories and 275 equipment products per locale, contacts/About, robots and 1,390 sitemap URLs.
+- Exact Preview deployment `54249271-9731-4119-8e45-3783d68748af` succeeded: `https://54249271.florial.pages.dev`, runtime commit `093f3ba1877995a7f048608d958f2ba9151d3ccb`.
+- PR #598 remains open/unmerged. Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` was re-read and remains successful on `main` `becdf8930e540244510f5534628206a246923ad3`.
+- CI covered the exact test/documentation head; full SSR/SEO smoke covered the exact runtime-bearing Preview revision. Test-only fix after the runtime revision did not alter runtime files.
+- This is develop/Preview verification only. Production release and measured Sanity request savings remain pending owner approval and post-release logs.
+
+## 2026-12-28 — 24-hour public Sanity Cache API policy (develop)
+
+- `functions/_middleware.ts` defines `PUBLIC_SANITY_CACHE_TTL_SECONDS = 24 * 60 * 60` for successful published public SSR reads through `querySanityData()`.
+- Covered cache families: Category Index v6 (both datasets), Category Products v2, contacts photos, About data, generic category/blog document lookup, plant/equipment product detail, service detail, homepage (both datasets), blog index/article/related posts and services directory.
+- Missing product/service/category/blog documents and empty blog article lookups retain a 60-second negative TTL.
+- `functions/sitemap.xml.ts` and `functions/feeds/services-bg.xml.ts` now use `s-maxage=86400` (stale-while-revalidate remains 600 seconds).
+- HTML response caching in middleware remains separately configured at its existing shorter route TTLs; only the underlying published Sanity data cache was lengthened.
+- `functions/api/orders.ts` remains a direct `api.sanity.io` Live API read and compares submitted expected prices against current product/variant prices; plant `outOfStock` variants are rejected live. No checkout validation behavior was changed.
+- Added/updated static regression coverage in `tests/sanity-public-endpoint-caching.test.mjs`. CI passed 662/662 tests and full SSR/SEO Preview regression passed on the exact runtime Preview. Develop-only; Production unchanged.
+- Cache API HIT/MISS remains unmeasured with currently connected Workers Observability; verify savings through post-release Sanity Request Logs over at least seven full UTC days.
+
+## 2026-12-28 — Category Index Cache API observability audit
+
+- `querySanityData()` in `functions/_middleware.ts` uses `caches.default.match/put`; cache keys are based on `SITE_URL + '/__edge-cache/' + cachePath`.
+- Category Index v6: production and plants datasets use separate cache paths; both TTL 300 seconds. Category Products v2: per-dataset/per-category path; TTL 300 seconds.
+- Same-isolate concurrent misses are coalesced by `sanityQueryInFlight` keyed by `cachePath`. This does not prove cross-isolate reuse.
+- `getSanityRequestTag()` labels upstream calls by family/dataset; it does not expose Cache API hit/miss state.
+- No Cache API metrics/headers are emitted. Cloudflare Workers Observability usage query for 2026-12-21–2026-12-28 UTC returned zero events. Runtime cache effectiveness is not measurable from the currently connected telemetry.
+- Next: bounded, opt-in Preview-only diagnostics for hit/miss/coalesced counts; no Production instrumentation, TTL/key changes or new telemetry service until separately reviewed.
+
+## 2026-12-28 — Product detail GROQ projection optimization (develop)
+
+- Browser detail query implementation: `src/lib/routeData/productDetails.ts`.
+- Equipment and plant main-product translations are explicitly projected to the localized fields consumed by ProductPage. Nested related-content, related-product, kit-component and recommended-product translations are bounded to rendered name/title/short-description fields. Category references retain minimal breadcrumb fallback data without duplicating full translations from Category Index.
+- Plant-only unused fields `isFeatured`, `plantDetails.availabilityNote` and `sourcePageUrl` are no longer requested by the browser detail query.
+- Equipment browser detail now requests `vatIncluded`, which ProductPage already consumes.
+- Prices, old prices, stock status/quantity, sale variants, image/gallery fields, specifications, compatibility, PDFs, related records, kit components, category IDs and exact-ID resolution are preserved.
+- Added projection regression coverage in `tests/product-detail-query-projection.test.mjs`.
+- Validation [run 52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed 661/661 tests, app/Pages type-check, lint, website build, Pages route manifest, read-only migration checks, Studio type-check/build. Preview `https://a214c5dc.florial.pages.dev` succeeded from runtime commit `64e8e6eb30970bb3a5fdd0c5c8e9463c3311354f`.
+- This is develop-only. Browser hydration/Network QA and measured Sanity response-byte reduction remain pending. No Production merge/deploy or Sanity/D1/Cloudflare configuration writes.
+
 ## 2026-12-10 — Sanity category-tree request consolidation (develop; CI/Preview verified)
 
 - Owner approved a develop-only change to reuse Category Index v5 within each Pages request.

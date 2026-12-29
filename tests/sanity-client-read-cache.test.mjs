@@ -6,7 +6,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
 
 test('public product search reuses one recent result set and coalesces concurrent loads', async () => {
   const source = await read('../src/lib/routeData/search.ts')
-  assert.match(source, /const SEARCH_PRODUCTS_CACHE_TTL_MS = 30_000/)
+  assert.match(source, /const SEARCH_PRODUCTS_CACHE_TTL_MS = 24 \* 60 \* 60 \* 1000/)
   assert.match(source, /searchProductsCache && searchProductsCache\.expiresAt > Date\.now\(\)/)
   assert.match(source, /const promise = fetchSearchProductsUncached\(\)/)
   assert.match(source, /sanityClient\.fetch\(equipmentSearchQuery/)
@@ -14,10 +14,13 @@ test('public product search reuses one recent result set and coalesces concurren
   assert.match(source, /searchProductsCache = null/)
 })
 
-test('product route identity and details are reused for repeated navigation within the short cache window', async () => {
+test('product details use a 24-hour cache while slug identity remains short-lived', async () => {
   const source = await read('../src/lib/routeData/productDetails.ts')
   const app = await read('../src/App.tsx')
-  assert.match(source, /const PRODUCT_ROUTE_CACHE_TTL_MS = 30_000/)
+  assert.match(source, /const PRODUCT_IDENTITY_CACHE_TTL_MS = 30_000/)
+  assert.match(source, /const PRODUCT_DETAILS_CACHE_TTL_MS = 24 \* 60 \* 60 \* 1000/)
+  assert.match(source, /productIdentityCache\.set\(slug,[\s\S]*?PRODUCT_IDENTITY_CACHE_TTL_MS/)
+  assert.match(source, /productDetailsCache\.set\(key,[\s\S]*?PRODUCT_DETAILS_CACHE_TTL_MS/)
   assert.match(source, /const cachedIdentity = readProductIdentity\(slug\)/)
   assert.match(source, /if \(cachedIdentity\) \{/)
   assert.match(source, /function writeProductIdentity\(/)
@@ -64,9 +67,26 @@ test('plant detail related documents and recommended irrigation product use one 
 
 test('irrigation assistant caches catalogue reads by stable BOM SKU set', async () => {
   const source = await read('../src/pages/IrrigationAssistantPage.tsx')
-  assert.match(source, /IRRIGATION_CATALOG_CACHE_TTL_MS = 30_000/)
+  assert.match(source, /IRRIGATION_CATALOG_CACHE_TTL_MS = 24 \* 60 \* 60 \* 1000/)
   assert.match(source, /const cacheKey = normalizedSkus\.join\('\|'\)/)
   assert.match(source, /const baseBomSkuKey = billOfMaterials\?\.valid/)
   assert.match(source, /\}, \[baseBomSkuKey\]\)/)
   assert.match(source, /fetchIrrigationCatalogProducts\(skus\)/)
+})
+
+test('published blog content and service details use a 24-hour in-memory cache', async () => {
+  const blog = await read('../src/lib/blog.ts')
+  const service = await read('../src/lib/routeData/serviceDetails.ts')
+  assert.match(blog, /BLOG_PUBLIC_CONTENT_CACHE_TTL_MS = 24 \* 60 \* 60 \* 1000/)
+  assert.equal((blog.match(/expiresAt: Date\.now\(\) \+ BLOG_PUBLIC_CONTENT_CACHE_TTL_MS/g) || []).length, 4)
+  assert.match(service, /SERVICE_DETAIL_CACHE_TTL_MS = 24 \* 60 \* 60 \* 1000/)
+})
+
+test('missing blog and service documents keep a short negative cache TTL', async () => {
+  const blog = await read('../src/lib/blog.ts')
+  const service = await read('../src/lib/routeData/serviceDetails.ts')
+  assert.match(blog, /BLOG_NEGATIVE_CACHE_TTL_MS = 60_000/)
+  assert.match(blog, /post \? BLOG_PUBLIC_CONTENT_CACHE_TTL_MS : BLOG_NEGATIVE_CACHE_TTL_MS/)
+  assert.match(service, /SERVICE_DETAIL_NEGATIVE_CACHE_TTL_MS = 60_000/)
+  assert.match(service, /service \? SERVICE_DETAIL_CACHE_TTL_MS : SERVICE_DETAIL_NEGATIVE_CACHE_TTL_MS/)
 })

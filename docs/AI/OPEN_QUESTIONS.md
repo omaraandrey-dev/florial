@@ -1,3 +1,84 @@
+## 2026-12-28 — browser-side public Sanity cache TTL aligned to 24 hours
+
+- Updated `src/lib/routeData/productDetails.ts`: full public product details now remain in the in-memory SPA cache for 24 hours. The slug-to-product-ID routing cache intentionally remains 30 seconds so renamed/deactivated slugs are rechecked promptly.
+- Updated `src/lib/routeData/search.ts`: public equipment and plant search results use a 24-hour in-memory cache.
+- Updated `src/lib/blog.ts`: blog index, slug-list, article-detail and related-article caches use one 24-hour TTL.
+- Updated `src/lib/routeData/serviceDetails.ts`: public service details use a 24-hour in-memory cache.
+- Missing blog articles and services use a 60-second negative cache; successful published documents use 24 hours, and failed requests are evicted.
+- Updated `src/pages/IrrigationAssistantPage.tsx`: public irrigation-assistant product catalogue cache uses 24 hours.
+- These browser caches are module-memory caches for the current SPA runtime; they are not persisted across a full browser reload or a new tab. No localStorage/IndexedDB cache was introduced.
+- On `develop`, server-side Cache API policy in `functions/_middleware.ts` uses 24 hours for positive public content/catalogue results and 60 seconds for negative lookups. Production `main` remains on the previous 300-second Sanity data TTL until PR #598 is separately approved and merged; HTML response caching remains separate.
+- Checkout validation in `functions/api/orders.ts` remains an uncached direct Live Sanity API read and continues validating current product prices and plant variants before creating the order. No checkout code was changed.
+- Regression coverage updated in `tests/sanity-client-read-cache.test.mjs` to assert the 24-hour browser cache policy and the intentionally short identity TTL.
+- Blog and Studio validation [52301180180](https://github.com/omaraandrey-dev/florial/actions/runs/52301180180) passed: **664/664 tests**, application/Pages Functions type-check, lint, website build, Pages route manifest, read-only migration dry-run, Studio type-check and build.
+- Preview deployment `4a298112-9509-4863-86a6-5adba4a9934e` succeeded from runtime commit `602ce7f72d0f23ca21ad7f89a1ebfef0a986c88d`: `https://4a298112.florial.pages.dev`.
+- Full SSR/SEO regression workflow [52301180162](https://github.com/omaraandrey-dev/florial/actions/runs/52301180162) completed, but its full-regression job was skipped by the path filter because this phase changed only browser-side cache logic and did not change SSR middleware/renderers; no SSR regression pass is claimed for this phase.
+- All changes are on `develop` / PR #598. No Production merge/deployment, Sanity write, D1 change, Cloudflare setting/secret or DNS change.
+- Measurement limitation: in-memory browser caches reduce repeated SPA-navigation reads but reset on full reload. The shared server Cache API TTL is the primary cross-request reuse mechanism. Actual Sanity request/byte reduction must be measured after a separately approved Production release.
+
+## 2026-12-28 — 24-hour public Sanity cache: CI and Preview verified
+
+- - CI [Blog and Studio validation run 52295010752](https://github.com/omaraandrey-dev/florial/actions/runs/52295010752) passed on test/documentation head `b65a241c1d61df74defb95b5f31d42119a03943f`: **662/662 tests**, TypeScript, ESLint, website build, Pages route manifest, migration syntax/read-only dry-run, Studio TypeScript and Studio build.
+- Full SSR/SEO regression [run 52294748073](https://github.com/omaraandrey-dev/florial/actions/runs/52294748073) passed on runtime head `093f3ba1877995a7f048608d958f2ba9151d3ccb`; it checked BG/RU/EN homepage, 25 service routes, 21 blog articles, 59 plant products + 17 plant categories per locale, 54 equipment categories and 275 equipment products per locale, contacts/About, robots and 1,390 sitemap URLs.
+- Exact Preview deployment `54249271-9731-4119-8e45-3783d68748af` succeeded: `https://54249271.florial.pages.dev`, runtime commit `093f3ba1877995a7f048608d958f2ba9151d3ccb`.
+- PR #598 remains open/unmerged. Production deployment `382c42fa-df5d-436f-bd64-afbcff05f1ba` was re-read and remains successful on `main` `becdf8930e540244510f5534628206a246923ad3`.
+- **Still open:** separate owner approval for Production merge/deployment; then compare at least seven full UTC days of Sanity Request Logs (CDN GROQ requests and response bytes, grouped by route-family tags/dataset) against the prior baseline.
+- Cache API HIT/MISS remains unmeasured. Do not infer cache-hit ratio from Request Logs alone.
+
+## 2026-12-28 — 24-hour public Sanity cache policy
+
+- **Implemented on develop:** successful public published SSR data now uses a 24-hour Cloudflare Cache API TTL, including categories, catalogue/product detail, homepage, blog, services, contacts and About. Sitemap and services RSS use a 24-hour edge TTL.
+- Missing documents and empty article lookups retain a 60-second negative TTL.
+- Checkout remains uncached against the Live Sanity API: submitted prices are compared to current product/variant prices; plant variant `outOfStock` is checked live. Equipment order behavior is unchanged.
+- HTML page cache headers remain short and separate from the 24-hour underlying Sanity data cache.
+- **Pending:** separate owner approval for Production release and compare at least seven full UTC days of Sanity Request Logs afterward. CI/Preview checks passed. Cache API HIT/MISS is still not exposed by connected telemetry.
+
+## 2026-12-28 — Category Index Cache API measurement
+
+- Source verification: `querySanityData()` uses Cache API `match/put`, 300-second TTL for Category Index v6 and Category Products v2, and same-isolate in-flight coalescing keyed by `cachePath`.
+- No runtime HIT/MISS counters or diagnostic headers exist. Sanity Request Logs only reveal upstream requests, not Cache API hits.
+- Cloudflare Workers Observability usage for 2026-12-21–2026-12-28 UTC returned zero events. Prior 2026-12-04 audit also found no usable events.
+- **Open:** add temporary Preview-only, explicit opt-in diagnostics for Cache API hit/miss/coalesced outcomes. Keep Production disabled; no new telemetry service. Define exact diagnostic header and cleanup path before implementation.
+- Do not change cache TTL, key, namespace or query semantics until measured. Details in [roadmap Phase 4](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
+## 2026-12-28 — Product-detail query projection status
+
+- **Implemented on develop:** bounded equipment/plant detail translations, nested related-content/related-product/kit translations and category reference projections to the fields consumed by the UI. Removed unused plant metadata and added the missing equipment `vatIncluded` field.
+- CI [52287929398](https://github.com/omaraandrey-dev/florial/actions/runs/52287929398) passed 661/661 tests plus type-check, lint, builds and read-only validation. Preview `https://a214c5dc.florial.pages.dev` succeeded.
+- **Still open:** interactive browser hydration/Network verification after 2027-01-05; compare response bytes and browser detail request volumes in fresh Sanity Request Logs after an approved Production release.
+- Full SSR/SEO regression was skipped by the workflow's path filter because SSR middleware/renderers were not changed; do not represent this as an SSR smoke pass.
+- PR #598 remains open and unmerged; Production unchanged. Phase 4 Cache API HIT/MISS is not instrumented or measured yet.
+
+## 2026-12-28 — Product-detail query audit
+
+- The browser product detail read is **one exact-ID query**, not two slug lookups; the SSR identity seed is intentionally compact and already avoids repeating both slug lookups.
+- December 19–25 logs: SSR product reads 7,983 / 69.633 MB; browser detail reads 799 / 15.223 MB; optional related reads 588 / 1.620 MB.
+- 70.0% of equipment detail, 72.6% of plant detail and 61.9–70.6% of related-query user-agents were recognized crawlers. Avoid expanding every SSR response with a full product document without measuring incremental bytes.
+- Candidate next steps: trim fields proven unused in the browser detail projection; reduce duplicate category dereferencing using the Category Index seed already present on product routes; assess combining optional related queries. Preserve exact-ID lookup and current price/stock behavior.
+- Phase 3 is audited but not implemented. Details and counts are in [the roadmap](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
+## 2026-12-28 — SSR image seed implementation status
+
+- **Public SSR image URLs:** normalized on `develop` for blog index/article, homepage, contacts, About, services directory and service detail. Unit tests and live Preview smoke passed for 636 image URL references across BG/RU/EN. PR #598 is open and unmerged; Production remains unchanged.
+- **Remaining verification:** interactive browser hydration QA is pending until Firecrawl is available from 2027-01-05. After a separately approved Production release, observe Sanity Request Logs to quantify raw-image request/byte reduction.
+- **Preview cleanup:** exact obsolete deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` deleted; branch remains. Monitor if a future push recreates it.
+- **Direct Sanity API:** December 19–25 archive shows an approximately 2.4k direct API cluster; re-count and attribute any remaining direct API requests after Preview cleanup.
+- **Product detail:** SSR emits identity-only route seed and React then fetches the full document. Audit whether safe data reuse can eliminate duplicate initial read without weakening dynamic price/stock behavior.
+- **Category Index cache:** v6 request volume is high, but Cache API HIT/MISS is not yet measured. Instrument bounded telemetry before changing TTL, cache key or query semantics.
+- **Analytics:** reconcile D1 page event counts and consented GA4 delivery; neither source alone provides unique human visitors.
+- Plan and acceptance gates: [SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md).
+
+## 2026-12-28 — Sanity traffic and Preview cleanup follow-up
+
+- **Preview cleanup:** exact obsolete deployment `3f31220c-5ec6-4e9b-ae18-79cc09361d4b` deleted; Cloudflare GET now returns 404. Production deployment remains unchanged. Does the old alias return a non-serving response at the edge? HTTP verification is pending.
+- **Preview branch:** `feat/ssr-blog-articles-v1` still exists in GitHub; PR #541 is merged. Monitor whether a future push recreates a Preview. Do not delete the branch without separate confirmation.
+- **Sanity direct API:** December 19–25 archive contains an approximately 2.4k direct API cluster, mostly December 19 and 22. A prior recount reported 2,416; re-count the source archive and map remaining query IDs before making a final attribution.
+- **Image SSR seeds:** inspect actual nested image URL fields and React consumers in blog index/article, homepage, contacts, about, services and service detail payloads; normalize only confirmed Sanity CDN URLs and preserve all content.
+- **Product detail:** SSR currently emits identity-only `florial-product-route-data`; React then fetches the full document. Determine safe field-level reuse without weakening price/stock authority or dynamic behavior.
+- **Category Index cache:** high v6 query volume is visible, but runtime Cache API HIT/MISS is not. Add bounded telemetry only after reviewing cache key, TTL, dataset and privacy implications.
+- **Analytics:** reconcile D1 event counts and consented GA4 event delivery; neither source alone gives unique human visitors.
+- Author-approved work plan and acceptance gates: [SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md](../roadmaps/SANITY_TRAFFIC_AND_PREVIEW_CLEANUP_ROADMAP_2026-12-28.md). No Production release approval is included.
+
 ## 13. GROQ category-tree consolidation — 2026-12-10 (develop implementation; CI/Preview verified)
 
 - **Owner approval received** for a develop-only implementation; Production release is not authorized by this approval.
@@ -1039,3 +1120,21 @@ Implementation: [balanced zones and order PDF](../engineering/IRRIGATION_ASSISTA
 3. **P0 browser Network acceptance — open:** inspect 5–6 representative pages (R-VAN-24/R-VAN-14, ESP-TM2/ESP-BAT-BT, service pages, blog articles, equipment categories, plant pages). Every Sanity CDN image request must include `w`, `fit=max`, `auto=format`, and `q=75`. Record response bytes; 300 KB is an observed acceptance target, not a guarantee from query parameters. This has not yet been measured in a browser.
 4. **P0 post-release log verification — open:** compare complete UTC-day Sanity CDN logs after the deployment. Confirm the unparameterized request count approaches zero and investigate any remaining raw URL source. The 2026-12-03 logs are pre-release evidence and must not be treated as post-fix results.
 5. No Sanity asset/document edits or Production configuration changes were made. Do not claim traffic savings or a zero-original result until browser Network captures and comparable post-release Sanity logs support it.
+
+## 14. Firecrawl Production performance baseline — 2026-12-10
+
+- **CLOSED — read-only browser inspection:** Firecrawl + Chromium CDP replaced Browser Use for this checkpoint. Four controlled mobile route samples returned HTTP 200; actual transfer bytes, Brotli compression and Cloudflare cache headers are recorded in [the audit report](../audits/2026-12-10-performance-baseline-firecrawl.md).
+- **CLOSED — SSR seed redundancy proof:** on all 275 equipment and 60 plant products, per-product `categoryIds` exactly matched `categories[]._id`; `slugValue` matched `slug.current`; `categoryTranslations` matched the corresponding Category Index translations. The three fields account for about 75,603 B equipment / 8,619 B plants in uncompressed JSON seeds.
+- **OPEN — owner approval for develop-only implementation:** decide whether to strip those fields from browser seed after SSR generation first, then separately refactor GROQ projections/server builders to avoid fetching redundant fields. Preserve all product records, filters, sorting, pagination, localized labels, SEO, prices, stock and plant sale variants.
+- **OPEN — stable lab metrics:** repeat multiple mobile and desktop runs under fixed profiles; LCP/INP/CLS/TBT were not reliably measured in this Firecrawl checkpoint and must remain unclaimed until valid captures exist.
+- **OPEN — post-PR #597 Sanity verification:** wait for a sufficient observation period and compare complete UTC-day Request Logs. Aggregate daily usage is not evidence of causal savings.
+- No runtime code, Sanity documents/schemas, Cloudflare configuration, D1, DNS, Resend or Production changes were made.
+
+
+## 15. Пауза оптимизации после PR #597 и повторная проверка Sanity
+
+- **Решение владельца от 10.12.2026:** не начинать дальнейшие runtime-оптимизации, пока не накопится несколько полных дней статистики после Production-развёртывания PR #597.
+- После периода наблюдения получить Sanity Request Logs и сравнить API CDN, Live API, image requests/bytes и наиболее активные запросы. Экономия после PR #597 пока не доказана.
+- До повторного анализа не менять runtime-код, Sanity-запросы, Production и не создавать оптимизационные PR. После анализа подготовить выводы и согласовать следующий этап отдельно.
+- Firecrawl лимиты исчерпаны: не использовать его до 04.01.2027 включительно; возобновлять — не ранее 05.01.2027 и только при наличии лимитов.
+- Baseline и подробные ограничения измерений: [performance baseline](../audits/2026-12-10-performance-baseline-firecrawl.md). Полное решение и критерии возобновления: [Sanity observation pause](../audits/2026-12-10-sanity-observation-pause.md).
