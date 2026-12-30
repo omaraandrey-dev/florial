@@ -5340,3 +5340,13 @@ Backups:
 - Added/updated regression coverage for pre-parameterized URLs, metadata dimensions, SSR output, and representative public/Manager image slots. First CI run exposed stale fixed-JPG expectations; those tests were updated to the new `auto=format` contract.
 - PR #592 targets `main` from `fix/sanity-image-cdn-transform-main-2026-12-04`; it is not merged. No Production deployment, Sanity document/asset mutation, Cloudflare binding/secret, DNS, or D1 change was made.
 - **Acceptance still pending:** final green CI, Preview validation, and browser Network inspection of 5–6 representative pages. The transform policy does not by itself prove every response is below 300 KB; measure actual response sizes and compare complete Sanity logs after several days.
+
+
+## 2026-12-30 — Annual irrigation maintenance blog article revised and published
+
+- Updated Sanity Production blog document `blogPost-godishna-poddruzhka-avtomatichni-sistemi` (slug `godishna-poddruzhka-avtomatichni-sistemi`) with aligned Bulgarian, Russian and English editorial copy.
+- Preserved the approved annual service terms in all locales: up to 6 irrigation zones or up to 10 decares; Basic from €270; Standard from €420; Premium from €620. The Standard package retains three additional visits (May, summer, September); Premium retains eight additional visits (four summer, two spring, two autumn) and twice-monthly monitoring.
+- Clarified seasonal start-up/winterisation, inspections, cleaning, adjustments, minor repairs excluding materials/equipment, and separately agreed major repairs. Replaced generic SEO titles/descriptions and short descriptions; removed placeholder homepage links and the obsolete price-confirmation caveat.
+- Existing slug, cover image, inline image assets and localized image ALT fields were preserved. Published readback confirmed revision `AfAWD4LX6orDJ3ln9940B2`.
+- Pre-edit full-document backup: `docs/backups/sanity/2026-12-30-blog-godishna-poddruzhka-avtomatichni-sistemi-before-edit.json`; backup commit `d93f1aaeeacab269c14761bfca299e00367bd7d1` on `develop`.
+- No code, schema, D1, Cloudflare configuration/secrets, DNS or other Sanity documents were changed. Public rendered-page/browser QA remains pending; Firecrawl is unavailable until 2027-01-05 and Browser Use was not used.
