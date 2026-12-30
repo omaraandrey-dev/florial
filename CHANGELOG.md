@@ -1,3 +1,14 @@
+## 2026-12-30 — Misting-system blog article corrected and published in BG/RU/EN
+
+- Updated and published Sanity Production blog document `blogPost-sistema-magluvane-terasa-besedka` (slug `sistema-magluvane-terasa-besedka`; URL `/blog/sistema-magluvane-terasa-besedka`).
+- Removed the unsupported guaranteed 4–5°C cooling claim and aligned BG/RU/EN wording: the system can provide a noticeable cooling effect, with actual performance depending on temperature, humidity, airflow and installation conditions.
+- Preserved the demonstration-system information and confirmed configuration: eight nozzles and a 15 bar pump, plus filter, connecting fittings/hoses and cyclic timer. Clarified that the 220 V outlet and 20–40 litre water container requirements apply to this demonstration configuration.
+- Removed the historical BGN 500 price, its price-specific included-scope list and the unconfirmed no-hidden-fees/turnkey statements. Replaced them with an individual-quotation explanation in all three locales.
+- Removed the obsolete Han Krum / Janet street address. Preserved the contact phone and email, service-area information, cover and inline images, localized image ALT, slug and existing internal links.
+- Created and re-read the complete pre-change JSON backup on branch `backup/blog-misting-article-2026-12-30`: `docs/backups/sanity/2026-12-30-blog-sistema-magluvane-terasa-besedka.json`. Backup source revision: `dzOtcRORnq12IBirRDs426`.
+- Sanity draft patch succeeded and the document was published. Published revision: `AfAWD4LX6orDJ3ln98fpmC`. A fresh `published` perspective readback confirmed the BG/RU/EN edits, retained image references and localized cover ALT, preserved internal links, and absence of the old price, cooling claim and address.
+- No schema, frontend, API, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public-page cache expiry / live visual rendering was not separately verified.
+
 ## 2026-12-29 — RU/EN SEO keywords completed for sprinkler and solenoid-valve services
 
 - Updated and published two previously identified Sanity Production service documents, limited to the missing localized SEO keyword arrays:
