@@ -1,3 +1,14 @@
+## 2026-12-30 — Three long blog articles completed and published in all locales
+
+- Completed the full BG/RU/EN editorial pass for:
+  - `landshaften-dizain-proekt-zasazhdenie` — rebuilt all three language bodies, aligned section coverage, refreshed SEO metadata and localized image ALT text. Removed unsupported survival guarantees, the unsupported experience claim and unrelated trailing SEO fragments. Preserved both existing image assets.
+  - `landshaften-proekt-nesebar` — retained the approved BG article and completed RU/EN to the same scope and terminology; removed the obsolete 50% advance claim from both translations; preserved all three image assets in every locale and added localized ALT text.
+  - `podroben-landshaften-proekt-gradina` — live published BG/RU/EN content was re-read and confirmed complete; 16 images and the project-specific facts (38 planting positions vs 32 species; 3D views limited to two selected areas) were retained. SEO titles/descriptions were shortened to the documented length limits and published.
+- Sanity project `bxvcy0qs`, dataset `production`. First two documents were backed up before editing in GitHub branch `content/blog-three-articles-complete-2026-12-30`; backup files are under `docs/content-backups/sanity/`.
+- Published first two articles and performed a live published-perspective readback. Third article remained unchanged because it already matched the approved content.
+- This was a Sanity content publication, not a code release. No application source, schema, infrastructure, D1, secrets or DNS were changed. Public browser rendering was not independently checked in this phase; Firecrawl browser QA remains scheduled from 2027-01-05.
+- Editorial scope for these three articles is complete. Remaining independent tasks (GSC review, Merchant Center, Sanity cache measurement, Web Push Android test and browser QA) are not part of this editorial closure.
+
 ## 2026-12-29 — Blog corrections released to Production
 
 - PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged into `main`: `0459bc819b718ffe98c54747d82c32cb748d14fe`.
@@ -5,7 +16,7 @@
 - Blog and Studio validation [52632806866](https://github.com/omaraandrey-dev/florial/actions/runs/52632806866) passed on the exact merge SHA: **665/665 tests**, app/Pages type-check, lint, website build, route manifest, read-only migration validation, Studio type-check/build.
 - Full Production SSR/SEO regression and image-seed smoke [52632806297](https://github.com/omaraandrey-dev/florial/actions/runs/52632806297) passed against `https://florial-bg.com`: 21 blog articles and all other BG/RU/EN route groups, 1,390 sitemap URLs and 636 SSR image URL references.
 - Both `main` and `develop` are synchronized at the merge commit. No cache purge or unrelated infrastructure/data changes.
-- Three long blog articles remain for semantic BG/RU/EN editorial review; see `OPEN_QUESTIONS.md`.
+- The three long blog articles have completed semantic BG/RU/EN editorial review and are published in Sanity Production. See the 2026-12-30 completion entry below.
 
 ## 2026-12-29 — PR #598 released to Production
 

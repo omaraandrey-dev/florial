@@ -1,3 +1,13 @@
+## 2026-12-30 — Blog editorial completion (Sanity Production)
+
+- Completed and published the full BG/RU/EN editorial update for `landshaften-dizain-proekt-zasazhdenie` and `landshaften-proekt-nesebar`.
+- Article 1: aligned all locales and section structure; removed unsupported 100% survival and 20-year experience claims plus unrelated trailing text; refreshed SEO metadata; retained and localized ALT text for both existing images.
+- Article 2: completed RU/EN to match the approved BG scope; removed the outdated 50% advance claim; retained all three existing image assets in every locale and supplied localized ALT text.
+- Article 3 (`podroben-landshaften-proekt-gradina`) was re-read in published Sanity; 16 image entries per locale and project-specific facts were preserved. BG/RU/EN SEO titles and descriptions were shortened to the documented length limits and published.
+- Backed up the original full Sanity documents before editing in `docs/content-backups/sanity/` on branch `content/blog-three-articles-complete-2026-12-30`.
+- Sanity project `bxvcy0qs`, dataset `production`; two documents published and read back successfully. No code/schema/infra/D1/secrets/DNS changes.
+- Browser rendering and GSC performance effects are not claimed; they remain separate verification tasks.
+
 ## 2026-12-29 — RU/EN SEO keywords completed for sprinkler and solenoid-valve services
 
 - Updated and published two previously identified Sanity Production service documents, limited to the missing localized SEO keyword arrays:

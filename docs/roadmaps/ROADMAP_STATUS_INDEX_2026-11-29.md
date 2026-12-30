@@ -1,10 +1,20 @@
+## 2026-12-30 — Three long blog articles: editorial scope complete
+
+- Closed the semantic BG/RU/EN editorial review and publication for all three long articles:
+  - `landshaften-dizain-proekt-zasazhdenie` — all locales updated; unsupported claims and unrelated tail content removed; SEO and localized image ALT reviewed.
+  - `landshaften-proekt-nesebar` — RU/EN aligned with the published BG version; obsolete 50% advance statement removed; three image assets retained in each locale.
+  - `podroben-landshaften-proekt-gradina` — all three locales and 16 image entries per locale rechecked; SEO metadata was shortened to the documented length limits and published.
+- Sanity Production readback confirmed publication of the two updated documents. The third was already complete.
+- Original documents backed up in GitHub branch `content/blog-three-articles-complete-2026-12-30`.
+- Public browser rendering remains unverified in this phase and is tracked under the separate browser QA item from 2027-01-05. Editorial work itself is closed.
+
 ## 2026-12-29 — PR #599 blog corrections released to Production
 
 - PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged at `0459bc819b718ffe98c54747d82c32cb748d14fe`; `main` and `develop` are synchronized.
 - Cloudflare Pages Production deployment `18dd0484-8b97-4636-b264-1c0db193796d` succeeded and is attached to `https://florial-bg.com`.
 - Exact merge-SHA Blog and Studio validation [52632806866](https://github.com/omaraandrey-dev/florial/actions/runs/52632806866) passed 665/665 tests and all build/type-check steps.
 - Full Production SSR/SEO and image-seed smoke [52632806297](https://github.com/omaraandrey-dev/florial/actions/runs/52632806297) passed: 21 blog articles, 25 service details, all plant/equipment route groups, 1,390 sitemap URLs and 636 SSR image URL references across BG/RU/EN.
-- Three long blog articles remain for separate semantic editorial review; no broad rewrite was included.
+- The three long blog articles have since completed semantic BG/RU/EN editorial review and publication; see the 2026-12-30 closure entry above.
 
 ## 2026-12-29 — PR #598 released to Production
 

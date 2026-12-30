@@ -1,0 +1,1982 @@
+{
+  "_createdAt": "2026-11-17T03:11:07Z",
+  "_id": "52238416-ea46-4ba0-aa25-31c8b46ed6b8",
+  "_rev": "y2TDpG5qG8p5QpVOSxFlDa",
+  "_system": {
+    "base": {
+      "id": "52238416-ea46-4ba0-aa25-31c8b46ed6b8",
+      "rev": "y2TDpG5qG8p5QpVOSxFkUQ"
+    }
+  },
+  "_type": "blogPost",
+  "_updatedAt": "2026-11-17T03:17:37Z",
+  "cover": {
+    "_type": "image",
+    "alt": "Обложка на проект за ландшафтно благоустрояване на Градински център Флориал с градина, море и къща",
+    "asset": {
+      "_ref": "image-c601b5f8841d10dc9ba0c44267cf9259c3ffbca4-1441x2160-jpg",
+      "_type": "reference"
+    }
+  },
+  "isPublished": true,
+  "publishedAt": "2026-11-17T03:17:29.448Z",
+  "slug": {
+    "_type": "slug",
+    "current": "podroben-landshaften-proekt-gradina"
+  },
+  "tags": [
+    "Озеленяване",
+    "Ландшафтно проектиране",
+    "Проект"
+  ],
+  "title": "Подробен ландшафтен проект за градина – планове, растения и поливане",
+  "translations": {
+    "bg": {
+      "body": [
+        {
+          "_key": "b53pgvd5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b53pgvd5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Този материал представя подробен комплект проектна документация за градина – от общото разпределение на пространството и подбора на растения до схемите за автоматично поливане. Показваме оригиналните чертежи и визуализации от предоставения проект, за да се види как отделните части се свързват в една обща концепция."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bsm1o7zx",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsm1o7zxs",
+              "_type": "span",
+              "marks": [],
+              "text": "Как е организиран проектът"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bf5y75mr",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bf5y75mrs",
+              "_type": "span",
+              "marks": [],
+              "text": "Първата стъпка е да се определи функцията на всяка зона и връзката между тях. Мастер-планът показва басейна и терасата, огнището, детската площадка, повдигнатите плодови лехи, пътеките от плочи и вечнозеления жив плет."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img02",
+          "_type": "image",
+          "alt": "Мастер план на градина: басейн, огнище, детска площадка, плодни лехи и жив плет",
+          "altEn": "Garden master plan showing a pool, fire pit, play area, fruit beds and evergreen hedge",
+          "altRu": "Мастер-план сада: бассейн, костровая зона, детская площадка, плодовые грядки и живая изгородь",
+          "asset": {
+            "_ref": "image-7e00874ebd624433235fe0a69a883e188f1ea70d-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Мастер план на градината 1:100"
+        },
+        {
+          "_key": "bz3me4c5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bz3me4c5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Генералният план допълва концепцията с разположението на сградата, терасата, басейна с размери 8 × 3,5 м, зоната за огнище, паркинга, пътеките, модулната баня, местата за контейнери и дърва, зелените площи и уличните лехи."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img03",
+          "_type": "image",
+          "alt": "Генерален план на територията с експликация и условни означения",
+          "altEn": "Site layout plan with legend and numbered elements",
+          "altRu": "Генеральный план участка с экспликацией и условными обозначениями",
+          "asset": {
+            "_ref": "image-4c6dc908905e1ca952768e92546d0d42660edf29-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Генерален план на благоустрояването 1:100"
+        },
+        {
+          "_key": "bxl80oyw",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bxl80oyws",
+              "_type": "span",
+              "marks": [],
+              "text": "След общото разпределение се подготвя разбивъчен чертеж с размери и позициониране на пътеките, площадките и зоната около огнището. В самия изходен материал е отбелязано, че са възможни неточности и е необходима проверка и корекция на място преди изпълнение."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img04",
+          "_type": "image",
+          "alt": "Разбивъчен чертеж с размери на пътеки, детска площадка и огнище",
+          "altEn": "Setting-out drawing with dimensions for paths, play area and fire pit",
+          "altRu": "Разбивочный чертёж с размерами дорожек, детской площадки и костровой зоны",
+          "asset": {
+            "_ref": "image-3e9f2e85705ea991d7783961a25317b75117800a-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Разбивъчен чертеж на пътеки и площадки"
+        },
+        {
+          "_key": "bpr8xrsi",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bpr8xrsis",
+              "_type": "span",
+              "marks": [],
+              "text": "План за озеленяване и подбор на растения"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgsid9ga",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgsid9gas",
+              "_type": "span",
+              "marks": [],
+              "text": "Дендропланът показва 38 позиции за засаждане – иглолистни и широколистни дървета, храсти, декоративни треви, лавандула, жив плет от лавровишня, плодни дървета и лехи. Това са позиции на плана, а не брой различни видове."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img05",
+          "_type": "image",
+          "alt": "Дендроплан със 38 позиции растения, плодни дървета и тревни площи",
+          "altEn": "Planting plan with 38 plant positions, fruit trees and lawn areas",
+          "altRu": "Дендроплан с 38 позициями растений, плодовыми деревьями и газоном",
+          "asset": {
+            "_ref": "image-92e70dbfa07e91fe7ec7a5341eb9a5f541407ac5-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Дендроплан – озеленяване 1:100"
+        },
+        {
+          "_key": "bf3rp0tk",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bf3rp0tks",
+              "_type": "span",
+              "marks": [],
+              "text": "Схемата за разбивка на посадъчните ями задава ориентировъчни диаметри за дърветата и храстите и разстоянията за живия плет от лавровишня. Посочените размери са проектни ориентири и трябва да се съпоставят с реалните растения, почвата и условията на терена."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img06",
+          "_type": "image",
+          "alt": "Схема с разстояния за засаждане на дървета, храсти и жив плет",
+          "altEn": "Planting layout with spacing for trees, shrubs and hedge",
+          "altRu": "Схема расстояний для посадки деревьев, кустарников и живой изгороди",
+          "asset": {
+            "_ref": "image-f48e2f8256b78a7042a0873a8a906c9abe7071a8-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Разбивка на ями за дървета и храсти"
+        },
+        {
+          "_key": "bovp3ikw",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bovp3ikws",
+              "_type": "span",
+              "marks": [],
+              "text": "Отделната таблица съдържа 32 вида растения с български и латински наименования, количества, височини и календар на декоративността по месеци. Така се разграничават броят на видовете в асортимента и броят на местата за засаждане в дендроплана."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img07",
+          "_type": "image",
+          "alt": "Таблица с 32 вида растения: количество, височина и месеци на декоративност",
+          "altEn": "Schedule of 32 plant types with quantities, heights and ornamental calendar",
+          "altRu": "Таблица с 32 видами растений: количество, высота и месяцы декоративности",
+          "asset": {
+            "_ref": "image-7f78c30aeff2940f38d38a1f6069276298f22192-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Асортимент от растения и календар на декоративност"
+        },
+        {
+          "_key": "bhvq0q4u",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bhvq0q4us",
+              "_type": "span",
+              "marks": [],
+              "text": "Снимковият асортимент е подреден в три части според номерата в таблицата. В него са показани дървета, иглолистни, храсти, многогодишни цветя и декоративни треви – от италиански бор, корейска ела и магнолия до лавандула, салвия, мискантус и каламагростис."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img08",
+          "_type": "image",
+          "alt": "Снимки на растения 1–11 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 1–11 from the project plant list",
+          "altRu": "Фотографии растений 1–11 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-4fbb119f945fa0f128fc93ee883c3433b28bcea7-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Растения от проекта – снимки 1–11"
+        },
+        {
+          "_key": "img09",
+          "_type": "image",
+          "alt": "Снимки на растения 12–24 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 12–24 from the project plant list",
+          "altRu": "Фотографии растений 12–24 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-d5d624f9c85571d13bf7887d858fef687a846348-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Растения от проекта – снимки 12–24"
+        },
+        {
+          "_key": "img10",
+          "_type": "image",
+          "alt": "Снимки на растения 25–32 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 25–32 from the project plant list",
+          "altRu": "Фотографии растений 25–32 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-2c9c134b566437600c332dd6dafa92f0ab65f300-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Растения от проекта – снимки 25–32"
+        },
+        {
+          "_key": "b60zv5dg",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b60zv5dgs",
+              "_type": "span",
+              "marks": [],
+              "text": "Визуализации на избрани градински зони"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bk7p3wu0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bk7p3wu0s",
+              "_type": "span",
+              "marks": [],
+              "text": "Визуализациите представят конкретно две зони – огнището и детската площадка. При огнището са показани пътека от плочи, пиния, магнолия и лавандула; при площадката – жив плет, иглолистни растения и декоративни треви. Това са визуализации на отделни кътове, а не обща фотореалистична визуализация на целия имот."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img11",
+          "_type": "image",
+          "alt": "3D визуализации на зоната на огнището и на детската площадка в градината",
+          "altEn": "3D visualisations of the garden fire-pit area and playground",
+          "altRu": "3D-визуализации костровой зоны и детской площадки в саду",
+          "asset": {
+            "_ref": "image-249f7c6cc83242c4c11c4b1c45f1a590b3db60a0-2012x2647-jpg",
+            "_type": "reference"
+          },
+          "caption": "Визуализации – зона огнище и детска площадка"
+        },
+        {
+          "_key": "bq0fu1q2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bq0fu1q2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Допълнителният лист показва примери за композиции с декоративни треви край басейна и откъм улицата, включително каламагростис и смесена леха с лавандула и ехинацея."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img12",
+          "_type": "image",
+          "alt": "Примери за лехи с декоративни треви край басейна и откъм улицата",
+          "altEn": "Examples of ornamental grass beds beside the pool and along the street",
+          "altRu": "Примеры цветников с декоративными травами у бассейна и со стороны улицы",
+          "asset": {
+            "_ref": "image-39ec5788dad8261f3e71c42104bcabc799eb138d-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Лехи с декоративни треви – примери"
+        },
+        {
+          "_key": "b9dt5myr",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b9dt5myrs",
+              "_type": "span",
+              "marks": [],
+              "text": "Проектиране на автоматичното поливане"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bvcikbh9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bvcikbh9s",
+              "_type": "span",
+              "marks": [],
+              "text": "Поливната част е включена като отделен комплект чертежи. Схемата показва разположението на разпръсквачите и зоните на покритие върху плана на градината."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img13",
+          "_type": "image",
+          "alt": "Схема на разположение на поливалките и зоните за поливане върху плана",
+          "altEn": "Sprinkler positions and irrigation coverage zones on the garden plan",
+          "altRu": "Схема расположения дождевателей и зон полива на плане сада",
+          "asset": {
+            "_ref": "image-e24bfb43455134f698a24ca035de1a7f4c1cdf3c-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Схема на поливане"
+        },
+        {
+          "_key": "b34nj5b1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b34nj5b1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Следващият лист съдържа легенда и схеми на свързване на контролера с клапаните, както и информация за разпръсквачите, капковата тръба, избора на водоизточник, обслужването и подготовката за зимата."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img14",
+          "_type": "image",
+          "alt": "Легенда, схеми на свързване и техническо описание на системата за автоматично поливане",
+          "altEn": "Legend, connection diagrams and technical description of the automatic irrigation system",
+          "altRu": "Легенда, схемы подключения и техническое описание системы автоматического полива",
+          "asset": {
+            "_ref": "image-68dcad44e16aaee7ddc881c728cfce7900aaab8b-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Схеми на свързване и описание на системата за поливане"
+        },
+        {
+          "_key": "bec2tw1o",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bec2tw1os",
+              "_type": "span",
+              "marks": [],
+              "text": "Планът на тръбопроводите показва трасетата на магистралната и зоналните линии, капковата тръба, шахтата с електроклапани и позициите на разпръсквачите."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img15",
+          "_type": "image",
+          "alt": "Трасе на тръбопровода и положение на шахтата с електроклапани върху плана",
+          "altEn": "Pipe routes and valve box position on the site plan",
+          "altRu": "Трасса трубопровода и расположение колодца с электроклапанами на плане",
+          "asset": {
+            "_ref": "image-e52dea838f9093d74f79aa419d481ed2357c8981-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Полагане на тръбопровода"
+        },
+        {
+          "_key": "b7sgfq6p",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7sgfq6ps",
+              "_type": "span",
+              "marks": [],
+              "text": "Още един чертеж съчетава поливната схема с плана на озеленяването, така че да се виждат едновременно растенията, пътеките, басейнът и зоните с разпръсквачи и капкова тръба."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img16",
+          "_type": "image",
+          "alt": "Схема на поливане, наложена върху дендроплана с растения и пътеки",
+          "altEn": "Irrigation layout overlaid on the planting plan with plants and paths",
+          "altRu": "Схема полива, наложенная на дендроплан с растениями и дорожками",
+          "asset": {
+            "_ref": "image-5c0310c24929120097510ef348f8bd74d3c3ae2d-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Схема на поливане върху плана на озеленяването"
+        },
+        {
+          "_key": "b6o0mw4d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6o0mw4ds",
+              "_type": "span",
+              "marks": [],
+              "text": "Монтажната инструкция е представена в осем стъпки – разчертаване и изкопаване на траншеи, полагане на тръбопровод и кабел, монтаж на клапанна кутия и разпръсквачи, хидрант, капково поливане, контролер с датчик за дъжд и помпено оборудване."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img17",
+          "_type": "image",
+          "alt": "Стъпки за монтаж: траншеи, тръби, клапани, пръскачки, хидрант, капково поливане и контролер",
+          "altEn": "Installation steps: trenches, pipes, valves, sprinklers, hydrant, drip irrigation and controller",
+          "altRu": "Этапы монтажа: траншеи, трубы, клапаны, дождеватели, гидрант, капельный полив и контроллер",
+          "asset": {
+            "_ref": "image-1be0872b1ce93931ad3d0af6e060b0146f8b46c1-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Инструкция за монтаж на система за автоматично поливане"
+        },
+        {
+          "_key": "bllde1tu",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bllde1tus",
+              "_type": "span",
+              "marks": [],
+              "text": "От проекта към реализацията"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bnpxnufd",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bnpxnufds",
+              "_type": "span",
+              "marks": [],
+              "text": "Този комплект показва как генералният план, дендропланът, растителният асортимент, визуализациите и схемите за поливане се допълват взаимно. Той не бива да се приема като доказателство, че всички работи вече са изпълнени на обекта: материалът представя проектна документация и указания за последваща реализация."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bs2hj2cd",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bs2hj2cda",
+              "_type": "span",
+              "marks": [],
+              "text": "За индивидуално задание и обсъждане на вашия обект вижте "
+            },
+            {
+              "_key": "bs2hj2cdb",
+              "_type": "span",
+              "marks": [
+                "serviceLink"
+              ],
+              "text": "услугата „Ландшафтен дизайн“"
+            },
+            {
+              "_key": "bs2hj2cdc",
+              "_type": "span",
+              "marks": [],
+              "text": " на Florial."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "serviceLink",
+              "_type": "link",
+              "blank": false,
+              "href": "/services/landshaften-dizain"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b08cosb3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b08cosb3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Полезни свързани статии"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "b660rjyh",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b660rjyha",
+              "_type": "span",
+              "marks": [],
+              "text": "За последователността на работата: "
+            },
+            {
+              "_key": "b660rjyhb",
+              "_type": "span",
+              "marks": [
+                "articleLink1"
+              ],
+              "text": "етапи на създаване на ландшафтен проект"
+            },
+            {
+              "_key": "b660rjyhc",
+              "_type": "span",
+              "marks": [],
+              "text": " в отделна статия."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink1",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/etapi-landshaften-proekt-nesebar"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bb4q5maz",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bb4q5maza",
+              "_type": "span",
+              "marks": [],
+              "text": "За връзката между проекта и засаждането: "
+            },
+            {
+              "_key": "bb4q5mazb",
+              "_type": "span",
+              "marks": [
+                "articleLink2"
+              ],
+              "text": "от ландшафтен дизайн до озеленяване"
+            },
+            {
+              "_key": "bb4q5mazc",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink2",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/landshaften-dizain-proekt-zasazhdenie"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bafclwkl",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bafclwkla",
+              "_type": "span",
+              "marks": [],
+              "text": "За друг представен проект: "
+            },
+            {
+              "_key": "bafclwklb",
+              "_type": "span",
+              "marks": [
+                "articleLink3"
+              ],
+              "text": "ландшафтен проект от студио Florial"
+            },
+            {
+              "_key": "bafclwklc",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink3",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/landshaften-proekt-nesebar"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Обложка на проект за ландшафтно благоустрояване на Градински център Флориал с градина, море и къща",
+      "seoDescription": "Разгледайте подробен ландшафтен проект с генерален план, дендроплан, подбор на растения, визуализации и схеми за автоматично поливане. Ландшафтно проектиране в Несебър и района.",
+      "seoTitle": "Ландшафтен проект за градина: планове и поливане | Florial",
+      "shortDescription": "Подробен пример за проектна документация на градина: генерален план, дендроплан, подбор на растения, визуализации и проект за автоматично поливане.",
+      "title": "Подробен ландшафтен проект за градина – планове, растения и поливане"
+    },
+    "en": {
+      "body": [
+        {
+          "_key": "bvl3ws6j",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bvl3ws6js",
+              "_type": "span",
+              "marks": [],
+              "text": "This article presents a detailed set of garden design documentation, from the overall layout and plant selection to the automatic irrigation drawings. The original plans and visualisations from the supplied project show how the individual elements work together as one concept."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b3qdf2hh",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b3qdf2hhs",
+              "_type": "span",
+              "marks": [],
+              "text": "How the project is organised"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bamw7b7m",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bamw7b7ms",
+              "_type": "span",
+              "marks": [],
+              "text": "The first step is to define the purpose of each area and how the zones connect. The master plan shows the pool and terrace, fire-pit area, playground, raised fruit beds, slab paths and evergreen hedge."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img02",
+          "_type": "image",
+          "alt": "Мастер план на градина: басейн, огнище, детска площадка, плодни лехи и жив плет",
+          "altEn": "Garden master plan showing a pool, fire pit, play area, fruit beds and evergreen hedge",
+          "altRu": "Мастер-план сада: бассейн, костровая зона, детская площадка, плодовые грядки и живая изгородь",
+          "asset": {
+            "_ref": "image-7e00874ebd624433235fe0a69a883e188f1ea70d-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Garden master plan 1:100"
+        },
+        {
+          "_key": "bymrh9ek",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bymrh9eks",
+              "_type": "span",
+              "marks": [],
+              "text": "The site layout plan develops the concept with the building, terrace, 8 × 3.5 m pool, fire-pit area, parking, paths, modular bathroom, container and firewood spaces, green areas and street-side beds."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img03",
+          "_type": "image",
+          "alt": "Генерален план на територията с експликация и условни означения",
+          "altEn": "Site layout plan with legend and numbered elements",
+          "altRu": "Генеральный план участка с экспликацией и условными обозначениями",
+          "asset": {
+            "_ref": "image-4c6dc908905e1ca952768e92546d0d42660edf29-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Site layout plan 1:100"
+        },
+        {
+          "_key": "bj91qkbf",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bj91qkbfs",
+              "_type": "span",
+              "marks": [],
+              "text": "After the overall layout, a setting-out drawing defines dimensions and positions for paths, paved areas and the fire-pit zone. The source drawing notes that inaccuracies are possible and that on-site checking and adjustment are required before construction."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img04",
+          "_type": "image",
+          "alt": "Разбивъчен чертеж с размери на пътеки, детска площадка и огнище",
+          "altEn": "Setting-out drawing with dimensions for paths, play area and fire pit",
+          "altRu": "Разбивочный чертёж с размерами дорожек, детской площадки и костровой зоны",
+          "asset": {
+            "_ref": "image-3e9f2e85705ea991d7783961a25317b75117800a-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Setting-out plan for paths and areas"
+        },
+        {
+          "_key": "bcldogo9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bcldogo9s",
+              "_type": "span",
+              "marks": [],
+              "text": "Planting plan and plant selection"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "b9uf7ycb",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b9uf7ycbs",
+              "_type": "span",
+              "marks": [],
+              "text": "The planting plan shows 38 planting positions: coniferous and deciduous trees, shrubs, ornamental grasses, lavender, a cherry-laurel hedge, fruit trees and beds. These are positions on the plan, not the number of different species."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img05",
+          "_type": "image",
+          "alt": "Дендроплан със 38 позиции растения, плодни дървета и тревни площи",
+          "altEn": "Planting plan with 38 plant positions, fruit trees and lawn areas",
+          "altRu": "Дендроплан с 38 позициями растений, плодовыми деревьями и газоном",
+          "asset": {
+            "_ref": "image-92e70dbfa07e91fe7ec7a5341eb9a5f541407ac5-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Planting plan 1:100"
+        },
+        {
+          "_key": "b6dc1f6r",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6dc1f6rs",
+              "_type": "span",
+              "marks": [],
+              "text": "The planting-pit layout gives indicative diameters for trees and shrubs and spacing for the cherry-laurel hedge. These are design references and should be checked against the actual plants, soil and site conditions."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img06",
+          "_type": "image",
+          "alt": "Схема с разстояния за засаждане на дървета, храсти и жив плет",
+          "altEn": "Planting layout with spacing for trees, shrubs and hedge",
+          "altRu": "Схема расстояний для посадки деревьев, кустарников и живой изгороди",
+          "asset": {
+            "_ref": "image-f48e2f8256b78a7042a0873a8a906c9abe7071a8-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Planting pit layout for trees and shrubs"
+        },
+        {
+          "_key": "b4dobdfj",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4dobdfjs",
+              "_type": "span",
+              "marks": [],
+              "text": "A separate schedule lists 32 plant species with Bulgarian and Latin names, quantities, heights and a month-by-month ornamental calendar. The number of species in the schedule and the number of planting positions on the plan are therefore different measures."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img07",
+          "_type": "image",
+          "alt": "Таблица с 32 вида растения: количество, височина и месеци на декоративност",
+          "altEn": "Schedule of 32 plant types with quantities, heights and ornamental calendar",
+          "altRu": "Таблица с 32 видами растений: количество, высота и месяцы декоративности",
+          "asset": {
+            "_ref": "image-7f78c30aeff2940f38d38a1f6069276298f22192-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Plant list and ornamental calendar"
+        },
+        {
+          "_key": "bgru7pzz",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgru7pzzs",
+              "_type": "span",
+              "marks": [],
+              "text": "The plant photographs are grouped into three sets according to the schedule numbers. They show trees, conifers, shrubs, perennials and ornamental grasses, from Italian stone pine, Korean fir and magnolia to lavender, salvia, miscanthus and feather reed grass."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img08",
+          "_type": "image",
+          "alt": "Снимки на растения 1–11 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 1–11 from the project plant list",
+          "altRu": "Фотографии растений 1–11 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-4fbb119f945fa0f128fc93ee883c3433b28bcea7-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Project plants — photos 1–11"
+        },
+        {
+          "_key": "img09",
+          "_type": "image",
+          "alt": "Снимки на растения 12–24 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 12–24 from the project plant list",
+          "altRu": "Фотографии растений 12–24 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-d5d624f9c85571d13bf7887d858fef687a846348-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Project plants — photos 12–24"
+        },
+        {
+          "_key": "img10",
+          "_type": "image",
+          "alt": "Снимки на растения 25–32 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 25–32 from the project plant list",
+          "altRu": "Фотографии растений 25–32 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-2c9c134b566437600c332dd6dafa92f0ab65f300-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Project plants — photos 25–32"
+        },
+        {
+          "_key": "b9wpc3zu",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b9wpc3zus",
+              "_type": "span",
+              "marks": [],
+              "text": "Visualisations of selected garden areas"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "b6j71bqf",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6j71bqfs",
+              "_type": "span",
+              "marks": [],
+              "text": "The visualisations cover two specific areas: the fire-pit zone and the playground. The fire-pit view includes a slab path, Italian stone pine, magnolia and lavender; the playground view includes a hedge, conifers and ornamental grasses. These are views of selected areas, not a photorealistic visualisation of the entire property."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img11",
+          "_type": "image",
+          "alt": "3D визуализации на зоната на огнището и на детската площадка в градината",
+          "altEn": "3D visualisations of the garden fire-pit area and playground",
+          "altRu": "3D-визуализации костровой зоны и детской площадки в саду",
+          "asset": {
+            "_ref": "image-249f7c6cc83242c4c11c4b1c45f1a590b3db60a0-2012x2647-jpg",
+            "_type": "reference"
+          },
+          "caption": "Visualisations — fire-pit area and playground"
+        },
+        {
+          "_key": "bdxsqvd1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bdxsqvd1s",
+              "_type": "span",
+              "marks": [],
+              "text": "An additional sheet shows examples of ornamental-grass compositions beside the pool and along the street, including feather reed grass and a mixed lavender-and-echinacea bed."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img12",
+          "_type": "image",
+          "alt": "Примери за лехи с декоративни треви край басейна и откъм улицата",
+          "altEn": "Examples of ornamental grass beds beside the pool and along the street",
+          "altRu": "Примеры цветников с декоративными травами у бассейна и со стороны улицы",
+          "asset": {
+            "_ref": "image-39ec5788dad8261f3e71c42104bcabc799eb138d-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Ornamental grass beds — examples"
+        },
+        {
+          "_key": "bs9wtagj",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bs9wtagjs",
+              "_type": "span",
+              "marks": [],
+              "text": "Automatic irrigation design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "b0bkdjg1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b0bkdjg1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The irrigation layout shows sprinkler positions and coverage zones on the garden plan."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img13",
+          "_type": "image",
+          "alt": "Схема на разположение на поливалките и зоните за поливане върху плана",
+          "altEn": "Sprinkler positions and irrigation coverage zones on the garden plan",
+          "altRu": "Схема расположения дождевателей и зон полива на плане сада",
+          "asset": {
+            "_ref": "image-e24bfb43455134f698a24ca035de1a7f4c1cdf3c-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Irrigation layout"
+        },
+        {
+          "_key": "bdt5sko6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bdt5sko6s",
+              "_type": "span",
+              "marks": [],
+              "text": "The next sheet contains the legend and controller-to-valve connection diagrams, along with information about sprinklers, dripline, water-source selection, maintenance and winter preparation."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img14",
+          "_type": "image",
+          "alt": "Легенда, схеми на свързване и техническо описание на системата за автоматично поливане",
+          "altEn": "Legend, connection diagrams and technical description of the automatic irrigation system",
+          "altRu": "Легенда, схемы подключения и техническое описание системы автоматического полива",
+          "asset": {
+            "_ref": "image-68dcad44e16aaee7ddc881c728cfce7900aaab8b-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Irrigation connection diagrams and system description"
+        },
+        {
+          "_key": "bjuh5yvi",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bjuh5yvis",
+              "_type": "span",
+              "marks": [],
+              "text": "The pipe plan shows the routes of the main and zone pipes, dripline, valve box location and sprinkler positions."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img15",
+          "_type": "image",
+          "alt": "Трасе на тръбопровода и положение на шахтата с електроклапани върху плана",
+          "altEn": "Pipe routes and valve box position on the site plan",
+          "altRu": "Трасса трубопровода и расположение колодца с электроклапанами на плане",
+          "asset": {
+            "_ref": "image-e52dea838f9093d74f79aa419d481ed2357c8981-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Pipeline routing"
+        },
+        {
+          "_key": "by9l94da",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "by9l94das",
+              "_type": "span",
+              "marks": [],
+              "text": "Another drawing overlays the irrigation layout on the planting plan so that plants, paths, the pool, sprinkler zones and dripline can be viewed together."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img16",
+          "_type": "image",
+          "alt": "Схема на поливане, наложена върху дендроплана с растения и пътеки",
+          "altEn": "Irrigation layout overlaid on the planting plan with plants and paths",
+          "altRu": "Схема полива, наложенная на дендроплан с растениями и дорожками",
+          "asset": {
+            "_ref": "image-5c0310c24929120097510ef348f8bd74d3c3ae2d-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Irrigation layout over the planting plan"
+        },
+        {
+          "_key": "bdlc16qu",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bdlc16qus",
+              "_type": "span",
+              "marks": [],
+              "text": "The installation guide is arranged in eight steps: setting out and trenching, laying pipes and cable, installing the valve box and sprinklers, hydrant, drip irrigation, controller with rain sensor and pumping equipment."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img17",
+          "_type": "image",
+          "alt": "Стъпки за монтаж: траншеи, тръби, клапани, пръскачки, хидрант, капково поливане и контролер",
+          "altEn": "Installation steps: trenches, pipes, valves, sprinklers, hydrant, drip irrigation and controller",
+          "altRu": "Этапы монтажа: траншеи, трубы, клапаны, дождеватели, гидрант, капельный полив и контроллер",
+          "asset": {
+            "_ref": "image-1be0872b1ce93931ad3d0af6e060b0146f8b46c1-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Automatic irrigation installation guide"
+        },
+        {
+          "_key": "b5urktad",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5urktads",
+              "_type": "span",
+              "marks": [],
+              "text": "From design to implementation"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bcb454s6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bcb454s6s",
+              "_type": "span",
+              "marks": [],
+              "text": "This set shows how the site layout, planting plan, plant schedule, visualisations and irrigation drawings complement one another. It should not be read as proof that all work has already been completed on site: the material is project documentation and guidance for subsequent implementation."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bs1c6aqm",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bs1c6aqma",
+              "_type": "span",
+              "marks": [],
+              "text": "For a tailored brief and discussion of your site, see the Florial "
+            },
+            {
+              "_key": "bs1c6aqmb",
+              "_type": "span",
+              "marks": [
+                "serviceLink"
+              ],
+              "text": "landscape design service"
+            },
+            {
+              "_key": "bs1c6aqmc",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "serviceLink",
+              "_type": "link",
+              "blank": false,
+              "href": "/services/landshaften-dizain"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b9zpuo5t",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b9zpuo5ts",
+              "_type": "span",
+              "marks": [],
+              "text": "Related articles"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bw3sgc0p",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bw3sgc0pa",
+              "_type": "span",
+              "marks": [],
+              "text": "For the sequence of work: "
+            },
+            {
+              "_key": "bw3sgc0pb",
+              "_type": "span",
+              "marks": [
+                "articleLink1"
+              ],
+              "text": "stages of creating a landscape project"
+            },
+            {
+              "_key": "bw3sgc0pc",
+              "_type": "span",
+              "marks": [],
+              "text": " in a separate article."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink1",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/etapi-landshaften-proekt-nesebar"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bjl7ol9n",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bjl7ol9na",
+              "_type": "span",
+              "marks": [],
+              "text": "For the connection between design and planting: "
+            },
+            {
+              "_key": "bjl7ol9nb",
+              "_type": "span",
+              "marks": [
+                "articleLink2"
+              ],
+              "text": "from landscape design to planting"
+            },
+            {
+              "_key": "bjl7ol9nc",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink2",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/landshaften-dizain-proekt-zasazhdenie"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b7cpzxt5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7cpzxt5a",
+              "_type": "span",
+              "marks": [],
+              "text": "For another presented example: "
+            },
+            {
+              "_key": "b7cpzxt5b",
+              "_type": "span",
+              "marks": [
+                "articleLink3"
+              ],
+              "text": "a landscape project by Florial studio"
+            },
+            {
+              "_key": "b7cpzxt5c",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink3",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/landshaften-proekt-nesebar"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Landscape design project cover for Florial Garden Centre showing a garden, sea and house",
+      "seoDescription": "Explore a detailed garden landscape design project with a site layout, planting plan, plant selection, visualisations and automatic irrigation drawings. Landscape design in Nessebar and the surrounding area.",
+      "seoTitle": "Garden Landscape Design Project: Plans & Irrigation | Florial",
+      "shortDescription": "A detailed example of garden design documentation: site layout, planting plan, plant selection, visualisations and automatic irrigation drawings.",
+      "title": "A Detailed Garden Landscape Design Project: Plans, Plants and Irrigation"
+    },
+    "ru": {
+      "body": [
+        {
+          "_key": "bk7l9kqd",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bk7l9kqds",
+              "_type": "span",
+              "marks": [],
+              "text": "В этом материале представлен подробный комплект проектной документации сада — от общего распределения пространства и подбора растений до схем автоматического полива. Мы показываем оригинальные чертежи и визуализации из предоставленного проекта, чтобы было видно, как отдельные части складываются в единую концепцию."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b1o4ahon",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b1o4ahons",
+              "_type": "span",
+              "marks": [],
+              "text": "Как организован проект"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgl7gcl5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgl7gcl5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Первый шаг — определить назначение каждой зоны и взаимосвязи между ними. Мастер-план показывает бассейн и террасу, костровую зону, детскую площадку, приподнятые плодовые грядки, дорожки из плит и вечнозелёную изгородь."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img02",
+          "_type": "image",
+          "alt": "Мастер план на градина: басейн, огнище, детска площадка, плодни лехи и жив плет",
+          "altEn": "Garden master plan showing a pool, fire pit, play area, fruit beds and evergreen hedge",
+          "altRu": "Мастер-план сада: бассейн, костровая зона, детская площадка, плодовые грядки и живая изгородь",
+          "asset": {
+            "_ref": "image-7e00874ebd624433235fe0a69a883e188f1ea70d-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Мастер-план сада 1:100"
+        },
+        {
+          "_key": "bhlixvin",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bhlixvins",
+              "_type": "span",
+              "marks": [],
+              "text": "Генеральный план дополняет концепцию расположением здания, террасы, бассейна размером 8 × 3,5 м, костровой зоны, парковки, дорожек, модульной ванной, мест для контейнеров и дров, зелёных зон и уличных клумб."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img03",
+          "_type": "image",
+          "alt": "Генерален план на територията с експликация и условни означения",
+          "altEn": "Site layout plan with legend and numbered elements",
+          "altRu": "Генеральный план участка с экспликацией и условными обозначениями",
+          "asset": {
+            "_ref": "image-4c6dc908905e1ca952768e92546d0d42660edf29-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Генеральный план благоустройства территории 1:100"
+        },
+        {
+          "_key": "bzk64xh5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bzk64xh5s",
+              "_type": "span",
+              "marks": [],
+              "text": "После общего зонирования готовится разбивочный чертёж с размерами и расположением дорожек, площадок и зоны вокруг костра. В исходном материале отмечено, что возможны неточности и перед выполнением необходима проверка и корректировка на месте."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img04",
+          "_type": "image",
+          "alt": "Разбивъчен чертеж с размери на пътеки, детска площадка и огнище",
+          "altEn": "Setting-out drawing with dimensions for paths, play area and fire pit",
+          "altRu": "Разбивочный чертёж с размерами дорожек, детской площадки и костровой зоны",
+          "asset": {
+            "_ref": "image-3e9f2e85705ea991d7783961a25317b75117800a-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Разбивочный чертёж дорожек и площадок"
+        },
+        {
+          "_key": "b5cmuhpk",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5cmuhpks",
+              "_type": "span",
+              "marks": [],
+              "text": "План озеленения и подбор растений"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bmlcttta",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bmlctttas",
+              "_type": "span",
+              "marks": [],
+              "text": "Дендроплан показывает 38 посадочных позиций — хвойные и лиственные деревья, кустарники, декоративные злаки, лаванду, изгородь из лавровишни, плодовые деревья и клумбы. Это позиции на плане, а не количество различных видов."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img05",
+          "_type": "image",
+          "alt": "Дендроплан със 38 позиции растения, плодни дървета и тревни площи",
+          "altEn": "Planting plan with 38 plant positions, fruit trees and lawn areas",
+          "altRu": "Дендроплан с 38 позициями растений, плодовыми деревьями и газоном",
+          "asset": {
+            "_ref": "image-92e70dbfa07e91fe7ec7a5341eb9a5f541407ac5-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Дендроплан озеленения 1:100"
+        },
+        {
+          "_key": "b5d24gbw",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5d24gbws",
+              "_type": "span",
+              "marks": [],
+              "text": "Схема разбивки посадочных ям задаёт ориентировочные диаметры для деревьев и кустарников, а также расстояния для изгороди из лавровишни. Эти размеры являются проектными ориентирами и должны быть проверены с учётом фактических растений, почвы и условий участка."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img06",
+          "_type": "image",
+          "alt": "Схема с разстояния за засаждане на дървета, храсти и жив плет",
+          "altEn": "Planting layout with spacing for trees, shrubs and hedge",
+          "altRu": "Схема расстояний для посадки деревьев, кустарников и живой изгороди",
+          "asset": {
+            "_ref": "image-f48e2f8256b78a7042a0873a8a906c9abe7071a8-2160x1620-jpg",
+            "_type": "reference"
+          },
+          "caption": "Разметка посадочных ям для деревьев и кустарников"
+        },
+        {
+          "_key": "b5z93wiw",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5z93wiws",
+              "_type": "span",
+              "marks": [],
+              "text": "Отдельная таблица содержит 32 вида растений с болгарскими и латинскими названиями, количеством, высотой и календарём декоративности по месяцам. Таким образом, количество видов в ассортименте и количество посадочных мест на дендроплане — разные показатели."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img07",
+          "_type": "image",
+          "alt": "Таблица с 32 вида растения: количество, височина и месеци на декоративност",
+          "altEn": "Schedule of 32 plant types with quantities, heights and ornamental calendar",
+          "altRu": "Таблица с 32 видами растений: количество, высота и месяцы декоративности",
+          "asset": {
+            "_ref": "image-7f78c30aeff2940f38d38a1f6069276298f22192-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Ассортимент растений и календарь декоративности"
+        },
+        {
+          "_key": "ba4k1l6q",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ba4k1l6qs",
+              "_type": "span",
+              "marks": [],
+              "text": "Фотографии растений сгруппированы в три части по номерам из ведомости. Показаны деревья, хвойные, кустарники, многолетние цветы и декоративные злаки — от итальянской сосны, корейской пихты и магнолии до лаванды, шалфея, мискантуса и вейника."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img08",
+          "_type": "image",
+          "alt": "Снимки на растения 1–11 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 1–11 from the project plant list",
+          "altRu": "Фотографии растений 1–11 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-4fbb119f945fa0f128fc93ee883c3433b28bcea7-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Растения проекта — фото 1–11"
+        },
+        {
+          "_key": "img09",
+          "_type": "image",
+          "alt": "Снимки на растения 12–24 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 12–24 from the project plant list",
+          "altRu": "Фотографии растений 12–24 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-d5d624f9c85571d13bf7887d858fef687a846348-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Растения проекта — фото 12–24"
+        },
+        {
+          "_key": "img10",
+          "_type": "image",
+          "alt": "Снимки на растения 25–32 от растителния асортимент на проекта",
+          "altEn": "Photos of plants 25–32 from the project plant list",
+          "altRu": "Фотографии растений 25–32 из ассортимента проекта",
+          "asset": {
+            "_ref": "image-2c9c134b566437600c332dd6dafa92f0ab65f300-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Растения проекта — фото 25–32"
+        },
+        {
+          "_key": "bd1mfa7s",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bd1mfa7ss",
+              "_type": "span",
+              "marks": [],
+              "text": "Визуализации отдельных зон сада"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bjviu5jh",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bjviu5jhs",
+              "_type": "span",
+              "marks": [],
+              "text": "Визуализации показывают две конкретные зоны — костровую и детскую площадку. В зоне костра представлены дорожка из плит, итальянская сосна, магнолия и лаванда; возле площадки — изгородь, хвойные растения и декоративные злаки. Это визуализации отдельных уголков, а не фотореалистичная визуализация всего участка."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img11",
+          "_type": "image",
+          "alt": "3D визуализации на зоната на огнището и на детската площадка в градината",
+          "altEn": "3D visualisations of the garden fire-pit area and playground",
+          "altRu": "3D-визуализации костровой зоны и детской площадки в саду",
+          "asset": {
+            "_ref": "image-249f7c6cc83242c4c11c4b1c45f1a590b3db60a0-2012x2647-jpg",
+            "_type": "reference"
+          },
+          "caption": "Визуализации — костровая зона и детская площадка"
+        },
+        {
+          "_key": "bawpdw76",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bawpdw76s",
+              "_type": "span",
+              "marks": [],
+              "text": "Дополнительный лист показывает примеры композиций с декоративными злаками у бассейна и со стороны улицы, включая вейник и смешанную клумбу с лавандой и эхинацеей."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img12",
+          "_type": "image",
+          "alt": "Примери за лехи с декоративни треви край басейна и откъм улицата",
+          "altEn": "Examples of ornamental grass beds beside the pool and along the street",
+          "altRu": "Примеры цветников с декоративными травами у бассейна и со стороны улицы",
+          "asset": {
+            "_ref": "image-39ec5788dad8261f3e71c42104bcabc799eb138d-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Клумбы с декоративными злаками — примеры"
+        },
+        {
+          "_key": "bzg9gjo5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bzg9gjo5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Проектирование автоматического полива"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bdrqtv3c",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bdrqtv3cs",
+              "_type": "span",
+              "marks": [],
+              "text": "Схема показывает расположение дождевателей и зоны покрытия на плане сада."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img13",
+          "_type": "image",
+          "alt": "Схема на разположение на поливалките и зоните за поливане върху плана",
+          "altEn": "Sprinkler positions and irrigation coverage zones on the garden plan",
+          "altRu": "Схема расположения дождевателей и зон полива на плане сада",
+          "asset": {
+            "_ref": "image-e24bfb43455134f698a24ca035de1a7f4c1cdf3c-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Схема полива"
+        },
+        {
+          "_key": "bew9mmdf",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bew9mmdfs",
+              "_type": "span",
+              "marks": [],
+              "text": "Следующий лист содержит условные обозначения и схемы подключения контроллера к клапанам, а также информацию о дождевателях, капельной трубе, выборе источника воды, обслуживании и подготовке системы к зиме."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img14",
+          "_type": "image",
+          "alt": "Легенда, схеми на свързване и техническо описание на системата за автоматично поливане",
+          "altEn": "Legend, connection diagrams and technical description of the automatic irrigation system",
+          "altRu": "Легенда, схемы подключения и техническое описание системы автоматического полива",
+          "asset": {
+            "_ref": "image-68dcad44e16aaee7ddc881c728cfce7900aaab8b-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Схемы подключения и описание системы полива"
+        },
+        {
+          "_key": "bmij150v",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bmij150vs",
+              "_type": "span",
+              "marks": [],
+              "text": "План трубопроводов показывает трассы магистральных и зональных линий, капельную трубу, место клапанного бокса и позиции дождевателей."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img15",
+          "_type": "image",
+          "alt": "Трасе на тръбопровода и положение на шахтата с електроклапани върху плана",
+          "altEn": "Pipe routes and valve box position on the site plan",
+          "altRu": "Трасса трубопровода и расположение колодца с электроклапанами на плане",
+          "asset": {
+            "_ref": "image-e52dea838f9093d74f79aa419d481ed2357c8981-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Прокладка трубопровода"
+        },
+        {
+          "_key": "bzo2mug2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bzo2mug2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Ещё один чертёж объединяет схему полива с планом озеленения, чтобы одновременно видеть растения, дорожки, бассейн и зоны дождевателей и капельной трубы."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img16",
+          "_type": "image",
+          "alt": "Схема на поливане, наложена върху дендроплана с растения и пътеки",
+          "altEn": "Irrigation layout overlaid on the planting plan with plants and paths",
+          "altRu": "Схема полива, наложенная на дендроплан с растениями и дорожками",
+          "asset": {
+            "_ref": "image-5c0310c24929120097510ef348f8bd74d3c3ae2d-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Схема полива на плане озеленения"
+        },
+        {
+          "_key": "bjnhhon9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bjnhhon9s",
+              "_type": "span",
+              "marks": [],
+              "text": "Инструкция по монтажу состоит из восьми этапов: разметка и траншеи, прокладка трубопровода и кабеля, установка клапанного бокса и дождевателей, гидрант, капельный полив, контроллер с датчиком дождя и насосное оборудование."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "img17",
+          "_type": "image",
+          "alt": "Стъпки за монтаж: траншеи, тръби, клапани, пръскачки, хидрант, капково поливане и контролер",
+          "altEn": "Installation steps: trenches, pipes, valves, sprinklers, hydrant, drip irrigation and controller",
+          "altRu": "Этапы монтажа: траншеи, трубы, клапаны, дождеватели, гидрант, капельный полив и контроллер",
+          "asset": {
+            "_ref": "image-1be0872b1ce93931ad3d0af6e060b0146f8b46c1-1620x2160-jpg",
+            "_type": "reference"
+          },
+          "caption": "Инструкция по монтажу системы автоматического полива"
+        },
+        {
+          "_key": "b6q9g7hw",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6q9g7hws",
+              "_type": "span",
+              "marks": [],
+              "text": "От проекта к реализации"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bcqs7n5v",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bcqs7n5vs",
+              "_type": "span",
+              "marks": [],
+              "text": "Этот комплект показывает, как генеральный план, дендроплан, ассортимент растений, визуализации и схемы полива дополняют друг друга. Он не является доказательством того, что все работы уже выполнены на объекте: материал представляет проектную документацию и инструкции для последующей реализации."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bcpcis85",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bcpcis85a",
+              "_type": "span",
+              "marks": [],
+              "text": "Для индивидуального задания и обсуждения вашего участка посмотрите "
+            },
+            {
+              "_key": "bcpcis85b",
+              "_type": "span",
+              "marks": [
+                "serviceLink"
+              ],
+              "text": "услугу «Ландшафтный дизайн»"
+            },
+            {
+              "_key": "bcpcis85c",
+              "_type": "span",
+              "marks": [],
+              "text": " Florial."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "serviceLink",
+              "_type": "link",
+              "blank": false,
+              "href": "/services/landshaften-dizain"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bvow95xb",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bvow95xbs",
+              "_type": "span",
+              "marks": [],
+              "text": "Полезные связанные статьи"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bhcg8ijs",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bhcg8ijsa",
+              "_type": "span",
+              "marks": [],
+              "text": "О последовательности работ: "
+            },
+            {
+              "_key": "bhcg8ijsb",
+              "_type": "span",
+              "marks": [
+                "articleLink1"
+              ],
+              "text": "этапы создания ландшафтного проекта"
+            },
+            {
+              "_key": "bhcg8ijsc",
+              "_type": "span",
+              "marks": [],
+              "text": " в отдельной статье."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink1",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/etapi-landshaften-proekt-nesebar"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b9vl063q",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b9vl063qa",
+              "_type": "span",
+              "marks": [],
+              "text": "О связи проекта и посадок: "
+            },
+            {
+              "_key": "b9vl063qb",
+              "_type": "span",
+              "marks": [
+                "articleLink2"
+              ],
+              "text": "от ландшафтного дизайна к озеленению"
+            },
+            {
+              "_key": "b9vl063qc",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink2",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/landshaften-dizain-proekt-zasazhdenie"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b3s3o11o",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b3s3o11oa",
+              "_type": "span",
+              "marks": [],
+              "text": "О другом представленном проекте: "
+            },
+            {
+              "_key": "b3s3o11ob",
+              "_type": "span",
+              "marks": [
+                "articleLink3"
+              ],
+              "text": "ландшафтный проект студии Florial"
+            },
+            {
+              "_key": "b3s3o11oc",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "articleLink3",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/landshaften-proekt-nesebar"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Обложка проекта ландшафтного благоустройства садового центра Florial с садом, морем и домом",
+      "seoDescription": "Посмотрите подробный ландшафтный проект с генеральным планом, дендропланом, подбором растений, визуализациями и схемами автоматического полива. Проектирование садов в Несебре и районе.",
+      "seoTitle": "Ландшафтный проект сада: планы и полив | Florial",
+      "shortDescription": "Подробный пример проектной документации сада: генеральный план, дендроплан, подбор растений, визуализации и проект автоматического полива.",
+      "title": "Подробный ландшафтный проект сада — планы, растения и полив"
+    }
+  }
+}

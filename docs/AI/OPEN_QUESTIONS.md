@@ -1,14 +1,13 @@
-## 2026-12-29 — Blog editorial review still pending
+## 2026-12-30 — Three long blog articles: editorial review resolved
 
-- The approved first-stage blog corrections are published and recorded in the current changelog.
-- Editorial comparison remains open for the BG/RU/EN body content of:
-  - `landshaften-dizain-proekt-zasazhdenie`
-  - `landshaften-proekt-nesebar`
-  - `etapi-landshaften-proekt-nesebar`
-- Do not rewrite these articles based only on block counts or text length; compare semantic coverage and preserve valid localized adaptations before proposing exact edits.
-- SEO length tuning is a separate, non-critical follow-up: several blog SEO descriptions exceed the 160-character guideline and three titles exceed the 60-character guideline. No changes were authorized for this scope.
+- **Resolved:** semantic BG/RU/EN editorial review and publication for all three long articles.
+- `landshaften-dizain-proekt-zasazhdenie`: all three language bodies rewritten and aligned; old malformed claims and unrelated trailing fragments removed; SEO titles/descriptions and localized image ALT text checked.
+- `landshaften-proekt-nesebar`: BG published version retained; RU/EN completed to match the BG scope; outdated 50% advance language removed; all three existing images preserved in every locale with localized ALT text.
+- `podroben-landshaften-proekt-gradina`: published BG/RU/EN versions checked and confirmed complete; 16 images per locale preserved; project facts and related-article paths checked. No content write was needed.
+- Full Sanity document backups were committed to GitHub branch `content/blog-three-articles-complete-2026-12-30` before the two document edits. The documentation/backup PR is tracked separately.
+- Live Sanity published-perspective readback confirmed the first two publications. Public browser rendering was not checked; scheduled browser QA remains separate.
+- No open editorial blocker remains for these three articles. SEO performance/cannibalisation assessment through GSC is a separate measurement task, not an editorial publication blocker.
 
-- Production integration status: **resolved**. PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged into `main` as `0459bc819b718ffe98c54747d82c32cb748d14fe`; Cloudflare Pages Production deployment `18dd0484-8b97-4636-b264-1c0db193796d` succeeded on `https://florial-bg.com`. Exact merge-SHA Blog/Studio validation passed 665/665 tests ([52632806866](https://github.com/omaraandrey-dev/florial/actions/runs/52632806866)); full Production SSR/SEO and image-seed regression passed ([52632806297](https://github.com/omaraandrey-dev/florial/actions/runs/52632806297)). `main` and `develop` are synchronized. The three editorial comparisons above remain open.
 
 ## 2026-12-29 — PR #598 released to Production
 
