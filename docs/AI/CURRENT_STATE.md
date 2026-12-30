@@ -1,3 +1,9 @@
+## 2026-12-30 — Article 3 landscape-project editorial update
+
+- Sanity Production document `blogPost-etapi-landshaften-proekt-nesebar` was updated and published in BG/RU/EN. Published readback verified the slug, localized titles, unified contact details, removal of the obsolete address, and identical inline sketch asset across all three languages.
+- Pre-change document snapshot is stored in GitHub branch `backup/blog-etapi-landshaften-proekt-nesebar-2026-12-30` at `docs/backups/sanity/2026-12-30-blog-etapi-landshaften-proekt-nesebar-before-edit.json`.
+- Public page/browser QA and cache-visible verification remain pending. No frontend or infrastructure changes were made.
+
 ## 2026-12-29 — Blog corrections released to Production
 
 - PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged into `main`: `0459bc819b718ffe98c54747d82c32cb748d14fe`.
