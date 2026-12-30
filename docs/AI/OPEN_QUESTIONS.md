@@ -1,3 +1,8 @@
+## 2026-12-30 — Article 3 editorial review resolved
+
+- `etapi-landshaften-proekt-nesebar` has been rewritten and published in BG/RU/EN. Its old address was removed, phone/e-mail unified, and the RU/EN inline image now reuses the Bulgarian image asset. See the 2026-12-30 entry in `CHANGELOG.md`.
+- The remaining long-article editorial comparisons are `landshaften-dizain-proekt-zasazhdenie` and `landshaften-proekt-nesebar`. Do not infer edits from length alone; compare semantic coverage and request owner approval before Sanity writes.
+
 ## 2026-12-29 — Blog editorial review still pending
 
 - The approved first-stage blog corrections are published and recorded in the current changelog.
