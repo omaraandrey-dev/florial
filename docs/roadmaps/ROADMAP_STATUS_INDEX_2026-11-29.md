@@ -3,7 +3,7 @@
 - Closed the semantic BG/RU/EN editorial review and publication for all three long articles:
   - `landshaften-dizain-proekt-zasazhdenie` — all locales updated; unsupported claims and unrelated tail content removed; SEO and localized image ALT reviewed.
   - `landshaften-proekt-nesebar` — RU/EN aligned with the published BG version; obsolete 50% advance statement removed; three image assets retained in each locale.
-  - `podroben-landshaften-proekt-gradina` — all three published locales and 16 image entries per locale rechecked; no changes required.
+  - `podroben-landshaften-proekt-gradina` — all three locales and 16 image entries per locale rechecked; SEO metadata was shortened to the documented length limits and published.
 - Sanity Production readback confirmed publication of the two updated documents. The third was already complete.
 - Original documents backed up in GitHub branch `content/blog-three-articles-complete-2026-12-30`.
 - Public browser rendering remains unverified in this phase and is tracked under the separate browser QA item from 2027-01-05. Editorial work itself is closed.
