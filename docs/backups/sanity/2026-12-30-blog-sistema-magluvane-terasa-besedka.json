@@ -1,0 +1,1730 @@
+{
+  "_createdAt": "2026-10-24T09:15:27Z",
+  "_id": "blogPost-sistema-magluvane-terasa-besedka",
+  "_rev": "dzOtcRORnq12IBirRDs426",
+  "_system": {
+    "base": {
+      "id": "blogPost-sistema-magluvane-terasa-besedka",
+      "rev": "rrimNiVcixHc9ncyHi3iDI"
+    }
+  },
+  "_type": "blogPost",
+  "_updatedAt": "2026-12-29T13:38:43Z",
+  "cover": {
+    "_type": "image",
+    "alt": "Достъпна система за мъглуване за вашата тераса или беседка",
+    "asset": {
+      "_ref": "image-f0cf486c7f884b711933c5c294db4a164165b919-5616x2592-jpg",
+      "_type": "reference"
+    }
+  },
+  "gallery": [],
+  "isPublished": true,
+  "publishedAt": "2025-06-21T09:36:14.281Z",
+  "slug": {
+    "_type": "slug",
+    "current": "sistema-magluvane-terasa-besedka"
+  },
+  "sourceUrl": "https://bg.drop.od.ua/post/достъпна-система-за-мъглуване-за-вашата-тераса-или-беседка",
+  "tags": [
+    "Автоматично напояване"
+  ],
+  "title": "Достъпна система за мъглуване за вашата тераса или беседка",
+  "translations": {
+    "bg": {
+      "body": [
+        {
+          "_key": "b40",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b3z",
+              "_type": "span",
+              "marks": [],
+              "text": "Прохлада на живо — директно в нашия градински център!"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b44",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b41",
+              "_type": "span",
+              "marks": [],
+              "text": "Монтирахме демонстрационен комплект за мъглуване в градински център "
+            },
+            {
+              "_key": "b42",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Флориал (Несебър – Слънчев бряг)"
+            },
+            {
+              "_key": "b43",
+              "_type": "span",
+              "marks": [],
+              "text": ", за да видите лично как работи системата."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b48",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b45",
+              "_type": "span",
+              "marks": [],
+              "text": "Тази система е предназначена за "
+            },
+            {
+              "_key": "b46",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "охлаждане на въздуха в открити пространства"
+            },
+            {
+              "_key": "b47",
+              "_type": "span",
+              "marks": [],
+              "text": " — тераси, беседки, до басейни или барбекю зони."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b49",
+          "_type": "image",
+          "alt": "Разхлаждане с мъгла Слънчев бряг",
+          "asset": {
+            "_ref": "image-f0cf486c7f884b711933c5c294db4a164165b919-5616x2592-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "b4b",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4a",
+              "_type": "span",
+              "marks": [],
+              "text": "Система за мъглуване"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b4d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4c",
+              "_type": "span",
+              "marks": [],
+              "text": "🌀 Как работи?"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b4j",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4e",
+              "_type": "span",
+              "marks": [],
+              "text": "Системата разпръсква вода през фини дюзи под налягане "
+            },
+            {
+              "_key": "b4f",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "15 атмосфери"
+            },
+            {
+              "_key": "b4g",
+              "_type": "span",
+              "marks": [],
+              "text": ". Водата се превръща в мъгла, която "
+            },
+            {
+              "_key": "b4h",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "бързо се изпарява"
+            },
+            {
+              "_key": "b4i",
+              "_type": "span",
+              "marks": [],
+              "text": ", поглъщайки топлината от въздуха и създавайки приятно усещане за свежест."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b4n",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4k",
+              "_type": "span",
+              "marks": [],
+              "text": "Това е лесен и ефективен начин да "
+            },
+            {
+              "_key": "b4l",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "понижите температурата с 4–5 °C"
+            },
+            {
+              "_key": "b4m",
+              "_type": "span",
+              "marks": [],
+              "text": ", дори в най-горещите дни."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b4p",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4o",
+              "_type": "span",
+              "marks": [],
+              "text": "🧩 Какво включва комплектът?"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b4r",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4q",
+              "_type": "span",
+              "marks": [],
+              "text": "8 дюзи за мъглуване"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b4t",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4s",
+              "_type": "span",
+              "marks": [],
+              "text": "Водна помпа с налягане 15 атмосфери"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b4v",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4u",
+              "_type": "span",
+              "marks": [],
+              "text": "Филтър и свързващи тръби"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b4x",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4w",
+              "_type": "span",
+              "marks": [],
+              "text": "Цикличен програматор"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b4y",
+          "_type": "image",
+          "alt": "Тръба за система за мъглуване",
+          "asset": {
+            "_ref": "image-b4bb9d72465c3b3b95e14fa2c80b22f5c91edf01-1280x2775-jpg",
+            "_type": "reference"
+          },
+          "caption": "Система туманообразования Равда"
+        },
+        {
+          "_key": "b50",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b4z",
+              "_type": "span",
+              "marks": [],
+              "text": "Системата създава лека, освежаваща мъгла, която се усеща чудесно на открито и ви помага да прекарвате комфортно времето си през лятото."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b52",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b51",
+              "_type": "span",
+              "marks": [],
+              "text": "⚖ Междинно решение между ниско и високо налягане"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b54",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b53",
+              "_type": "span",
+              "marks": [],
+              "text": "Този комплект е златната среда между скъпите професионални системи и простите решения от водопроводна мрежа."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b56",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b55",
+              "_type": "span",
+              "marks": [],
+              "text": "✔ Добро разпръскване"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b58",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b57",
+              "_type": "span",
+              "marks": [],
+              "text": "✔ Осезаемо охлаждане"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b5a",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b59",
+              "_type": "span",
+              "marks": [],
+              "text": "✔ Леки капчици може да се утаят по повърхностите"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b5c",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5b",
+              "_type": "span",
+              "marks": [],
+              "text": "✔ Не изисква скъпа автоматика и сложна поддръжка"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b5g",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5d",
+              "_type": "span",
+              "marks": [],
+              "text": "✅ Идеален вариант за "
+            },
+            {
+              "_key": "b5e",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "комфорт на разумна цена"
+            },
+            {
+              "_key": "b5f",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [],
+          "style": "blockquote"
+        },
+        {
+          "_key": "b5j",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5h",
+              "_type": "span",
+              "marks": [],
+              "text": "Историческа цена от първоначалната публикация: 500 лв с монтаж"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b5l",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5k",
+              "_type": "span",
+              "marks": [],
+              "text": "В първоначалната публикация цената е включвала:"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "b5n",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5m",
+              "_type": "span",
+              "marks": [],
+              "text": "Всички необходими компоненти"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b5p",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5o",
+              "_type": "span",
+              "marks": [],
+              "text": "Монтаж и настройка"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b5r",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5q",
+              "_type": "span",
+              "marks": [],
+              "text": "Консултация за използване"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b5v",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5s",
+              "_type": "span",
+              "marks": [],
+              "text": "🔌 "
+            },
+            {
+              "_key": "b5t",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Какво е необходимо от клиента:"
+            },
+            {
+              "_key": "b5u",
+              "_type": "span",
+              "marks": [],
+              "text": "— стандартен контакт 220 V близо до мястото на монтаж— съд за вода (20–40 литра), от който системата да черпи вода"
+            }
+          ],
+          "markDefs": [],
+          "style": "blockquote"
+        },
+        {
+          "_key": "b5y",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5w",
+              "_type": "span",
+              "marks": [],
+              "text": "В първоначалната публикация комплектът е описан като решение без скрити такси и с монтаж под ключ."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b60",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b5z",
+              "_type": "span",
+              "marks": [],
+              "text": "📍 Зони на обслужване"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "b62",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b61",
+              "_type": "span",
+              "marks": [],
+              "text": "Посочената историческа цена от 500 лв е била валидна за обекти, разположени в:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b64",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b63",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Несебър"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b66",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b65",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Слънчев бряг"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b68",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b67",
+              "_type": "span",
+              "marks": [],
+              "text": "Работим също и в:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6a",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b69",
+              "_type": "span",
+              "marks": [],
+              "text": "Свети Влас"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6c",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6b",
+              "_type": "span",
+              "marks": [],
+              "text": "Елените"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6e",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6d",
+              "_type": "span",
+              "marks": [],
+              "text": "Равда"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6g",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6f",
+              "_type": "span",
+              "marks": [],
+              "text": "Кошарица"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6i",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6h",
+              "_type": "span",
+              "marks": [],
+              "text": "Каблешково"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6k",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6j",
+              "_type": "span",
+              "marks": [],
+              "text": "За други локации — моля, свържете се с нас за уточнение на възможностите и цените."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6m",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6l",
+              "_type": "span",
+              "marks": [],
+              "text": "🏡 Къде може да се монтира системата?"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b6o",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6n",
+              "_type": "span",
+              "marks": [],
+              "text": "В беседки"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6q",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6p",
+              "_type": "span",
+              "marks": [],
+              "text": "На тераси и веранди"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6s",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6r",
+              "_type": "span",
+              "marks": [],
+              "text": "До барбекюта и външни кухни"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6u",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6t",
+              "_type": "span",
+              "marks": [],
+              "text": "Около басейни"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6w",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6v",
+              "_type": "span",
+              "marks": [],
+              "text": "В частни дворове и търговски зони за отдих"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6y",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6x",
+              "_type": "span",
+              "marks": [],
+              "text": "👀 Искате да видите на живо?"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b72",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6z",
+              "_type": "span",
+              "marks": [],
+              "text": "Системата вече е монтирана и работи "
+            },
+            {
+              "_key": "b70",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "в нашия градински център"
+            },
+            {
+              "_key": "b71",
+              "_type": "span",
+              "marks": [],
+              "text": ".Можете да дойдете, да я включите, да усетите ефекта — и да направите поръчка на място!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b74",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b73",
+              "_type": "span",
+              "marks": [],
+              "text": "📞 Свържете се с нас:"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "b77",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b75",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Градински център Флориал"
+            },
+            {
+              "_key": "b76",
+              "_type": "span",
+              "marks": [],
+              "text": " ул. „Хан Крум“, 8230 Несебър (до супермаркет Janet)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7b",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b78",
+              "_type": "span",
+              "marks": [],
+              "text": "📧 Имейл: "
+            },
+            {
+              "_key": "b7a",
+              "_type": "span",
+              "marks": [
+                "b79"
+              ],
+              "text": "omaraandrey@gmail.com"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "b79",
+              "_type": "link",
+              "blank": false,
+              "href": "mailto:omaraandrey@gmail.com"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b7d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7c",
+              "_type": "span",
+              "marks": [],
+              "text": "📞 Телефон: +359 876 777 902"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7g",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7f",
+              "_type": "span",
+              "marks": [
+                "b7e"
+              ],
+              "text": "Недорогая система туманообразования для вашей террасы или беседки"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "b7e",
+              "_type": "link",
+              "blank": false,
+              "href": "/category/vsichko-za-polivane"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-bg-1",
+              "_type": "span",
+              "marks": [],
+              "text": "Следваща стъпка: разгледайте "
+            },
+            {
+              "_key": "cta-s-bg-1",
+              "_type": "span",
+              "marks": [
+                "cta-a-bg-1"
+              ],
+              "text": "услугите за автоматично напояване"
+            },
+            {
+              "_key": "cta-m-bg-1",
+              "_type": "span",
+              "marks": [],
+              "text": " или "
+            },
+            {
+              "_key": "cta-e-bg-1",
+              "_type": "span",
+              "marks": [
+                "cta-b-bg-1"
+              ],
+              "text": "оборудването за напояване"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-bg-1",
+              "_type": "link",
+              "href": "/services/avtomatichno-napoyavane"
+            },
+            {
+              "_key": "cta-b-bg-1",
+              "_type": "link",
+              "href": "/category/vsichko-za-polivane"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Достъпна система за мъглуване за вашата тераса или беседка",
+      "seoDescription": "Разгледайте принципа на работа и компонентите на система за мъглуване за тераси, беседки и зони около басейни. Вижте демонстрацията в градински център Florial.",
+      "seoTitle": "Система за мъглуване за тераси и беседки | Florial",
+      "shortDescription": "Вижте как работи системата за мъглуване за тераси и беседки, от какви компоненти се състои и как създава по-комфортна прохлада на открито.",
+      "title": "Достъпна система за мъглуване за вашата тераса или беседка"
+    },
+    "en": {
+      "body": [
+        {
+          "_key": "me1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Enjoy a cooling mist at Florial Garden Centre"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "me2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me2s",
+              "_type": "span",
+              "marks": [],
+              "text": "We installed a demonstration misting kit at Florial Garden Centre in Nessebar, near Sunny Beach, so visitors can see how the system works."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me3s",
+              "_type": "span",
+              "marks": [],
+              "text": "The system is designed to cool outdoor spaces such as terraces, gazebos, poolside areas and barbecue zones."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me4",
+          "_type": "image",
+          "alt": "Cooling mist system in Sunny Beach",
+          "asset": {
+            "_ref": "image-f0cf486c7f884b711933c5c294db4a164165b919-5616x2592-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "me5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me5s",
+              "_type": "span",
+              "marks": [],
+              "text": "How does it work?"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "me6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Water is pushed through fine nozzles at approximately 15 bar, creating a mist. The droplets evaporate quickly, absorbing heat from the air and creating a cooling sensation. The original article mentions a potential temperature reduction of 4–5°C; the actual effect depends on humidity, temperature and airflow."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me7s",
+              "_type": "span",
+              "marks": [],
+              "text": "What is included in the kit?"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "me8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me8s",
+              "_type": "span",
+              "marks": [],
+              "text": "The kit includes eight misting nozzles, a pump rated at about 15 bar, a filter, connecting tubing and a cyclic timer."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me9",
+          "_type": "image",
+          "alt": "Misting system in Ravda",
+          "asset": {
+            "_ref": "image-b4bb9d72465c3b3b95e14fa2c80b22f5c91edf01-1280x2775-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "me10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me10s",
+              "_type": "span",
+              "marks": [],
+              "text": "The system produces a light, refreshing mist to make spending time outdoors more comfortable during summer."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me11s",
+              "_type": "span",
+              "marks": [],
+              "text": "A middle ground between low and high pressure"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "me12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me12s",
+              "_type": "span",
+              "marks": [],
+              "text": "The kit is presented as an intermediate option between expensive professional high-pressure systems and simple misting solutions connected directly to the mains water supply."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me13s",
+              "_type": "span",
+              "marks": [],
+              "text": "Benefits include even misting, noticeable cooling, relatively simple controls and straightforward maintenance. Fine droplets may still settle on nearby surfaces."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me14s",
+              "_type": "span",
+              "marks": [],
+              "text": "Installation price"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "me15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me15s",
+              "_type": "span",
+              "marks": [],
+              "text": "The original article listed a price of BGN 500 including installation. It included the required components, installation and setup, plus usage advice. This is a historical price from the article, not a verified current offer."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me16s",
+              "_type": "span",
+              "marks": [],
+              "text": "What the customer needs to provide"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "me17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me17s",
+              "_type": "span",
+              "marks": [],
+              "text": "A standard 220 V power socket near the installation point and a water container of approximately 20–40 litres are required; the system draws water from this container."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me18s",
+              "_type": "span",
+              "marks": [],
+              "text": "The original article stated that there were no hidden charges and the kit was supplied turnkey. The current scope and price should be confirmed before ordering."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me19s",
+              "_type": "span",
+              "marks": [],
+              "text": "Service area"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "me20",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me20s",
+              "_type": "span",
+              "marks": [],
+              "text": "The original price applied to sites in Nessebar and Sunny Beach. Installation was also considered in Sveti Vlas, Elenite, Ravda, Kosharitsa and Kableshkovo. Availability and pricing for other locations should be checked."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me21s",
+              "_type": "span",
+              "marks": [],
+              "text": "Where can it be installed?"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "me22",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me22s",
+              "_type": "span",
+              "marks": [],
+              "text": "The system is suitable for gazebos, terraces and verandas, barbecue areas and outdoor kitchens, poolside spaces, private gardens and commercial outdoor seating areas."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "me23",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me23s",
+              "_type": "span",
+              "marks": [],
+              "text": "See the system in action"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "me24",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "me24s",
+              "_type": "span",
+              "marks": [],
+              "text": "A demonstration kit is installed at Florial Garden Centre, where visitors can see it operating and experience the misting effect."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-en-1",
+              "_type": "span",
+              "marks": [],
+              "text": "Next step: explore "
+            },
+            {
+              "_key": "cta-s-en-1",
+              "_type": "span",
+              "marks": [
+                "cta-a-en-1"
+              ],
+              "text": "automatic irrigation services"
+            },
+            {
+              "_key": "cta-m-en-1",
+              "_type": "span",
+              "marks": [],
+              "text": " or "
+            },
+            {
+              "_key": "cta-e-en-1",
+              "_type": "span",
+              "marks": [
+                "cta-b-en-1"
+              ],
+              "text": "irrigation equipment"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-en-1",
+              "_type": "link",
+              "href": "/services/avtomatichno-napoyavane"
+            },
+            {
+              "_key": "cta-b-en-1",
+              "_type": "link",
+              "href": "/category/vsichko-za-polivane"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "An Affordable Misting System for Your Terrace or Gazebo",
+      "seoDescription": "Explore an outdoor misting system for terraces, gazebos and poolside areas. See the demonstration setup at Florial Garden Centre.",
+      "seoTitle": "Outdoor Misting System for Terraces and Gazebos | Florial",
+      "shortDescription": "Discover how an outdoor misting system works, which components it uses and how it can make terraces, gazebos and poolside seating more comfortable.",
+      "title": "An Affordable Misting System for Your Terrace or Gazebo"
+    },
+    "ru": {
+      "body": [
+        {
+          "_key": "mr1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Прохлада прямо в садовом центре Florial"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "mr2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Мы установили демонстрационный комплект системы туманообразования в садовом центре Florial в Несебре, рядом с Солнечным Берегом, чтобы посетители могли увидеть, как он работает."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Система предназначена для охлаждения воздуха на открытых площадках: террасах, в беседках, возле бассейнов и зон барбекю."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr4",
+          "_type": "image",
+          "alt": "Охлаждение мелкодисперсным туманом в Солнечном Береге",
+          "asset": {
+            "_ref": "image-f0cf486c7f884b711933c5c294db4a164165b919-5616x2592-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "mr5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Как работает система?"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "mr6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Вода подаётся через тонкие форсунки под давлением около 15 бар и превращается в мелкий туман. Капли быстро испаряются, поглощая тепло из воздуха и создавая ощущение прохлады. В публикации указано возможное снижение температуры на 4–5 °C; фактический эффект зависит от влажности, температуры и движения воздуха."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Что входит в комплект?"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "mr8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr8s",
+              "_type": "span",
+              "marks": [],
+              "text": "В комплект входят восемь форсунок туманообразования, насос примерно на 15 бар, фильтр, соединительные трубки и циклический программатор."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr9",
+          "_type": "image",
+          "alt": "Система туманообразования в Равде",
+          "asset": {
+            "_ref": "image-b4bb9d72465c3b3b95e14fa2c80b22f5c91edf01-1280x2775-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "mr10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Система создаёт лёгкий освежающий туман, который помогает комфортнее проводить время на открытом воздухе летом."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr11s",
+              "_type": "span",
+              "marks": [],
+              "text": "Компромисс между низким и высоким давлением"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "mr12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr12s",
+              "_type": "span",
+              "marks": [],
+              "text": "Комплект позиционируется как промежуточное решение между дорогими профессиональными системами высокого давления и простыми системами, подключаемыми напрямую к водопроводу."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr13s",
+              "_type": "span",
+              "marks": [],
+              "text": "Преимущества: равномерное распыление, ощутимое охлаждение, относительно простая автоматика и несложное обслуживание. При этом мелкие капли могут оседать на окружающих поверхностях."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr14s",
+              "_type": "span",
+              "marks": [],
+              "text": "Стоимость установки"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "mr15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr15s",
+              "_type": "span",
+              "marks": [],
+              "text": "В исходной публикации указана цена 500 лв с монтажом. Она включала необходимые компоненты, установку и настройку, а также консультацию по использованию. Это историческая цена из публикации, а не подтверждённое актуальное предложение."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr16s",
+              "_type": "span",
+              "marks": [],
+              "text": "Что требуется от заказчика"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "mr17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr17s",
+              "_type": "span",
+              "marks": [],
+              "text": "Рядом с местом монтажа нужна стандартная розетка 220 В и ёмкость для воды объёмом примерно 20–40 литров, из которой система будет забирать воду."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr18s",
+              "_type": "span",
+              "marks": [],
+              "text": "В публикации указано, что скрытых доплат нет и комплект устанавливается под ключ; актуальный состав работ и цену следует согласовать перед заказом."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr19s",
+              "_type": "span",
+              "marks": [],
+              "text": "География обслуживания"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "mr20",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr20s",
+              "_type": "span",
+              "marks": [],
+              "text": "Указанная в исходной публикации цена относилась к объектам в Несебре и Солнечном Береге. Также рассматривались выезды в Святой Влас, Елените, Равду, Кошарицу и Каблешково. Для других населённых пунктов стоимость и возможность монтажа нужно уточнить."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr21s",
+              "_type": "span",
+              "marks": [],
+              "text": "Где можно установить систему?"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "mr22",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr22s",
+              "_type": "span",
+              "marks": [],
+              "text": "Система подходит для беседок, террас и веранд, зон барбекю и летних кухонь, площадок возле бассейнов, частных дворов и коммерческих зон отдыха."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "mr23",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr23s",
+              "_type": "span",
+              "marks": [],
+              "text": "Посмотрите систему в работе"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "mr24",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr24s",
+              "_type": "span",
+              "marks": [],
+              "text": "Демонстрационный комплект установлен в садовом центре Florial. Посетители могут посмотреть на его работу и оценить эффект туманообразования на месте."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-ru-1",
+              "_type": "span",
+              "marks": [],
+              "text": "Следующий шаг: посмотрите "
+            },
+            {
+              "_key": "cta-s-ru-1",
+              "_type": "span",
+              "marks": [
+                "cta-a-ru-1"
+              ],
+              "text": "услуги автоматического полива"
+            },
+            {
+              "_key": "cta-m-ru-1",
+              "_type": "span",
+              "marks": [],
+              "text": " или "
+            },
+            {
+              "_key": "cta-e-ru-1",
+              "_type": "span",
+              "marks": [
+                "cta-b-ru-1"
+              ],
+              "text": "оборудование для полива"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-ru-1",
+              "_type": "link",
+              "href": "/services/avtomatichno-napoyavane"
+            },
+            {
+              "_key": "cta-b-ru-1",
+              "_type": "link",
+              "href": "/category/vsichko-za-polivane"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Недорогая система туманообразования для террасы или беседки",
+      "seoDescription": "Узнайте, как работает система туманообразования для террас и зон отдыха у бассейна. Демонстрационный комплект можно увидеть в садовом центре Florial.",
+      "seoTitle": "Система туманообразования для террасы и беседки | Florial",
+      "shortDescription": "Как устроена система туманообразования для террасы или беседки, из каких компонентов она состоит и где её удобно использовать на открытом воздухе.",
+      "title": "Недорогая система туманообразования для террасы или беседки"
+    }
+  }
+}
