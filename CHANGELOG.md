@@ -1,6 +1,6 @@
 ## 2026-12-30 — Article 3 landscape-project editorial update published
 
-- Updated and published Sanity Production document `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`); final published revision: `[verified by Sanity readback]`.
+- Updated and published Sanity Production document `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`); final published revision: `AfAWD4LX6orDJ3ln98lKCY`.
 - Rewrote the Bulgarian article and aligned/enriched Russian and English with the same technical coverage: concept sketch, master plan, setting-out plan, planting plan/dendroplan, plant schedule, 3D visualisation, site measurement, functional zoning, plant placement, cost documentation and implementation.
 - Removed the obsolete Khan Krum / Janet address. Unified contact details across BG/RU/EN: +359 876 777 902 and omaraandrey@gmail.com.
 - Reused the Bulgarian inline sketch image in the RU and EN versions: `image-ca422dbbb9682c5e464b7d42b2ff10f567a5b394-640x468-jpg`; localized ALT text retained. Existing cover image, slug, SEO fields and service CTA links were preserved.
