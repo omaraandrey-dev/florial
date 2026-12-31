@@ -1,3 +1,12 @@
+## 2026-12-31 — Irrigation installation blog SEO descriptions shortened and published
+
+- Updated and published only the localized SEO description fields on Sanity Production document `blogPost-etapi-montazh-avtomatichna-polivna-instalatsiya` (slug `etapi-montazh-avtomatichna-polivna-instalatsiya`; URL `/blog/etapi-montazh-avtomatichna-polivna-instalatsiya`).
+- Replaced the BG/RU/EN descriptions with approved versions, reducing their lengths from 170/167/178 characters to 156/152/158 characters respectively.
+- Preserved the article body, localized titles, SEO titles, short descriptions, slug, cover and all image ALT values, image references, and internal links.
+- Created and re-read the complete pre-change Sanity JSON backup in `docs/backups/sanity/2026-12-31-blog-etapi-montazh-avtomatichna-polivna-instalatsiya-before-seo-description.json` on `develop`. Backup source revision: `4wsk3P4LWpbmPrrSds42Sk`.
+- Published revision: `AfAWD4LX6orDJ3ln9A9HTS`. A fresh Sanity Production `published` readback confirmed all three exact descriptions and the unchanged slug and cover asset/ALT.
+- No frontend, schema, API, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public page rendering and cache-visible metadata were not separately verified.
+
 ## 2026-12-30 — Misting-system blog article corrected and published in BG/RU/EN
 
 - Updated and published Sanity Production blog document `blogPost-sistema-magluvane-terasa-besedka` (slug `sistema-magluvane-terasa-besedka`; URL `/blog/sistema-magluvane-terasa-besedka`).
