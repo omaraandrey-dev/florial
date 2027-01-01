@@ -21,7 +21,7 @@ This entry reconciles the recent BG/RU/EN editorial review work with the earlier
 
 ### Completed / reviewed — do not repeat
 
-The following 15 articles have already been reviewed in the current editorial pass. Where a correction was approved, it was published and recorded in CHANGELOG; where no correction was needed or the owner declined a proposed change, no further write is authorized by this status entry.
+The following 16 articles have already been reviewed in the current editorial pass. Where a correction was approved, it was published and recorded in CHANGELOG; where no correction was needed or the owner declined a proposed change, no further write is authorized by this status entry.
 
 1. `cena-sistema-avtomatichno-napoyavane-burgas` — reviewed; no changes.
 2. `sistema-magluvane-terasa-besedka` — BG/RU/EN corrections published 2026-12-30.
@@ -38,6 +38,7 @@ The following 15 articles have already been reviewed in the current editorial pa
 13. `polivane-na-treva-razprskvachi-dyuzhi` — reviewed; no changes.
 14. `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` — reviewed; no changes.
 15. `rain-bird-istoriya-na-markata` — reviewed; owner explicitly chose to leave one minor English typo; no changes.
+16. `rozi-sympathy` — BG/RU/EN corrections published 2027-01-01; red Sympathie cultivar and current 12.50 EUR price confirmed by owner.
 
 ### Previously handled separately — exclude from this pass
 
@@ -46,6 +47,14 @@ The following 15 articles have already been reviewed in the current editorial pa
 ### Remaining editorial review
 
 1. `landshaften-proekt-nesebar` — owner confirmed on 2027-01-01 that this article has also been checked. Marked complete; do not repeat.
+
+### Audited and published 2027-01-01 — `rozi-sympathy`
+
+- Sanity Production document `blogPost-rozi-sympathy`, published revision `AfAWD4LX6orDJ3ln9BiHUu`; BG/RU/EN editorial corrections published and verified by fresh readback.
+- Standardized the cultivar to red Sympathie, retained the owner-confirmed 12.50 EUR price, removed three unrelated Bulgarian irrigation/misting blocks and removed unsupported limited-stock claims from all locales.
+- Corrected cultivar spelling in localized titles, SEO titles, body references and image ALT. Updated BG/RU/EN SEO descriptions and short descriptions; populated missing RU/EN cover ALT. Kept locale-specific inline image ALT and the valid rose-category / planting-service links.
+- Full pre-change Sanity JSON backup verified at `backups/sanity/2027-01-01-blogPost-rozi-sympathy.json` on `backup/blog-rozi-sympathy-2027-01-01`; source revision `rOW11EP0h6V5YhExSRTKve`.
+- Public slug and all image assets preserved. No frontend or infrastructure changes; public page/cache-visible QA remains unperformed.
 
 ### Audited and published 2027-01-01 — `kiparis-totem`
 
@@ -69,10 +78,11 @@ The following 15 articles have already been reviewed in the current editorial pa
 
 ### Remaining published blog articles not yet checked in this editorial pass
 
-The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. The following two published articles remain unchecked:
+The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. One published article remains unchecked:
 
 1. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
-2. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
+
+`rozi-sympathy` was corrected and published on 2027-01-01; see the audited-and-published entry below and the detailed record in `CHANGELOG.md`.
 
 Unpublished drafts are outside the public editorial-review scope and are not included here.
 
