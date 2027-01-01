@@ -4,7 +4,7 @@
 - Three approved fixes were published: remaining Cypress Totem BG/RU wording and removal of three unrelated BG blocks; Sympathie cover ALT correction in the three `translations.*.coverAlt` renderer fields; RU/EN CTA internal links for `landshaften-proekt-nesebar`.
 - All three complete pre-change raw documents were backed up and read back byte-for-byte on dedicated GitHub backup branches. Published Sanity readback confirmed the approved values, preserved slugs and cover assets, and no remaining drafts.
 - **Editorial review scope: CLOSED.** No unchecked published article remains in this pass. Separate SEO description/title length tuning and public visual/browser QA remain outside this closure.
-- `OPEN_QUESTIONS.md` was not modified because PR #603 remains an outstanding integration dependency; reconcile that shared file only after its integration, without overwriting its existing diff.
+- PR #603 was merged into `main` as `690825c020ee206ffcd2e1485e5237a123f5a95d`. After that integration, `docs/AI/OPEN_QUESTIONS.md`, `docs/AI/CURRENT_STATE.md`, `docs/AI/START_HERE.md` and `docs/TECHNICAL_PASSPORT.md` were reconciled on `develop`; the three long-article comparisons are closed, with SEO length tuning and public rendered-page QA retained as separate follow-ups.
 - No frontend, schema, D1, Cloudflare, DNS, cache purge, merge to `main` or Production code deployment.
 
 ## 2027-01-01 — `prodavane-traven-chim` editorial corrections published
