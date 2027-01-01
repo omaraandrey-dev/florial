@@ -1,3 +1,42 @@
+## 2027-01-01 — Blog editorial audit reconciliation (owner-confirmed working sequence)
+
+This entry reconciles the recent BG/RU/EN editorial review work with the earlier 2026-12-29 open-questions list. Do not select articles by Sanity creation order. Continue only from the pending list below.
+
+### Completed / reviewed — do not repeat
+
+The following 15 articles have already been reviewed in the current editorial pass. Where a correction was approved, it was published and recorded in CHANGELOG; where no correction was needed or the owner declined a proposed change, no further write is authorized by this status entry.
+
+1. `cena-sistema-avtomatichno-napoyavane-burgas` — reviewed; no changes.
+2. `sistema-magluvane-terasa-besedka` — BG/RU/EN corrections published 2026-12-30.
+3. `etapi-landshaften-proekt-nesebar` — BG/RU/EN editorial update published 2026-12-30; see PR #603 / its audit record.
+4. `godishna-poddruzhka-avtomatichni-sistemi` — BG/RU/EN corrections published; package prices confirmed by owner.
+5. `etapi-montazh-avtomatichna-polivna-instalatsiya` — localized SEO descriptions published 2026-12-31; body unchanged.
+6. `rain-bird-oborudvane` — reviewed; no changes.
+7. `montazh-remont-elektromagnitni-klapani` — reviewed; owner declined the proposed technical clarification; no changes.
+8. `montazh-programatori-avtomatichno-napoyavane` — reviewed; owner declined the proposed technical clarification; no changes.
+9. `montazh-podmyana-remont-razprskvachi-nesebar` — reviewed; no changes.
+10. `sravnenie-rotatorni-dyuzi-rain-bird-r-van-hunter-mp-rotator` — reviewed; possible wording differences were not authorized for editing.
+11. `kak-raboti-avtomatichnata-polivna-sistema` — reviewed; no changes.
+12. `avtomatika-za-polivane-rain-bird-kontroleri` — reviewed; no changes.
+13. `polivane-na-treva-razprskvachi-dyuzhi` — reviewed; no changes.
+14. `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` — reviewed; no changes.
+15. `rain-bird-istoriya-na-markata` — reviewed; owner explicitly chose to leave one minor English typo; no changes.
+
+### Previously handled separately — exclude from this pass
+
+- `landshaften-dizain-proekt-zasazhdenie` — owner confirmed it had already been handled separately. Do not repeat the audit unless explicitly requested.
+
+### Remaining editorial review
+
+1. `landshaften-proekt-nesebar` — compare the full BG/RU/EN body content semantically. The 2026-12-29 correction only removed an unmatched BG-only contact heading; it did not complete the full semantic editorial comparison. No Sanity edits are authorized by this roadmap entry.
+
+### Scope and status
+
+- This is an editorial BG/RU/EN content review, not a claim that every visual/browser/SEO/technical QA item for every article is complete.
+- The production SSR/SEO smoke covering 21 blog articles is a separate technical verification and does not replace semantic editorial review.
+- Keep the existing public slug, images, internal links and valid localized adaptations unless a specific issue is demonstrated and the owner approves an exact change.
+- The older three-item list in `docs/AI/OPEN_QUESTIONS.md` is stale: the first item was separately handled by owner confirmation, and the third was updated/published on 2026-12-30. Reconcile that shared file through the existing PR #603 integration before changing it; do not duplicate or overwrite its diff.
+
 ## 2026-12-29 — PR #599 blog corrections released to Production
 
 - PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged at `0459bc819b718ffe98c54747d82c32cb748d14fe`; `main` and `develop` are synchronized.
