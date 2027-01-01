@@ -1,3 +1,12 @@
+## 2027-01-01 — Final blog editorial control pass completed
+
+- Final published-content reconciliation completed across the 21 Sanity Production blog articles.
+- Three approved fixes were published: remaining Cypress Totem BG/RU wording and removal of three unrelated BG blocks; Sympathie cover ALT correction in the three `translations.*.coverAlt` renderer fields; RU/EN CTA internal links for `landshaften-proekt-nesebar`.
+- All three complete pre-change raw documents were backed up and read back byte-for-byte on dedicated GitHub backup branches. Published Sanity readback confirmed the approved values, preserved slugs and cover assets, and no remaining drafts.
+- **Editorial review scope: CLOSED.** No unchecked published article remains in this pass. Separate SEO description/title length tuning and public visual/browser QA remain outside this closure.
+- `OPEN_QUESTIONS.md` was not modified because PR #603 remains an outstanding integration dependency; reconcile that shared file only after its integration, without overwriting its existing diff.
+- No frontend, schema, D1, Cloudflare, DNS, cache purge, merge to `main` or Production code deployment.
+
 ## 2027-01-01 — `prodavane-traven-chim` editorial corrections published
 
 - Sanity Production article `blogPost-prodavane-traven-chim` / `prodavane-traven-chim`: owner-approved terminology consistency fixes to Bulgarian H2 blocks `bg-22` and `bg-45`, plus missing cover ALT translations in RU and EN.
@@ -84,15 +93,18 @@ The following 16 articles have already been reviewed in the current editorial pa
 
 - `podroben-landshaften-proekt-gradina` — BG/RU/EN audit complete. One translation detail (`модулната баня` / `модульной ванной` / `modular bathroom`) requires confirmation of the facility shown in the source plan before proposing a wording correction. No Sanity write was made.
 
-### Remaining published blog articles not yet checked in this editorial pass
+### Final reconciliation — 2027-01-01
 
-The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. One published article remains unchecked:
+The live Sanity Production published perspective contains 21 published blog articles. The final control pass has now reconciled the last three technical/editorial findings, and **no published article remains unchecked in this editorial pass**.
 
-1. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
+- `prodavane-traven-chim`: owner-approved BG heading corrections were published. Clarification: its `translations.*.coverAlt` fields were already populated; the added `cover.altRu/altEn` raw-object values are not used by the current blog renderer.
+- `kiparis-totem`: remaining BG English-name fragments and unrelated blocks corrected; RU typo corrected; confirmed garden-centre address preserved.
+- `rozi-sympathy`: actual rendered cover ALT fields `translations.*.coverAlt` corrected to the exact spelling “Sympathie” in BG/RU/EN.
+- `landshaften-proekt-nesebar`: RU/EN CTA internal links added to match the existing BG CTA destinations.
 
-`rozi-sympathy` was corrected and published on 2027-01-01; see the audited-and-published entry below and the detailed record in `CHANGELOG.md`.
+Exact Sanity revisions, backups, changed fields, and read-back evidence are recorded in `CHANGELOG.md`, entry “Blog editorial control pass: three final corrections published”. This closes the published-article editorial review scope. It does not claim visual/browser QA or completion of the separate SEO-length tuning backlog.
 
-Unpublished drafts are outside the public editorial-review scope and are not included here.
+Unpublished drafts remain outside the public editorial-review scope.
 
 ### Scope and status
 
