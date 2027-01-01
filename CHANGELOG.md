@@ -1,3 +1,16 @@
+## 2027-01-01 — Cypress Totem blog article corrected and published
+
+- Updated and published Sanity Production document `blogPost-kiparis-totem` (slug `kiparis-totem`; URL `/blog/kiparis-totem`) in BG/RU/EN.
+- Removed the unsupported 30 m mature-height claim from all three locales and replaced it with cultivar-specific wording that explains mature height varies by growing conditions and the individual specimen.
+- Corrected BG moisture from “high” to moderate, consistent with RU/EN and the published generic Cypress plant record.
+- Aligned cone-maturation wording across BG/RU/EN to approximately two years.
+- Removed the obsolete historical 100 BGN price reference from all three locales.
+- Removed the unrelated BG link to the yucca/palm category.
+- Preserved the BG garden-centre address block exactly as published; the owner confirmed it is a valid Florial garden-centre address. Preserved contact details, slug, cover, image references, localized image ALT and SEO fields.
+- Created and re-read the complete pre-change Sanity JSON backup at `docs/backups/sanity/2027-01-01-blog-kiparis-totem-before-edit.json` on branch `backup/blog-kiparis-totem-2027-01-01`. Source published revision: `dzOtcRORnq12IBirRDrNhn`.
+- Published revision: `lteIC3OhwOVWTrtfoxYeTQ`. Fresh Sanity Production published readback confirmed the corrected BG/RU/EN text, removal of obsolete price and irrelevant category link, and preservation of the garden-centre address, image assets and ALT.
+- No code, schema, API, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public page rendering/cache-visible content was not separately verified.
+
 ## 2026-12-31 — Irrigation installation blog SEO descriptions shortened and published
 
 - Updated and published only the localized SEO description fields on Sanity Production document `blogPost-etapi-montazh-avtomatichna-polivna-instalatsiya` (slug `etapi-montazh-avtomatichna-polivna-instalatsiya`; URL `/blog/etapi-montazh-avtomatichna-polivna-instalatsiya`).
