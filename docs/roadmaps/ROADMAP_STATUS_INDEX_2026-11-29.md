@@ -13,7 +13,7 @@ The following 15 articles have already been reviewed in the current editorial pa
 5. `etapi-montazh-avtomatichna-polivna-instalatsiya` — localized SEO descriptions published 2026-12-31; body unchanged.
 6. `rain-bird-oborudvane` — reviewed; no changes.
 7. `montazh-remont-elektromagnitni-klapani` — reviewed; owner declined the proposed technical clarification; no changes.
-8. `montazh-programatori-avtomatichno-napoyavane` — reviewed; owner declined the proposed technical clarification; no changes.
+8. Sanity document `5398768e-2661-49b5-9886-54b3d8218ba1` (controller installation/settings/replacement article) — reviewed; owner declined the proposed technical clarification; no changes. Slug not re-stated because it was not confirmed in the available record.
 9. `montazh-podmyana-remont-razprskvachi-nesebar` — reviewed; no changes.
 10. `sravnenie-rotatorni-dyuzi-rain-bird-r-van-hunter-mp-rotator` — reviewed; possible wording differences were not authorized for editing.
 11. `kak-raboti-avtomatichnata-polivna-sistema` — reviewed; no changes.
