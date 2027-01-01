@@ -1,3 +1,11 @@
+## 2027-01-01 — `prodavane-traven-chim` editorial corrections published
+
+- Sanity Production article `blogPost-prodavane-traven-chim` / `prodavane-traven-chim`: owner-approved terminology consistency fixes to Bulgarian H2 blocks `bg-22` and `bg-45`, plus missing cover ALT translations in RU and EN.
+- Exact values: “Доставка и полагане на рулонния тревен чим”; “Какво влияе върху цената на рулонния тревен чим?”; RU “Рулонный газон в Несебре”; EN “Rolled turf lawn in Nessebar”.
+- Full raw pre-change backup was saved and re-read in `backup/blog-prodavane-traven-chim-2027-01-01` at `backups/sanity/2027-01-01-blogPost-prodavane-traven-chim.json` (source revision `4wsk3P4LWpbmPrrSds85Io`).
+- Published revision `DCiK9rM0OwzwUCtJKMMPJm`; fresh Sanity Production readback confirmed all four values, unchanged slug/cover asset and 66 body blocks in each locale. No other article content changed.
+- Public page/cache visibility remains unverified; no cache purge. No code release or merge to `main`.
+
 ## 2027-01-01 — Detailed landscape-project article audited
 
 - Audited published Sanity Production article `podroben-landshaften-proekt-gradina` (document `52238416-ea46-4ba0-aa25-31c8b46ed6b8`, published revision `AfAWD4LX6orDJ3ln98Erxo`) in BG/RU/EN.
