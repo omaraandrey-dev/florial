@@ -1,3 +1,10 @@
+## 2027-01-01 — Read-only blog SEO length reconciliation
+
+- Queried the live Sanity Production published perspective for all 21 blog documents and measured the actual renderer fields `translations.*.seoTitle` and `translations.*.seoDescription` used by `src/lib/blog.ts` (main).
+- Screening result: 11 localized descriptions exceed 160 characters and two localized titles exceed 60 characters. Description candidates: `kak-raboti-avtomatichnata-polivna-sistema` (BG 197 / RU 198 / EN 207), `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` (BG 164), `maslina-sredizemnomorie` (EN 165), `nov-vnos-palmi-2025` (BG 198 / RU 179 / EN 212), `polivane-na-treva-razprskvachi-dyuzhi` (EN 168), `rain-bird-istoriya-na-markata` (BG 163 / EN 168).
+- Title candidates: `avtomatika-za-polivane-rain-bird-kontroleri` (EN 63) and `polivane-na-treva-razprskvachi-dyuzhi` (BG 64).
+- Character limits are screening guidelines, not a prediction of Google snippet truncation; pixel width and search intent need editorial review. No Sanity writes were made. Any text changes require a separate exact-scope owner approval and verified pre-change backups.
+
 ## 2027-01-01 — PR #603 integrated; published blog editorial scope closed
 
 - PR [#603](https://github.com/omaraandrey-dev/florial/pull/603) was merged into `main` using a merge commit: `690825c020ee206ffcd2e1485e5237a123f5a95d`.
