@@ -1,0 +1,1840 @@
+{
+  "_createdAt": "2026-10-24T09:15:41Z",
+  "_id": "blogPost-kiparis-totem",
+  "_rev": "lteIC3OhwOVWTrtfoxYeTQ",
+  "_system": {
+    "base": {
+      "id": "blogPost-kiparis-totem",
+      "rev": "dzOtcRORnq12IBirRDrNhn"
+    }
+  },
+  "_type": "blogPost",
+  "_updatedAt": "2027-01-01T08:18:33Z",
+  "cover": {
+    "_type": "image",
+    "alt": "Кипарис тотем в градината",
+    "asset": {
+      "_ref": "image-58ccbb45dd02bfdca820bf06bd2e937c776153a9-461x1000-jpg",
+      "_type": "reference"
+    }
+  },
+  "gallery": [],
+  "isPublished": true,
+  "publishedAt": "2024-11-19T07:40:12.703Z",
+  "slug": {
+    "_type": "slug",
+    "current": "kiparis-totem"
+  },
+  "sourceUrl": "https://bg.drop.od.ua/post/кипарис-тотем-перфектната-декорация-за-ваша-а-градина",
+  "tags": [
+    "Растения"
+  ],
+  "title": "Кипарис тотем: перфектната декорация за вашата градина",
+  "translations": {
+    "bg": {
+      "body": [
+        {
+          "_key": "brk",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "brf",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Описание"
+            },
+            {
+              "_key": "brg",
+              "_type": "span",
+              "marks": [],
+              "text": " "
+            },
+            {
+              "_key": "brh",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "на"
+            },
+            {
+              "_key": "bri",
+              "_type": "span",
+              "marks": [],
+              "text": " "
+            },
+            {
+              "_key": "brj",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "растението"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "brm",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "brl",
+              "_type": "span",
+              "marks": [],
+              "text": "Тотемният кипарис (Cupressus sempervirens ‘Totem’) е вечнозелено иглолистно дърво от семейство Кипарисови (Cupressaceae). Отличава се с тясна, гъста колонна корона и тъмнозелена хвоя, която запазва декоративния си вид през цялата година. Формата му го прави подходящ за вертикален акцент в градината и за композиции, в които се търси стройно вечнозелено растение."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bro",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "brn",
+              "_type": "span",
+              "marks": [],
+              "text": "Cypress Totem има тясна, гъста колонна корона, което го прави особено популярен в градинския дизайн. Неговите тъмнозелени игли запазват богатия си цвят през цялата година. Шишарките с овална форма узряват в рамките на две години, а семената са скрити вътре в тях."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "brq",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "brp",
+              "_type": "span",
+              "marks": [],
+              "text": "Сортът ‘Totem’ е ценен преди всичко заради тесния си колонен силует. Крайната височина зависи от възрастта, условията на отглеждане и конкретния екземпляр, затова не бива да се посочва обща височина от 30 метра за този сорт."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "brr",
+          "_type": "image",
+          "alt": "Кипарис Тотем в градина в Несебър",
+          "asset": {
+            "_ref": "image-58ccbb45dd02bfdca820bf06bd2e937c776153a9-461x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "brt",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "brs",
+              "_type": "span",
+              "marks": [],
+              "text": "продажба Кипарис тотем Несебър"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "brv",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bru",
+              "_type": "span",
+              "marks": [],
+              "text": "Местоположение: Слънце"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "brx",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "brw",
+              "_type": "span",
+              "marks": [],
+              "text": "Височина: зависи от условията на отглеждане и конкретния екземпляр."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "brz",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bry",
+              "_type": "span",
+              "marks": [],
+              "text": "Студоустойчивост: до -15°C (зона 8а)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bs1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bs0",
+              "_type": "span",
+              "marks": [],
+              "text": "Тип растение: Вечнозелено дърво"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bs3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bs2",
+              "_type": "span",
+              "marks": [],
+              "text": "Почва: Добре дренирана"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bs5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bs4",
+              "_type": "span",
+              "marks": [],
+              "text": "Влажност: умерена; избягвайте както преовлажняването, така и продължителното засушаване."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bs7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bs6",
+              "_type": "span",
+              "marks": [],
+              "text": "Шишарките узряват приблизително за две години."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bsc",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsa",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Грижа"
+            },
+            {
+              "_key": "bsb",
+              "_type": "span",
+              "marks": [],
+              "text": " за Cypress Totem"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "bse",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsd",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Поливане"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "bsg",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsf",
+              "_type": "span",
+              "marks": [],
+              "text": "Пролет и есен: обилно."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bsi",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsh",
+              "_type": "span",
+              "marks": [],
+              "text": "Зима: умерена."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bsk",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsj",
+              "_type": "span",
+              "marks": [],
+              "text": "През лятото: вода, когато почвата изсъхне."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bsm",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsl",
+              "_type": "span",
+              "marks": [],
+              "text": "Кипарисът не понася излишната влага и сушата, така че е важно да се поддържа баланс."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bso",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsn",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "почва"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "bsq",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsp",
+              "_type": "span",
+              "marks": [],
+              "text": "Cypress Totem предпочита рохкава, добре дренирана почва. За отглеждане в контейнер се препоръчва презасаждане на всеки три години през пролетта."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bst",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsr",
+              "_type": "span",
+              "marks": [],
+              "text": "Топ "
+            },
+            {
+              "_key": "bss",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "дресинг"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "bsv",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsu",
+              "_type": "span",
+              "marks": [],
+              "text": "Торовете се прилагат от май до август, веднъж месечно."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bsx",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsw",
+              "_type": "span",
+              "marks": [],
+              "text": "Възпроизвеждане"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bsz",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bsy",
+              "_type": "span",
+              "marks": [],
+              "text": "Резници: през пролетта или лятото."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bt1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bt0",
+              "_type": "span",
+              "marks": [],
+              "text": "Чрез семена: през пролетта."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bt5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bt2",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Възможни"
+            },
+            {
+              "_key": "bt3",
+              "_type": "span",
+              "marks": [],
+              "text": " "
+            },
+            {
+              "_key": "bt4",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "проблеми"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "bt7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bt6",
+              "_type": "span",
+              "marks": [],
+              "text": "Пожълтяване на листата: причинено от недостатъчно поливане, сух въздух, течение или излишък на калций в почвата."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bt9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bt8",
+              "_type": "span",
+              "marks": [],
+              "text": "Кафяви върхове на иглите: резултат от сух въздух или липса на влага."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btb",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bta",
+              "_type": "span",
+              "marks": [],
+              "text": "Червен акар: паразитира от долната страна на листата, оставяйки жълти петна. За борба с вредителя можете да използвате инсектициди или сапунен разтвор."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bth",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "btc",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Предимства"
+            },
+            {
+              "_key": "btd",
+              "_type": "span",
+              "marks": [],
+              "text": " на "
+            },
+            {
+              "_key": "bte",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Cypress"
+            },
+            {
+              "_key": "btf",
+              "_type": "span",
+              "marks": [],
+              "text": " "
+            },
+            {
+              "_key": "btg",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Totem"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "btj",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bti",
+              "_type": "span",
+              "marks": [],
+              "text": "Естетика: елегантна корона и наситен боров цвят."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btl",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "btk",
+              "_type": "span",
+              "marks": [],
+              "text": "Издръжливост: издържа на студове до -15°C."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btn",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "btm",
+              "_type": "span",
+              "marks": [],
+              "text": "Лесен за грижи: изисква редовно поливане и минимално хранене."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btp",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bto",
+              "_type": "span",
+              "marks": [],
+              "text": "Издръжливост: живее стотици години."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btr",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "btq",
+              "_type": "span",
+              "marks": [],
+              "text": "Cypress Totem ще бъде отличен избор за вашата градина или местност. Можете да го поръчате още сега в градински център Флориал Несебър."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btt",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bts",
+              "_type": "span",
+              "marks": [],
+              "text": "Оставете заявка на нашия уебсайт и ние ще ви доставим идеалното дърво за създаване на уникален пейзаж!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btv",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "btu",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Подарете си частица екзотика и хармония с Кипарис тотем от градински център Флориал!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "btz",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bty",
+              "_type": "span",
+              "marks": [],
+              "text": "Свързвайки се с нас, вие ще получите не само професионални съвети, но и индивидуален подход към подобряването на вашата територия. Нашите експерти ще предложат оптимални възможности за озеленяване, като се вземат предвид характеристиките на вашия парцел."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bu3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bu0",
+              "_type": "span",
+              "marks": [],
+              "text": "Направете своята градина невероятна с помощта на "
+            },
+            {
+              "_key": "bu1",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Флориал \\- вашият надежден партньор"
+            },
+            {
+              "_key": "bu2",
+              "_type": "span",
+              "marks": [],
+              "text": " в създаването на красиви и добре поддържани градински площи."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bu7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bu4",
+              "_type": "span",
+              "marks": [],
+              "text": "🌐 Нашият уебсайт: "
+            },
+            {
+              "_key": "bu6",
+              "_type": "span",
+              "marks": [
+                "bu5"
+              ],
+              "text": "ФЛОРИАЛ"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "bu5",
+              "_type": "link",
+              "blank": false,
+              "href": "/"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bub",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bu8",
+              "_type": "span",
+              "marks": [],
+              "text": "📧 Имейл: "
+            },
+            {
+              "_key": "bua",
+              "_type": "span",
+              "marks": [
+                "bu9"
+              ],
+              "text": "omaraandrey@gmail.com"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "bu9",
+              "_type": "link",
+              "blank": false,
+              "href": "mailto:omaraandrey@gmail.com"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bue",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "buc",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Florial Garden Center"
+            },
+            {
+              "_key": "bud",
+              "_type": "span",
+              "marks": [],
+              "text": " ul. \"Khan Krum\", 8230 Nesebar. Next to the store Janet"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bug",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "buf",
+              "_type": "span",
+              "marks": [],
+              "text": "📞 Телефон: +359876777902"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "buj",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bui",
+              "_type": "span",
+              "marks": [
+                "buh"
+              ],
+              "text": "Продава тревен чим Несебър"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "buh",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/prodavane-traven-chim"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bum",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bul",
+              "_type": "span",
+              "marks": [
+                "buk"
+              ],
+              "text": "Садовый Центр Флориал Несебр"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "buk",
+              "_type": "link",
+              "blank": false,
+              "href": "/"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-bg-6",
+              "_type": "span",
+              "marks": [],
+              "text": "Следваща стъпка: разгледайте "
+            },
+            {
+              "_key": "cta-s-bg-6",
+              "_type": "span",
+              "marks": [
+                "cta-a-bg-6"
+              ],
+              "text": "иглолистните растения"
+            },
+            {
+              "_key": "cta-m-bg-6",
+              "_type": "span",
+              "marks": [],
+              "text": " или "
+            },
+            {
+              "_key": "cta-e-bg-6",
+              "_type": "span",
+              "marks": [
+                "cta-b-bg-6"
+              ],
+              "text": "засаждане на растения"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-bg-6",
+              "_type": "link",
+              "href": "/category/igol_listni"
+            },
+            {
+              "_key": "cta-b-bg-6",
+              "_type": "link",
+              "href": "/services/zasazhdane-na-rasteniya"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Кипарис тотем в градината",
+      "seoDescription": "Запознайте се с кипарис Тотем и неговата характерна тясна, колонна корона. Научете повече за подходящото място, добре дренираната почва, поливането и грижите.",
+      "seoTitle": "Кипарис Тотем: характеристики и грижи | Florial",
+      "shortDescription": "Кипарис Тотем се отличава с тясна колонна корона и вечнозелена хвоя. Вижте какво място, почва и поливане са подходящи за отглеждането му.",
+      "title": "Кипарис тотем: перфектната декорация за вашата градина"
+    },
+    "en": {
+      "body": [
+        {
+          "_key": "ce1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Plant description"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "ce2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce2s",
+              "_type": "span",
+              "marks": [],
+              "text": "The Totem cypress (Cupressus sempervirens ‘Totem’), also known as Mediterranean cypress, is an evergreen tree in the Cupressaceae family. It originates from warm areas of the Mediterranean and the Middle East. Its ornamental qualities and hardiness have made it a familiar feature of European landscapes."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce3s",
+              "_type": "span",
+              "marks": [],
+              "text": "‘Totem’ has a narrow, dense, column-shaped crown, making it especially popular in garden design. Its dark green foliage retains its rich colour throughout the year. The oval cones take around two years to mature, with seeds held inside."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce4s",
+              "_type": "span",
+              "marks": [],
+              "text": "‘Totem’ is valued primarily for its narrow, columnar form. Its eventual height depends on age, growing conditions and the individual plant, so a general height of 30 metres should not be stated for this cultivar."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce5",
+          "_type": "image",
+          "alt": "Totem cypress for sale in Nessebar",
+          "asset": {
+            "_ref": "image-58ccbb45dd02bfdca820bf06bd2e937c776153a9-461x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "ce6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Position: full sun."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Mature height: varies with growing conditions and the individual plant."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce8s",
+              "_type": "span",
+              "marks": [],
+              "text": "Cold tolerance: approximately down to −15°C (zone 8a)."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce9s",
+              "_type": "span",
+              "marks": [],
+              "text": "Plant type: evergreen tree."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Soil: well drained."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce11s",
+              "_type": "span",
+              "marks": [],
+              "text": "Moisture: moderate; avoid waterlogging and prolonged dryness."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce12s",
+              "_type": "span",
+              "marks": [],
+              "text": "Cone maturation: approximately two years."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce14s",
+              "_type": "span",
+              "marks": [],
+              "text": "Caring for ‘Totem’ cypress"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "ce15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce15s",
+              "_type": "span",
+              "marks": [],
+              "text": "Watering"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "ce16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce16s",
+              "_type": "span",
+              "marks": [],
+              "text": "Water thoroughly in spring and autumn and moderately in winter. During summer, water when the soil begins to dry. Cypress does not tolerate either waterlogging or prolonged drought."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce17s",
+              "_type": "span",
+              "marks": [],
+              "text": "Soil"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "ce18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce18s",
+              "_type": "span",
+              "marks": [],
+              "text": "‘Totem’ prefers loose, well-drained soil. Container-grown plants are generally repotted in spring about every three years."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce19s",
+              "_type": "span",
+              "marks": [],
+              "text": "Feeding"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "ce20",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce20s",
+              "_type": "span",
+              "marks": [],
+              "text": "Apply a suitable conifer fertiliser from May to August, usually once a month."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce21s",
+              "_type": "span",
+              "marks": [],
+              "text": "Propagation"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "ce22",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce22s",
+              "_type": "span",
+              "marks": [],
+              "text": "By cuttings in spring or summer, or by seed in spring."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce23",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce23s",
+              "_type": "span",
+              "marks": [],
+              "text": "Possible problems"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "ce24",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce24s",
+              "_type": "span",
+              "marks": [],
+              "text": "Yellowing foliage may be caused by insufficient watering, dry air, draughts or excess calcium in the soil."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce25",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce25s",
+              "_type": "span",
+              "marks": [],
+              "text": "Brown needle tips often indicate dry air or a lack of moisture."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce26",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce26s",
+              "_type": "span",
+              "marks": [],
+              "text": "Spider mites may leave yellow spots on the foliage. If pests appear, use a suitable plant-protection product according to its instructions."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce27",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce27s",
+              "_type": "span",
+              "marks": [],
+              "text": "Benefits of ‘Totem’ cypress"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "ce28",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce28s",
+              "_type": "span",
+              "marks": [],
+              "text": "Appearance: an elegant, narrow crown and rich green foliage."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce29",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce29s",
+              "_type": "span",
+              "marks": [],
+              "text": "Hardiness: can tolerate temperatures around −15°C under suitable conditions."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce30",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce30s",
+              "_type": "span",
+              "marks": [],
+              "text": "Relatively easy to maintain when planted in the right position and watered appropriately."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce31",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce31s",
+              "_type": "span",
+              "marks": [],
+              "text": "Longevity: cypress trees can live for hundreds of years in favourable conditions."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce32",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce32s",
+              "_type": "span",
+              "marks": [],
+              "text": "‘Totem’ cypress makes a distinctive feature in a garden or landscape. Consider its mature height, need for sun and preference for well-drained soil when choosing a planting site."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ce33",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ce33s",
+              "_type": "span",
+              "marks": [],
+              "text": "Add a Mediterranean touch to your garden with a Totem cypress from Florial Garden Centre."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-en-6",
+              "_type": "span",
+              "marks": [],
+              "text": "Next step: explore "
+            },
+            {
+              "_key": "cta-s-en-6",
+              "_type": "span",
+              "marks": [
+                "cta-a-en-6"
+              ],
+              "text": "coniferous plants"
+            },
+            {
+              "_key": "cta-m-en-6",
+              "_type": "span",
+              "marks": [],
+              "text": " or "
+            },
+            {
+              "_key": "cta-e-en-6",
+              "_type": "span",
+              "marks": [
+                "cta-b-en-6"
+              ],
+              "text": "planting service"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-en-6",
+              "_type": "link",
+              "href": "/category/igol_listni"
+            },
+            {
+              "_key": "cta-b-en-6",
+              "_type": "link",
+              "href": "/services/zasazhdane-na-rasteniya"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Cypress Totem: A Distinctive Garden Feature",
+      "seoDescription": "Discover the columnar Totem cypress and the main considerations for planting and caring for it, including site selection, soil drainage and watering.",
+      "seoTitle": "Totem Cypress: Features and Garden Care | Florial",
+      "shortDescription": "An introduction to Totem cypress, its narrow columnar shape and evergreen foliage, with guidance on sunlight, well-drained soil, watering and garden care.",
+      "title": "Cypress Totem: A Distinctive Garden Feature"
+    },
+    "ru": {
+      "body": [
+        {
+          "_key": "cr1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Описание растения"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "cr2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Кипарис тотем (Cupressus sempervirens ‘Totem’), или средиземноморский кипарис, — вечнозелёное дерево семейства Кипарисовые. Его родина — тёплые районы Средиземноморья и Ближнего Востока. Благодаря декоративности и выносливости кипарис стал характерным элементом европейских ландшафтов."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Кипарис ‘Totem’ отличается узкой, плотной колонновидной кроной, поэтому особенно популярен в садовом дизайне. Тёмно-зелёная хвоя сохраняет насыщенный цвет круглый год. Овальные шишки созревают примерно за два года, а семена находятся внутри."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr4s",
+              "_type": "span",
+              "marks": [],
+              "text": "Сортът ‘Totem’ ценится прежде всего за узкую колонновидную форму. Итоговая высота зависит от возраста, условий выращивания и конкретного экземпляра, поэтому указывать для этого сорта общую высоту 30 метров некорректно."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr5",
+          "_type": "image",
+          "alt": "Кипарис тотем — купить в Несебре",
+          "asset": {
+            "_ref": "image-58ccbb45dd02bfdca820bf06bd2e937c776153a9-461x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "cr6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Место посадки: солнечное."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Высота: зависит от условий выращивания и конкретного экземпляра."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr8s",
+              "_type": "span",
+              "marks": [],
+              "text": "Морозостойкость: примерно до −15 °C (зона 8a)."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr9s",
+              "_type": "span",
+              "marks": [],
+              "text": "Тип растения: вечнозелёное дерево."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Почва: хорошо дренированная."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr11s",
+              "_type": "span",
+              "marks": [],
+              "text": "Влажность: умеренная; важен баланс без застоя воды."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr12s",
+              "_type": "span",
+              "marks": [],
+              "text": "Созревание шишек: примерно два года."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr14s",
+              "_type": "span",
+              "marks": [],
+              "text": "Уход за кипарисом ‘Totem’"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "cr15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr15s",
+              "_type": "span",
+              "marks": [],
+              "text": "Полив"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "cr16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr16s",
+              "_type": "span",
+              "marks": [],
+              "text": "Весной и осенью поливайте обильно, зимой — умеренно. Летом поливайте по мере подсыхания почвы. Кипарис плохо переносит как переувлажнение, так и длительную засуху."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr17s",
+              "_type": "span",
+              "marks": [],
+              "text": "Почва"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "cr18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr18s",
+              "_type": "span",
+              "marks": [],
+              "text": "Кипарис предпочитает рыхлую, хорошо дренированную почву. Растения в контейнерах рекомендуется пересаживать весной примерно раз в три года."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr19s",
+              "_type": "span",
+              "marks": [],
+              "text": "Подкормка"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "cr20",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr20s",
+              "_type": "span",
+              "marks": [],
+              "text": "Удобрения обычно вносят с мая по август один раз в месяц, выбирая состав, подходящий для хвойных растений."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr21s",
+              "_type": "span",
+              "marks": [],
+              "text": "Размножение"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "cr22",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr22s",
+              "_type": "span",
+              "marks": [],
+              "text": "Черенками — весной или летом; семенами — весной."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr23",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr23s",
+              "_type": "span",
+              "marks": [],
+              "text": "Возможные проблемы"
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_key": "cr24",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr24s",
+              "_type": "span",
+              "marks": [],
+              "text": "Пожелтение хвои может быть связано с недостаточным поливом, сухим воздухом, сквозняками или избытком кальция в почве."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr25",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr25s",
+              "_type": "span",
+              "marks": [],
+              "text": "Коричневые кончики хвои часто появляются из-за сухого воздуха или недостатка влаги."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr26",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr26s",
+              "_type": "span",
+              "marks": [],
+              "text": "Паутинный клещ может оставлять жёлтые пятна на хвое. При обнаружении вредителей используйте подходящее средство защиты растений согласно инструкции."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr27",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr27s",
+              "_type": "span",
+              "marks": [],
+              "text": "Преимущества кипариса ‘Totem’"
+            }
+          ],
+          "style": "h3"
+        },
+        {
+          "_key": "cr28",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr28s",
+              "_type": "span",
+              "marks": [],
+              "text": "Эстетика: элегантная узкая крона и насыщенная зелёная хвоя."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr29",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr29s",
+              "_type": "span",
+              "marks": [],
+              "text": "Выносливость: переносит морозы примерно до −15 °C при подходящих условиях."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr30",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr30s",
+              "_type": "span",
+              "marks": [],
+              "text": "Относительно простой уход при правильном выборе места и регулярном поливе."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr31",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr31s",
+              "_type": "span",
+              "marks": [],
+              "text": "Долговечность: при благоприятных условиях кипарисы могут жить сотни лет."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr32",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr32s",
+              "_type": "span",
+              "marks": [],
+              "text": "Кипарис ‘Totem’ станет выразительным акцентом сада или участка. При выборе учитывайте его будущую высоту, солнечное место и потребность в хорошо дренированной почве."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cr33",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cr33s",
+              "_type": "span",
+              "marks": [],
+              "text": "Добавьте саду средиземноморский характер с кипарисом тотем из садового центра Florial."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-ru-6",
+              "_type": "span",
+              "marks": [],
+              "text": "Следующий шаг: посмотрите "
+            },
+            {
+              "_key": "cta-s-ru-6",
+              "_type": "span",
+              "marks": [
+                "cta-a-ru-6"
+              ],
+              "text": "хвойные растения"
+            },
+            {
+              "_key": "cta-m-ru-6",
+              "_type": "span",
+              "marks": [],
+              "text": " или "
+            },
+            {
+              "_key": "cta-e-ru-6",
+              "_type": "span",
+              "marks": [
+                "cta-b-ru-6"
+              ],
+              "text": "услугу посадки растений"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-ru-6",
+              "_type": "link",
+              "href": "/category/igol_listni"
+            },
+            {
+              "_key": "cta-b-ru-6",
+              "_type": "link",
+              "href": "/services/zasazhdane-na-rasteniya"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Кипарис Тотем — идеальное украшение сада",
+      "seoDescription": "Познакомьтесь с кипарисом Тотем и его характерной колонновидной формой. В статье собраны основные рекомендации по месту посадки, почве, поливу и уходу.",
+      "seoTitle": "Кипарис Тотем: особенности и уход | Florial",
+      "shortDescription": "Описание кипариса Тотем с узкой колонновидной кроной и вечнозелёной хвоей, а также рекомендации по освещению, дренажу почвы и поливу.",
+      "title": "Кипарис Тотем — идеальное украшение сада"
+    }
+  }
+}
