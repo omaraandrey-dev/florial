@@ -1,3 +1,16 @@
+## 2027-01-01 — Blog article `prodavane-traven-chim` editorial corrections published
+
+- Updated the existing Sanity Production blog document `blogPost-prodavane-traven-chim` (`prodavane-traven-chim`) after explicit owner approval.
+- Corrected only two Bulgarian H2 labels for terminology consistency:
+  - `bg-22`: “Доставка и полагане на рулонния тревен чим”.
+  - `bg-45`: “Какво влияе върху цената на рулонния тревен чим?”
+- Added the missing cover ALT translations: RU “Рулонный газон в Несебре”; EN “Rolled turf lawn in Nessebar”.
+- Preserved all other fields and content, including the BG cover ALT, all 66 body blocks in each BG/RU/EN locale, the cover image asset, slug, prices, internal links, inline image assets/ALT and published date. Pre-publish comparison confirmed that only the two approved BG body blocks and the two cover ALT fields differed from the backup.
+- Complete pre-change raw Sanity document backup (source revision `4wsk3P4LWpbmPrrSds85Io`) was saved and re-read/verified in GitHub branch `backup/blog-prodavane-traven-chim-2027-01-01`, file `backups/sanity/2027-01-01-blogPost-prodavane-traven-chim.json`.
+- Sanity draft was created from the verified published revision, checked against the backup, and published with revision guard. Published revision: `DCiK9rM0OwzwUCtJKMMPJm`. Fresh Production readback confirmed `isPublished: true`, unchanged slug and cover asset, exact four approved values, and 66 body blocks per locale.
+- No Sanity schema, frontend code, API, D1, Cloudflare setting/secret, DNS or cache purge was changed. Public rendered-page visibility was not checked; the public content cache may delay display.
+- Documentation-only record on `develop`; no merge/PR to `main` and no Production code deployment.
+
 ## 2027-01-01 — Sympathie rose blog article corrected and published
 
 - Updated and published Sanity Production document `blogPost-rozi-sympathy` (slug `rozi-sympathy`; URL `/blog/rozi-sympathy`) in BG/RU/EN.
