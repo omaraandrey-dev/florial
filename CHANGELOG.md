@@ -1,3 +1,13 @@
+## 2027-01-01 — Rolled turf blog article corrections published
+
+- Updated and published Sanity Production document `blogPost-kupete-travna-plosht` (slug `kupete-travna-plosht`) in the approved limited scope.
+- Bulgarian article title changed to `Купете качествен рулонен тревен чим в Слънчев бряг` in both the document title and BG translation title.
+- Corrected the Russian sentence in the delivery/handling section (`ru-038`) to: `Дёрн остаётся живым материалом: его не следует надолго оставлять свёрнутым на солнце, где он может перегреваться.`
+- Owner confirmed the engineering source requirement of 3.5 bar at 3 m³/h, rolled-turf dimensions/weight/pallet specifications, and overnight delivery schedule. Existing published article data was retained; no unsupported values were introduced.
+- Created and re-read the full pre-change JSON backup at `docs/backups/sanity/2027-01-01-blog-kupete-travna-plosht-before-edit.json` on branch `backup/blog-kupete-travna-plosht-2027-01-01`; source published revision `4wsk3P4LWpbmPrrSdsLAZ6`.
+- Published revision: `AfAWD4LX6orDJ3ln9BbAF6`. Fresh Sanity Production readback confirmed title and Russian correction; confirmed `isPublished: true`, unchanged slug, 76 body blocks per locale, five images per locale, and preserved cover asset/ALT.
+- No frontend, schema, API, D1, Cloudflare, DNS, secret or cache changes. Public page rendering/cache-visible content was not separately verified.
+
 ## 2027-01-01 — Cypress Totem blog article corrected and published
 
 - Updated and published Sanity Production document `blogPost-kiparis-totem` (slug `kiparis-totem`; URL `/blog/kiparis-totem`) in BG/RU/EN.
