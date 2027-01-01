@@ -1,10 +1,24 @@
+## 2027-01-01 — Blog editorial control pass: three final corrections published
+
+- Completed the final read-only reconciliation of the three remaining findings across published Sanity Production articles. All writes below were explicitly approved by the owner.
+- **`blogPost-kiparis-totem`** (`kiparis-totem`): localized remaining BG references to “Кипарис Тотем”; corrected the BG care/benefits headings; corrected the Russian typo “Сортът” to “Сорт”; removed three unrelated BG blocks (`brt`, `buj`, `bum`). The previously confirmed garden-centre address block was preserved exactly. BG body count changed from 47 to 44 only because those three blocks were removed; RU/EN counts remain 33.
+- **`blogPost-rozi-sympathy`** (`rozi-sympathy`): corrected the actual renderer fields `translations.bg.coverAlt`, `translations.ru.coverAlt`, `translations.en.coverAlt` to “Продажба на рози от сорта Sympathie”, “Продажа розы сорта Sympathie” and “Sympathie Climbing Roses”. The existing cover asset and all body content were preserved (16 body items per locale).
+- **`blogPost-landshaften-proekt-nesebar`** (`landshaften-proekt-nesebar`): added two matching internal links to the existing RU and EN CTA blocks. “ландшафтный дизайн” / “landscape design” links to `/services/landshaften-dizain`; “озеленение садов” / “garden landscaping” links to `/services/ozelenyavane`. BG CTA links were unchanged; body counts remain 46/36/36 (BG/RU/EN).
+- Full pre-change raw JSON backups for all three documents were created from the exact source revisions and re-read with byte-for-byte content equality:
+  - `backups/sanity/2027-01-01-blogPost-kiparis-totem.json` on `backup/sanity/2027-01-01-blogPost-kiparis-totem` (source revision `lteIC3OhwOVWTrtfoxYeTQ`).
+  - `backups/sanity/2027-01-01-blogPost-rozi-sympathy.json` on `backup/sanity/2027-01-01-blogPost-rozi-sympathy` (source revision `AfAWD4LX6orDJ3ln9BiHUu`).
+  - `backups/sanity/2027-01-01-blogPost-landshaften-proekt-nesebar.json` on `backup/sanity/2027-01-01-blogPost-landshaften-proekt-nesebar` (source revision `lteIC3OhwOVWTrtforjJWy`).
+- Drafts were created with optimistic revision guards, inspected before publication, then all three were published. Fresh Sanity Production raw readback confirmed the exact approved content, unchanged slugs and cover asset references, and no remaining drafts for these IDs. Published revision returned by the readback: `AfAWD4LX6orDJ3ln9Bxple`.
+- No Sanity schema, frontend code, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public rendered-page/cache-visible QA was not performed; the public content cache may delay display.
+- No merge/PR to `main` and no Production code deployment.
+
 ## 2027-01-01 — Blog article `prodavane-traven-chim` editorial corrections published
 
 - Updated the existing Sanity Production blog document `blogPost-prodavane-traven-chim` (`prodavane-traven-chim`) after explicit owner approval.
 - Corrected only two Bulgarian H2 labels for terminology consistency:
   - `bg-22`: “Доставка и полагане на рулонния тревен чим”.
   - `bg-45`: “Какво влияе върху цената на рулонния тревен чим?”
-- Added the missing cover ALT translations: RU “Рулонный газон в Несебре”; EN “Rolled turf lawn in Nessebar”.
+- Added `cover.altRu` = “Рулонный газон в Несебре” and `cover.altEn` = “Rolled turf lawn in Nessebar” to the raw Sanity cover object. A later renderer audit confirmed that `src/lib/blog.ts` reads `translations.*.coverAlt` for the displayed cover ALT; those three localized `coverAlt` fields were already populated and were left unchanged. The added `cover.altRu/altEn` values are not consumed by the current blog renderer.
 - Preserved all other fields and content, including the BG cover ALT, all 66 body blocks in each BG/RU/EN locale, the cover image asset, slug, prices, internal links, inline image assets/ALT and published date. Pre-publish comparison confirmed that only the two approved BG body blocks and the two cover ALT fields differed from the backup.
 - Complete pre-change raw Sanity document backup (source revision `4wsk3P4LWpbmPrrSds85Io`) was saved and re-read/verified in GitHub branch `backup/blog-prodavane-traven-chim-2027-01-01`, file `backups/sanity/2027-01-01-blogPost-prodavane-traven-chim.json`.
 - Sanity draft was created from the verified published revision, checked against the backup, and published with revision guard. Published revision: `DCiK9rM0OwzwUCtJKMMPJm`. Fresh Production readback confirmed `isPublished: true`, unchanged slug and cover asset, exact four approved values, and 66 body blocks per locale.
@@ -17,7 +31,7 @@
 - Owner confirmed the cultivar is the red Sympathie rose and the price of **12.50 EUR** is current. Updated all three localized bodies to describe the red flowers only; retained the confirmed price in all locales.
 - Removed three unrelated irrigation/misting link blocks from the Bulgarian body. Removed the unsupported “limited quantities” urgency claim from BG/RU/EN because stock status was not separately confirmed.
 - Standardized cultivar spelling to `Sympathie` in titles, SEO titles and relevant body/image ALT text. Rewrote BG/RU/EN SEO descriptions and short descriptions so they accurately describe a red climbing rose and its use on arches, pergolas, walls and fences, without promising care advice that the article does not contain.
-- Added the missing RU and EN localized ALT values to the cover image. Each localized article body retains its own two inline images with locale-specific ALT; no unnecessary `altRu`/`altEn` fields were added to those body image objects.
+- The raw cover object already had `cover.altRu` and `cover.altEn`; a later renderer audit confirmed that displayed blog-cover ALT comes from `translations.*.coverAlt` in `src/lib/blog.ts`. The three `translations.*.coverAlt` values were subsequently corrected to use the exact cultivar spelling `Sympathie` (see the 2027-01-01 control-pass entry below). Each localized article body retains its own two inline images with locale-specific ALT; no unnecessary `altRu`/`altEn` fields were added to those body image objects.
 - Preserved the public slug, cover and inline image assets, valid rose-category and planting-service links, and all unrelated body content.
 - Created and re-read the complete pre-change Sanity JSON backup at `backups/sanity/2027-01-01-blogPost-rozi-sympathy.json` on branch `backup/blog-rozi-sympathy-2027-01-01`. Source published revision: `rOW11EP0h6V5YhExSRTKve`.
 - Published revision: `AfAWD4LX6orDJ3ln9BiHUu`. Fresh Sanity Production `published` readback confirmed `isPublished: true`, unchanged slug, 16 body items per locale, corrected red-colour copy and price, removal of the three unrelated BG blocks and unsupported stock claims, and populated BG/RU/EN cover ALT.
