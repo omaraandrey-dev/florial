@@ -48,7 +48,7 @@ The following 15 articles have already been reviewed in the current editorial pa
 
 ### Remaining published blog articles not yet checked in this editorial pass
 
-The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the separately handled landscape articles, the following five published articles remain unchecked:
+The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the separately handled landscape articles, the following six published articles remain unchecked:
 
 1. `landshaften-proekt-zima-burgas` — «Зимата в Бургас е чудесно време за ландшафтен дизайн»
 2. `maslina-sredizemnomorie` — «Маслината в градината: избор, озеленяване и професионално засаждане»
