@@ -7,6 +7,16 @@
 - This is a documentation-only integration. No frontend code, Sanity schema/data, D1, Cloudflare settings/secrets, DNS or Production deployment was changed by PR #603.
 - The remaining documentation updates on `develop` will be integrated through the normal `develop → main` PR after exact diff and CI checks.
 
+## 2026-12-30 — Article 3 landscape-project editorial update published
+
+- Updated and published Sanity Production document `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`); final published revision: `AfAWD4LX6orDJ3ln98lKCY`.
+- Rewrote the Bulgarian article and aligned/enriched Russian and English with the same technical coverage: concept sketch, master plan, setting-out plan, planting plan/dendroplan, plant schedule, 3D visualisation, site measurement, functional zoning, plant placement, cost documentation and implementation.
+- Removed the obsolete Khan Krum / Janet address. Unified contact details across BG/RU/EN: +359 876 777 902 and omaraandrey@gmail.com.
+- Reused the Bulgarian inline sketch image in the RU and EN versions: `image-ca422dbbb9682c5e464b7d42b2ff10f567a5b394-640x468-jpg`; localized ALT text retained. Existing cover image, slug, SEO fields and service CTA links were preserved.
+- Created and verified a complete pre-change snapshot in GitHub branch `backup/blog-etapi-landshaften-proekt-nesebar-2026-12-30`, file `docs/backups/sanity/2026-12-30-blog-etapi-landshaften-proekt-nesebar-before-edit.json` (backup commit `dfba4825586b99bc06d3442fd8d9ed2d13b3601d`).
+- Published readback verified the unchanged slug, all three localized titles, three matching inline image references, three copies of the phone and email, and absence of the old address and old 179×131 image. No frontend, schema, API, D1, Cloudflare configuration, DNS or secrets were changed.
+- Public rendered-page/browser QA and cache-visible verification remain pending; no claim is made about visual rendering.
+
 ## 2027-01-01 — Blog editorial control pass: three final corrections published
 
 - Completed the final read-only reconciliation of the three remaining findings across published Sanity Production articles. All writes below were explicitly approved by the owner.
