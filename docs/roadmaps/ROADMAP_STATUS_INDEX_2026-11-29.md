@@ -30,18 +30,25 @@ The following 15 articles have already been reviewed in the current editorial pa
 
 1. `landshaften-proekt-nesebar` — owner confirmed on 2027-01-01 that this article has also been checked. Marked complete; do not repeat.
 
+### Audited 2027-01-01 — `kiparis-totem`
+
+- Live Sanity Production published document `blogPost-kiparis-totem`, revision `dzOtcRORnq12IBirRDrNhn`; read-only audit of BG/RU/EN content, SEO, image ALT/assets and internal links completed.
+- The article is checked and must not be counted among the unchecked articles. Findings were reported to the owner; potential content corrections remain pending explicit approval. No Sanity writes or publication were performed.
+- Main findings: BG moisture value says “high” while RU/EN and the live plant record say moderate; BG cone/fruit field says “October” while other locales differ and botanical reference describes cone maturation over about two years; 30 m is a species-level height and does not match cultivar-specific sources (5–6 m in Generalitat Valenciana guide; 8–12 m in RHS); BG-only old Khan Krum/Janet address; BG has 15 more blocks than RU/EN, including additional promo/contact/internal-link material; the BG-only yucca category link is weakly relevant. SEO lengths are within the current title/description limits; all three locales use the same image asset with localized ALT; category, service and grass-blog link targets exist in live Sanity.
+- Related live plant record `plants/shrub-cypress` is generic Cypress, not a confirmed ‘Totem’ cultivar product. Its current published data lists height 10 m, water needs medium, min winter temperature −15 °C, price €50 and availability on request; do not present this as a confirmed price/stock for the ‘Totem’ cultivar.
+- No edits made. The exact proposed correction plan awaits owner approval.
+
 ### Remaining published blog articles not yet checked in this editorial pass
 
 The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the two separately handled landscape articles, the following eight published articles remain unchecked:
 
-1. `kiparis-totem` — «Кипарис тотем: перфектната декорация за вашата градина»
-2. `kupete-travna-plosht` — «Купете качествена тревна площ в Слънчев бряг»
-3. `landshaften-proekt-zima-burgas` — «Зимата в Бургас е чудесно време за ландшафтен дизайн»
-4. `maslina-sredizemnomorie` — «Маслината в градината: избор, озеленяване и професионално засаждане»
-5. `nov-vnos-palmi-2025` — «Палми за градината: избор, продажба и засаждане в Несебър»
-6. `podroben-landshaften-proekt-gradina` — «Подробен ландшафтен проект за градина – планове, растения и поливане»
-7. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
-8. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
+1. `kupete-travna-plosht` — «Купете качествена тревна площ в Слънчев бряг»
+2. `landshaften-proekt-zima-burgas` — «Зимата в Бургас е чудесно време за ландшафтен дизайн»
+3. `maslina-sredizemnomorie` — «Маслината в градината: избор, озеленяване и професионално засаждане»
+4. `nov-vnos-palmi-2025` — «Палми за градината: избор, продажба и засаждане в Несебър»
+5. `podroben-landshaften-proekt-gradina` — «Подробен ландшафтен проект за градина – планове, растения и поливане»
+6. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
+7. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
 
 This list is based on the live published Sanity inventory, not document creation order or `_updatedAt`. Unpublished drafts are outside the 21-article public editorial-review scope and are not included here.
 
