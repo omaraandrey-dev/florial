@@ -1,3 +1,11 @@
+## 2027-01-01 — Long-form blog editorial comparisons closed
+
+- Completed the BG/RU/EN editorial review sequence for the three long-form articles previously listed as pending: `landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar` and `etapi-landshaften-proekt-nesebar`. The first two were confirmed reviewed by the owner during the current sequence; the third was checked read-only against Sanity Production in this pass.
+- `etapi-landshaften-proekt-nesebar`: all three locales have 62 body blocks, one localized image ALT, two internal links and populated localized SEO/cover metadata. Its two linked service documents were verified active. No Sanity content edit was needed.
+- `nov-vnos-palmi-2025` was re-read as the next article in the sequence: 53 body blocks, six inline images and 16 internal links per locale; localized ALT and cover metadata are present. No content edit was made. SEO descriptions remain above the 160-character guideline (BG 198, RU 179, EN 212) and are tracked as a separate non-critical follow-up.
+- Olive article wording correction is recorded in the current `CHANGELOG.md`; its published read-back and backup are documented there.
+- No frontend, schema, D1, Cloudflare configuration, DNS or deployment changes were made in this editorial pass.
+
 ## 2027-01-01 — Blog editorial audit reconciliation (owner-confirmed working sequence)
 
 This entry reconciles the recent BG/RU/EN editorial review work with the earlier 2026-12-29 open-questions list. Do not select articles by Sanity creation order. Continue only from the pending list below.
