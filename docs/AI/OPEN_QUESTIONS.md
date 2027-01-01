@@ -1,14 +1,14 @@
-## 2026-12-29 — Blog editorial review still pending
+## 2027-01-01 — Long-form blog editorial comparison completed
 
-- The approved first-stage blog corrections are published and recorded in the current changelog.
-- Editorial comparison remains open for the BG/RU/EN body content of:
-  - `landshaften-dizain-proekt-zasazhdenie`
-  - `landshaften-proekt-nesebar`
-  - `etapi-landshaften-proekt-nesebar`
-- Do not rewrite these articles based only on block counts or text length; compare semantic coverage and preserve valid localized adaptations before proposing exact edits.
-- SEO length tuning is a separate, non-critical follow-up: several blog SEO descriptions exceed the 160-character guideline and three titles exceed the 60-character guideline. No changes were authorized for this scope.
+- The previously listed BG/RU/EN semantic editorial comparisons are now closed for:
+  - `landshaften-dizain-proekt-zasazhdenie` — reviewed and confirmed by the owner in the current article-review sequence.
+  - `landshaften-proekt-nesebar` — reviewed and confirmed by the owner in the current article-review sequence.
+  - `etapi-landshaften-proekt-nesebar` — read-only Sanity Production review completed in this pass.
+- For `etapi-landshaften-proekt-nesebar` (document `blogPost-etapi-landshaften-proekt-nesebar`, published revision `AfAWD4LX6orDJ3ln98lKCY`), all three locales contain 62 body blocks, one inline image with a localized ALT in each locale, two internal links and populated localized title/SEO/cover ALT fields. Both service destinations (`landshaften-dizain` and `ozelenyavane`) were confirmed active in Sanity Production. No translation gap or correction requiring a Sanity write was identified.
+- The palm article `nov-vnos-palmi-2025` was also re-read in Sanity Production: 53 body blocks, six inline images and 16 internal links per locale; localized image ALT and cover ALT are present, and linked service/category/blog documents were confirmed. No content write was made. Its SEO descriptions are 198/179/212 characters (BG/RU/EN), above the 160-character guideline; this remains part of the separate non-critical SEO-length follow-up.
+- The SEO length follow-up remains open and separate: several blog SEO descriptions exceed the 160-character guideline and three titles exceed the 60-character guideline. No broad SEO rewrite is authorized by this audit.
+- Production integration status for PR #599 remains resolved as recorded below.
 
-- Production integration status: **resolved**. PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged into `main` as `0459bc819b718ffe98c54747d82c32cb748d14fe`; Cloudflare Pages Production deployment `18dd0484-8b97-4636-b264-1c0db193796d` succeeded on `https://florial-bg.com`. Exact merge-SHA Blog/Studio validation passed 665/665 tests ([52632806866](https://github.com/omaraandrey-dev/florial/actions/runs/52632806866)); full Production SSR/SEO and image-seed regression passed ([52632806297](https://github.com/omaraandrey-dev/florial/actions/runs/52632806297)). `main` and `develop` are synchronized. The three editorial comparisons above remain open.
 
 ## 2026-12-29 — PR #598 released to Production
 
