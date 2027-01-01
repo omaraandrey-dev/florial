@@ -1,3 +1,10 @@
+## 2027-01-01 — Blog editorial scope completed; PR #603 integrated
+
+- PR [#603](https://github.com/omaraandrey-dev/florial/pull/603) merged into `main` as `690825c020ee206ffcd2e1485e5237a123f5a95d`. It is a documentation-only record of the 2026-12-30 Sanity Production update to `etapi-landshaften-proekt-nesebar`.
+- The final editorial reconciliation of all 21 published blog articles is complete. The approved 2027-01-01 corrections to `kiparis-totem`, `rozi-sympathy` and `landshaften-proekt-nesebar` were published, backed up and read back from Sanity Production.
+- The editorial review roadmap is closed. SEO title/description length tuning and public rendered-page/cache-visible QA remain separate follow-ups; see `docs/AI/OPEN_QUESTIONS.md`.
+- No code, Sanity schema, D1, Cloudflare setting/secret, DNS or Production deployment was changed by PR #603. Remaining documentation reconciliation is on `develop` for the normal integration PR.
+
 ## 2026-12-29 — Blog corrections released to Production
 
 - PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged into `main`: `0459bc819b718ffe98c54747d82c32cb748d14fe`.

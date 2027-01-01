@@ -1,19 +1,10 @@
-## 2026-12-30 — Article 3 editorial review resolved
+## 2027-01-01 — Published blog editorial review closed; remaining follow-ups
 
-- `etapi-landshaften-proekt-nesebar` has been rewritten and published in BG/RU/EN. Its old address was removed, phone/e-mail unified, and the RU/EN inline image now reuses the Bulgarian image asset. See the 2026-12-30 entry in `CHANGELOG.md`.
-- The remaining long-article editorial comparisons are `landshaften-dizain-proekt-zasazhdenie` and `landshaften-proekt-nesebar`. Do not infer edits from length alone; compare semantic coverage and request owner approval before Sanity writes.
-
-## 2026-12-29 — Blog editorial review still pending
-
-- The approved first-stage blog corrections are published and recorded in the current changelog.
-- Editorial comparison remains open for the BG/RU/EN body content of:
-  - `landshaften-dizain-proekt-zasazhdenie`
-  - `landshaften-proekt-nesebar`
-  - `etapi-landshaften-proekt-nesebar`
-- Do not rewrite these articles based only on block counts or text length; compare semantic coverage and preserve valid localized adaptations before proposing exact edits.
-- SEO length tuning is a separate, non-critical follow-up: several blog SEO descriptions exceed the 160-character guideline and three titles exceed the 60-character guideline. No changes were authorized for this scope.
-
-- Production integration status: **resolved**. PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged into `main` as `0459bc819b718ffe98c54747d82c32cb748d14fe`; Cloudflare Pages Production deployment `18dd0484-8b97-4636-b264-1c0db193796d` succeeded on `https://florial-bg.com`. Exact merge-SHA Blog/Studio validation passed 665/665 tests ([52632806866](https://github.com/omaraandrey-dev/florial/actions/runs/52632806866)); full Production SSR/SEO and image-seed regression passed ([52632806297](https://github.com/omaraandrey-dev/florial/actions/runs/52632806297)). `main` and `develop` are synchronized. The three editorial comparisons above remain open.
+- **Closed:** the BG/RU/EN editorial comparison and correction scope for all 21 published Sanity Production blog articles. The three previously listed long-article comparisons (`landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar`, `etapi-landshaften-proekt-nesebar`) have been reviewed/reconciled; the final approved corrections to `kiparis-totem`, `rozi-sympathy` and `landshaften-proekt-nesebar` were published on 2027-01-01. Do not reopen these editorial checks absent a new observed defect or owner request.
+- PR [#603](https://github.com/omaraandrey-dev/florial/pull/603), which records the 2026-12-30 publication of `etapi-landshaften-proekt-nesebar`, was merged into `main` on 2027-01-01 as `690825c020ee206ffcd2e1485e5237a123f5a95d`.
+- **Still open — SEO length tuning:** several blog SEO descriptions exceed the 160-character guideline and three titles exceed the 60-character guideline. This is a separate, non-critical optimization; do not change published Sanity content without a separate exact-scope owner approval and verified backups.
+- **Still open — public rendered-page QA:** verify the updated article content and links after the relevant public cache window, using an approved available checker. No visual/browser QA or cache purge is claimed for the editorial pass.
+- Full article-level correction, backup and readback evidence is recorded in `CHANGELOG.md` and `docs/roadmaps/ROADMAP_STATUS_INDEX_2026-11-29.md`.
 
 ## 2026-12-29 — PR #598 released to Production
 

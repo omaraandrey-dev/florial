@@ -1,3 +1,12 @@
+## 2027-01-01 — PR #603 integrated; published blog editorial scope closed
+
+- PR [#603](https://github.com/omaraandrey-dev/florial/pull/603) was merged into `main` using a merge commit: `690825c020ee206ffcd2e1485e5237a123f5a95d`.
+- The PR records the approved Sanity Production publication of `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`), its verified backup, unified contacts, shared BG/RU/EN inline image and outstanding public-render QA limitation.
+- The final 2027-01-01 editorial control pass is also complete: the 21 published Sanity Production blog articles have been reconciled; the last approved corrections for `kiparis-totem`, `rozi-sympathy` and `landshaften-proekt-nesebar` are published and backed up. Details and exact revisions are in the adjacent 2027-01-01 entry below.
+- `OPEN_QUESTIONS.md` is now reconciled: the three long-article comparisons are closed. SEO title/description length tuning and public rendered-page/cache-visible QA remain separate follow-ups.
+- This is a documentation-only integration. No frontend code, Sanity schema/data, D1, Cloudflare settings/secrets, DNS or Production deployment was changed by PR #603.
+- The remaining documentation updates on `develop` will be integrated through the normal `develop → main` PR after exact diff and CI checks.
+
 ## 2026-12-30 — Article 3 landscape-project editorial update published
 
 - Updated and published Sanity Production document `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`); final published revision: `AfAWD4LX6orDJ3ln98lKCY`.
@@ -7,6 +16,116 @@
 - Created and verified a complete pre-change snapshot in GitHub branch `backup/blog-etapi-landshaften-proekt-nesebar-2026-12-30`, file `docs/backups/sanity/2026-12-30-blog-etapi-landshaften-proekt-nesebar-before-edit.json` (backup commit `dfba4825586b99bc06d3442fd8d9ed2d13b3601d`).
 - Published readback verified the unchanged slug, all three localized titles, three matching inline image references, three copies of the phone and email, and absence of the old address and old 179×131 image. No frontend, schema, API, D1, Cloudflare configuration, DNS or secrets were changed.
 - Public rendered-page/browser QA and cache-visible verification remain pending; no claim is made about visual rendering.
+
+## 2027-01-01 — Blog editorial control pass: three final corrections published
+
+- Completed the final read-only reconciliation of the three remaining findings across published Sanity Production articles. All writes below were explicitly approved by the owner.
+- **`blogPost-kiparis-totem`** (`kiparis-totem`): localized remaining BG references to “Кипарис Тотем”; corrected the BG care/benefits headings; corrected the Russian typo “Сортът” to “Сорт”; removed three unrelated BG blocks (`brt`, `buj`, `bum`). The previously confirmed garden-centre address block was preserved exactly. BG body count changed from 47 to 44 only because those three blocks were removed; RU/EN counts remain 33.
+- **`blogPost-rozi-sympathy`** (`rozi-sympathy`): corrected the actual renderer fields `translations.bg.coverAlt`, `translations.ru.coverAlt`, `translations.en.coverAlt` to “Продажба на рози от сорта Sympathie”, “Продажа розы сорта Sympathie” and “Sympathie Climbing Roses”. The existing cover asset and all body content were preserved (16 body items per locale).
+- **`blogPost-landshaften-proekt-nesebar`** (`landshaften-proekt-nesebar`): added two matching internal links to the existing RU and EN CTA blocks. “ландшафтный дизайн” / “landscape design” links to `/services/landshaften-dizain`; “озеленение садов” / “garden landscaping” links to `/services/ozelenyavane`. BG CTA links were unchanged; body counts remain 46/36/36 (BG/RU/EN).
+- Full pre-change raw JSON backups for all three documents were created from the exact source revisions and re-read with byte-for-byte content equality:
+  - `backups/sanity/2027-01-01-blogPost-kiparis-totem.json` on `backup/sanity/2027-01-01-blogPost-kiparis-totem` (source revision `lteIC3OhwOVWTrtfoxYeTQ`).
+  - `backups/sanity/2027-01-01-blogPost-rozi-sympathy.json` on `backup/sanity/2027-01-01-blogPost-rozi-sympathy` (source revision `AfAWD4LX6orDJ3ln9BiHUu`).
+  - `backups/sanity/2027-01-01-blogPost-landshaften-proekt-nesebar.json` on `backup/sanity/2027-01-01-blogPost-landshaften-proekt-nesebar` (source revision `lteIC3OhwOVWTrtforjJWy`).
+- Drafts were created with optimistic revision guards, inspected before publication, then all three were published. Fresh Sanity Production raw readback confirmed the exact approved content, unchanged slugs and cover asset references, and no remaining drafts for these IDs. Published revision returned by the readback: `AfAWD4LX6orDJ3ln9Bxple`.
+- No Sanity schema, frontend code, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public rendered-page/cache-visible QA was not performed; the public content cache may delay display.
+- No merge/PR to `main` and no Production code deployment.
+
+## 2027-01-01 — Blog article `prodavane-traven-chim` editorial corrections published
+
+- Updated the existing Sanity Production blog document `blogPost-prodavane-traven-chim` (`prodavane-traven-chim`) after explicit owner approval.
+- Corrected only two Bulgarian H2 labels for terminology consistency:
+  - `bg-22`: “Доставка и полагане на рулонния тревен чим”.
+  - `bg-45`: “Какво влияе върху цената на рулонния тревен чим?”
+- Added `cover.altRu` = “Рулонный газон в Несебре” and `cover.altEn` = “Rolled turf lawn in Nessebar” to the raw Sanity cover object. A later renderer audit confirmed that `src/lib/blog.ts` reads `translations.*.coverAlt` for the displayed cover ALT; those three localized `coverAlt` fields were already populated and were left unchanged. The added `cover.altRu/altEn` values are not consumed by the current blog renderer.
+- Preserved all other fields and content, including the BG cover ALT, all 66 body blocks in each BG/RU/EN locale, the cover image asset, slug, prices, internal links, inline image assets/ALT and published date. Pre-publish comparison confirmed that only the two approved BG body blocks and the two cover ALT fields differed from the backup.
+- Complete pre-change raw Sanity document backup (source revision `4wsk3P4LWpbmPrrSds85Io`) was saved and re-read/verified in GitHub branch `backup/blog-prodavane-traven-chim-2027-01-01`, file `backups/sanity/2027-01-01-blogPost-prodavane-traven-chim.json`.
+- Sanity draft was created from the verified published revision, checked against the backup, and published with revision guard. Published revision: `DCiK9rM0OwzwUCtJKMMPJm`. Fresh Production readback confirmed `isPublished: true`, unchanged slug and cover asset, exact four approved values, and 66 body blocks per locale.
+- No Sanity schema, frontend code, API, D1, Cloudflare setting/secret, DNS or cache purge was changed. Public rendered-page visibility was not checked; the public content cache may delay display.
+- Documentation-only record on `develop`; no merge/PR to `main` and no Production code deployment.
+
+## 2027-01-01 — Sympathie rose blog article corrected and published
+
+- Updated and published Sanity Production document `blogPost-rozi-sympathy` (slug `rozi-sympathy`; URL `/blog/rozi-sympathy`) in BG/RU/EN.
+- Owner confirmed the cultivar is the red Sympathie rose and the price of **12.50 EUR** is current. Updated all three localized bodies to describe the red flowers only; retained the confirmed price in all locales.
+- Removed three unrelated irrigation/misting link blocks from the Bulgarian body. Removed the unsupported “limited quantities” urgency claim from BG/RU/EN because stock status was not separately confirmed.
+- Standardized cultivar spelling to `Sympathie` in titles, SEO titles and relevant body/image ALT text. Rewrote BG/RU/EN SEO descriptions and short descriptions so they accurately describe a red climbing rose and its use on arches, pergolas, walls and fences, without promising care advice that the article does not contain.
+- The raw cover object already had `cover.altRu` and `cover.altEn`; a later renderer audit confirmed that displayed blog-cover ALT comes from `translations.*.coverAlt` in `src/lib/blog.ts`. The three `translations.*.coverAlt` values were subsequently corrected to use the exact cultivar spelling `Sympathie` (see the 2027-01-01 control-pass entry below). Each localized article body retains its own two inline images with locale-specific ALT; no unnecessary `altRu`/`altEn` fields were added to those body image objects.
+- Preserved the public slug, cover and inline image assets, valid rose-category and planting-service links, and all unrelated body content.
+- Created and re-read the complete pre-change Sanity JSON backup at `backups/sanity/2027-01-01-blogPost-rozi-sympathy.json` on branch `backup/blog-rozi-sympathy-2027-01-01`. Source published revision: `rOW11EP0h6V5YhExSRTKve`.
+- Published revision: `AfAWD4LX6orDJ3ln9BiHUu`. Fresh Sanity Production `published` readback confirmed `isPublished: true`, unchanged slug, 16 body items per locale, corrected red-colour copy and price, removal of the three unrelated BG blocks and unsupported stock claims, and populated BG/RU/EN cover ALT.
+- No frontend, schema, API, D1, Cloudflare settings/secrets, DNS, cache purge or Production deployment was changed. Public rendered-page/cache-visible QA was not performed.
+
+## 2027-01-01 — Detailed garden landscape-project article audited (read-only)
+
+- Audited published Sanity Production document `52238416-ea46-4ba0-aa25-31c8b46ed6b8`, slug `podroben-landshaften-proekt-gradina`, published revision `AfAWD4LX6orDJ3ln98Erxo`.
+- Reviewed BG/RU/EN title, short description, SEO title/description, cover ALT, all Portable Text blocks, image captions/ALT, headings and internal-link annotations.
+- All three locales contain 42 body items (26 text blocks and 16 inline images), six H2 sections, and four identical internal links. All 16 inline images have BG/RU/EN ALT values; localized cover ALT and SEO fields are populated. SEO descriptions are 110/110/122 characters (BG/RU/EN), within the 160-character guideline.
+- The article consistently distinguishes 38 planting positions on the planting plan from 32 plant species in the plant schedule. The three localized bodies cover the same project scope: site/master plan, setting-out drawing, planting plan and plant schedule, selected-area visualisations, irrigation drawings, installation guidance and project-to-implementation caveat.
+- All four internal destinations were verified as published Sanity documents: the landscape-design service and three related blog articles. No broken destination was found in the Sanity published inventory.
+- Editorial finding requiring owner review before any content change: BG `модулната баня` is translated as RU `модульной ванной` and EN `modular bathroom`. The RU phrase is unnatural and may misidentify the site facility; the intended object should be confirmed from the source plan before proposing exact RU/EN replacements. No other clear translation or content defect was established in this read-only pass.
+- No Sanity write or backup was performed because no change was authorized; no frontend, schema, D1, Cloudflare, DNS, cache or deployment change was made. Public rendered-page/cache-visible QA was not performed.
+
+## 2027-01-01 — Palm and landscape-project blog editorial read-back completed
+
+- Re-read published Sanity Production documents `blogPost-nov-vnos-palmi-2025` (slug `nov-vnos-palmi-2025`, revision `LtPyN36JxI5SIUpVnhe2RC`) and `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`, revision `AfAWD4LX6orDJ3ln98lKCY`).
+- Palm article: confirmed 53 Portable Text blocks, six inline images and 16 internal-link annotations in each locale; all six images have BG/RU/EN ALT values and all localized cover ALT / title / SEO fields are present. Linked categories, blog articles and planting service were checked in their respective Sanity datasets. No content write was made.
+- Landscape-project stages article: confirmed 62 Portable Text blocks, one inline image with locale-specific ALT and two internal links in each locale; localized cover ALT, title, SEO title, description and short description are present. Both linked service documents were confirmed active. No content write was made.
+- Palm SEO descriptions are 198/179/212 characters (BG/RU/EN), exceeding the 160-character guideline. This remains a separate non-critical SEO-length follow-up; no SEO fields were changed.
+- These read-only checks close the three long-form editorial comparisons previously listed in `docs/AI/OPEN_QUESTIONS.md`; the owner had already confirmed the other two articles as reviewed during this sequence.
+- No frontend, Sanity schema, D1, Cloudflare settings/secrets, DNS, cache purge or Production deployment was changed.
+
+## 2027-01-01 — Olive blog article Bulgarian wording corrected and published
+
+- Updated and published only one localized Portable Text span in Sanity Production document `blogPost-maslina-sredizemnomorie` (slug `maslina-sredizemnomorie`; URL `/blog/maslina-sredizemnomorie`).
+- In Bulgarian body block `bg-053`, changed the linked phrase from `ландшафтно проектиране и проектиране на градини` to `ландшафтно проектиране и планиране на градини`.
+- Preserved the link annotation and destination `/services/landshaften-dizain`, all other spans in the block, and all RU/EN content.
+- Created and re-read the complete pre-change Sanity JSON backup: `docs/backups/sanity/2027-01-01-blog-maslina-sredizemnomorie-before-edit.json` on branch `backup/blog-maslina-sredizemnomorie-2027-01-01`. Backup contains root metadata and all 79 body blocks for BG/RU/EN. Source revision: `LtPyN36JxI5SIUpVnhPu66`.
+- Published revision: `DCiK9rM0OwzwUCtJKMKlm2`. Fresh Sanity Production `published` readback confirmed the exact corrected phrase, preserved link annotation, unchanged slug, published state and 79 body blocks in each locale.
+- No frontend, schema, D1, Cloudflare settings/secrets, DNS, cache purge or other Sanity documents were changed.
+
+## 2027-01-01 — Rolled turf blog article corrections published
+
+- Updated and published Sanity Production document `blogPost-kupete-travna-plosht` (slug `kupete-travna-plosht`) in the approved limited scope.
+- Bulgarian article title changed to `Купете качествен рулонен тревен чим в Слънчев бряг` in both the document title and BG translation title.
+- Corrected the Russian sentence in the delivery/handling section (`ru-038`) to: `Дёрн остаётся живым материалом: его не следует надолго оставлять свёрнутым на солнце, где он может перегреваться.`
+- Owner confirmed the engineering source requirement of 3.5 bar at 3 m³/h, rolled-turf dimensions/weight/pallet specifications, and overnight delivery schedule. Existing published article data was retained; no unsupported values were introduced.
+- Created and re-read the full pre-change JSON backup at `docs/backups/sanity/2027-01-01-blog-kupete-travna-plosht-before-edit.json` on branch `backup/blog-kupete-travna-plosht-2027-01-01`; source published revision `4wsk3P4LWpbmPrrSdsLAZ6`.
+- Published revision: `AfAWD4LX6orDJ3ln9BbAF6`. Fresh Sanity Production readback confirmed title and Russian correction; confirmed `isPublished: true`, unchanged slug, 76 body blocks per locale, five images per locale, and preserved cover asset/ALT.
+- No frontend, schema, API, D1, Cloudflare, DNS, secret or cache changes. Public page rendering/cache-visible content was not separately verified.
+
+## 2027-01-01 — Cypress Totem blog article corrected and published
+
+- Updated and published Sanity Production document `blogPost-kiparis-totem` (slug `kiparis-totem`; URL `/blog/kiparis-totem`) in BG/RU/EN.
+- Removed the unsupported 30 m mature-height claim from all three locales and replaced it with cultivar-specific wording that explains mature height varies by growing conditions and the individual specimen.
+- Corrected BG moisture from “high” to moderate, consistent with RU/EN and the published generic Cypress plant record.
+- Aligned cone-maturation wording across BG/RU/EN to approximately two years.
+- Removed the obsolete historical 100 BGN price reference from all three locales.
+- Removed the unrelated BG link to the yucca/palm category.
+- Preserved the BG garden-centre address block exactly as published; the owner confirmed it is a valid Florial garden-centre address. Preserved contact details, slug, cover, image references, localized image ALT and SEO fields.
+- Created and re-read the complete pre-change Sanity JSON backup at `docs/backups/sanity/2027-01-01-blog-kiparis-totem-before-edit.json` on branch `backup/blog-kiparis-totem-2027-01-01`. Source published revision: `dzOtcRORnq12IBirRDrNhn`.
+- Published revision: `lteIC3OhwOVWTrtfoxYeTQ`. Fresh Sanity Production published readback confirmed the corrected BG/RU/EN text, removal of obsolete price and irrelevant category link, and preservation of the garden-centre address, image assets and ALT.
+- No code, schema, API, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public page rendering/cache-visible content was not separately verified.
+
+## 2026-12-31 — Irrigation installation blog SEO descriptions shortened and published
+
+- Updated and published only the localized SEO description fields on Sanity Production document `blogPost-etapi-montazh-avtomatichna-polivna-instalatsiya` (slug `etapi-montazh-avtomatichna-polivna-instalatsiya`; URL `/blog/etapi-montazh-avtomatichna-polivna-instalatsiya`).
+- Replaced the BG/RU/EN descriptions with approved versions, reducing their lengths from 170/167/178 characters to 156/152/158 characters respectively.
+- Preserved the article body, localized titles, SEO titles, short descriptions, slug, cover and all image ALT values, image references, and internal links.
+- Created and re-read the complete pre-change Sanity JSON backup in `docs/backups/sanity/2026-12-31-blog-etapi-montazh-avtomatichna-polivna-instalatsiya-before-seo-description.json` on `develop`. Backup source revision: `4wsk3P4LWpbmPrrSds42Sk`.
+- Published revision: `AfAWD4LX6orDJ3ln9A9HTS`. A fresh Sanity Production `published` readback confirmed all three exact descriptions and the unchanged slug and cover asset/ALT.
+- No frontend, schema, API, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public page rendering and cache-visible metadata were not separately verified.
+
+## 2026-12-30 — Misting-system blog article corrected and published in BG/RU/EN
+
+- Updated and published Sanity Production blog document `blogPost-sistema-magluvane-terasa-besedka` (slug `sistema-magluvane-terasa-besedka`; URL `/blog/sistema-magluvane-terasa-besedka`).
+- Removed the unsupported guaranteed 4–5°C cooling claim and aligned BG/RU/EN wording: the system can provide a noticeable cooling effect, with actual performance depending on temperature, humidity, airflow and installation conditions.
+- Preserved the demonstration-system information and confirmed configuration: eight nozzles and a 15 bar pump, plus filter, connecting fittings/hoses and cyclic timer. Clarified that the 220 V outlet and 20–40 litre water container requirements apply to this demonstration configuration.
+- Removed the historical BGN 500 price, its price-specific included-scope list and the unconfirmed no-hidden-fees/turnkey statements. Replaced them with an individual-quotation explanation in all three locales.
+- Removed the obsolete Han Krum / Janet street address. Preserved the contact phone and email, service-area information, cover and inline images, localized image ALT, slug and existing internal links.
+- Created and re-read the complete pre-change JSON backup on branch `backup/blog-misting-article-2026-12-30`: `docs/backups/sanity/2026-12-30-blog-sistema-magluvane-terasa-besedka.json`. Backup source revision: `dzOtcRORnq12IBirRDs426`.
+- Sanity draft patch succeeded and the document was published. Published revision: `AfAWD4LX6orDJ3ln98fpmC`. A fresh `published` perspective readback confirmed the BG/RU/EN edits, retained image references and localized cover ALT, preserved internal links, and absence of the old price, cooling claim and address.
+- No schema, frontend, API, D1, Cloudflare settings/secrets, DNS or cache purge was changed. Public-page cache expiry / live visual rendering was not separately verified.
 
 ## 2026-12-29 — RU/EN SEO keywords completed for sprinkler and solenoid-valve services
 
@@ -5339,3 +5458,13 @@ Backups:
 - Added/updated regression coverage for pre-parameterized URLs, metadata dimensions, SSR output, and representative public/Manager image slots. First CI run exposed stale fixed-JPG expectations; those tests were updated to the new `auto=format` contract.
 - PR #592 targets `main` from `fix/sanity-image-cdn-transform-main-2026-12-04`; it is not merged. No Production deployment, Sanity document/asset mutation, Cloudflare binding/secret, DNS, or D1 change was made.
 - **Acceptance still pending:** final green CI, Preview validation, and browser Network inspection of 5–6 representative pages. The transform policy does not by itself prove every response is below 300 KB; measure actual response sizes and compare complete Sanity logs after several days.
+
+
+## 2026-12-30 — Annual irrigation maintenance blog article revised and published
+
+- Updated Sanity Production blog document `blogPost-godishna-poddruzhka-avtomatichni-sistemi` (slug `godishna-poddruzhka-avtomatichni-sistemi`) with aligned Bulgarian, Russian and English editorial copy.
+- Preserved the approved annual service terms in all locales: up to 6 irrigation zones or up to 10 decares; Basic from €270; Standard from €420; Premium from €620. The Standard package retains three additional visits (May, summer, September); Premium retains eight additional visits (four summer, two spring, two autumn) and twice-monthly monitoring.
+- Clarified seasonal start-up/winterisation, inspections, cleaning, adjustments, minor repairs excluding materials/equipment, and separately agreed major repairs. Replaced generic SEO titles/descriptions and short descriptions; removed placeholder homepage links and the obsolete price-confirmation caveat.
+- Existing slug, cover image, inline image assets and localized image ALT fields were preserved. Published readback confirmed revision `AfAWD4LX6orDJ3ln9940B2`.
+- Pre-edit full-document backup: `docs/backups/sanity/2026-12-30-blog-godishna-poddruzhka-avtomatichni-sistemi-before-edit.json`; backup commit `d93f1aaeeacab269c14761bfca299e00367bd7d1` on `develop`.
+- No code, schema, D1, Cloudflare configuration/secrets, DNS or other Sanity documents were changed. Public rendered-page/browser QA remains pending; Firecrawl is unavailable until 2027-01-05 and Browser Use was not used.

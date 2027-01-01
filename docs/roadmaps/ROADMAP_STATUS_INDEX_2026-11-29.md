@@ -1,3 +1,118 @@
+## 2027-01-01 — Final blog editorial control pass completed
+
+- Final published-content reconciliation completed across the 21 Sanity Production blog articles.
+- Three approved fixes were published: remaining Cypress Totem BG/RU wording and removal of three unrelated BG blocks; Sympathie cover ALT correction in the three `translations.*.coverAlt` renderer fields; RU/EN CTA internal links for `landshaften-proekt-nesebar`.
+- All three complete pre-change raw documents were backed up and read back byte-for-byte on dedicated GitHub backup branches. Published Sanity readback confirmed the approved values, preserved slugs and cover assets, and no remaining drafts.
+- **Editorial review scope: CLOSED.** No unchecked published article remains in this pass. Separate SEO description/title length tuning and public visual/browser QA remain outside this closure.
+- PR #603 was merged into `main` as `690825c020ee206ffcd2e1485e5237a123f5a95d`. After that integration, `docs/AI/OPEN_QUESTIONS.md`, `docs/AI/CURRENT_STATE.md`, `docs/AI/START_HERE.md` and `docs/TECHNICAL_PASSPORT.md` were reconciled on `develop`; the three long-article comparisons are closed, with SEO length tuning and public rendered-page QA retained as separate follow-ups.
+- No frontend, schema, D1, Cloudflare, DNS, cache purge, merge to `main` or Production code deployment.
+
+## 2027-01-01 — `prodavane-traven-chim` editorial corrections published
+
+- Sanity Production article `blogPost-prodavane-traven-chim` / `prodavane-traven-chim`: owner-approved terminology consistency fixes to Bulgarian H2 blocks `bg-22` and `bg-45`, plus missing cover ALT translations in RU and EN.
+- Exact values: “Доставка и полагане на рулонния тревен чим”; “Какво влияе върху цената на рулонния тревен чим?”; RU “Рулонный газон в Несебре”; EN “Rolled turf lawn in Nessebar”.
+- Full raw pre-change backup was saved and re-read in `backup/blog-prodavane-traven-chim-2027-01-01` at `backups/sanity/2027-01-01-blogPost-prodavane-traven-chim.json` (source revision `4wsk3P4LWpbmPrrSds85Io`).
+- Published revision `DCiK9rM0OwzwUCtJKMMPJm`; fresh Sanity Production readback confirmed all four values, unchanged slug/cover asset and 66 body blocks in each locale. No other article content changed.
+- Public page/cache visibility remains unverified; no cache purge. No code release or merge to `main`.
+
+## 2027-01-01 — Detailed landscape-project article audited
+
+- Audited published Sanity Production article `podroben-landshaften-proekt-gradina` (document `52238416-ea46-4ba0-aa25-31c8b46ed6b8`, published revision `AfAWD4LX6orDJ3ln98Erxo`) in BG/RU/EN.
+- Each locale has 42 body items (26 text blocks and 16 images), six H2 sections and four matching internal links. All inline image ALT values and localized cover ALT / SEO fields are populated; SEO descriptions are within 160 characters.
+- Verified all four internal destinations exist as published Sanity documents. The article accurately distinguishes 38 planting positions from 32 plant species and its three versions cover the same project content.
+- One translation item needs owner clarification before any proposed edit: BG `модулната баня` is rendered as RU `модульной ванной` and EN `modular bathroom`. The source-plan meaning of the facility should be confirmed first. No Sanity write was made.
+- Public rendered-page/cache-visible QA was not performed. Full audit details are in `CHANGELOG.md`.
+
+## 2027-01-01 — Editorial review sequence updated
+
+- Completed this pass for the previously pending articles `landshaften-proekt-zima-burgas`, `maslina-sredizemnomorie` and `nov-vnos-palmi-2025`.
+- `landshaften-proekt-zima-burgas`: the two owner-approved BG/RU wording corrections were published; the full pre-change backup and published read-back are recorded in `CHANGELOG.md`.
+- `maslina-sredizemnomorie`: corrected and published the approved Bulgarian phrase in block `bg-053`; preserved the landscape-design link annotation. The full pre-change backup, source revision and published read-back are recorded in `CHANGELOG.md`.
+- `nov-vnos-palmi-2025`: read-only BG/RU/EN check confirmed 53 body blocks, six inline images and 16 internal links per locale, complete localized image ALT and cover ALT, and valid linked documents. No content write was made. SEO descriptions are 198/179/212 characters (BG/RU/EN), above the 160-character guideline; this remains a separate non-critical follow-up.
+- The older long-form comparison list is also reconciled: `landshaften-dizain-proekt-zasazhdenie` and `landshaften-proekt-nesebar` were owner-confirmed as already reviewed; `etapi-landshaften-proekt-nesebar` was checked read-only in this pass (62 body blocks, one image, two links per locale; localized ALT and metadata present; both linked services active).
+- No frontend, schema, D1, Cloudflare configuration, DNS or deployment changes were made in this editorial pass.
+
+## 2027-01-01 — Blog editorial audit reconciliation (owner-confirmed working sequence)
+
+This entry reconciles the recent BG/RU/EN editorial review work with the earlier 2026-12-29 open-questions list. Do not select articles by Sanity creation order. Continue only from the pending list below.
+
+### Completed / reviewed — do not repeat
+
+The following 16 articles have already been reviewed in the current editorial pass. Where a correction was approved, it was published and recorded in CHANGELOG; where no correction was needed or the owner declined a proposed change, no further write is authorized by this status entry.
+
+1. `cena-sistema-avtomatichno-napoyavane-burgas` — reviewed; no changes.
+2. `sistema-magluvane-terasa-besedka` — BG/RU/EN corrections published 2026-12-30.
+3. `etapi-landshaften-proekt-nesebar` — BG/RU/EN editorial update published 2026-12-30; see PR #603 / its audit record.
+4. `godishna-poddruzhka-avtomatichni-sistemi` — BG/RU/EN corrections published; package prices confirmed by owner.
+5. `etapi-montazh-avtomatichna-polivna-instalatsiya` — localized SEO descriptions published 2026-12-31; body unchanged.
+6. `rain-bird-oborudvane` — reviewed; no changes.
+7. `montazh-remont-elektromagnitni-klapani` — reviewed; owner declined the proposed technical clarification; no changes.
+8. Sanity document `5398768e-2661-49b5-9886-54b3d8218ba1` (controller installation/settings/replacement article) — reviewed; owner declined the proposed technical clarification; no changes. Slug not re-stated because it was not confirmed in the available record.
+9. `montazh-podmyana-remont-razprskvachi-nesebar` — reviewed; no changes.
+10. `sravnenie-rotatorni-dyuzi-rain-bird-r-van-hunter-mp-rotator` — reviewed; possible wording differences were not authorized for editing.
+11. `kak-raboti-avtomatichnata-polivna-sistema` — reviewed; no changes.
+12. `avtomatika-za-polivane-rain-bird-kontroleri` — reviewed; no changes.
+13. `polivane-na-treva-razprskvachi-dyuzhi` — reviewed; no changes.
+14. `kapkovo-napoyavane-hrasti-zhivi-ogradi-maslini-palmi` — reviewed; no changes.
+15. `rain-bird-istoriya-na-markata` — reviewed; owner explicitly chose to leave one minor English typo; no changes.
+16. `rozi-sympathy` — BG/RU/EN corrections published 2027-01-01; red Sympathie cultivar and current 12.50 EUR price confirmed by owner.
+
+### Previously handled separately — exclude from this pass
+
+- `landshaften-dizain-proekt-zasazhdenie` — owner confirmed it had already been handled separately. Do not repeat the audit unless explicitly requested.
+
+### Remaining editorial review
+
+1. `landshaften-proekt-nesebar` — owner confirmed on 2027-01-01 that this article has also been checked. Marked complete; do not repeat.
+
+### Audited and published 2027-01-01 — `rozi-sympathy`
+
+- Sanity Production document `blogPost-rozi-sympathy`, published revision `AfAWD4LX6orDJ3ln9BiHUu`; BG/RU/EN editorial corrections published and verified by fresh readback.
+- Standardized the cultivar to red Sympathie, retained the owner-confirmed 12.50 EUR price, removed three unrelated Bulgarian irrigation/misting blocks and removed unsupported limited-stock claims from all locales.
+- Corrected cultivar spelling in localized titles, SEO titles, body references and image ALT. Updated BG/RU/EN SEO descriptions and short descriptions; populated missing RU/EN cover ALT. Kept locale-specific inline image ALT and the valid rose-category / planting-service links.
+- Full pre-change Sanity JSON backup verified at `backups/sanity/2027-01-01-blogPost-rozi-sympathy.json` on `backup/blog-rozi-sympathy-2027-01-01`; source revision `rOW11EP0h6V5YhExSRTKve`.
+- Public slug and all image assets preserved. No frontend or infrastructure changes; public page/cache-visible QA remains unperformed.
+
+### Audited and published 2027-01-01 — `kiparis-totem`
+
+- Sanity Production document `blogPost-kiparis-totem`, published revision `lteIC3OhwOVWTrtfoxYeTQ`. BG/RU/EN editorial review and corrections completed; published readback verified.
+- Removed unsupported 30 m height claims and replaced them with cultivar-specific wording; aligned moisture to moderate and cone maturation to approximately two years; removed obsolete 100 BGN references and the unrelated yucca/palm category link.
+- Preserved the confirmed Florial garden-centre address block, contact details, slug, cover, image references, localized ALT and SEO fields.
+- Full pre-change JSON backup verified at `docs/backups/sanity/2027-01-01-blog-kiparis-totem-before-edit.json` on `backup/blog-kiparis-totem-2027-01-01`; source revision `dzOtcRORnq12IBirRDrNhn`.
+- Detailed record: `CHANGELOG.md`, entry 2027-01-01. No code or infrastructure changes.
+
+### Audited and published 2027-01-01 — `kupete-travna-plosht`
+
+- Sanity Production document `blogPost-kupete-travna-plosht`, published revision `AfAWD4LX6orDJ3ln9BbAF6`; owner-approved corrections published and verified by fresh published readback.
+- Updated the Bulgarian title to `Купете качествен рулонен тревен чим в Слънчев бряг`; corrected the Russian delivery/handling sentence in block `ru-038`.
+- Owner confirmed the irrigation source requirement of 3.5 bar at 3 m³/h, rolled-turf specifications and overnight delivery schedule; existing technical text retained.
+- Full pre-change JSON backup verified at `docs/backups/sanity/2027-01-01-blog-kupete-travna-plosht-before-edit.json` on `backup/blog-kupete-travna-plosht-2027-01-01`; source revision `4wsk3P4LWpbmPrrSdsLAZ6`.
+- Fresh published readback confirmed `isPublished: true`, unchanged slug, 76 body blocks and five images per locale, and preserved cover asset/ALT. Details in `CHANGELOG.md`, 2027-01-01 entry.
+
+### Audited — owner clarification pending
+
+- `podroben-landshaften-proekt-gradina` — BG/RU/EN audit complete. One translation detail (`модулната баня` / `модульной ванной` / `modular bathroom`) requires confirmation of the facility shown in the source plan before proposing a wording correction. No Sanity write was made.
+
+### Final reconciliation — 2027-01-01
+
+The live Sanity Production published perspective contains 21 published blog articles. The final control pass has now reconciled the last three technical/editorial findings, and **no published article remains unchecked in this editorial pass**.
+
+- `prodavane-traven-chim`: owner-approved BG heading corrections were published. Clarification: its `translations.*.coverAlt` fields were already populated; the added `cover.altRu/altEn` raw-object values are not used by the current blog renderer.
+- `kiparis-totem`: remaining BG English-name fragments and unrelated blocks corrected; RU typo corrected; confirmed garden-centre address preserved.
+- `rozi-sympathy`: actual rendered cover ALT fields `translations.*.coverAlt` corrected to the exact spelling “Sympathie” in BG/RU/EN.
+- `landshaften-proekt-nesebar`: RU/EN CTA internal links added to match the existing BG CTA destinations.
+
+Exact Sanity revisions, backups, changed fields, and read-back evidence are recorded in `CHANGELOG.md`, entry “Blog editorial control pass: three final corrections published”. This closes the published-article editorial review scope. It does not claim visual/browser QA or completion of the separate SEO-length tuning backlog.
+
+Unpublished drafts remain outside the public editorial-review scope.
+
+### Scope and status
+
+- This is an editorial BG/RU/EN content review, not a claim that every visual/browser/SEO/technical QA item for every article is complete.
+- The production SSR/SEO smoke covering 21 blog articles is a separate technical verification and does not replace semantic editorial review.
+- Keep the existing public slug, images, internal links and valid localized adaptations unless a specific issue is demonstrated and the owner approves an exact change.
+- The older three-item list in `docs/AI/OPEN_QUESTIONS.md` is stale: the first item was separately handled by owner confirmation, and the third was updated/published on 2026-12-30. Reconcile that shared file through the existing PR #603 integration before changing it; do not duplicate or overwrite its diff.
+
 ## 2026-12-29 — PR #599 blog corrections released to Production
 
 - PR [#599](https://github.com/omaraandrey-dev/florial/pull/599) merged at `0459bc819b718ffe98c54747d82c32cb748d14fe`; `main` and `develop` are synchronized.
