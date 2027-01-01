@@ -1,3 +1,13 @@
+## 2027-01-01 — Detailed garden landscape-project article audited (read-only)
+
+- Audited published Sanity Production document `52238416-ea46-4ba0-aa25-31c8b46ed6b8`, slug `podroben-landshaften-proekt-gradina`, published revision `AfAWD4LX6orDJ3ln98Erxo`.
+- Reviewed BG/RU/EN title, short description, SEO title/description, cover ALT, all Portable Text blocks, image captions/ALT, headings and internal-link annotations.
+- All three locales contain 42 body items (26 text blocks and 16 inline images), six H2 sections, and four identical internal links. All 16 inline images have BG/RU/EN ALT values; localized cover ALT and SEO fields are populated. SEO descriptions are 110/110/122 characters (BG/RU/EN), within the 160-character guideline.
+- The article consistently distinguishes 38 planting positions on the planting plan from 32 plant species in the plant schedule. The three localized bodies cover the same project scope: site/master plan, setting-out drawing, planting plan and plant schedule, selected-area visualisations, irrigation drawings, installation guidance and project-to-implementation caveat.
+- All four internal destinations were verified as published Sanity documents: the landscape-design service and three related blog articles. No broken destination was found in the Sanity published inventory.
+- Editorial finding requiring owner review before any content change: BG `модулната баня` is translated as RU `модульной ванной` and EN `modular bathroom`. The RU phrase is unnatural and may misidentify the site facility; the intended object should be confirmed from the source plan before proposing exact RU/EN replacements. No other clear translation or content defect was established in this read-only pass.
+- No Sanity write or backup was performed because no change was authorized; no frontend, schema, D1, Cloudflare, DNS, cache or deployment change was made. Public rendered-page/cache-visible QA was not performed.
+
 ## 2027-01-01 — Palm and landscape-project blog editorial read-back completed
 
 - Re-read published Sanity Production documents `blogPost-nov-vnos-palmi-2025` (slug `nov-vnos-palmi-2025`, revision `LtPyN36JxI5SIUpVnhe2RC`) and `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`, revision `AfAWD4LX6orDJ3ln98lKCY`).
