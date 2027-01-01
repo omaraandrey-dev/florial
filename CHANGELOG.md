@@ -1,3 +1,12 @@
+## 2027-01-01 — Olive blog article Bulgarian wording corrected and published
+
+- Updated and published only one localized Portable Text span in Sanity Production document `blogPost-maslina-sredizemnomorie` (slug `maslina-sredizemnomorie`; URL `/blog/maslina-sredizemnomorie`).
+- In Bulgarian body block `bg-053`, changed the linked phrase from `ландшафтно проектиране и проектиране на градини` to `ландшафтно проектиране и планиране на градини`.
+- Preserved the link annotation and destination `/services/landshaften-dizain`, all other spans in the block, and all RU/EN content.
+- Created and re-read the complete pre-change Sanity JSON backup: `docs/backups/sanity/2027-01-01-blog-maslina-sredizemnomorie-before-edit.json` on branch `backup/blog-maslina-sredizemnomorie-2027-01-01`. Backup contains root metadata and all 79 body blocks for BG/RU/EN. Source revision: `LtPyN36JxI5SIUpVnhPu66`.
+- Published revision: `DCiK9rM0OwzwUCtJKMKlm2`. Fresh Sanity Production `published` readback confirmed the exact corrected phrase, preserved link annotation, unchanged slug, published state and 79 body blocks in each locale.
+- No frontend, schema, D1, Cloudflare settings/secrets, DNS, cache purge or other Sanity documents were changed.
+
 ## 2027-01-01 — Rolled turf blog article corrections published
 
 - Updated and published Sanity Production document `blogPost-kupete-travna-plosht` (slug `kupete-travna-plosht`) in the approved limited scope.
