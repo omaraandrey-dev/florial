@@ -1,0 +1,1787 @@
+{
+  "_createdAt": "2026-10-24T09:15:50Z",
+  "_id": "blogPost-landshaften-proekt-nesebar",
+  "_rev": "lteIC3OhwOVWTrtforjJWy",
+  "_system": {
+    "base": {
+      "id": "blogPost-landshaften-proekt-nesebar",
+      "rev": "AfAWD4LX6orDJ3ln98EoQ6"
+    }
+  },
+  "_type": "blogPost",
+  "_updatedAt": "2026-12-30T10:53:06Z",
+  "cover": {
+    "_type": "image",
+    "alt": "Ландшафтен проект в Несебър",
+    "asset": {
+      "_ref": "image-8a3511916dcffd3d1e2502bc119413ff027817ce-1000x638-jpg",
+      "_type": "reference"
+    }
+  },
+  "gallery": [],
+  "isPublished": true,
+  "publishedAt": "2024-08-10T13:18:09.230Z",
+  "slug": {
+    "_type": "slug",
+    "current": "landshaften-proekt-nesebar"
+  },
+  "sourceUrl": "https://bg.drop.od.ua/post/ландшафтен-проект-в-несебър",
+  "tags": [
+    "Озеленяване"
+  ],
+  "title": "Ландшафтен проект в Несебър от студио Florial",
+  "translations": {
+    "bg": {
+      "body": [
+        {
+          "_key": "ed01",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed01s",
+              "_type": "span",
+              "marks": [],
+              "text": "Ландшафтният проект е основата за добре организирана градина — от разположението на пътеките и зоните за отдих до избора на растения, тревни площи и поливна система. Във Florial разработваме ландшафтни проекти за имоти в Несебър и района, като съобразяваме решенията с терена, желанията на собственика и предвидения бюджет."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b1dg",
+          "_type": "image",
+          "alt": "Ландшафтен проект за градина в Несебър",
+          "asset": {
+            "_ref": "image-8a3511916dcffd3d1e2502bc119413ff027817ce-1000x638-jpg",
+            "_type": "reference"
+          },
+          "caption": "Ландшафтно проектиране"
+        },
+        {
+          "_key": "b1dh",
+          "_type": "image",
+          "alt": "Озеленяване и ландшафтен проект в Слънчев бряг",
+          "asset": {
+            "_ref": "image-7e78434ac972a2bde21378a561952b5aba5a5a86-1280x1280-jpg",
+            "_type": "reference"
+          },
+          "caption": "Озеленяване в района на Несебър"
+        },
+        {
+          "_key": "b1dl",
+          "_type": "image",
+          "alt": "Етапи на ландшафтното проектиране — планове и композиции на градината",
+          "asset": {
+            "_ref": "image-0bb24a4f41c62ab97d270ce660227f1ad4796243-1564x1564-jpg",
+            "_type": "reference"
+          },
+          "caption": "Етапи на ландшафтното проектиране"
+        },
+        {
+          "_key": "ed02",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed02s",
+              "_type": "span",
+              "marks": [],
+              "text": "Първа среща и оглед на имота"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ed03",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed03s",
+              "_type": "span",
+              "marks": [],
+              "text": "Работата започва с посещение на обекта в предварително уговорено време. Ландшафтният архитект обсъжда с клиента очакванията и начина на използване на градината, оглежда терена и събира информация, необходима за разработването на проекта."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed04",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed04s",
+              "_type": "span",
+              "marks": [],
+              "text": "При първоначалния оглед:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed050",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed050s",
+              "_type": "span",
+              "marks": [],
+              "text": "уточняваме желанията, предпочитанията и основните функции на бъдещата градина;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed051",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed051s",
+              "_type": "span",
+              "marks": [],
+              "text": "извършваме необходимите измервания на терена;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed052",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed052s",
+              "_type": "span",
+              "marks": [],
+              "text": "заснемаме съществуващото състояние на имота;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed053",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed053s",
+              "_type": "span",
+              "marks": [],
+              "text": "оглеждаме наличните дървета, храсти и други съществуващи насаждения;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed054",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed054s",
+              "_type": "span",
+              "marks": [],
+              "text": "при необходимост обсъждаме съществуващите инженерни комуникации със съответния специалист."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed06",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed06s",
+              "_type": "span",
+              "marks": [],
+              "text": "След огледа уточняваме обхвата на проектантската работа, ориентировъчната цена и сроковете. Условията за изпълнение и плащане се договарят индивидуално и се описват в договора."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed07",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed07s",
+              "_type": "span",
+              "marks": [],
+              "text": "Етапи на разработване на ландшафтния проект"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ed08",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed08s",
+              "_type": "span",
+              "marks": [],
+              "text": "В зависимост от площта, сложността и целите на проекта работата може да включва концептуален проект и подробен работен проект. Необходимият обхват се определя след огледа и се съгласува с клиента."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed09",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed09s",
+              "_type": "span",
+              "marks": [],
+              "text": "Идеен проект — концепция за градината"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "ed10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed10s",
+              "_type": "span",
+              "marks": [],
+              "text": "На този етап се оформя общата идея за пространството. Съгласуваме функционалните зони, стила на градината, предпочитаните растения и основните елементи на средата."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed110",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed110s",
+              "_type": "span",
+              "marks": [],
+              "text": "разположение и предназначение на зоните за отдих, преминаване и обслужване;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed111",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed111s",
+              "_type": "span",
+              "marks": [],
+              "text": "места за тревни площи, цветни лехи и декоративни композиции;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed112",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed112s",
+              "_type": "span",
+              "marks": [],
+              "text": "предпочитани и нежелани растителни видове;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed113",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed113s",
+              "_type": "span",
+              "marks": [],
+              "text": "пътеки, настилки и малки архитектурни елементи;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed114",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed114s",
+              "_type": "span",
+              "marks": [],
+              "text": "водни съоръжения и други специални елементи, когато са предвидени."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed12s",
+              "_type": "span",
+              "marks": [],
+              "text": "На базата на желанията на клиента и информацията от огледа подготвяме концептуално разпределение на основните зони. То показва посоката на бъдещото оформление и служи за основа на следващите проектни решения. При малки и сравнително лесни обекти съгласуваната концепция може да бъде достатъчна за определяне на основните дейности и ориентировъчната им стойност."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed13s",
+              "_type": "span",
+              "marks": [],
+              "text": "Работен проект — подробна документация"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "ed14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed14s",
+              "_type": "span",
+              "marks": [],
+              "text": "Когато изпълнението изисква по-точни чертежи и координация на отделните дейности, се разработва подробен работен проект. В зависимост от конкретния имот и договорения обхват документацията може да включва:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed150",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed150s",
+              "_type": "span",
+              "marks": [],
+              "text": "генерален план с разположението на основните елементи;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed151",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed151s",
+              "_type": "span",
+              "marks": [],
+              "text": "дендроплан с местата на дърветата, храстите и другите насаждения;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed152",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed152s",
+              "_type": "span",
+              "marks": [],
+              "text": "посадъчен план с конкретното разположение на растенията;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed153",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed153s",
+              "_type": "span",
+              "marks": [],
+              "text": "план за трасиране и разбивка на пътеки, настилки и площадки;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed154",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed154s",
+              "_type": "span",
+              "marks": [],
+              "text": "план за осветление;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed155",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed155s",
+              "_type": "span",
+              "marks": [],
+              "text": "3D визуализации на избрани ключови зони;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed156",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed156s",
+              "_type": "span",
+              "marks": [],
+              "text": "проектни решения и количествени разчети за автоматична поливна система;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed157",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed157s",
+              "_type": "span",
+              "marks": [],
+              "text": "подробна количествено-стойностна сметка;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed158",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed158s",
+              "_type": "span",
+              "marks": [],
+              "text": "обяснителна записка."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed16s",
+              "_type": "span",
+              "marks": [],
+              "text": "Не всеки обект изисква всички изброени части. Съдържанието на работния проект се определя според релефа, съществуващите условия, мащаба на градината и начина, по който ще се изпълняват работите. Например при терен със значителен наклон може да са необходими допълнителни решения за вертикална планировка и отводняване."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed17s",
+              "_type": "span",
+              "marks": [],
+              "text": "Планиране на растителността"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ed18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed18s",
+              "_type": "span",
+              "marks": [],
+              "text": "При избора и разполагането на растенията се отчитат архитектурата на сградата, изложението, почвата, релефът, наличното пространство и условията за отглеждане. Важни са също размерите на растенията в зряла възраст, формата на короната, цветът и структурата на листата и иглолистната маса, периодите на цъфтеж и съчетаването на видовете."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed19s",
+              "_type": "span",
+              "marks": [],
+              "text": "Композицията може да включва акцентни дървета и храсти, живи плетове, декоративни иглолистни и широколистни видове, почвопокривни растения, треви и многогодишни цветя. Подготвя се и списък на растенията с посочени видове и количества, а когато е необходимо — и размери или други параметри за поръчка и доставка."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed20",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed20s",
+              "_type": "span",
+              "marks": [],
+              "text": "3D визуализация на ключови зони"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ed21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed21s",
+              "_type": "span",
+              "marks": [],
+              "text": "Когато е включена в заданието, 3D визуализацията помага да се добие по-ясна представа за избрани части от бъдещата градина — например входната зона, мястото за отдих или отделна декоративна композиция. Броят и обхватът на визуализациите се уточняват предварително."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed22",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed22s",
+              "_type": "span",
+              "marks": [],
+              "text": "От проекта към реализацията"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ed23",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed23s",
+              "_type": "span",
+              "marks": [],
+              "text": "След съгласуване на проектните решения може да се планира изпълнението на отделните дейности. На тази основа се уточняват видовете и количествата растения, подготовката на терена, настилките, тревните площи и необходимите инженерни системи."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed24",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed24s",
+              "_type": "span",
+              "marks": [],
+              "text": "Разходите за растения и засаждане, доставка и полагане на рулонен тревен чим, както и изграждане на автоматична поливна система могат да бъдат изчислени отделно според избраните материали, растения и обхват на работата."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed25",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed25s",
+              "_type": "span",
+              "marks": [],
+              "text": "Ландшафтно проектиране и озеленяване в Несебър и района"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ed26",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed26s",
+              "_type": "span",
+              "marks": [],
+              "text": "Florial предлага ландшафтно проектиране и услуги по озеленяване — от планирането и подготовката на терена до засаждането и грижите за растенията. Проектът се разработва според особеностите на конкретния имот и договорените с клиента задачи."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-bg-30",
+              "_type": "span",
+              "marks": [],
+              "text": "Разгледайте услугите ни: "
+            },
+            {
+              "_key": "cta-s-bg-30",
+              "_type": "span",
+              "marks": [
+                "cta-a-bg-30"
+              ],
+              "text": "ландшафтен дизайн"
+            },
+            {
+              "_key": "cta-m-bg-30",
+              "_type": "span",
+              "marks": [],
+              "text": " и "
+            },
+            {
+              "_key": "cta-e-bg-30",
+              "_type": "span",
+              "marks": [
+                "cta-b-bg-30"
+              ],
+              "text": "озеленяване на градини"
+            },
+            {
+              "_key": "cta-p-bg-30",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-bg-30",
+              "_type": "link",
+              "href": "/services/landshaften-dizain"
+            },
+            {
+              "_key": "cta-b-bg-30",
+              "_type": "link",
+              "href": "/services/ozelenyavane"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Ландшафтен проект в Несебър",
+      "seoDescription": "Научете какво включва ландшафтният проект в Несебър — оглед, концепция, зониране, дендроплан, работни чертежи и подготовка за озеленяване.",
+      "seoTitle": "Ландшафтен проект в Несебър: етапи и съдържание | Florial",
+      "shortDescription": "Как протича разработването на ландшафтен проект в Несебър: оглед на имота, скица, функционални зони, работни планове и подготовка за изпълнение.",
+      "title": "Ландшафтен проект в Несебър от студио Florial"
+    },
+    "en": {
+      "body": [
+        {
+          "_key": "ne2",
+          "_type": "image",
+          "alt": "Landscape design project for a garden",
+          "asset": {
+            "_ref": "image-8a3511916dcffd3d1e2502bc119413ff027817ce-1000x638-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "ne3",
+          "_type": "image",
+          "alt": "Planting and garden layout plan",
+          "asset": {
+            "_ref": "image-7e78434ac972a2bde21378a561952b5aba5a5a86-1280x1280-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "ne4",
+          "_type": "image",
+          "alt": "Landscape design stages — garden plans and planting compositions",
+          "asset": {
+            "_ref": "image-0bb24a4f41c62ab97d270ce660227f1ad4796243-1564x1564-jpg",
+            "_type": "reference"
+          },
+          "caption": "Landscape design stages"
+        },
+        {
+          "_key": "a2-en-1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Initial meeting and site visit"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-en-2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-2s",
+              "_type": "span",
+              "marks": [],
+              "text": "The process starts with a site visit at an agreed time. The landscape architect discusses the client’s expectations and how the garden will be used, reviews the property and gathers the information needed to develop the design."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-3s",
+              "_type": "span",
+              "marks": [],
+              "text": "The initial visit may include clarifying the client’s priorities and the garden’s main functions, taking measurements and photographs, and reviewing existing trees and shrubs. Existing utilities are discussed with the relevant specialist where necessary."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-4s",
+              "_type": "span",
+              "marks": [],
+              "text": "After the visit, the scope of design work, indicative fee and schedule are discussed. Delivery and payment terms are agreed individually and recorded in the contract."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Stages of the landscape design process"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-en-6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Depending on the property’s size, complexity and objectives, the work may include a concept design and a detailed working design. The required scope is determined after the site visit and agreed with the client."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Concept design — the garden vision"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "a2-en-8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-8s",
+              "_type": "span",
+              "marks": [],
+              "text": "The concept stage establishes the overall direction for the space: functional zones, garden style, preferred plants and the main landscape features."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-9s",
+              "_type": "span",
+              "marks": [],
+              "text": "The concept considers the location of seating, circulation and service areas, lawns, flower beds and ornamental planting, as well as paths, paving and small architectural elements. Water features are included where specified in the brief."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-10s",
+              "_type": "span",
+              "marks": [],
+              "text": "The agreed concept shows the direction of the future garden and provides a basis for further design work. For a small and straightforward property, it may be sufficient to define the main tasks and an indicative implementation cost."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-11s",
+              "_type": "span",
+              "marks": [],
+              "text": "Working design — detailed documentation"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "a2-en-12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-12s",
+              "_type": "span",
+              "marks": [],
+              "text": "Where implementation requires accurate drawings and coordination between trades, a detailed working design is prepared. Depending on the site and agreed scope, the documentation may include:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-13s",
+              "_type": "span",
+              "marks": [],
+              "text": "a master plan showing the main elements;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-14s",
+              "_type": "span",
+              "marks": [],
+              "text": "a planting plan locating trees, shrubs and other plants;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-15s",
+              "_type": "span",
+              "marks": [],
+              "text": "a detailed planting layout;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-16s",
+              "_type": "span",
+              "marks": [],
+              "text": "setting-out drawings for paths, paving and paved areas;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-17s",
+              "_type": "span",
+              "marks": [],
+              "text": "a lighting plan;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-18s",
+              "_type": "span",
+              "marks": [],
+              "text": "3D visualisations of selected key areas;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-19s",
+              "_type": "span",
+              "marks": [],
+              "text": "design solutions and quantity calculations for automatic irrigation;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-20",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-20s",
+              "_type": "span",
+              "marks": [],
+              "text": "a detailed cost estimate;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-21s",
+              "_type": "span",
+              "marks": [],
+              "text": "an explanatory note."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-22",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-22s",
+              "_type": "span",
+              "marks": [],
+              "text": "Not every property requires every item listed above. The scope depends on the terrain, existing conditions, garden size and the planned construction process. A site with a significant slope, for example, may need additional grading and drainage solutions."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-23",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-23s",
+              "_type": "span",
+              "marks": [],
+              "text": "Planting design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-en-24",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-24s",
+              "_type": "span",
+              "marks": [],
+              "text": "Plant selection and positioning take account of the building’s architecture, aspect, soil, terrain, available space and growing conditions. Mature size, crown shape, foliage and needle colour and texture, flowering periods and compatibility between species are also considered."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-25",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-25s",
+              "_type": "span",
+              "marks": [],
+              "text": "The planting composition may include specimen trees and shrubs, hedges, ornamental evergreen and deciduous plants, groundcovers, grasses and perennial flowers. A plant schedule lists the selected species and quantities and, where needed, sizes and other ordering or delivery details."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-26",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-26s",
+              "_type": "span",
+              "marks": [],
+              "text": "3D visualisations of key areas"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-en-27",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-27s",
+              "_type": "span",
+              "marks": [],
+              "text": "When included in the brief, 3D visualisations help clients understand selected parts of the future garden, such as the entrance, a seating area or an ornamental composition. The number and scope of views are agreed in advance."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-28",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-28s",
+              "_type": "span",
+              "marks": [],
+              "text": "From design to implementation"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-en-29",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-29s",
+              "_type": "span",
+              "marks": [],
+              "text": "Once the design decisions are approved, the individual works can be planned. The design provides a basis for confirming plant types and quantities, site preparation, paving, lawns and the required technical systems."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-30",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-30s",
+              "_type": "span",
+              "marks": [],
+              "text": "The costs of plants and planting, delivery and installation of rolled turf, and construction of an automatic irrigation system can be estimated separately according to the selected materials and agreed scope."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-31",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-31s",
+              "_type": "span",
+              "marks": [],
+              "text": "Landscape design and landscaping in Nessebar and the surrounding area"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-en-32",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-32s",
+              "_type": "span",
+              "marks": [],
+              "text": "Florial provides landscape design and landscaping services, from planning and site preparation to planting and plant care. Each design reflects the conditions of the property and the tasks agreed with the client."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-en-33",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-en-33s",
+              "_type": "span",
+              "marks": [],
+              "text": "Explore our services: landscape design and garden landscaping."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Landscape Design Project in Nessebar by Florial",
+      "seoDescription": "Explore a landscape design project in Nessebar, from the site visit and concept to garden zoning, planting plans, working drawings and landscaping preparation.",
+      "seoTitle": "Landscape Design in Nessebar: Stages and Scope | Florial",
+      "shortDescription": "How a landscape design project develops in Nessebar, from the site visit and concept sketch to garden zones, working plans and preparation for implementation.",
+      "title": "Landscape Design Project in Nessebar by Florial"
+    },
+    "ru": {
+      "body": [
+        {
+          "_key": "nr2",
+          "_type": "image",
+          "alt": "Проект ландшафтного дизайна сада",
+          "asset": {
+            "_ref": "image-8a3511916dcffd3d1e2502bc119413ff027817ce-1000x638-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "nr3",
+          "_type": "image",
+          "alt": "План озеленения и посадки растений",
+          "asset": {
+            "_ref": "image-7e78434ac972a2bde21378a561952b5aba5a5a86-1280x1280-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "nr4",
+          "_type": "image",
+          "alt": "Этапы ландшафтного проектирования — планы и композиции сада",
+          "asset": {
+            "_ref": "image-0bb24a4f41c62ab97d270ce660227f1ad4796243-1564x1564-jpg",
+            "_type": "reference"
+          },
+          "caption": "Этапы ландшафтного проектирования"
+        },
+        {
+          "_key": "a2-ru-1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Первая встреча и осмотр участка"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-ru-2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Работа начинается с посещения объекта в заранее согласованное время. Ландшафтный архитектор обсуждает с заказчиком ожидания и то, как будет использоваться сад, осматривает территорию и собирает сведения, необходимые для проектирования."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Во время первичного осмотра уточняются пожелания и основные функции будущего сада, выполняются необходимые измерения и фотофиксация, оцениваются существующие деревья и кустарники. При необходимости отдельно обсуждаются имеющиеся инженерные коммуникации."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-4s",
+              "_type": "span",
+              "marks": [],
+              "text": "После осмотра согласуются объём проектных работ, ориентировочная стоимость и сроки. Условия выполнения и оплаты определяются индивидуально и фиксируются в договоре."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Этапы разработки ландшафтного проекта"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-ru-6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-6s",
+              "_type": "span",
+              "marks": [],
+              "text": "В зависимости от площади, сложности и целей проекта работа может включать концепцию и подробную рабочую документацию. Необходимый состав определяется после осмотра и согласуется с заказчиком."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Эскизный проект — концепция сада"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "a2-ru-8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-8s",
+              "_type": "span",
+              "marks": [],
+              "text": "На этом этапе формируется общая идея пространства: функциональные зоны, стиль сада, предпочтительные растения и основные элементы благоустройства."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-9s",
+              "_type": "span",
+              "marks": [],
+              "text": "Концепция определяет расположение зон отдыха, проходов и хозяйственных пространств, газонов, цветников и декоративных композиций, а также дорожек, покрытий и малых архитектурных форм. Водные элементы включаются, если они предусмотрены заданием."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Согласованное концептуальное решение показывает направление будущего оформления и служит основой для дальнейшей разработки. Для небольших и несложных объектов его иногда достаточно, чтобы определить основные работы и ориентировочную стоимость."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-11s",
+              "_type": "span",
+              "marks": [],
+              "text": "Рабочий проект — подробная документация"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "a2-ru-12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-12s",
+              "_type": "span",
+              "marks": [],
+              "text": "Если для реализации требуются точные чертежи и координация отдельных работ, разрабатывается подробный рабочий проект. В зависимости от объекта и согласованного объёма документация может включать:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-13s",
+              "_type": "span",
+              "marks": [],
+              "text": "генеральный план с расположением основных элементов;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-14s",
+              "_type": "span",
+              "marks": [],
+              "text": "дендроплан с местами размещения деревьев, кустарников и других насаждений;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-15s",
+              "_type": "span",
+              "marks": [],
+              "text": "посадочный план с конкретным расположением растений;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-16s",
+              "_type": "span",
+              "marks": [],
+              "text": "план разбивки дорожек, покрытий и площадок;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-17s",
+              "_type": "span",
+              "marks": [],
+              "text": "план освещения;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-18s",
+              "_type": "span",
+              "marks": [],
+              "text": "3D-визуализации выбранных ключевых зон;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-19s",
+              "_type": "span",
+              "marks": [],
+              "text": "проектные решения и количественные расчёты системы автоматического полива;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-20",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-20s",
+              "_type": "span",
+              "marks": [],
+              "text": "подробную смету;"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-21s",
+              "_type": "span",
+              "marks": [],
+              "text": "пояснительную записку."
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-22",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-22s",
+              "_type": "span",
+              "marks": [],
+              "text": "Не каждому участку требуются все перечисленные разделы. Состав проекта зависит от рельефа, существующих условий, масштаба сада и способа выполнения работ. Например, участок со значительным уклоном может потребовать дополнительных решений по вертикальной планировке и водоотведению."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-23",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-23s",
+              "_type": "span",
+              "marks": [],
+              "text": "Планирование растительности"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-ru-24",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-24s",
+              "_type": "span",
+              "marks": [],
+              "text": "При выборе и размещении растений учитываются архитектура здания, ориентация участка, почва, рельеф, свободное пространство и условия выращивания. Важны размеры растений во взрослом состоянии, форма кроны, цвет и фактура листвы и хвои, сроки цветения и сочетаемость видов."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-25",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-25s",
+              "_type": "span",
+              "marks": [],
+              "text": "Композиция может включать акцентные деревья и кустарники, живые изгороди, декоративные хвойные и лиственные растения, почвопокровные культуры, злаки и многолетние цветы. Составляется список растений с указанием видов и количества, а при необходимости — размеров и других параметров для заказа и доставки."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-26",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-26s",
+              "_type": "span",
+              "marks": [],
+              "text": "3D-визуализация ключевых зон"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-ru-27",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-27s",
+              "_type": "span",
+              "marks": [],
+              "text": "Если визуализация входит в задание, она помогает представить отдельные части будущего сада — например, входную зону, место отдыха или декоративную композицию. Количество и охват визуализаций согласуются заранее."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-28",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-28s",
+              "_type": "span",
+              "marks": [],
+              "text": "От проекта к реализации"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-ru-29",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-29s",
+              "_type": "span",
+              "marks": [],
+              "text": "После согласования проектных решений можно планировать выполнение отдельных работ. На их основе уточняются виды и количество растений, подготовка участка, покрытия, газоны и необходимые инженерные системы."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-30",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-30s",
+              "_type": "span",
+              "marks": [],
+              "text": "Стоимость растений и посадки, доставки и укладки рулонного газона, а также устройства автоматического полива может рассчитываться отдельно — в зависимости от выбранных материалов и объёма работ."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-31",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-31s",
+              "_type": "span",
+              "marks": [],
+              "text": "Ландшафтное проектирование и озеленение в Несебре и районе"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "a2-ru-32",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-32s",
+              "_type": "span",
+              "marks": [],
+              "text": "Florial предлагает ландшафтное проектирование и услуги по озеленению: от планирования и подготовки участка до посадки и ухода за растениями. Проект разрабатывается с учётом особенностей конкретного объекта и согласованных с заказчиком задач."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a2-ru-33",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a2-ru-33s",
+              "_type": "span",
+              "marks": [],
+              "text": "Посмотрите наши услуги: ландшафтный дизайн и озеленение садов."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Ландшафтный проект в Несебре от студии Florial",
+      "seoDescription": "Что включает ландшафтный проект в Несебре: осмотр участка, концепция, зонирование, дендроплан, рабочие чертежи и подготовка к озеленению.",
+      "seoTitle": "Ландшафтный проект в Несебре: этапы и состав | Florial",
+      "shortDescription": "Как разрабатывается ландшафтный проект в Несебре: осмотр участка, эскиз, функциональные зоны, рабочие планы и подготовка к реализации.",
+      "title": "Ландшафтный проект в Несебре от студии Florial"
+    }
+  }
+}
