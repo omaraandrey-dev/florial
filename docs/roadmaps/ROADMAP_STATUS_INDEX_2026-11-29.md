@@ -1,3 +1,11 @@
+## 2027-01-01 — Detailed landscape-project article audited
+
+- Audited published Sanity Production article `podroben-landshaften-proekt-gradina` (document `52238416-ea46-4ba0-aa25-31c8b46ed6b8`, published revision `AfAWD4LX6orDJ3ln98Erxo`) in BG/RU/EN.
+- Each locale has 42 body items (26 text blocks and 16 images), six H2 sections and four matching internal links. All inline image ALT values and localized cover ALT / SEO fields are populated; SEO descriptions are within 160 characters.
+- Verified all four internal destinations exist as published Sanity documents. The article accurately distinguishes 38 planting positions from 32 plant species and its three versions cover the same project content.
+- One translation item needs owner clarification before any proposed edit: BG `модулната баня` is rendered as RU `модульной ванной` and EN `modular bathroom`. The source-plan meaning of the facility should be confirmed first. No Sanity write was made.
+- Public rendered-page/cache-visible QA was not performed. Full audit details are in `CHANGELOG.md`.
+
 ## 2027-01-01 — Editorial review sequence updated
 
 - Completed this pass for the previously pending articles `landshaften-proekt-zima-burgas`, `maslina-sredizemnomorie` and `nov-vnos-palmi-2025`.
@@ -55,15 +63,18 @@ The following 15 articles have already been reviewed in the current editorial pa
 - Full pre-change JSON backup verified at `docs/backups/sanity/2027-01-01-blog-kupete-travna-plosht-before-edit.json` on `backup/blog-kupete-travna-plosht-2027-01-01`; source revision `4wsk3P4LWpbmPrrSdsLAZ6`.
 - Fresh published readback confirmed `isPublished: true`, unchanged slug, 76 body blocks and five images per locale, and preserved cover asset/ALT. Details in `CHANGELOG.md`, 2027-01-01 entry.
 
+### Audited — owner clarification pending
+
+- `podroben-landshaften-proekt-gradina` — BG/RU/EN audit complete. One translation detail (`модулната баня` / `модульной ванной` / `modular bathroom`) requires confirmation of the facility shown in the source plan before proposing a wording correction. No Sanity write was made.
+
 ### Remaining published blog articles not yet checked in this editorial pass
 
-The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the separately handled landscape articles, the following three published articles remain unchecked:
+The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. The following two published articles remain unchecked:
 
-1. `podroben-landshaften-proekt-gradina` — «Подробен ландшафтен проект за градина – планове, растения и поливане»
-2. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
-3. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
+1. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
+2. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
 
-The three remaining slugs are based on the live published Sanity inventory after removing the articles confirmed or reviewed above. Unpublished drafts are outside the public editorial-review scope and are not included here.
+Unpublished drafts are outside the public editorial-review scope and are not included here.
 
 ### Scope and status
 
