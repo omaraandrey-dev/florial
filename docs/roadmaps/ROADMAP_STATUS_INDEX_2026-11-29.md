@@ -1,9 +1,10 @@
-## 2027-01-01 — Long-form blog editorial comparisons closed
+## 2027-01-01 — Editorial review sequence updated
 
-- Completed the BG/RU/EN editorial review sequence for the three long-form articles previously listed as pending: `landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar` and `etapi-landshaften-proekt-nesebar`. The first two were confirmed reviewed by the owner during the current sequence; the third was checked read-only against Sanity Production in this pass.
-- `etapi-landshaften-proekt-nesebar`: all three locales have 62 body blocks, one localized image ALT, two internal links and populated localized SEO/cover metadata. Its two linked service documents were verified active. No Sanity content edit was needed.
-- `nov-vnos-palmi-2025` was re-read as the next article in the sequence: 53 body blocks, six inline images and 16 internal links per locale; localized ALT and cover metadata are present. No content edit was made. SEO descriptions remain above the 160-character guideline (BG 198, RU 179, EN 212) and are tracked as a separate non-critical follow-up.
-- Olive article wording correction is recorded in the current `CHANGELOG.md`; its published read-back and backup are documented there.
+- Completed this pass for the previously pending articles `landshaften-proekt-zima-burgas`, `maslina-sredizemnomorie` and `nov-vnos-palmi-2025`.
+- `landshaften-proekt-zima-burgas`: the two owner-approved BG/RU wording corrections were published; the full pre-change backup and published read-back are recorded in `CHANGELOG.md`.
+- `maslina-sredizemnomorie`: corrected and published the approved Bulgarian phrase in block `bg-053`; preserved the landscape-design link annotation. The full pre-change backup, source revision and published read-back are recorded in `CHANGELOG.md`.
+- `nov-vnos-palmi-2025`: read-only BG/RU/EN check confirmed 53 body blocks, six inline images and 16 internal links per locale, complete localized image ALT and cover ALT, and valid linked documents. No content write was made. SEO descriptions are 198/179/212 characters (BG/RU/EN), above the 160-character guideline; this remains a separate non-critical follow-up.
+- The older long-form comparison list is also reconciled: `landshaften-dizain-proekt-zasazhdenie` and `landshaften-proekt-nesebar` were owner-confirmed as already reviewed; `etapi-landshaften-proekt-nesebar` was checked read-only in this pass (62 body blocks, one image, two links per locale; localized ALT and metadata present; both linked services active).
 - No frontend, schema, D1, Cloudflare configuration, DNS or deployment changes were made in this editorial pass.
 
 ## 2027-01-01 — Blog editorial audit reconciliation (owner-confirmed working sequence)
@@ -56,16 +57,13 @@ The following 15 articles have already been reviewed in the current editorial pa
 
 ### Remaining published blog articles not yet checked in this editorial pass
 
-The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the separately handled landscape articles, the following six published articles remain unchecked:
+The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the separately handled landscape articles, the following three published articles remain unchecked:
 
-1. `landshaften-proekt-zima-burgas` — «Зимата в Бургас е чудесно време за ландшафтен дизайн»
-2. `maslina-sredizemnomorie` — «Маслината в градината: избор, озеленяване и професионално засаждане»
-3. `nov-vnos-palmi-2025` — «Палми за градината: избор, продажба и засаждане в Несебър»
-4. `podroben-landshaften-proekt-gradina` — «Подробен ландшафтен проект за градина – планове, растения и поливане»
-5. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
-6. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
+1. `podroben-landshaften-proekt-gradina` — «Подробен ландшафтен проект за градина – планове, растения и поливане»
+2. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
+3. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
 
-This list is based on the live published Sanity inventory, not document creation order or `_updatedAt`. Unpublished drafts are outside the public editorial-review scope and are not included here.
+The three remaining slugs are based on the live published Sanity inventory after removing the articles confirmed or reviewed above. Unpublished drafts are outside the public editorial-review scope and are not included here.
 
 ### Scope and status
 
