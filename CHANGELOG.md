@@ -1,3 +1,15 @@
+## 2027-01-01 — Sympathie rose blog article corrected and published
+
+- Updated and published Sanity Production document `blogPost-rozi-sympathy` (slug `rozi-sympathy`; URL `/blog/rozi-sympathy`) in BG/RU/EN.
+- Owner confirmed the cultivar is the red Sympathie rose and the price of **12.50 EUR** is current. Updated all three localized bodies to describe the red flowers only; retained the confirmed price in all locales.
+- Removed three unrelated irrigation/misting link blocks from the Bulgarian body. Removed the unsupported “limited quantities” urgency claim from BG/RU/EN because stock status was not separately confirmed.
+- Standardized cultivar spelling to `Sympathie` in titles, SEO titles and relevant body/image ALT text. Rewrote BG/RU/EN SEO descriptions and short descriptions so they accurately describe a red climbing rose and its use on arches, pergolas, walls and fences, without promising care advice that the article does not contain.
+- Added the missing RU and EN localized ALT values to the cover image. Each localized article body retains its own two inline images with locale-specific ALT; no unnecessary `altRu`/`altEn` fields were added to those body image objects.
+- Preserved the public slug, cover and inline image assets, valid rose-category and planting-service links, and all unrelated body content.
+- Created and re-read the complete pre-change Sanity JSON backup at `backups/sanity/2027-01-01-blogPost-rozi-sympathy.json` on branch `backup/blog-rozi-sympathy-2027-01-01`. Source published revision: `rOW11EP0h6V5YhExSRTKve`.
+- Published revision: `AfAWD4LX6orDJ3ln9BiHUu`. Fresh Sanity Production `published` readback confirmed `isPublished: true`, unchanged slug, 16 body items per locale, corrected red-colour copy and price, removal of the three unrelated BG blocks and unsupported stock claims, and populated BG/RU/EN cover ALT.
+- No frontend, schema, API, D1, Cloudflare settings/secrets, DNS, cache purge or Production deployment was changed. Public rendered-page/cache-visible QA was not performed.
+
 ## 2027-01-01 — Detailed garden landscape-project article audited (read-only)
 
 - Audited published Sanity Production document `52238416-ea46-4ba0-aa25-31c8b46ed6b8`, slug `podroben-landshaften-proekt-gradina`, published revision `AfAWD4LX6orDJ3ln98Erxo`.
