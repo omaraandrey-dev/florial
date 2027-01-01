@@ -1,3 +1,12 @@
+## 2027-01-01 — Palm and landscape-project blog editorial read-back completed
+
+- Re-read published Sanity Production documents `blogPost-nov-vnos-palmi-2025` (slug `nov-vnos-palmi-2025`, revision `LtPyN36JxI5SIUpVnhe2RC`) and `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`, revision `AfAWD4LX6orDJ3ln98lKCY`).
+- Palm article: confirmed 53 Portable Text blocks, six inline images and 16 internal-link annotations in each locale; all six images have BG/RU/EN ALT values and all localized cover ALT / title / SEO fields are present. Linked categories, blog articles and planting service were checked in their respective Sanity datasets. No content write was made.
+- Landscape-project stages article: confirmed 62 Portable Text blocks, one inline image with locale-specific ALT and two internal links in each locale; localized cover ALT, title, SEO title, description and short description are present. Both linked service documents were confirmed active. No content write was made.
+- Palm SEO descriptions are 198/179/212 characters (BG/RU/EN), exceeding the 160-character guideline. This remains a separate non-critical SEO-length follow-up; no SEO fields were changed.
+- These read-only checks close the three long-form editorial comparisons previously listed in `docs/AI/OPEN_QUESTIONS.md`; the owner had already confirmed the other two articles as reviewed during this sequence.
+- No frontend, Sanity schema, D1, Cloudflare settings/secrets, DNS, cache purge or Production deployment was changed.
+
 ## 2027-01-01 — Olive blog article Bulgarian wording corrected and published
 
 - Updated and published only one localized Portable Text span in Sanity Production document `blogPost-maslina-sredizemnomorie` (slug `maslina-sredizemnomorie`; URL `/blog/maslina-sredizemnomorie`).
