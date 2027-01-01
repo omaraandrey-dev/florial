@@ -38,19 +38,17 @@ The following 15 articles have already been reviewed in the current editorial pa
 - Full pre-change JSON backup verified at `docs/backups/sanity/2027-01-01-blog-kiparis-totem-before-edit.json` on `backup/blog-kiparis-totem-2027-01-01`; source revision `dzOtcRORnq12IBirRDrNhn`.
 - Detailed record: `CHANGELOG.md`, entry 2027-01-01. No code or infrastructure changes.
 
-### Audited 2027-01-01 — `kupete-travna-plosht`
+### Audited and published 2027-01-01 — `kupete-travna-plosht`
 
-- Live Sanity Production document `blogPost-kupete-travna-plosht`, revision `4wsk3P4LWpbmPrrSdsLAZ6`, published. Read-only editorial review of BG/RU/EN completed; all three locales have 76 body blocks and five matching image assets each.
-- Translations are substantively aligned. One Russian sentence in the delivery/handling section is grammatically awkward: “его не следует надолго оставлять свёрнутым и нагреваться на солнце”; proposed wording: “его не следует надолго оставлять свёрнутым на солнце, где он может перегреваться.” Bulgarian H1/title “Купете качествена тревна площ…” is less precise than the RU/EN titles and the article's rolled-turf subject; propose “Купете качествен рулонен тревен чим в Слънчев бряг” or an equivalent natural Bulgarian title.
-- Live Sanity confirms the three irrigation-kit prices and VAT status: €242.32, €478.32 and €631.42, VAT included; kit component records support the listed controllers/valves/sprinkler/nozzle quantities. All three products are active and `onRequest`.
-- All 12 distinct internal targets exist in the appropriate published Sanity datasets: rolled-turf service, automatic-irrigation service, irrigation category, three plant categories, three kit products and three related blog articles. This is Sanity document existence verification, not an HTTP/browser 200 check.
-- Five inline images per locale use matching asset references; ALT and cover ALT are localized. SEO title lengths BG/RU/EN: 43/43/36; description lengths: 157/143/151. No length correction required.
-- Owner confirmation is still needed before changing company-specific / supplier-specific statements: more than 1,000 projects since 2006; standard roll size 0.4 × 1.25 m, 0.5 m², thickness ~2 cm, weight 15–25 kg; pallet 25 m²/50 rolls and 750–1,300 kg; overnight delivery schedule; and the general water-source requirement of ~3 m³/h at 3.5 bar for all three sample irrigation configurations. These are not independently verified by the current Sanity product records.
-- No Sanity writes, backups or publication were performed. Findings reported to owner; mark as reviewed, not corrected. Source document revision remains `4wsk3P4LWpbmPrrSdsLAZ6`.
+- Sanity Production document `blogPost-kupete-travna-plosht`, published revision `AfAWD4LX6orDJ3ln9BbAF6`; owner-approved corrections published and verified by fresh published readback.
+- Updated the Bulgarian title to `Купете качествен рулонен тревен чим в Слънчев бряг`; corrected the Russian delivery/handling sentence in block `ru-038`.
+- Owner confirmed the irrigation source requirement of 3.5 bar at 3 m³/h, rolled-turf specifications and overnight delivery schedule; existing technical text retained.
+- Full pre-change JSON backup verified at `docs/backups/sanity/2027-01-01-blog-kupete-travna-plosht-before-edit.json` on `backup/blog-kupete-travna-plosht-2027-01-01`; source revision `4wsk3P4LWpbmPrrSdsLAZ6`.
+- Fresh published readback confirmed `isPublished: true`, unchanged slug, 76 body blocks and five images per locale, and preserved cover asset/ALT. Details in `CHANGELOG.md`, 2027-01-01 entry.
 
 ### Remaining published blog articles not yet checked in this editorial pass
 
-The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the separately handled landscape articles, the following six published articles remain unchecked:
+The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the separately handled landscape articles, the following five published articles remain unchecked:
 
 1. `landshaften-proekt-zima-burgas` — «Зимата в Бургас е чудесно време за ландшафтен дизайн»
 2. `maslina-sredizemnomorie` — «Маслината в градината: избор, озеленяване и професионално засаждане»
@@ -59,7 +57,7 @@ The live Sanity Production published perspective currently returns 21 blog docum
 5. `prodavane-traven-chim` — «Продажба на рулонен тревен чим в Несебър»
 6. `rozi-sympathy` — «Продажба на рози от сорта Sympathy»
 
-This list is based on the live published Sanity inventory, not document creation order or `_updatedAt`. Unpublished drafts are outside the 21-article public editorial-review scope and are not included here.
+This list is based on the live published Sanity inventory, not document creation order or `_updatedAt`. Unpublished drafts are outside the public editorial-review scope and are not included here.
 
 ### Scope and status
 
