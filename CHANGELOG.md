@@ -12,7 +12,7 @@
 - The final 2027-01-01 editorial control pass is also complete: the 21 published Sanity Production blog articles have been reconciled; the last approved corrections for `kiparis-totem`, `rozi-sympathy` and `landshaften-proekt-nesebar` are published and backed up. Details and exact revisions are in the adjacent 2027-01-01 entry below.
 - `OPEN_QUESTIONS.md` is now reconciled: the three long-article comparisons are closed. SEO title/description length tuning and public rendered-page/cache-visible QA remain separate follow-ups.
 - This is a documentation-only integration. No frontend code, Sanity schema/data, D1, Cloudflare settings/secrets, DNS or Production deployment was changed by PR #603.
-- The remaining documentation updates on `develop` will be integrated through the normal `develop → main` PR after exact diff and CI checks.
+- The remaining documentation reconciliation was integrated through PR [#604](https://github.com/omaraandrey-dev/florial/pull/604) (`29994ec26921c9ebbef918d12755559ad86c54b6`); the subsequent read-only SEO length audit was integrated through PR [#605](https://github.com/omaraandrey-dev/florial/pull/605) (`6ac7a052180eb4429ea794ec7ba1af5ea398729d`). `main` and `develop` were fast-forward synchronized after each integration.
 
 ## 2026-12-30 — Article 3 landscape-project editorial update published
 
