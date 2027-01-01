@@ -1,3 +1,12 @@
+## 2027-01-01 — PR #603 integrated; published blog editorial scope closed
+
+- PR [#603](https://github.com/omaraandrey-dev/florial/pull/603) was merged into `main` using a merge commit: `690825c020ee206ffcd2e1485e5237a123f5a95d`.
+- The PR records the approved Sanity Production publication of `blogPost-etapi-landshaften-proekt-nesebar` (slug `etapi-landshaften-proekt-nesebar`), its verified backup, unified contacts, shared BG/RU/EN inline image and outstanding public-render QA limitation.
+- The final 2027-01-01 editorial control pass is also complete: the 21 published Sanity Production blog articles have been reconciled; the last approved corrections for `kiparis-totem`, `rozi-sympathy` and `landshaften-proekt-nesebar` are published and backed up. Details and exact revisions are in the adjacent 2027-01-01 entry below.
+- `OPEN_QUESTIONS.md` is now reconciled: the three long-article comparisons are closed. SEO title/description length tuning and public rendered-page/cache-visible QA remain separate follow-ups.
+- This is a documentation-only integration. No frontend code, Sanity schema/data, D1, Cloudflare settings/secrets, DNS or Production deployment was changed by PR #603.
+- The remaining documentation updates on `develop` will be integrated through the normal `develop → main` PR after exact diff and CI checks.
+
 ## 2027-01-01 — Blog editorial control pass: three final corrections published
 
 - Completed the final read-only reconciliation of the three remaining findings across published Sanity Production articles. All writes below were explicitly approved by the owner.
