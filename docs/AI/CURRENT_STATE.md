@@ -5,7 +5,7 @@
 - Editorial review scope is **CLOSED**. Remaining blog follow-ups are SEO title/description length tuning (separate approval required for Sanity writes) and public rendered-page/cache-visible QA. No visual/browser QA or cache purge is claimed.
 - The final editorial correction evidence and exact Sanity revisions are recorded in `CHANGELOG.md`; the roadmap status index records the closed scope.
 - PR #603 was documentation-only. No frontend code, Sanity schema/data, D1, Cloudflare settings/secrets, DNS or Production deployment changed as part of that PR.
-- The remaining `develop` documentation reconciliation is pending the normal `develop → main` integration PR.
+- The documentation reconciliation was integrated through PRs [#604](https://github.com/omaraandrey-dev/florial/pull/604) and [#605](https://github.com/omaraandrey-dev/florial/pull/605). `main` and `develop` are synchronized at `6ac7a052180eb4429ea794ec7ba1af5ea398729d`.
 
 ## 2026-12-29 — Blog corrections released to Production
 
