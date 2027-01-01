@@ -30,17 +30,17 @@ The following 15 articles have already been reviewed in the current editorial pa
 
 1. `landshaften-proekt-nesebar` — owner confirmed on 2027-01-01 that this article has also been checked. Marked complete; do not repeat.
 
-### Audited 2027-01-01 — `kiparis-totem`
+### Audited and published 2027-01-01 — `kiparis-totem`
 
-- Live Sanity Production published document `blogPost-kiparis-totem`, revision `dzOtcRORnq12IBirRDrNhn`; read-only audit of BG/RU/EN content, SEO, image ALT/assets and internal links completed.
-- The article is checked and must not be counted among the unchecked articles. Findings were reported to the owner; potential content corrections remain pending explicit approval. No Sanity writes or publication were performed.
-- Main findings: BG moisture value says “high” while RU/EN and the live plant record say moderate; BG cone/fruit field says “October” while other locales differ and botanical reference describes cone maturation over about two years; 30 m is a species-level height and does not match cultivar-specific sources (5–6 m in Generalitat Valenciana guide; 8–12 m in RHS); BG-only old Khan Krum/Janet address; BG has 15 more blocks than RU/EN, including additional promo/contact/internal-link material; the BG-only yucca category link is weakly relevant. SEO lengths are within the current title/description limits; all three locales use the same image asset with localized ALT; category, service and grass-blog link targets exist in live Sanity.
-- Related live plant record `plants/shrub-cypress` is generic Cypress, not a confirmed ‘Totem’ cultivar product. Its current published data lists height 10 m, water needs medium, min winter temperature −15 °C, price €50 and availability on request; do not present this as a confirmed price/stock for the ‘Totem’ cultivar.
-- No edits made. The exact proposed correction plan awaits owner approval.
+- Sanity Production document `blogPost-kiparis-totem`, published revision `lteIC3OhwOVWTrtfoxYeTQ`. BG/RU/EN editorial review and corrections completed; published readback verified.
+- Removed unsupported 30 m height claims and replaced them with cultivar-specific wording; aligned moisture to moderate and cone maturation to approximately two years; removed obsolete 100 BGN references and the unrelated yucca/palm category link.
+- Preserved the confirmed Florial garden-centre address block, contact details, slug, cover, image references, localized ALT and SEO fields.
+- Full pre-change JSON backup verified at `docs/backups/sanity/2027-01-01-blog-kiparis-totem-before-edit.json` on `backup/blog-kiparis-totem-2027-01-01`; source revision `dzOtcRORnq12IBirRDrNhn`.
+- Detailed record: `CHANGELOG.md`, entry 2027-01-01. No code or infrastructure changes.
 
 ### Remaining published blog articles not yet checked in this editorial pass
 
-The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the two separately handled landscape articles, the following eight published articles remain unchecked:
+The live Sanity Production published perspective currently returns 21 blog documents with `isPublished == true`. Comparing that inventory with the completed/reviewed list above and the two separately handled landscape articles, the following seven published articles remain unchecked:
 
 1. `kupete-travna-plosht` — «Купете качествена тревна площ в Слънчев бряг»
 2. `landshaften-proekt-zima-burgas` — «Зимата в Бургас е чудесно време за ландшафтен дизайн»
