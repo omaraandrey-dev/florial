@@ -1,0 +1,886 @@
+{
+  "_createdAt": "2026-10-24T09:15:29Z",
+  "_id": "blogPost-rozi-sympathy",
+  "_rev": "rOW11EP0h6V5YhExSRTKve",
+  "_system": {
+    "base": {
+      "id": "blogPost-rozi-sympathy",
+      "rev": "wShFcTvKnRduO9ho4JbXhm"
+    }
+  },
+  "_type": "blogPost",
+  "_updatedAt": "2026-11-13T05:46:57Z",
+  "cover": {
+    "_type": "image",
+    "alt": "Продажба на рози от сорта Sympathy",
+    "asset": {
+      "_ref": "image-6d7c4428dedd2eeda956650127f7c834e30990d6-446x451-jpg",
+      "_type": "reference"
+    }
+  },
+  "gallery": [],
+  "isPublished": true,
+  "publishedAt": "2025-06-08T06:45:20.211Z",
+  "slug": {
+    "_type": "slug",
+    "current": "rozi-sympathy"
+  },
+  "sourceUrl": "https://bg.drop.od.ua/post/продажба-на-рози-от-сорта-sympathy",
+  "tags": [
+    "Растения"
+  ],
+  "title": "Продажба на рози от сорта Sympathy",
+  "translations": {
+    "bg": {
+      "body": [
+        {
+          "_key": "b7i",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7h",
+              "_type": "span",
+              "marks": [],
+              "text": "🌹 Ново в градински център Флориал! 🌹"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7j",
+          "_type": "image",
+          "alt": "Катереща роза Sympathy (Симпатия)",
+          "asset": {
+            "_ref": "image-d54fa3823b0d17a1c383689649cd9a8599dd3343-462x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "b7l",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7k",
+              "_type": "span",
+              "marks": [],
+              "text": "В нашия онлайн магазин пристигнаха нови попълнения: катерещи рози сорт \"Симпатия\" вече са в продажба! 🌿"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7m",
+          "_type": "image",
+          "alt": "Катереща роза Sympathy (Симпатия)",
+          "asset": {
+            "_ref": "image-65cf5bc9f3d283a182a73c9c252fb478b8414497-640x1387-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "b7o",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7n",
+              "_type": "span",
+              "marks": [],
+              "text": "Този сорт е истинско съкровище за всеки, който мечтае за градина с вертикални цветни акценти. \"Симпатия\" е катереща роза с едри, гъстомахрови цветове, събрани в пищни съцветия и цъфтящи дълго и обилно. Идеална е за украса на арки, перголи, стени и огради."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7q",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7p",
+              "_type": "span",
+              "marks": [],
+              "text": "🎨 Предлагаме различни цветове – от класическо червено до нежно розово и кайсиево."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7s",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7r",
+              "_type": "span",
+              "marks": [],
+              "text": "💰 Цена — само 12,50 € за разсад."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7u",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7t",
+              "_type": "span",
+              "marks": [],
+              "text": "Побързайте — количествата са ограничени!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7w",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7v",
+              "_type": "span",
+              "marks": [],
+              "text": "📦 Поръчайте онлайн с доставка или заповядайте в нашия градински център в Несебър."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b7y",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7x",
+              "_type": "span",
+              "marks": [],
+              "text": "Роза Sympathie (Симпатия) е един от най-популярните катерещи сортове, който впечатлява с наситен бархетночервен цвят и елегантен вид. Цени се заради своята красота, издръжливост и продължителен цъфтеж."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b80",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7z",
+              "_type": "span",
+              "marks": [],
+              "text": "Храстът е силнорастящ, бързорастящ и гъсто разклонен, достига от 2 до 4 метра височина. Стъблата са здрави и добре облистени, устойчиви на вятър и студ — сортът зимува отлично и понася неблагоприятни климатични условия."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b82",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b81",
+              "_type": "span",
+              "marks": [],
+              "text": "Листата са лъскави, наситено зелени, а младите издънки са с червеникави нюанси. Цветовете са кичести, чашковидни, големи — до 10 см в диаметър, със 19–21 венчелистчета. Венчелистчетата са тъмнопурпурни с кадифен отблясък, не избледняват на слънце и не се повреждат от дъжд. При прецъфтяване придобиват благороден виолетов оттенък."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b84",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b83",
+              "_type": "span",
+              "marks": [],
+              "text": "Цъфти в гъсти съцветия от 3 до 10 цвята, които образуват водопадни каскади. Ароматът е лек и приятен. Розата цъфти на вълни, отново и отново, от втората половина на юни до първите слани, като първият цъфтеж е най-обилен."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b86",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b85",
+              "_type": "span",
+              "marks": [],
+              "text": "Sympathie е идеална за вертикално озеленяване — арки, решетки, стени и огради, придавайки ярък акцент и изразителност на всяка градина."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b88",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b87",
+              "_type": "span",
+              "marks": [],
+              "text": "📍 Несебър, България, Слънчев бряг"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b8a",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b89",
+              "_type": "span",
+              "marks": [],
+              "text": "🌱 Флориал — с любов към растенията!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b8d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b8c",
+              "_type": "span",
+              "marks": [
+                "b8b"
+              ],
+              "text": "Цена на система за автоматично поливане в Бургаска област"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "b8b",
+              "_type": "link",
+              "blank": false,
+              "href": "/blog/cena-sistema-avtomatichno-napoyavane-burgas"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b8g",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b8f",
+              "_type": "span",
+              "marks": [
+                "b8e"
+              ],
+              "text": "💨 Достъпна система за мъглуване за вашата тераса или беседка"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "b8e",
+              "_type": "link",
+              "blank": false,
+              "href": "/category/vsichko-za-polivane"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "b8j",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b8i",
+              "_type": "span",
+              "marks": [
+                "b8h"
+              ],
+              "text": "Недорогая система туманообразования для вашей террасы или беседки"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "b8h",
+              "_type": "link",
+              "blank": false,
+              "href": "/category/vsichko-za-polivane"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-bg-2",
+              "_type": "span",
+              "marks": [],
+              "text": "Следваща стъпка: разгледайте "
+            },
+            {
+              "_key": "cta-s-bg-2",
+              "_type": "span",
+              "marks": [
+                "cta-a-bg-2"
+              ],
+              "text": "категорията с рози и цветя"
+            },
+            {
+              "_key": "cta-m-bg-2",
+              "_type": "span",
+              "marks": [],
+              "text": " или "
+            },
+            {
+              "_key": "cta-e-bg-2",
+              "_type": "span",
+              "marks": [
+                "cta-b-bg-2"
+              ],
+              "text": "услугата по засаждане на растения"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-bg-2",
+              "_type": "link",
+              "href": "/category/tsvetya-i-rozi"
+            },
+            {
+              "_key": "cta-b-bg-2",
+              "_type": "link",
+              "href": "/services/zasazhdane-na-rasteniya"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Продажба на рози от сорта Sympathy",
+      "seoDescription": "Научете повече за катерливата роза Sympathy, нейния цъфтеж и приложението ѝ при арки, перголи и огради. Практични насоки за избор и отглеждане.",
+      "seoTitle": "Катерлива роза Sympathy: цъфтеж и грижи | Florial",
+      "shortDescription": "Запознайте се с катерливата роза Sympathy: особености на цъфтежа, подходящи опори и основни насоки за избор и отглеждане в градината.",
+      "title": "Продажба на рози от сорта Sympathy"
+    },
+    "en": {
+      "body": [
+        {
+          "_key": "e1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e1s",
+              "_type": "span",
+              "marks": [],
+              "text": "🌹 New arrivals at Florial Garden Centre! 🌹"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e2",
+          "_type": "image",
+          "alt": "Sympathy climbing rose",
+          "asset": {
+            "_ref": "image-d54fa3823b0d17a1c383689649cd9a8599dd3343-462x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "e3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e3s",
+              "_type": "span",
+              "marks": [],
+              "text": "New plants have arrived in our online shop: Sympathy climbing roses are now available! 🌿"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e4",
+          "_type": "image",
+          "alt": "Sympathy climbing rose",
+          "asset": {
+            "_ref": "image-65cf5bc9f3d283a182a73c9c252fb478b8414497-640x1387-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "e5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e5s",
+              "_type": "span",
+              "marks": [],
+              "text": "This variety is a real treasure for anyone dreaming of a garden with striking vertical floral accents. Sympathy is a climbing rose with large, densely double flowers arranged in generous clusters. It blooms for a long time and abundantly, making it ideal for decorating arches, pergolas, walls and fences."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e6s",
+              "_type": "span",
+              "marks": [],
+              "text": "🎨 Available in several colours, from classic red to delicate pink and apricot."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e7s",
+              "_type": "span",
+              "marks": [],
+              "text": "💰 Price: just €12.50 per plant."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e8s",
+              "_type": "span",
+              "marks": [],
+              "text": "Hurry — quantities are limited!"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e9s",
+              "_type": "span",
+              "marks": [],
+              "text": "📦 Order online for delivery or visit our garden centre in Nessebar."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Sympathie is one of the most popular climbing rose varieties, admired for its rich, velvety red colour and elegant appearance. It is valued for its beauty, hardiness and long flowering period."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e11s",
+              "_type": "span",
+              "marks": [],
+              "text": "The shrub is vigorous, fast-growing and densely branched, reaching 2–4 metres in height. Its stems are strong and well covered with foliage, with good resistance to wind and cold. The variety overwinters well and tolerates challenging weather conditions."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e12s",
+              "_type": "span",
+              "marks": [],
+              "text": "The leaves are glossy and deep green, while young shoots have reddish tones. The large, double, cup-shaped flowers reach up to 10 cm across and have 19–21 petals. Their dark purple-red petals have a velvety sheen, resist sun fading and are not easily damaged by rain. As the flowers fade, they take on a refined violet hue."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e13s",
+              "_type": "span",
+              "marks": [],
+              "text": "Flowers appear in dense clusters of 3–10, creating cascading displays. The fragrance is light and pleasant. The rose blooms in successive flushes from the second half of June until the first frosts, with the first flush being the most abundant."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e14s",
+              "_type": "span",
+              "marks": [],
+              "text": "Sympathie is ideal for vertical landscaping on arches, trellises, walls and fences, bringing a vivid focal point and expressive character to any garden."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e15s",
+              "_type": "span",
+              "marks": [],
+              "text": "📍 Nessebar, Bulgaria, Sunny Beach"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "e16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e16s",
+              "_type": "span",
+              "marks": [],
+              "text": "🌱 Florial — growing with love for plants!"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-en-2",
+              "_type": "span",
+              "marks": [],
+              "text": "Next step: explore "
+            },
+            {
+              "_key": "cta-s-en-2",
+              "_type": "span",
+              "marks": [
+                "cta-a-en-2"
+              ],
+              "text": "roses and flowers category"
+            },
+            {
+              "_key": "cta-m-en-2",
+              "_type": "span",
+              "marks": [],
+              "text": " or "
+            },
+            {
+              "_key": "cta-e-en-2",
+              "_type": "span",
+              "marks": [
+                "cta-b-en-2"
+              ],
+              "text": "planting service"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-en-2",
+              "_type": "link",
+              "href": "/category/tsvetya-i-rozi"
+            },
+            {
+              "_key": "cta-b-en-2",
+              "_type": "link",
+              "href": "/services/zasazhdane-na-rasteniya"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Sympathy Climbing Roses",
+      "seoDescription": "Learn about the Sympathy climbing rose and its use on arches, pergolas and fences, with practical guidance for choosing and caring for the plant.",
+      "seoTitle": "Sympathy Climbing Rose: Flowers and Care | Florial",
+      "shortDescription": "Meet the Sympathy climbing rose, with notes on its flowering habit, suitable supports and practical considerations for choosing and growing it in a garden.",
+      "title": "Sympathy Climbing Roses"
+    },
+    "ru": {
+      "body": [
+        {
+          "_key": "r1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r1s",
+              "_type": "span",
+              "marks": [],
+              "text": "🌹 Новинки в садовом центре Florial! 🌹"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r2",
+          "_type": "image",
+          "alt": "Плетистая роза Sympathy (Симпатия)",
+          "asset": {
+            "_ref": "image-d54fa3823b0d17a1c383689649cd9a8599dd3343-462x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "r3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r3s",
+              "_type": "span",
+              "marks": [],
+              "text": "В наш интернет-магазин поступили новинки: плетистые розы сорта «Симпатия» уже в продаже! 🌿"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r4",
+          "_type": "image",
+          "alt": "Плетистая роза Sympathy (Симпатия)",
+          "asset": {
+            "_ref": "image-65cf5bc9f3d283a182a73c9c252fb478b8414497-640x1387-jpg",
+            "_type": "reference"
+          }
+        },
+        {
+          "_key": "r5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Этот сорт — настоящая находка для тех, кто мечтает о саде с выразительными вертикальными цветочными акцентами. «Симпатия» — плетистая роза с крупными густомахровыми цветками, собранными в пышные соцветия. Она цветёт долго и обильно и идеально подходит для украшения арок, пергол, стен и ограждений."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r6s",
+              "_type": "span",
+              "marks": [],
+              "text": "🎨 Предлагаем разные оттенки — от классического красного до нежно-розового и абрикосового."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r7s",
+              "_type": "span",
+              "marks": [],
+              "text": "💰 Цена — всего 12,50 € за саженец."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r8s",
+              "_type": "span",
+              "marks": [],
+              "text": "Поторопитесь — количество ограничено!"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r9s",
+              "_type": "span",
+              "marks": [],
+              "text": "📦 Закажите онлайн с доставкой или посетите наш садовый центр в Несебре."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Роза Sympathie («Симпатия») — один из самых популярных плетистых сортов, который привлекает насыщенным бархатисто-красным цветом и элегантным видом. Её ценят за красоту, выносливость и продолжительное цветение."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r11s",
+              "_type": "span",
+              "marks": [],
+              "text": "Куст сильнорослый, быстро развивается и густо ветвится, достигая 2–4 метров в высоту. Стебли крепкие, хорошо облиственные, устойчивы к ветру и холоду. Сорт отлично зимует и переносит неблагоприятные климатические условия."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r12s",
+              "_type": "span",
+              "marks": [],
+              "text": "Листья блестящие, насыщенно-зелёные, молодые побеги имеют красноватый оттенок. Цветки крупные, махровые, чашевидные, до 10 см в диаметре, с 19–21 лепестком. Лепестки тёмно-пурпурные, с бархатистым отливом; они не выгорают на солнце и не портятся от дождя. По мере увядания цвет приобретает благородный фиолетовый оттенок."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r13s",
+              "_type": "span",
+              "marks": [],
+              "text": "Цветки собраны в густые соцветия по 3–10 штук, образующие каскады. Аромат лёгкий и приятный. Роза цветёт повторными волнами со второй половины июня до первых заморозков; первое цветение наиболее обильное."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r14s",
+              "_type": "span",
+              "marks": [],
+              "text": "Sympathie идеально подходит для вертикального озеленения арок, решёток, стен и ограждений, добавляя саду яркий акцент и выразительность."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r15s",
+              "_type": "span",
+              "marks": [],
+              "text": "📍 Несебр, Болгария, Солнечный Берег"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "r16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "r16s",
+              "_type": "span",
+              "marks": [],
+              "text": "🌱 Florial — с любовью к растениям!"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "cta-blogPost",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cta-t-ru-2",
+              "_type": "span",
+              "marks": [],
+              "text": "Следующий шаг: посмотрите "
+            },
+            {
+              "_key": "cta-s-ru-2",
+              "_type": "span",
+              "marks": [
+                "cta-a-ru-2"
+              ],
+              "text": "категорию роз и цветов"
+            },
+            {
+              "_key": "cta-m-ru-2",
+              "_type": "span",
+              "marks": [],
+              "text": " или "
+            },
+            {
+              "_key": "cta-e-ru-2",
+              "_type": "span",
+              "marks": [
+                "cta-b-ru-2"
+              ],
+              "text": "услугу посадки растений"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "cta-a-ru-2",
+              "_type": "link",
+              "href": "/category/tsvetya-i-rozi"
+            },
+            {
+              "_key": "cta-b-ru-2",
+              "_type": "link",
+              "href": "/services/zasazhdane-na-rasteniya"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Продажа розы сорта Симпатия",
+      "seoDescription": "Узнайте о плетистой розе Sympathy, её цветении и использовании у арок, пергол и ограждений. Практические рекомендации по выбору и уходу за растением.",
+      "seoTitle": "Плетистая роза Sympathy: цветение и уход | Florial",
+      "shortDescription": "Познакомьтесь с плетистой розой Sympathy: особенности цветения, подходящие опоры и основные рекомендации по выбору и выращиванию в саду.",
+      "title": "Продажа розы сорта Симпатия"
+    }
+  }
+}
