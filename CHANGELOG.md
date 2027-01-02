@@ -1,3 +1,12 @@
+## 2027-01-02 — Sveti Vlas irrigation service and equipment article published
+
+- Created and published a new Sanity Production service: `service` ID `1d526b02-b9ef-422e-9ff2-60b0ff859d5e`, slug `avtomatichno-napoyavane-sveti-vlas`, `sortOrder: 10000`, active, category `irrigation`. This places it after the previous highest active service sort order (180).
+- Created and published a separate BG/RU/EN blog article: `blogPost` ID `bc75c3c7-f1e3-4f7d-b23f-b96347a3006a`, slug `polivno-oborudvane-sveti-vlas`, publishedAt `2027-01-02T12:00:00Z`. Existing Rain Bird equipment article was not modified.
+- Both documents cross-link to each other. The service also references two active published products: `ikonomichen-komplekt-polivane-gradina` (€478.32 at read-back) and `komplekt-avtomatizatsiya-6-zoni` (€431.92 at read-back). Product prices and stock remain governed by their product documents and may change.
+- Content covers local site conditions, water-source flow/dynamic pressure, suitable sprinkler/drip approaches, controller compatibility, ready-made kits and the preliminary-only scope of the Irrigation Assistant. No unverified site-specific project claims or fabricated budgets were added.
+- Both documents were created as new drafts and published. Published-perspective read-back confirmed IDs, slugs, BG/RU/EN content, SEO fields, active/published status, product references and service sort order. No existing Sanity document, schema, website code, route, database, Cloudflare setting or secret was changed.
+- Public rendered-page/browser QA is still pending. Firecrawl availability is scheduled for recheck from 2027-01-05; no browser interaction, cache purge or public-render verification is claimed in this entry.
+
 ## 2027-01-01 — Read-only blog SEO length reconciliation
 
 - Queried the live Sanity Production published perspective for all 21 blog documents and measured the actual renderer fields `translations.*.seoTitle` and `translations.*.seoDescription` used by `src/lib/blog.ts` (main).
