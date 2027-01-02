@@ -1,0 +1,975 @@
+{
+  "_createdAt": "2027-01-02T12:54:54Z",
+  "_id": "bc75c3c7-f1e3-4f7d-b23f-b96347a3006a",
+  "_rev": "DCiK9rM0OwzwUCtJKNflmw",
+  "_system": {
+    "base": {
+      "id": "bc75c3c7-f1e3-4f7d-b23f-b96347a3006a",
+      "rev": "AfAWD4LX6orDJ3ln9CtRvK"
+    }
+  },
+  "_type": "blogPost",
+  "_updatedAt": "2027-01-02T13:17:53Z",
+  "cover": {
+    "_type": "image",
+    "asset": {
+      "_ref": "image-19755f554fbed822556cb7b1ded1db15649fbced-1536x1024-png",
+      "_type": "reference"
+    }
+  },
+  "isPublished": true,
+  "publishedAt": "2027-01-02T12:00:00Z",
+  "slug": {
+    "_type": "slug",
+    "current": "polivno-oborudvane-sveti-vlas"
+  },
+  "tags": [
+    "Свети Влас",
+    "автоматично напояване",
+    "поливно оборудване",
+    "Rain Bird",
+    "готови комплекти"
+  ],
+  "title": "Поливно оборудване за Свети Влас: готови комплекти и решения за градини",
+  "translations": {
+    "bg": {
+      "body": [
+        {
+          "_key": "bgb0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs0",
+              "_type": "span",
+              "marks": [],
+              "text": "Поливно оборудване за Свети Влас: готови комплекти и решения за градини"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgb1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs1",
+              "_type": "span",
+              "marks": [],
+              "text": "Търсите оборудване за автоматичен полив в Свети Влас? Florial предлага готови комплекти Rain Bird и компоненти за изграждане на поливни системи за частни дворове, вили, жилищни комплекси и озеленени площи. Можете да разгледате готов комплект, да изберете отделни компоненти или да поискате консултация за подбора."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs2",
+              "_type": "span",
+              "marks": [],
+              "text": "Какво е важно при избора на поливна система в Свети Влас"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgb3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs3",
+              "_type": "span",
+              "marks": [],
+              "text": "Теренът в Свети Влас може да включва наклони, тераси, тесни зелени ивици и различни нива около сградите. Затова оборудването не се избира само по площ. Важно е да се знаят наличният дебит и динамичното налягане на водоизточника, разположението на растенията и желаните поливни зони."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs4",
+              "_type": "span",
+              "marks": [],
+              "text": "За тревни площи могат да се използват разпръсквачи и ротори, когато геометрията и водните параметри го позволяват. За живи плетове, храсти, маслини и други насаждения често е подходящо капково напояване. Контролерът управлява зоните по график; Wi-Fi управлението зависи от конкретния модел и необходимите допълнителни модули."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs5",
+              "_type": "span",
+              "marks": [],
+              "text": "Готови комплекти за автоматично поливане"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgb6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs6",
+              "_type": "span",
+              "marks": [],
+              "text": "Ако искате да започнете с подбрани основни компоненти, разгледайте готовите комплекти на Florial. Те улесняват избора на автоматика и клапани, но не представляват универсален проект за всеки двор. Тръбите, кабелите, разпръсквачите и останалите елементи на конкретната инсталация се определят според обекта."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs7",
+              "_type": "span",
+              "marks": [
+                "bgl7"
+              ],
+              "text": "Икономичен комплект за поливане на типична градина — контролер Rain Bird ESP-TM2-4i, три клапана 100-HV 24 V AC, четири ротора 3504-PC и десет корпуса US-400 с дюзи VAN-12. Вижте актуалната цена, наличност и пълен състав на продукта."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "bgl7",
+              "_type": "link",
+              "href": "/product/ikonomichen-komplekt-polivane-gradina"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs8",
+              "_type": "span",
+              "marks": [
+                "bgl8"
+              ],
+              "text": "Комплект за автоматизация на поливането с 6 зони — контролер Rain Bird ESP-TM2-6i, шест клапана 100-HV 24 V AC, шест клапанни кутии и датчик за дъжд RSD-BEx. Wi-Fi модулът LNK2 се предлага отделно. Проверете детайлите на комплекта."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "bgl8",
+              "_type": "link",
+              "href": "/product/komplekt-avtomatizatsiya-6-zoni"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs9",
+              "_type": "span",
+              "marks": [],
+              "text": "Двата комплекта са различни по предназначение. Първият включва и компоненти за тревни площи, а вторият е комплект за управление и клапанна част на шест зони. Преди покупка проверете дали конфигурацията съответства на проекта и какви допълнителни материали ще са необходими."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs10",
+              "_type": "span",
+              "marks": [],
+              "text": "Основни компоненти за поливане"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgb11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs11",
+              "_type": "span",
+              "marks": [],
+              "text": "Разпръсквачи и ротори се подбират според радиуса, сектора, дебита и работното налягане. Не е правилно да се комбинират произволно дюзи и тела без проверка на съвместимостта и водните параметри."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs12",
+              "_type": "span",
+              "marks": [],
+              "text": "Капковите тръби и капкообразувателите се използват за живи плетове, дървета, храсти и цветни лехи. Филтър и регулатор на налягането се добавят според изискванията на избраната капкова линия и качеството на водата."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs13",
+              "_type": "span",
+              "marks": [],
+              "text": "Контролерите, електромагнитните клапани, датчиците и захранването трябва да бъдат съвместими. Например Rain Bird ESP-TM2 може да управлява зоните чрез подходящи 24 V AC клапани, а Wi-Fi управлението изисква съвместим модул."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs14",
+              "_type": "span",
+              "marks": [],
+              "text": "Покупка на оборудване за Свети Влас"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgb15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs15",
+              "_type": "span",
+              "marks": [],
+              "text": "Можете да поръчате оборудване и готови комплекти онлайн с доставка в Свети Влас и други населени места в България. Преди поръчка проверявайте актуалната цена, наличност, включените компоненти и списъка с материали, които се купуват отделно."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs16",
+              "_type": "span",
+              "marks": [],
+              "text": "Ако не сте сигурни какво да изберете, изпратете информация за площта, вида на насажденията, водоизточника и наличните измервания на налягане и дебит. Така ще можем да насочим избора към подходящи компоненти."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs17",
+              "_type": "span",
+              "marks": [],
+              "text": "Проектиране и монтаж на автоматичен полив в Свети Влас"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "bgb18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs18",
+              "_type": "span",
+              "marks": [
+                "bgl18"
+              ],
+              "text": "Florial предлага не само продажба на оборудване. За обекти в Свети Влас можете да разгледате услугата за проектиране и монтаж на автоматично напояване, когато е необходима цялостна система, зониране, монтаж и настройка."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "bgl18",
+              "_type": "link",
+              "href": "/services/avtomatichno-napoyavane-sveti-vlas"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "bgb19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bgs19",
+              "_type": "span",
+              "marks": [],
+              "text": "За предварително ориентиране можете да използвате онлайн „Инженер-помощник“. Той помага за начална схема и избор на решение, но не заменя пълния хидравличен проект и проверката на водоизточника."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Оборудване и готови комплекти за автоматичен полив в Свети Влас",
+      "seoDescription": "Готови комплекти Rain Bird и оборудване за автоматичен полив в Свети Влас. Разгледайте комплекти, разпръсквачи, капково напояване и контролери.",
+      "seoTitle": "Поливно оборудване в Свети Влас | Florial",
+      "shortDescription": "Готови комплекти Rain Bird и оборудване за автоматичен полив в Свети Влас — избор на компоненти, капково напояване и доставка.",
+      "title": "Поливно оборудване за Свети Влас: готови комплекти и решения за градини"
+    },
+    "en": {
+      "body": [
+        {
+          "_key": "enb0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens0",
+              "_type": "span",
+              "marks": [],
+              "text": "Irrigation equipment in Sveti Vlas: ready-made kits and garden solutions"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "enb1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens1",
+              "_type": "span",
+              "marks": [],
+              "text": "Looking for automatic irrigation equipment in Sveti Vlas? Florial offers ready-made Rain Bird kits and components for private gardens, villas, residential complexes and landscaped areas. You can browse a complete kit, purchase individual components or ask for help choosing equipment."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens2",
+              "_type": "span",
+              "marks": [],
+              "text": "What to consider when choosing irrigation in Sveti Vlas"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "enb3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens3",
+              "_type": "span",
+              "marks": [],
+              "text": "Properties in Sveti Vlas may include slopes, terraces, narrow planting strips and several levels around buildings. Equipment should therefore not be selected by area alone. The available flow and dynamic water pressure, planting layout and planned irrigation zones all matter."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens4",
+              "_type": "span",
+              "marks": [],
+              "text": "Lawns may use spray sprinklers and rotors where the layout and water supply allow. Drip irrigation is often suitable for hedges, shrubs, olive trees and other planting. A controller runs the zones on a schedule; Wi-Fi control depends on the specific model and compatible additional modules."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens5",
+              "_type": "span",
+              "marks": [],
+              "text": "Ready-made automatic irrigation kits"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "enb6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens6",
+              "_type": "span",
+              "marks": [],
+              "text": "Florial's ready-made kits provide a starting selection of control and valve equipment. A kit is not a universal design for every property. Pipes, cables, sprinklers and other system components must be selected for the actual site."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens7",
+              "_type": "span",
+              "marks": [
+                "enl7"
+              ],
+              "text": "Economy irrigation kit for a typical garden — Rain Bird ESP-TM2-4i controller, three 100-HV 24 V AC valves, four 3504-PC rotors and ten US-400 bodies with VAN-12 nozzles. Open the product page for the current price, availability and full contents."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "enl7",
+              "_type": "link",
+              "href": "/product/ikonomichen-komplekt-polivane-gradina"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "enb8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens8",
+              "_type": "span",
+              "marks": [
+                "enl8"
+              ],
+              "text": "Six-zone irrigation automation kit — Rain Bird ESP-TM2-6i controller, six 100-HV 24 V AC valves, six valve boxes and an RSD-BEx rain sensor. The LNK2 Wi-Fi module is sold separately. See the product page for details."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "enl8",
+              "_type": "link",
+              "href": "/product/komplekt-avtomatizatsiya-6-zoni"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "enb9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens9",
+              "_type": "span",
+              "marks": [],
+              "text": "The kits serve different purposes. The first includes components for lawn zones, while the second provides control and valve equipment for six zones. Before ordering, check that the configuration matches the design and review which additional materials are required."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens10",
+              "_type": "span",
+              "marks": [],
+              "text": "Main irrigation system components"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "enb11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens11",
+              "_type": "span",
+              "marks": [],
+              "text": "Sprinklers and rotors are selected according to radius, arc, flow and operating pressure. Bodies and nozzles should not be combined arbitrarily without checking compatibility and water-supply conditions."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens12",
+              "_type": "span",
+              "marks": [],
+              "text": "Dripline and emitters are used for hedges, trees, shrubs and flower beds. Filters and pressure regulators should be selected according to the requirements of the specific dripline and water quality."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens13",
+              "_type": "span",
+              "marks": [],
+              "text": "Controllers, solenoid valves, sensors and power supplies must be compatible. For example, a Rain Bird ESP-TM2 controls zones using suitable 24 V AC valves, while Wi-Fi control requires a compatible module."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens14",
+              "_type": "span",
+              "marks": [],
+              "text": "Buying irrigation equipment for Sveti Vlas"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "enb15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens15",
+              "_type": "span",
+              "marks": [],
+              "text": "You can order irrigation equipment and ready-made kits online for delivery to Sveti Vlas and other locations in Bulgaria. Before ordering, check the current price, availability, kit contents and any materials sold separately."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens16",
+              "_type": "span",
+              "marks": [],
+              "text": "If you are unsure what to choose, share the garden area, planting types, water source and any available pressure and flow measurements. This information helps narrow down suitable components."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "enb17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens17",
+              "_type": "span",
+              "marks": [],
+              "text": "Automatic irrigation design and installation in Sveti Vlas"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "enb18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens18",
+              "_type": "span",
+              "marks": [
+                "enl18"
+              ],
+              "text": "Florial offers more than equipment sales. A separate design and installation service is available for properties in Sveti Vlas when a complete system, zoning, installation and setup are required."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "enl18",
+              "_type": "link",
+              "href": "/services/avtomatichno-napoyavane-sveti-vlas"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "enb19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ens19",
+              "_type": "span",
+              "marks": [],
+              "text": "For an initial indication, you can use the online Irrigation Assistant. It helps outline a preliminary scheme and solution type, but does not replace a full hydraulic design or an assessment of the water source."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Automatic irrigation equipment and ready-made kits in Sveti Vlas",
+      "seoDescription": "Ready-made Rain Bird kits and automatic irrigation equipment in Sveti Vlas. Browse kits, sprinklers, drip irrigation and controllers.",
+      "seoTitle": "Irrigation Equipment in Sveti Vlas | Florial",
+      "shortDescription": "Ready-made Rain Bird kits and automatic irrigation equipment for Sveti Vlas: component selection, drip irrigation and delivery.",
+      "title": "Irrigation equipment in Sveti Vlas: ready-made kits and garden solutions"
+    },
+    "ru": {
+      "body": [
+        {
+          "_key": "rub0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus0",
+              "_type": "span",
+              "marks": [],
+              "text": "Оборудование для полива в Свети-Власе: готовые комплекты и решения для сада"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "rub1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus1",
+              "_type": "span",
+              "marks": [],
+              "text": "Ищете оборудование для автоматического полива в Свети-Власе? Florial предлагает готовые комплекты Rain Bird и компоненты для систем полива частных дворов, вилл, жилых комплексов и озеленённых территорий. Можно выбрать готовый комплект, приобрести отдельные компоненты или обратиться за консультацией по подбору."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus2",
+              "_type": "span",
+              "marks": [],
+              "text": "Что учитывать при выборе системы полива в Свети-Власе"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "rub3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus3",
+              "_type": "span",
+              "marks": [],
+              "text": "На участках в Свети-Власе встречаются уклоны, террасы, узкие зелёные полосы и несколько уровней возле зданий. Поэтому оборудование выбирают не только по площади. Важно знать доступный расход и динамическое давление источника воды, расположение растений и планируемое количество зон."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus4",
+              "_type": "span",
+              "marks": [],
+              "text": "Для газонов применяют дождеватели и роторы, если это позволяют геометрия участка и параметры водоснабжения. Для живых изгородей, кустарников, олив и других посадок часто подходит капельный полив. Контроллер управляет зонами по расписанию; управление через Wi-Fi зависит от модели и совместимых дополнительных модулей."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus5",
+              "_type": "span",
+              "marks": [],
+              "text": "Готовые комплекты автоматического полива"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "rub6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus6",
+              "_type": "span",
+              "marks": [],
+              "text": "Готовые комплекты Florial помогают выбрать основные элементы автоматики и клапанов. Но комплект не является универсальным проектом для любого участка. Трубы, кабели, дождеватели и другие элементы конкретной системы подбираются с учётом объекта."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus7",
+              "_type": "span",
+              "marks": [
+                "rul7"
+              ],
+              "text": "Экономичный комплект для типового сада — контроллер Rain Bird ESP-TM2-4i, три клапана 100-HV 24 V AC, четыре ротора 3504-PC и десять корпусов US-400 с форсунками VAN-12. Откройте карточку товара, чтобы посмотреть актуальную цену, наличие и полный состав."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "rul7",
+              "_type": "link",
+              "href": "/product/ikonomichen-komplekt-polivane-gradina"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "rub8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus8",
+              "_type": "span",
+              "marks": [
+                "rul8"
+              ],
+              "text": "Комплект автоматизации полива на 6 зон — контроллер Rain Bird ESP-TM2-6i, шесть клапанов 100-HV 24 V AC, шесть клапанных коробов и датчик дождя RSD-BEx. Wi-Fi-модуль LNK2 приобретается отдельно. Подробности — в карточке товара."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "rul8",
+              "_type": "link",
+              "href": "/product/komplekt-avtomatizatsiya-6-zoni"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "rub9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus9",
+              "_type": "span",
+              "marks": [],
+              "text": "Комплекты предназначены для разных задач. Первый включает компоненты для газонных зон, второй — оборудование для управления и клапанную часть шести зон. Перед покупкой проверьте соответствие конфигурации проекту и перечень дополнительных материалов."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus10",
+              "_type": "span",
+              "marks": [],
+              "text": "Основные компоненты системы полива"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "rub11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus11",
+              "_type": "span",
+              "marks": [],
+              "text": "Дождеватели и роторы подбираются по радиусу, сектору, расходу и рабочему давлению. Нельзя произвольно сочетать корпуса и форсунки без проверки совместимости и параметров водоснабжения."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus12",
+              "_type": "span",
+              "marks": [],
+              "text": "Капельные трубки и капельницы используют для живых изгородей, деревьев, кустарников и цветников. Фильтр и регулятор давления выбирают в соответствии с требованиями конкретной капельной линии и качеством воды."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus13",
+              "_type": "span",
+              "marks": [],
+              "text": "Контроллеры, электромагнитные клапаны, датчики и питание должны быть совместимы. Например, Rain Bird ESP-TM2 управляет зонами с подходящими клапанами 24 V AC, а для Wi-Fi-управления нужен совместимый модуль."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub14",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus14",
+              "_type": "span",
+              "marks": [],
+              "text": "Покупка оборудования для полива в Свети-Власе"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "rub15",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus15",
+              "_type": "span",
+              "marks": [],
+              "text": "Оборудование и готовые комплекты можно заказать онлайн с доставкой в Свети-Влас и другие населённые пункты Болгарии. Перед заказом проверяйте актуальную цену, наличие, состав комплекта и материалы, которые приобретаются отдельно."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub16",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus16",
+              "_type": "span",
+              "marks": [],
+              "text": "Если вы не уверены в выборе, сообщите площадь участка, типы насаждений, источник воды и имеющиеся измерения давления и расхода. Это поможет подобрать подходящие компоненты."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "rub17",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus17",
+              "_type": "span",
+              "marks": [],
+              "text": "Проектирование и монтаж автоматического полива в Свети-Власе"
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "rub18",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus18",
+              "_type": "span",
+              "marks": [
+                "rul18"
+              ],
+              "text": "Florial предлагает не только продажу оборудования. Для объектов в Свети-Власе доступна отдельная услуга проектирования и монтажа автоматического полива — если требуется комплексная система, зонирование, установка и настройка."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "rul18",
+              "_type": "link",
+              "href": "/services/avtomatichno-napoyavane-sveti-vlas"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "rub19",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "rus19",
+              "_type": "span",
+              "marks": [],
+              "text": "Для предварительной оценки можно воспользоваться онлайн-инструментом «Инженер-помощник». Он помогает наметить начальную схему и выбрать тип решения, но не заменяет полноценный гидравлический проект и проверку источника воды."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "coverAlt": "Оборудование и готовые комплекты автоматического полива в Свети-Власе",
+      "seoDescription": "Готовые комплекты Rain Bird и оборудование для автоматического полива в Свети-Власе. Комплекты, дождеватели, капельный полив и контроллеры.",
+      "seoTitle": "Оборудование для полива в Свети-Власе | Florial",
+      "shortDescription": "Готовые комплекты Rain Bird и оборудование для автоматического полива в Свети-Власе: подбор компонентов, капельный полив и доставка.",
+      "title": "Оборудование для полива в Свети-Власе: готовые комплекты и решения для сада"
+    }
+  }
+}
