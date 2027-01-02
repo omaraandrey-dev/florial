@@ -1,0 +1,703 @@
+{
+  "_createdAt": "2027-01-02T12:55:43Z",
+  "_id": "1d526b02-b9ef-422e-9ff2-60b0ff859d5e",
+  "_rev": "AfAWD4LX6orDJ3ln9DBFUi",
+  "_system": {
+    "base": {
+      "id": "1d526b02-b9ef-422e-9ff2-60b0ff859d5e",
+      "rev": "lteIC3OhwOVWTrtfp0QzXs"
+    }
+  },
+  "_type": "service",
+  "_updatedAt": "2027-01-02T17:14:36Z",
+  "advantages": [
+    {
+      "_key": "lteIC3OhwOVWTrtfp0R0JI",
+      "text": "Съобразяваме зоните с наклоните, терасите, настилките и разположението на растенията.",
+      "title": "Решение според терена"
+    },
+    {
+      "_key": "lteIC3OhwOVWTrtfp0R0MS",
+      "text": "Избираме разпръсквачи, капково напояване, клапани и контролери според дебита, налягането и задачата.",
+      "title": "Подбор на съвместими компоненти"
+    },
+    {
+      "_key": "lteIC3OhwOVWTrtfp0R0Pc",
+      "text": "Настройваме поливните зони и контролера и проверяваме работата след монтажа.",
+      "title": "Автоматика и настройка"
+    }
+  ],
+  "callToAction": {
+    "buttonLabel": "Изпрати запитване",
+    "text": "Опишете имота, площите и водоизточника. Ще уточним данните за техническа оценка и предложение.",
+    "title": "Заявете проект за автоматичен полив в Свети Влас"
+  },
+  "description": [
+    {
+      "_key": "svbg0",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs0",
+          "_type": "span",
+          "marks": [],
+          "text": "Автоматичен полив за имоти в Свети Влас"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "svbg1",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs1",
+          "_type": "span",
+          "marks": [],
+          "text": "Florial проектира и изгражда системи за автоматично напояване за частни дворове, вили, жилищни комплекси и озеленени площи в Свети Влас. Подбираме оборудване Rain Bird и съвместими компоненти според реалните условия на обекта — разположението на зелените площи, релефа, растенията и водоизточника."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg2",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs2",
+          "_type": "span",
+          "marks": [],
+          "text": "Как планираме поливането в Свети Влас"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "svbg3",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs3",
+          "_type": "span",
+          "marks": [],
+          "text": "При обектите в Свети Влас може да има тераси, наклони, подпорни стени, тесни тревни ивици и отделни групи растения. Започваме с оглед и уточняване на площите, растителността и начина на водоснабдяване. При необходимост проверяваме наличния дебит и динамичното налягане за правилно оразмеряване."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg4",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs4",
+          "_type": "span",
+          "marks": [],
+          "text": "За газони могат да се използват разпръсквачи или ротори. За живи плетове, маслини, палми, храсти и цветни лехи може да се предвиди капково напояване. Конкретната схема зависи от растенията, почвата, разстоянията, дебита и характеристиките на компонентите."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg5",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs5",
+          "_type": "span",
+          "marks": [],
+          "text": "Оборудване и управление"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "svbg6",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs6",
+          "_type": "span",
+          "marks": [],
+          "text": "Подбираме разпръсквачи, ротори, капкови линии, електромагнитни клапани, филтри и контролери според параметрите на системата. Rain Bird е сред марките, с които работим. Wi-Fi управлението изисква подходящ съвместим контролер и необходимите модули; не всяка конфигурация включва тази функция по подразбиране."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg7",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs7",
+          "_type": "span",
+          "marks": [],
+          "text": "Филтрацията и регулирането на налягането се определят според водоизточника и избрания метод на поливане. Не приемаме, че водата непременно съдържа механични примеси или че един и същ филтър е подходящ за всеки обект."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg8",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs8",
+          "_type": "span",
+          "marks": [],
+          "text": "Готови комплекти за ориентир"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "svbg9",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs9",
+          "_type": "span",
+          "marks": [],
+          "text": "За някои задачи може да е удобно да започнете с готов комплект. Разгледайте два реални продукта от каталога на Florial:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg10",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs10",
+          "_type": "span",
+          "marks": [
+            "svbgm10"
+          ],
+          "text": "Икономичен комплект за поливане на типична градина — контролер Rain Bird ESP-TM2-4i, три клапана 100-HV 24 V AC, четири ротора 3504-PC и десет корпуса US-400 с дюзи VAN-12. Отворете продукта за актуална цена и пълен състав."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "svbgm10",
+          "_type": "link",
+          "href": "/product/ikonomichen-komplekt-polivane-gradina"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg11",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs11",
+          "_type": "span",
+          "marks": [
+            "svbgm11"
+          ],
+          "text": "Комплект за автоматизация на поливането с 6 зони — контролер Rain Bird ESP-TM2-6i, шест клапана 100-HV 24 V AC, шест клапанни кутии и датчик за дъжд RSD-BEx. Wi-Fi модулът LNK2 се предлага отделно. Вижте подробностите в каталога."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "svbgm11",
+          "_type": "link",
+          "href": "/product/komplekt-avtomatizatsiya-6-zoni"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg12",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs12",
+          "_type": "span",
+          "marks": [],
+          "text": "Това са готови продуктови конфигурации, а не индивидуално изчислени системи за всеки имот в Свети Влас. Допълнителните тръби, кабели, разпръсквачи, капкови линии и други материали се определят според проекта. Преди покупка проверяваме съвместимостта и дали комплектът отговаря на задачата."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg13",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs13",
+          "_type": "span",
+          "marks": [],
+          "text": "Етапи на работа"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "svbg14",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs14",
+          "_type": "span",
+          "marks": [],
+          "text": "1. Уточняваме местоположението, площите, растителността и водоизточника."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg15",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs15",
+          "_type": "span",
+          "marks": [],
+          "text": "2. Оценяваме дебита, динамичното налягане, релефа и възможните трасета."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg16",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs16",
+          "_type": "span",
+          "marks": [],
+          "text": "3. Разделяме обекта на зони и подбираме подходящите компоненти."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg17",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs17",
+          "_type": "span",
+          "marks": [],
+          "text": "4. Извършваме монтаж, проверка на зоните, настройка на дюзите и програмиране на контролера."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg18",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs18",
+          "_type": "span",
+          "marks": [],
+          "text": "Предварителна схема с Инженер-помощник"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "svbg19",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs19",
+          "_type": "span",
+          "marks": [],
+          "text": "Онлайн инструментът Florial „Инженер-помощник“ може да помогне с първоначална схема и ориентация при избора на тип оборудване. Резултатът е предварителна препоръка и не замества пълен хидравличен проект, измерване на водоизточника и проверка на работните параметри."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_key": "svbg20",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs20",
+          "_type": "span",
+          "marks": [],
+          "text": "Заявете автоматичен полив в Свети Влас"
+        }
+      ],
+      "markDefs": [],
+      "style": "h2"
+    },
+    {
+      "_key": "svbg21",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "svbgs21",
+          "_type": "span",
+          "marks": [
+            "svbgm21"
+          ],
+          "text": "Изпратете ни информация за имота, приблизителните площи, видовете растения и водоизточника. Ще уточним каква допълнителна информация е необходима за оценка и предложение. За покупка на отделни компоненти и готови комплекти разгледайте статията за оборудване за поливане в Свети Влас."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "svbgm21",
+          "_type": "link",
+          "href": "/blog/polivno-oborudvane-sveti-vlas"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "hero": {
+    "subtitle": "Проектиране, подбор на Rain Bird и съвместими компоненти, монтаж и настройка според терена, растенията и водоизточника.",
+    "title": "Автоматичен полив и оборудване за Свети Влас"
+  },
+  "image": {
+    "_type": "image",
+    "asset": {
+      "_ref": "image-76bfa939fd65512fb7f167526d4ce260634bae55-883x887-png",
+      "_type": "reference"
+    }
+  },
+  "isActive": true,
+  "leadForm": {
+    "fields": [
+      {
+        "_key": "sv-name",
+        "label": "Име",
+        "name": "name",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "_key": "sv-phone",
+        "label": "Телефон",
+        "name": "phone",
+        "required": true,
+        "type": "tel"
+      },
+      {
+        "_key": "sv-email",
+        "label": "Имейл",
+        "name": "email",
+        "required": false,
+        "type": "email"
+      },
+      {
+        "_key": "sv-location",
+        "label": "Населено място",
+        "name": "location",
+        "placeholder": "Свети Влас",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "_key": "sv-details",
+        "label": "Описание на обекта",
+        "name": "details",
+        "placeholder": "Площ, растения, водоизточник и изисквания",
+        "required": false,
+        "type": "textarea"
+      }
+    ],
+    "submitLabel": "Изпрати запитване",
+    "successMessage": "Благодарим! Получихме запитването. Екипът на Florial ще се свърже с вас.",
+    "title": "Запитване за автоматичен полив в Свети Влас"
+  },
+  "name": "Автоматично напояване в Свети Влас",
+  "relatedContent": [
+    {
+      "_key": "sv-kit-economy",
+      "_ref": "1549b0aa-9641-4de3-9131-6cdef451fff6",
+      "_type": "reference"
+    },
+    {
+      "_key": "sv-kit-6zones",
+      "_ref": "080906b4-a5c0-4c6f-a44e-2240a46a08f6",
+      "_type": "reference"
+    },
+    {
+      "_key": "sv-blog-equipment",
+      "_ref": "bc75c3c7-f1e3-4f7d-b23f-b96347a3006a",
+      "_type": "reference"
+    }
+  ],
+  "seo": {
+    "keywords": [
+      "автоматичен полив Свети Влас",
+      "автоматично напояване Свети Влас",
+      "монтаж поливна система Свети Влас",
+      "Rain Bird Свети Влас",
+      "капково напояване Свети Влас"
+    ],
+    "metaDescription": "Проектиране и монтаж на автоматичен полив в Свети Влас. Rain Bird, капково напояване, зониране и автоматика според обекта.",
+    "metaTitle": "Автоматичен полив в Свети Влас | Florial",
+    "noIndex": false
+  },
+  "serviceCategory": "irrigation",
+  "serviceLayout": "standard",
+  "shortDescription": "Проектиране и монтаж на автоматичен полив за дворове, вили и озеленени площи в Свети Влас с оборудване, подбрано според обекта и водоизточника.",
+  "slug": {
+    "_type": "slug",
+    "current": "avtomatichno-napoyavane-sveti-vlas"
+  },
+  "sortOrder": 10000,
+  "steps": [
+    {
+      "_key": "lteIC3OhwOVWTrtfp0R0Sm",
+      "text": "Уточняваме площите, растителността, водоизточника и особеностите на обекта в Свети Влас.",
+      "title": "Оглед и данни"
+    },
+    {
+      "_key": "lteIC3OhwOVWTrtfp0R0Vw",
+      "text": "Определяме зоните, трасетата и съвместимото оборудване според техническите параметри.",
+      "title": "Проектиране и подбор"
+    },
+    {
+      "_key": "lteIC3OhwOVWTrtfp0R0Z6",
+      "text": "Монтираме тръбите, разпръсквачите, клапаните и управлението според проекта.",
+      "title": "Монтаж"
+    },
+    {
+      "_key": "lteIC3OhwOVWTrtfp0R0cG",
+      "text": "Тестваме зоните, регулираме поливането и програмираме контролера.",
+      "title": "Проверка и настройка"
+    }
+  ],
+  "translations": {
+    "en": {
+      "advantages": [
+        {
+          "_key": "lteIC3OhwOVWTrtfp0Qzng",
+          "text": "We account for slopes, terraces, paving and planting layout when planning zones.",
+          "title": "Designed around the site"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0Qzqq",
+          "text": "We select sprinklers, drip irrigation, valves and controllers according to flow, pressure and project needs.",
+          "title": "Compatible equipment selection"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0Qzu0",
+          "text": "We set up irrigation zones and the controller and check operation after installation.",
+          "title": "Controls and commissioning"
+        }
+      ],
+      "callToAction": {
+        "buttonLabel": "Send an enquiry",
+        "text": "Tell us about the property, areas and water source. We will clarify the information needed for a technical assessment and proposal.",
+        "title": "Request an automatic irrigation project in Sveti Vlas"
+      },
+      "description": "## Automatic irrigation for properties in Sveti Vlas\n\nFlorial designs and installs automatic irrigation systems for private gardens, villas, residential complexes and landscaped areas in Sveti Vlas. We select Rain Bird equipment and compatible components according to the site layout, terrain, planting and water source.\n\n## Planning an irrigation system in Sveti Vlas\n\nProperties may have terraces, slopes, retaining walls, narrow lawn strips and separate planting groups. We start by reviewing the areas, planting types and water supply. Where required, we check available flow and dynamic pressure to size the equipment and divide the system into suitable zones.\n\nLawns may use spray sprinklers or rotors. Drip irrigation may be suitable for hedges, olive trees, palms, shrubs and flower beds. The layout depends on the plants, soil, spacing, flow and operating characteristics of the selected components.\n\n## Equipment and controls\n\nWe select sprinklers, rotors, dripline, solenoid valves, filters and controllers to match the system requirements. Rain Bird is one of the manufacturers we work with. Wi-Fi control requires a compatible controller and the appropriate modules; it is not automatically included in every configuration.\n\nFiltration and pressure regulation are selected according to the water source and irrigation method. We do not assume that water necessarily contains suspended particles or that one filter configuration suits every property.\n\n## Ready-made kits to explore\n\n- [Economy irrigation kit for a typical garden](/product/ikonomichen-komplekt-polivane-gradina) — Rain Bird ESP-TM2-4i controller, three 100-HV 24 V AC valves, four 3504-PC rotors and ten US-400 bodies with VAN-12 nozzles.\n- [Six-zone irrigation automation kit](/product/komplekt-avtomatizatsiya-6-zoni) — Rain Bird ESP-TM2-6i controller, six 100-HV 24 V AC valves, six valve boxes and an RSD-BEx rain sensor. The LNK2 Wi-Fi module is sold separately.\n\nThese are ready-made product configurations, not individually calculated systems for every property in Sveti Vlas. Additional pipes, cables, sprinklers, dripline and other materials depend on the design. We check compatibility and suitability before recommending a kit.\n\n## How the work proceeds\n\n1. Confirm the property location, areas, planting and water source.\n2. Assess flow, dynamic pressure, terrain and possible pipe routes.\n3. Divide the property into zones and select suitable components.\n4. Install the system, test each zone, adjust sprinklers and programme the controller.\n\n## Preliminary layout with the Irrigation Assistant\n\nThe Florial online Irrigation Assistant can help outline a preliminary layout and identify a possible equipment type. Its output is an initial recommendation, not a full hydraulic design, water-source measurement or verification of operating conditions.\n\n## Request automatic irrigation in Sveti Vlas\n\nSend information about the property, approximate areas, planting and water source. We will clarify what additional information is needed for an assessment and proposal. For individual components and ready-made kits, see our [irrigation equipment article for Sveti Vlas](/blog/polivno-oborudvane-sveti-vlas).",
+      "hero": {
+        "subtitle": "Design, Rain Bird and compatible equipment selection, installation and setup based on terrain, planting and water source.",
+        "title": "Automatic irrigation and equipment for Sveti Vlas"
+      },
+      "leadForm": {
+        "fields": [
+          {
+            "_key": "sv-name",
+            "label": "Name",
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "sv-phone",
+            "label": "Phone",
+            "name": "phone",
+            "required": true,
+            "type": "tel"
+          },
+          {
+            "_key": "sv-email",
+            "label": "Email",
+            "name": "email",
+            "required": false,
+            "type": "email"
+          },
+          {
+            "_key": "sv-location",
+            "label": "Town or city",
+            "name": "location",
+            "placeholder": "Sveti Vlas",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "sv-details",
+            "label": "Property details",
+            "name": "details",
+            "placeholder": "Area, planting, water source and requirements",
+            "required": false,
+            "type": "textarea"
+          }
+        ],
+        "submitLabel": "Send enquiry",
+        "successMessage": "Thank you. We have received your enquiry. The Florial team will contact you.",
+        "title": "Automatic irrigation enquiry in Sveti Vlas"
+      },
+      "name": "Automatic irrigation in Sveti Vlas",
+      "seo": {
+        "keywords": [
+          "automatic irrigation Sveti Vlas",
+          "irrigation installation Sveti Vlas",
+          "Rain Bird Sveti Vlas",
+          "garden irrigation Bulgaria"
+        ],
+        "metaDescription": "Automatic irrigation design and installation in Sveti Vlas. Rain Bird, drip irrigation, zoning and controls selected for your property.",
+        "metaTitle": "Automatic Irrigation in Sveti Vlas | Florial",
+        "noIndex": false
+      },
+      "shortDescription": "Design and installation of automatic irrigation for gardens, villas and landscaped properties in Sveti Vlas, with equipment selected for the site and water source.",
+      "steps": [
+        {
+          "_key": "lteIC3OhwOVWTrtfp0Qzb2",
+          "text": "We confirm areas, planting, water source and site conditions in Sveti Vlas.",
+          "title": "Site review and information"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0QzeC",
+          "text": "We define zones, pipe routes and compatible equipment.",
+          "title": "Design and equipment selection"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0QzhM",
+          "text": "We install pipes, sprinklers, valves and controls according to the design.",
+          "title": "Installation"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0QzkW",
+          "text": "We test zones, adjust irrigation and programme the controller.",
+          "title": "Testing and setup"
+        }
+      ]
+    },
+    "ru": {
+      "advantages": [
+        {
+          "_key": "lteIC3OhwOVWTrtfp0R09o",
+          "text": "Учитываем уклоны, террасы, покрытия и расположение растений.",
+          "title": "Решение с учётом участка"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0R0Cy",
+          "text": "Подбираем дождеватели, капельный полив, клапаны и контроллеры по расходу, давлению и задаче.",
+          "title": "Совместимое оборудование"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0R0G8",
+          "text": "Настраиваем зоны и контроллер, проверяем работу системы после монтажа.",
+          "title": "Автоматика и настройка"
+        }
+      ],
+      "callToAction": {
+        "buttonLabel": "Отправить заявку",
+        "text": "Расскажите об объекте, площадях и источнике воды. Уточним данные для технической оценки и предложения.",
+        "title": "Закажите проект автоматического полива в Свети-Власе"
+      },
+      "description": "## Автоматический полив для объектов в Свети-Власе\n\nFlorial проектирует и устанавливает системы автоматического полива для частных дворов, вилл, жилых комплексов и озеленённых территорий в Свети-Власе. Подбираем оборудование Rain Bird и совместимые компоненты с учётом планировки зелёных зон, рельефа, растений и источника воды.\n\n## Особенности проектирования в Свети-Власе\n\nНа участках могут быть террасы, уклоны, подпорные стены, узкие газонные полосы и отдельные группы растений. Начинаем с осмотра и уточнения площадей, типов посадок и водоснабжения. При необходимости проверяем доступный расход и динамическое давление, чтобы правильно подобрать оборудование и разделить систему на зоны.\n\nДля газонов могут использоваться дождеватели или роторы. Для живых изгородей, олив, пальм, кустарников и цветников может подойти капельный полив. Конкретная схема зависит от растений, почвы, расстояний, расхода и характеристик компонентов.\n\n## Оборудование и автоматика\n\nПодбираем дождеватели, роторы, капельные линии, электромагнитные клапаны, фильтры и контроллеры по параметрам системы. Rain Bird — один из производителей, оборудование которого мы используем. Управление по Wi-Fi требует совместимого контроллера и необходимых модулей; оно не входит автоматически в каждую конфигурацию.\n\nФильтрацию и регулирование давления определяем по источнику воды и способу полива. Не предполагаем заранее, что вода обязательно содержит механические примеси или что для каждого объекта подходит один и тот же фильтр.\n\n## Готовые комплекты для ознакомления\n\n- [Экономичный комплект для полива типового сада](/product/ikonomichen-komplekt-polivane-gradina) — контроллер Rain Bird ESP-TM2-4i, три клапана 100-HV 24 V AC, четыре ротора 3504-PC и десять корпусов US-400 с форсунками VAN-12.\n- [Комплект автоматизации полива на 6 зон](/product/komplekt-avtomatizatsiya-6-zoni) — контроллер Rain Bird ESP-TM2-6i, шесть клапанов 100-HV 24 V AC, шесть клапанных коробов и датчик дождя RSD-BEx. Wi-Fi-модуль LNK2 приобретается отдельно.\n\nЭто готовые товарные конфигурации, а не индивидуально рассчитанные системы для каждого объекта в Свети-Власе. Дополнительные трубы, кабели, дождеватели, капельные линии и другие материалы определяются проектом. Перед покупкой проверяем совместимость и соответствие комплекта задаче.\n\n## Этапы работы\n\n1. Уточняем расположение объекта, площади, растения и источник воды.\n2. Оцениваем расход, динамическое давление, рельеф и возможные трассы.\n3. Разделяем участок на зоны и подбираем компоненты.\n4. Выполняем монтаж, проверяем зоны, регулируем дождеватели и программируем контроллер.\n\n## Предварительная схема с Инженером-помощником\n\nОнлайн-инструмент Florial «Инженер-помощник» помогает составить предварительную схему и сориентироваться в выборе оборудования. Его результат не заменяет полноценный гидравлический проект, измерение параметров водоисточника и проверку рабочих характеристик.\n\n## Закажите автоматический полив в Свети-Власе\n\nОтправьте информацию об объекте, примерных площадях, видах растений и источнике воды. Мы уточним, какие дополнительные сведения нужны для оценки и предложения. Для покупки отдельных компонентов и готовых комплектов также откройте [статью об оборудовании для полива в Свети-Власе](/blog/polivno-oborudvane-sveti-vlas).",
+      "hero": {
+        "subtitle": "Проектирование, подбор Rain Bird и совместимых компонентов, монтаж и настройка с учётом рельефа, растений и источника воды.",
+        "title": "Автоматический полив и оборудование для Свети-Власа"
+      },
+      "leadForm": {
+        "fields": [
+          {
+            "_key": "sv-name",
+            "label": "Имя",
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "sv-phone",
+            "label": "Телефон",
+            "name": "phone",
+            "required": true,
+            "type": "tel"
+          },
+          {
+            "_key": "sv-email",
+            "label": "Электронная почта",
+            "name": "email",
+            "required": false,
+            "type": "email"
+          },
+          {
+            "_key": "sv-location",
+            "label": "Населённый пункт",
+            "name": "location",
+            "placeholder": "Свети-Влас",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "_key": "sv-details",
+            "label": "Описание объекта",
+            "name": "details",
+            "placeholder": "Площадь, растения, источник воды и требования",
+            "required": false,
+            "type": "textarea"
+          }
+        ],
+        "submitLabel": "Отправить заявку",
+        "successMessage": "Спасибо! Мы получили заявку. Команда Florial свяжется с вами.",
+        "title": "Заявка на автоматический полив в Свети-Власе"
+      },
+      "name": "Автоматический полив в Свети-Власе",
+      "seo": {
+        "keywords": [
+          "автоматический полив Свети-Влас",
+          "монтаж полива Свети-Влас",
+          "система автоматического полива Свети-Влас",
+          "Rain Bird Свети-Влас"
+        ],
+        "metaDescription": "Проектирование и монтаж автоматического полива в Свети-Власе. Rain Bird, капельный полив, зонирование и автоматика с учётом объекта.",
+        "metaTitle": "Автоматический полив в Свети-Власе | Florial",
+        "noIndex": false
+      },
+      "shortDescription": "Проектирование и монтаж автоматического полива для дворов, вилл и озеленённых территорий в Свети-Власе с подбором оборудования по условиям объекта и источнику воды.",
+      "steps": [
+        {
+          "_key": "lteIC3OhwOVWTrtfp0QzxA",
+          "text": "Уточняем площади, растения, источник воды и особенности объекта в Свети-Власе.",
+          "title": "Осмотр и исходные данные"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0R00K",
+          "text": "Определяем зоны, трассы и совместимое оборудование.",
+          "title": "Проектирование и подбор"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0R03U",
+          "text": "Устанавливаем трубы, дождеватели, клапаны и управление согласно проекту.",
+          "title": "Монтаж"
+        },
+        {
+          "_key": "lteIC3OhwOVWTrtfp0R06e",
+          "text": "Тестируем зоны, регулируем полив и программируем контроллер.",
+          "title": "Проверка и настройка"
+        }
+      ]
+    }
+  }
+}
