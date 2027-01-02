@@ -1,3 +1,10 @@
+## 2027-01-02 — Sveti Vlas local irrigation pages published; rendered QA pending
+
+- Published service `/services/avtomatichno-napoyavane-sveti-vlas` and blog article `/blog/polivno-oborudvane-sveti-vlas` in BG/RU/EN.
+- The service is active at `sortOrder: 10000`, after the previous highest active service order (180). It links to two active ready-made irrigation kits and the new blog article. The blog article links to both kits and the service.
+- The existing `/blog/rain-bird-oborudvane` article was left unchanged. No schema or code changes were required.
+- **Still open — public rendered-page QA:** verify both localized routes, SEO output, product links, service/blog cross-links and visible content after cache expiry, using an approved checker. Firecrawl availability is scheduled for recheck from 2027-01-05. Until then, only Sanity Production published-perspective read-back is confirmed; no browser/rendered-page QA or cache purge is claimed.
+
 ## 2027-01-01 — Published blog editorial review closed; remaining follow-ups
 
 - **Closed:** the BG/RU/EN editorial comparison and correction scope for all 21 published Sanity Production blog articles. The three previously listed long-article comparisons (`landshaften-dizain-proekt-zasazhdenie`, `landshaften-proekt-nesebar`, `etapi-landshaften-proekt-nesebar`) have been reviewed/reconciled; the final approved corrections to `kiparis-totem`, `rozi-sympathy` and `landshaften-proekt-nesebar` were published on 2027-01-01. Do not reopen these editorial checks absent a new observed defect or owner request.
